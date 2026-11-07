@@ -22,7 +22,8 @@ Do chưa có đầu vào âm thanh, **Pronunciation luôn được đánh dấu 
 
 ## 3. Kiến trúc và công nghệ
 
-- **Streamlit:** Giao diện thực hiện bài Speaking và xem kết quả.
+- **React (`web/`):** Giao diện thực hiện bài Speaking và xem kết quả; chỉ hiển thị, không tự quyết định câu hỏi hay điểm.
+- **FastAPI (`api/`):** Lớp HTTP mỏng bọc `SpeakingService`, hợp đồng ở [`docs/web-api.md`](docs/web-api.md).
 - **LangGraph:** Điều phối Agent, model và các tool.
 - **Gemma qua UIT LLM API:** Sinh câu hỏi Part 3 và hỗ trợ nhận xét.
 - **Pydantic:** Kiểm tra schema đầu vào/đầu ra và dữ liệu phiên.
@@ -31,13 +32,14 @@ Do chưa có đầu vào âm thanh, **Pronunciation luôn được đánh dấu 
 - **pytest, Ruff, Evaluation runner:** Kiểm tra workflow và các điều kiện ràng buộc.
 - **GitHub Actions:** Cấu hình CI để tự động thực hiện kiểm thử.
 
-Luồng chính: **Streamlit → SpeakingService → LangGraph/model/tools → validation → SQLite và giao diện kết quả**. Service quản lý thứ tự Part và thời gian chuẩn bị. Model không trực tiếp quyết định việc ghi database hoặc tự tính band tổng.
+Luồng chính: **React → FastAPI → SpeakingService → LangGraph/model/tools → validation → SQLite và giao diện kết quả**. Service quản lý thứ tự Part và thời gian chuẩn bị. Model không trực tiếp quyết định việc ghi database hoặc tự tính band tổng.
 
 ## 4. Cấu trúc thư mục
 
 ```text
 agent/                       # Agent, service, provider, tools, bank, storage
-app/main.py                  # Giao diện Streamlit
+api/                         # FastAPI: HTTP API cho giao diện React
+web/                         # Giao diện React (Vite)
 data/bank/speaking.json      # Ngân hàng câu hỏi Speaking
 skills/speaking-examiner/    # Skill hướng dẫn đánh giá Speaking
 evals/                       # Evaluation cases, fixtures, runner, live/semantic eval
@@ -84,13 +86,25 @@ uv run python scripts/bootstrap_descriptors.py
 
 Các tệp descriptors tải về và dữ liệu trích xuất được lưu trong `runtime/`, không commit vào repository.
 
-### Bước 4 — Khởi chạy giao diện
+### Bước 4 — Khởi chạy API và giao diện
+
+Mở SSH tunnel nếu cần (`scripts/start-tunnel.ps1`), rồi chạy API ở một terminal:
 
 ```bash
-uv run streamlit run app/main.py
+uv run uvicorn api.server:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
-Trên giao diện, chọn bộ đề, thực hiện Part 1 → Part 2 → Part 3 và xem kết quả sau khi hoàn thành phiên. Trạng thái được lưu để hỗ trợ tải lại khi cần.
+Ở terminal khác, chạy giao diện React (Vite proxy `/api` sang `127.0.0.1:8000`):
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Mở địa chỉ Vite in ra (theo `web/vite.config.ts` là `http://localhost:3000`). Chỉ bind API vào `127.0.0.1`; ứng dụng chưa có xác thực. Nếu đã build (`npm run build`), API tự phục vụ bản build trong `web/` tại `http://127.0.0.1:8000/`.
+
+Chọn bộ đề và chế độ: **full** (Part 1 → 2 → 3), hoặc luyện riêng **part1**, **part2** (có 60 giây chuẩn bị), **part3** (câu đầu lấy từ ngân hàng đề, 3 câu sau do agent tạo từ câu trả lời). Mọi chế độ đều kết thúc bằng nhận xét của agent. Trạng thái được lưu để hỗ trợ tải lại khi cần.
 
 ## 6. Quy trình xử lý của Agent
 
