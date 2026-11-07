@@ -21,6 +21,10 @@ class Settings:
     proxy: str | None = None
     timeout: float = 90
     max_tokens: int = 3000
+    response_format: str = "json_schema"  # json_schema | json_object | none
+    token_param: str = "max_tokens"  # hoặc max_completion_tokens (OpenAI model mới)
+    temperature: float | None = 0
+    send_tool_choice: bool = False
     input_price: float | None = None
     output_price: float | None = None
 
@@ -30,13 +34,21 @@ class Settings:
         key = os.getenv("OPENAI_API_KEY", "")
         if not key:
             raise ValueError("Thiếu OPENAI_API_KEY trong .env của dự án.")
+        fmt = os.getenv("RESPONSE_FORMAT", "json_schema").strip().lower()
+        if fmt not in {"json_schema", "json_object", "none"}:
+            raise ValueError("RESPONSE_FORMAT phải là json_schema, json_object hoặc none.")
         return cls(
             api_key=key,
             base_url=os.getenv("OPENAI_BASE_URL", cls.base_url).rstrip("/"),
             model=os.getenv("MODEL_NAME", cls.model),
-            proxy=os.getenv("UIT_PROXY") or None,
+            proxy=os.getenv("MODEL_PROXY") or os.getenv("UIT_PROXY") or None,
             timeout=float(os.getenv("MODEL_TIMEOUT_SECONDS", "90")),
             max_tokens=int(os.getenv("MODEL_MAX_TOKENS", "3000")),
+            response_format=os.getenv("RESPONSE_FORMAT", "json_schema").strip().lower(),
+            token_param=os.getenv("TOKEN_PARAM", "max_tokens").strip(),
+            temperature=float(os.getenv("MODEL_TEMPERATURE", "0"))
+            if os.getenv("MODEL_TEMPERATURE", "0") != "" else None,
+            send_tool_choice=os.getenv("SEND_TOOL_CHOICE", "0") == "1",
             input_price=float(os.environ["INPUT_USD_PER_MILLION"])
             if os.getenv("INPUT_USD_PER_MILLION") else None,
             output_price=float(os.environ["OUTPUT_USD_PER_MILLION"])
