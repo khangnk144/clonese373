@@ -102,6 +102,8 @@ class Answer(StrictModel):
 
 class Session(StrictModel):
     session_id: str
+    # Defaults to "full" so sessions saved before practice modes existed still load.
+    mode: Literal["full", "part1", "part2", "part3"] = "full"
     item_id: str
     bank_item: dict
     bank_version: str

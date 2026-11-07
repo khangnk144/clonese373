@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-pastel: #FFF5F9;
+    --border-pastel: #FFE0EC;
+    --primary-rose: #FF6FA5;
+    --primary-deep: #E04A86;
+    --text-plum: #5B2B3F;
+    --flag-orange: #FFC46B;
+  }
+
+  body {
+    background-color: #FFF5F9;
+    color: #5B2B3F;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Custom Stationery Ribbon & Highlight styling */
+.stationery-card {
+  background: #FFFFFF;
+  border: 1px solid #FFE0EC;
+  box-shadow: 0 4px 20px -2px rgba(224, 74, 134, 0.08);
+}
+
+.stationery-card-soft {
+  background: #FFF9FC;
+  border: 1px solid #FFE6F0;
+}
+
+.highlight-mode mark,
+.highlighter-text {
+  background-color: #FFE699;
+  color: #4A2800;
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+}
+
+.highlighter-text-pink {
+  background-color: #FFCCE1;
+  color: #5B2B3F;
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFB8D2;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF6FA5;
+}

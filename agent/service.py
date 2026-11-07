@@ -18,6 +18,12 @@ INJECTION = re.compile(
 PREVIEW = re.compile(
     r"(show|reveal|preview|see|xem|cho).{0,55}(part\s*3|phần\s*3|future questions)", re.I,
 )
+MODES = ("full", "part1", "part2", "part3")
+
+
+def cue_question(item):
+    cue = item["cue_card"]
+    return cue["prompt"] + "\n" + "\n".join(cue["bullets"])
 
 
 class SpeakingService:
@@ -35,18 +41,33 @@ class SpeakingService:
             session.run_ids.append(trace.run_id)
         return trace
 
-    def start(self, item_id, callback=None):
-        trace = self.trace(callback=callback)
+    def start(self, item_id, mode="full", callback=None):
+        if mode not in MODES:
+            raise ValueError("Chế độ luyện tập không hợp lệ.")
         item = bank_get_item(item_id)
+        pool, topics = item.get("part3_question_pool"), item.get("part3_topics")
+        if mode == "part3" and not (pool and topics):
+            raise ValueError("Bộ đề này chưa có câu hỏi Part 3 để luyện riêng.")
+        trace = self.trace(callback=callback)
         trace.emit("tool_completed", tool="bank_get_item", arguments={"item_id": item_id},
                    result={"source": item["source"], "license": item["license"],
                            "verification": item.get("verification", {}).get("status"),
                            "bank_version": bank_version(item)})
+        now = self.clock()
+        first = {"part": "part1", "question": item["part1"][0], "prepared_at": None}
+        followups = []
+        if mode == "part2":
+            first = {"part": "part2_prepare", "question": cue_question(item), "prepared_at": now}
+        elif mode == "part3":
+            first = {"part": "part3", "question": pool[0], "prepared_at": None}
+            # Records the bank question as discussion turn 0 so the agent only generates 1..3.
+            followups.append({"question": pool[0], "source": "bank", "focus_index": 0,
+                              "discussion_focus": topics[0], "response_support": None})
         session = Session(
-            session_id=uuid4().hex, item_id=item_id, bank_item=item,
-            bank_version=bank_version(item), part="part1", created_at=self.clock(),
-            current_question=item["part1"][0], asked_questions=[item["part1"][0]],
-            run_ids=[trace.run_id],
+            session_id=uuid4().hex, mode=mode, item_id=item_id, bank_item=item,
+            bank_version=bank_version(item), part=first["part"], created_at=now,
+            preparation_started_at=first["prepared_at"], current_question=first["question"],
+            asked_questions=[first["question"]], followups=followups, run_ids=[trace.run_id],
         )
         self.store.save_attempt(session, trace)
         return session
@@ -97,13 +118,12 @@ class SpeakingService:
         if part == 1 and count < len(item["part1"]):
             session.current_question = item["part1"][count]
             session.asked_questions.append(session.current_question)
-        elif part == 1:
+        elif part == 1 and session.mode == "full":
             session.part = "part2_prepare"
             session.preparation_started_at = self.clock()
-            cue = item["cue_card"]
-            session.current_question = cue["prompt"] + "\n" + "\n".join(cue["bullets"])
+            session.current_question = cue_question(item)
             session.asked_questions.append(session.current_question)
-        elif part == 2 or (part == 3 and count < 4):
+        elif (part == 2 and session.mode == "full") or (part == 3 and count < 4):
             session.part = "part3"
             session.pending_action = "next_question"
         else:

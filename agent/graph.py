@@ -169,12 +169,14 @@ class SpeakingAgent:
                 "Each criterion has at least one verbatim quote from its candidate turn. "
                 "Do not quote the examiner. Do not score acoustic fluency or pronunciation. "
                 "Pronunciation is not_assessed and is appended by the application. "
+                "Assess only the parts included in this practice mode (see mode in DATA); "
+                "do not penalise parts that were not part of the mode. "
                 "Give cautious estimates if evidence is short. No official score claims. "
                 "Do not invent labels of human review or benchmark accuracy. "
                 "When a tool returns a missing-reference error, do not invent descriptors."
             )
         context = {
-            "task": task, "part": session.part, "asked_questions": session.asked_questions,
+            "task": task, "mode": session.mode, "part": session.part, "asked_questions": session.asked_questions,
             "candidate_points": session.candidate_points,
             "elapsed_seconds": session.elapsed_seconds,
             "candidate_answers": [a.model_dump() for a in session.answers],

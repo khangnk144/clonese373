@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart TD
-    UI[Streamlit] --> S[SpeakingService]
+    UI[React web/] --> API[FastAPI api/] --> S[SpeakingService]
     S --> DB[(SQLite session state)]
     S --> G[LangGraph model node]
     G --> V{Validate JSON action}

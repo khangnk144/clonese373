@@ -1,0 +1,95 @@
+import type {
+  BankItemView,
+  HealthStatus,
+  Mode,
+  SessionSummary,
+  SessionView,
+  StepResult,
+  TraceEvent,
+} from '../types';
+
+/** Thrown for every non-2xx response (status 0 = server unreachable). */
+export class ApiError extends Error {
+  status: number;
+  detail: string;
+  /** Present on 502: the session as saved by the server (answer already persisted). */
+  session?: SessionView;
+
+  constructor(status: number, detail: string, session?: SessionView) {
+    super(detail);
+    this.name = 'ApiError';
+    this.status = status;
+    this.detail = detail;
+    this.session = session;
+  }
+}
+
+function extractDetail(body: unknown, fallback: string): string {
+  if (body && typeof body === 'object' && 'detail' in body) {
+    const detail = (body as { detail: unknown }).detail;
+    if (typeof detail === 'string' && detail) return detail;
+    if (detail !== undefined) return JSON.stringify(detail);
+  }
+  return fallback;
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  let res: Response;
+  try {
+    res = await fetch(path, init);
+  } catch {
+    throw new ApiError(0, 'Không kết nối được máy chủ agent. Hãy kiểm tra API đã chạy chưa.');
+  }
+
+  if (res.status === 204) return undefined as T;
+
+  let body: unknown = null;
+  const raw = await res.text();
+  if (raw) {
+    try {
+      body = JSON.parse(raw);
+    } catch {
+      body = null;
+    }
+  }
+
+  if (!res.ok) {
+    const session =
+      body && typeof body === 'object' && 'session' in body
+        ? ((body as { session?: SessionView }).session ?? undefined)
+        : undefined;
+    throw new ApiError(res.status, extractDetail(body, `Lỗi máy chủ (HTTP ${res.status}).`), session);
+  }
+  return body as T;
+}
+
+const jsonPost = (body?: unknown): RequestInit => ({
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: body === undefined ? undefined : JSON.stringify(body),
+});
+
+const key = (k: string) => encodeURIComponent(k);
+
+export const api = {
+  health: () => request<HealthStatus>('/api/health'),
+  listBank: () => request<BankItemView[]>('/api/bank'),
+  listSessions: () => request<SessionSummary[]>('/api/sessions'),
+  createSession: (item_id: string, mode: Mode) =>
+    request<SessionView>('/api/sessions', jsonPost({ item_id, mode })),
+  getSession: (k: string) => request<SessionView>(`/api/sessions/${key(k)}`),
+  deleteSession: (k: string) => request<void>(`/api/sessions/${key(k)}`, { method: 'DELETE' }),
+  submitAnswer: (k: string, text: string) =>
+    request<StepResult>(`/api/sessions/${key(k)}/answer`, jsonPost({ text })),
+  retry: (k: string) => request<StepResult>(`/api/sessions/${key(k)}/retry`, jsonPost()),
+  beginPart2: (k: string) => request<SessionView>(`/api/sessions/${key(k)}/begin-part2`, jsonPost()),
+  /** Raw Python Session JSON text, as exported by exportUrl. */
+  importSession: (rawJson: string) =>
+    request<SessionView>('/api/sessions/import', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: rawJson,
+    }),
+  trace: (k: string) => request<TraceEvent[]>(`/api/sessions/${key(k)}/trace`),
+  exportUrl: (k: string) => `/api/sessions/${key(k)}/export`,
+};

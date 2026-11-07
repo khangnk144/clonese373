@@ -7,17 +7,46 @@ from pydantic import TypeAdapter
 from agent.config import PROMPT_VERSION, Settings
 from agent.models import FinalAction, ToolAction
 
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1"}
+
 
 class ModelError(RuntimeError):
     pass
 
 
-class UITModel:
+class OpenAICompatModel:
+    """Gọi bất kỳ API tương thích OpenAI (/chat/completions): UIT, OpenAI, Gemini, Groq,
+    OpenRouter, Ollama... Đổi provider chỉ cần sửa .env, không sửa code."""
+
     def __init__(self, settings: Settings):
         self.settings = settings
         parsed = urlparse(settings.base_url)
-        if parsed.scheme != "https" or parsed.hostname != "llm.uit.edu.vn":
-            raise ValueError("Phase 1 chỉ cho phép HTTPS tới llm.uit.edu.vn.")
+        local = parsed.hostname in LOCAL_HOSTS
+        if not parsed.hostname or not (parsed.scheme == "https" or (local and parsed.scheme == "http")):
+            raise ValueError(
+                "OPENAI_BASE_URL phải là HTTPS (hoặc http://localhost cho model chạy local)."
+            )
+
+    def _payload(self, messages: list[dict]) -> dict:
+        s = self.settings
+        payload = {"model": s.model, "messages": messages, "stream": False}
+        payload[s.token_param] = s.max_tokens
+        if s.temperature is not None:
+            payload["temperature"] = s.temperature
+        if s.send_tool_choice:
+            payload["tool_choice"] = "none"
+        if s.response_format == "json_schema":
+            payload["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "agent_action",
+                    "schema": TypeAdapter(ToolAction | FinalAction).json_schema(),
+                },
+            }
+        elif s.response_format == "json_object":
+            payload["response_format"] = {"type": "json_object"}
+        # "none": không gửi response_format; prompt đã yêu cầu JSON, parse_action tự bóc ```json.
+        return payload
 
     def complete(self, messages: list[dict], trace) -> str:
         settings = self.settings
@@ -31,23 +60,13 @@ class UITModel:
                 response = client.post(
                     settings.base_url + "/chat/completions",
                     headers={"Authorization": f"Bearer {settings.api_key}"},
-                    json={
-                        "model": settings.model, "messages": messages,
-                        "temperature": 0, "max_tokens": settings.max_tokens,
-                        "tool_choice": "none", "stream": False,
-                        "response_format": {
-                            "type": "json_schema",
-                            "json_schema": {
-                                "name": "agent_action",
-                                "schema": TypeAdapter(ToolAction | FinalAction).json_schema(),
-                            },
-                        },
-                    },
+                    json=self._payload(messages),
                 )
                 if response.status_code != 200:
                     raise ModelError(
-                        f"UIT API trả HTTP {response.status_code}. "
-                        "Kiểm tra SSH tunnel, key và cấu hình model."
+                        f"Model API trả HTTP {response.status_code}. "
+                        "Kiểm tra key, OPENAI_BASE_URL, MODEL_NAME, RESPONSE_FORMAT. "
+                        f"Chi tiết: {response.text[:200]}"
                     )
                 data = response.json()
             choice = data["choices"][0]
@@ -55,7 +74,7 @@ class UITModel:
                 raise ModelError("Model hết giới hạn token; thử tăng MODEL_MAX_TOKENS.")
             content = choice["message"].get("content")
             if not isinstance(content, str) or not content.strip():
-                raise ModelError("UIT API trả nội dung trống.")
+                raise ModelError("Model API trả nội dung trống.")
             usage = data.get("usage") or {}
             cost = None
             if settings.input_price is not None and settings.output_price is not None:
@@ -77,5 +96,9 @@ class UITModel:
             if isinstance(exc, ModelError):
                 raise
             raise ModelError(
-                "Không gọi được UIT API. Kiểm tra kết nối/tunnel rồi bấm thử lại; bài đã lưu."
+                "Không gọi được model API. Kiểm tra kết nối/proxy rồi bấm thử lại; bài đã lưu."
             ) from None
+
+
+# Giữ tên cũ để api/server.py, evals/*.py không phải sửa.
+UITModel = OpenAICompatModel
