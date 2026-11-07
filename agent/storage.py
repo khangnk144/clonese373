@@ -46,6 +46,17 @@ class Store:
             raise ValueError("Không tìm thấy phiên local này.")
         return Session.model_validate_json(row[0])
 
+    def session_ids(self):
+        with self.connect() as db:
+            return [row[0] for row in db.execute("SELECT id FROM sessions")]
+
+    def updated_at(self, session_id: str) -> float:
+        with self.connect() as db:
+            row = db.execute("SELECT updated_at FROM sessions WHERE id=?", (session_id,)).fetchone()
+        if not row:
+            raise ValueError("Không tìm thấy phiên local này.")
+        return row[0]
+
     def list_sessions(self):
         with self.connect() as db:
             rows = db.execute(
