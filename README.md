@@ -64,22 +64,39 @@ uv sync --frozen
 
 ### Bước 2 — Cấu hình môi trường
 
-Sao chép `.env.example` thành `.env`, sau đó điền cấu hình:
-
+Sao chép .env.example thành .env (PowerShell: Copy-Item .env.example .env), sau đó điền cấu hình:
 ```env
-OPENAI_API_KEY=<UIT_API_KEY>
-OPENAI_BASE_URL=https://llm.uit.edu.vn/gemma/v1
-MODEL_NAME=gemma-4-26b
+OPENAI_API_KEY=
+OPENAI_BASE_URL=
+MODEL_NAME=
 UIT_PROXY=
 ALLOW_DRAFT_BANK=1
 ```
 
-`UIT_PROXY` để trống khi mạng truy cập UIT API trực tiếp. Trường hợp cần SSH tunnel, sử dụng `scripts/start-tunnel.ps1` và cấu hình SOCKS proxy theo `docs/agent-integration.md`. Không đưa `.env` hoặc API key lên GitHub.
+OPENAI_API_KEY -	API key của provider. Bắt buộc, thiếu thì API trả lỗi 503.
+OPENAI_BASE_URL -	Địa chỉ API kiểu OpenAI (.../chat/completions), dùng HTTPS hoặc http://localhost. Không để trống: biến đã khai báo mà rỗng sẽ ghi đè giá trị mặc định.
+MODEL_NAME -	Tên model của provider. Không để trống, lý do như trên.
+UIT_PROXY	- Chỉ dùng khi đi qua SSH tunnel tới UIT, ví dụ socks5://127.0.0.1:1081. Để trống với mọi trường hợp khác.
+ALLOW_DRAFT_BANK	1 - cho phép demo với bộ đề nháp, có thể vẫn đang chờ nhóm rà soát nội dung hoặc nguồn. Đặt 0 để chỉ dùng bộ đề đã duyệt.
 
-`ALLOW_DRAFT_BANK=1` cho phép demo với bộ đề nháp, có thể vẫn đang chờ nhóm rà soát nội dung hoặc nguồn.
+Ví dụ giá trị theo provider:
 
+Provider	OPENAI_BASE_URL	MODEL_NAME
+UIT LLM API	https://llm.uit.edu.vn/gemma/v1	gemma-4-26b
+Google Gemini	https://generativelanguage.googleapis.com/v1beta/openai	gemini-2.5-flash
+OpenAI	https://api.openai.com/v1	gpt-4o-mini
+OpenRouter	https://openrouter.ai/api/v1	google/gemini-2.5-flash
+
+Nếu dùng UIT API từ ngoài mạng UIT, chạy scripts/start-tunnel.ps1 rồi đặt UIT_PROXY theo docs/agent-integration.md. Nếu đổi provider, cập nhật thêm docs/ai_usage.md. Không đưa .env hoặc API key lên GitHub.
+
+Tùy chọn khi provider báo lỗi 400: thêm vào .env một trong các biến sau.
+
+```bash
+RESPONSE_FORMAT=json_object      # mặc định json_schema; có thể đặt none
+TOKEN_PARAM=max_completion_tokens  # cho model OpenAI mới
+SEND_TOOL_CHOICE=1               # mặc định 0
 ### Bước 3 — Chuẩn bị Speaking descriptors
-
+```
 ```bash
 uv run python scripts/bootstrap_descriptors.py
 ```
