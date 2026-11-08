@@ -16,6 +16,11 @@
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
 
+  :focus-visible {
+    outline: 2px solid #E04A86;
+    outline-offset: 2px;
+  }
+
   code, pre, .font-mono {
     font-family: 'JetBrains Mono', monospace;
   }
