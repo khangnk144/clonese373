@@ -3,6 +3,11 @@ import type {
   HealthStatus,
   Mode,
   SessionSummary,
+  SrsAddCardInput,
+  SrsCard,
+  SrsNext,
+  SrsReviewResult,
+  SrsStats,
   SessionView,
   StepResult,
   TraceEvent,
@@ -92,4 +97,13 @@ export const api = {
     }),
   trace: (k: string) => request<TraceEvent[]>(`/api/sessions/${key(k)}/trace`),
   exportUrl: (k: string) => `/api/sessions/${key(k)}/export`,
+
+  // UC-06: ôn từ vựng SRS. Lịch ôn và chấm điểm do máy chủ tính; UI chỉ hiển thị.
+  srsStats: () => request<SrsStats>('/api/srs/stats'),
+  srsCards: () => request<SrsCard[]>('/api/srs/cards'),
+  srsAddCard: (input: SrsAddCardInput) => request<SrsCard>('/api/srs/cards', jsonPost(input)),
+  srsDeleteCard: (id: string) => request<void>(`/api/srs/cards/${key(id)}`, { method: 'DELETE' }),
+  srsNext: () => request<SrsNext>('/api/srs/review/next'),
+  srsReview: (card_id: string, kind: 'fill' | 'use', answer: string) =>
+    request<SrsReviewResult>('/api/srs/review', jsonPost({ card_id, kind, answer })),
 };

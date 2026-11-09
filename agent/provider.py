@@ -27,7 +27,7 @@ class OpenAICompatModel:
                 "OPENAI_BASE_URL phải là HTTPS (hoặc http://localhost cho model chạy local)."
             )
 
-    def _payload(self, messages: list[dict]) -> dict:
+    def _payload(self, messages: list[dict], schema: dict | None = None) -> dict:
         s = self.settings
         payload = {"model": s.model, "messages": messages, "stream": False}
         payload[s.token_param] = s.max_tokens
@@ -39,8 +39,8 @@ class OpenAICompatModel:
             payload["response_format"] = {
                 "type": "json_schema",
                 "json_schema": {
-                    "name": "agent_action",
-                    "schema": TypeAdapter(ToolAction | FinalAction).json_schema(),
+                    "name": "custom_output" if schema else "agent_action",
+                    "schema": schema or TypeAdapter(ToolAction | FinalAction).json_schema(),
                 },
             }
         elif s.response_format == "json_object":
@@ -48,7 +48,7 @@ class OpenAICompatModel:
         # "none": không gửi response_format; prompt đã yêu cầu JSON, parse_action tự bóc ```json.
         return payload
 
-    def complete(self, messages: list[dict], trace) -> str:
+    def complete(self, messages: list[dict], trace, schema: dict | None = None) -> str:
         settings = self.settings
         trace.emit("model_started", model=settings.model, prompt_version=PROMPT_VERSION)
         started = time.perf_counter()
@@ -60,7 +60,7 @@ class OpenAICompatModel:
                 response = client.post(
                     settings.base_url + "/chat/completions",
                     headers={"Authorization": f"Bearer {settings.api_key}"},
-                    json=self._payload(messages),
+                    json=self._payload(messages, schema),
                 )
                 if response.status_code != 200:
                     raise ModelError(

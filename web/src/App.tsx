@@ -9,8 +9,7 @@ import { ResultsScreen } from './components/ResultsScreen';
 import { AppSidebar } from './components/AppSidebar';
 import { UC01PlacementTest } from './components/usecases/UC01PlacementTest';
 import { UC02WritingGrader } from './components/usecases/UC02WritingGrader';
-import { UC06SpacedRepetition } from './components/usecases/UC06SpacedRepetition';
-import { UC07DualExaminerPanel } from './components/usecases/UC07DualExaminerPanel';
+import { VocabScreen } from './components/VocabScreen';import { UC07DualExaminerPanel } from './components/usecases/UC07DualExaminerPanel';
 import { UC09LongMockTest } from './components/usecases/UC09LongMockTest';
 import { UC10TeacherReports } from './components/usecases/UC10TeacherReports';
 import type { UsecaseId } from './types/usecases';
@@ -184,7 +183,7 @@ export const App: React.FC = () => {
 
           {currentUsecase === 'uc01-placement' && <UC01PlacementTest />}
           {currentUsecase === 'uc02-writing' && <UC02WritingGrader />}
-          {currentUsecase === 'uc06-srs' && <UC06SpacedRepetition />}
+          {currentUsecase === 'uc06-srs' && <VocabScreen />}
           {currentUsecase === 'uc07-panel' && <UC07DualExaminerPanel />}
           {currentUsecase === 'uc09-longtest' && <UC09LongMockTest />}
           {currentUsecase === 'uc10-reports' && <UC10TeacherReports />}

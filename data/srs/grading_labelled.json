@@ -1,0 +1,442 @@
+{
+  "description": "Tập câu trả lời điền từ có nhãn để đo độ chính xác bộ chấm UC-06. Nhãn: correct, minor_typo (sai chính tả nhẹ hoặc đúng từ nhưng sai dạng), wrong.",
+  "label_status": "llm_proposed",
+  "label_method": "Nhãn do LLM đề xuất theo tiêu chí ghi trong docs/uc06-vocab-srs.md; CHƯA được nhóm kiểm tra. Chỉ đổi sang team_verified sau khi các thành viên rà soát từng dòng.",
+  "cards": [
+    {
+      "word": "mitigate",
+      "example": "Planting trees can help mitigate the effects of urban heat.",
+      "forms": [],
+      "meaning": "(không dùng khi chấm)"
+    },
+    {
+      "word": "sustainable",
+      "example": "Cities need sustainable transport to cut emissions.",
+      "forms": [],
+      "meaning": "(không dùng khi chấm)"
+    },
+    {
+      "word": "significant",
+      "example": "There was a significant rise in prices last year.",
+      "forms": [],
+      "meaning": "(không dùng khi chấm)"
+    },
+    {
+      "word": "impact",
+      "example": "The new law had a strong impact on small businesses.",
+      "forms": [],
+      "meaning": "(không dùng khi chấm)"
+    },
+    {
+      "word": "reduce",
+      "example": "Governments should reduce plastic waste in the oceans.",
+      "forms": [],
+      "meaning": "(không dùng khi chấm)"
+    },
+    {
+      "word": "fluctuate",
+      "example": "Fuel prices tend to fluctuate during the winter months.",
+      "forms": [],
+      "meaning": "(không dùng khi chấm)"
+    },
+    {
+      "word": "adequate",
+      "example": "Rural schools often lack adequate funding.",
+      "forms": [],
+      "meaning": "(không dùng khi chấm)"
+    },
+    {
+      "word": "substantial",
+      "example": "The project needs a substantial investment.",
+      "forms": [],
+      "meaning": "(không dùng khi chấm)"
+    },
+    {
+      "word": "carry out",
+      "example": "Researchers plan to carry out a survey next month.",
+      "forms": [],
+      "meaning": "(không dùng khi chấm)"
+    },
+    {
+      "word": "undertake",
+      "example": "She undertook a major research project.",
+      "forms": [
+        "undertook"
+      ],
+      "meaning": "(không dùng khi chấm)"
+    }
+  ],
+  "items": [
+    {
+      "word": "mitigate",
+      "kind": "fill",
+      "answer": "mitigate",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "mitigate",
+      "kind": "fill",
+      "answer": "Mitigate",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "mitigate",
+      "kind": "fill",
+      "answer": " mitigate. ",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "mitigate",
+      "kind": "fill",
+      "answer": "mitigat",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "mitigate",
+      "kind": "fill",
+      "answer": "mitigatte",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "mitigate",
+      "kind": "fill",
+      "answer": "mitigete",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "mitigate",
+      "kind": "fill",
+      "answer": "mitigates",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "mitigate",
+      "kind": "fill",
+      "answer": "reduce",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "mitigate",
+      "kind": "fill",
+      "answer": "migrate",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "sustainable",
+      "kind": "fill",
+      "answer": "sustainable",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "sustainable",
+      "kind": "fill",
+      "answer": "sustainible",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "sustainable",
+      "kind": "fill",
+      "answer": "sustanable",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "sustainable",
+      "kind": "fill",
+      "answer": "sustainabel",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "sustainable",
+      "kind": "fill",
+      "answer": "sustaining",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "sustainable",
+      "kind": "fill",
+      "answer": "renewable",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "significant",
+      "kind": "fill",
+      "answer": "significant",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "significant",
+      "kind": "fill",
+      "answer": "signifficant",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "significant",
+      "kind": "fill",
+      "answer": "significent",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "significant",
+      "kind": "fill",
+      "answer": "significantly",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "significant",
+      "kind": "fill",
+      "answer": "important",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "impact",
+      "kind": "fill",
+      "answer": "impact",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "impact",
+      "kind": "fill",
+      "answer": "impac",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "impact",
+      "kind": "fill",
+      "answer": "inpact",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "impact",
+      "kind": "fill",
+      "answer": "impacts",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "impact",
+      "kind": "fill",
+      "answer": "effect",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "impact",
+      "kind": "fill",
+      "answer": "im",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "reduce",
+      "kind": "fill",
+      "answer": "reduce",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "reduce",
+      "kind": "fill",
+      "answer": "reduse",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "reduce",
+      "kind": "fill",
+      "answer": "redcue",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "reduce",
+      "kind": "fill",
+      "answer": "decrease",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "reduce",
+      "kind": "fill",
+      "answer": "produce",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "fluctuate",
+      "kind": "fill",
+      "answer": "fluctuate",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "fluctuate",
+      "kind": "fill",
+      "answer": "flucuate",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "fluctuate",
+      "kind": "fill",
+      "answer": "fluctuat",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "fluctuate",
+      "kind": "fill",
+      "answer": "fluctuates",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "fluctuate",
+      "kind": "fill",
+      "answer": "vary",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "adequate",
+      "kind": "fill",
+      "answer": "adequate",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "adequate",
+      "kind": "fill",
+      "answer": "adaquate",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "adequate",
+      "kind": "fill",
+      "answer": "adequete",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "adequate",
+      "kind": "fill",
+      "answer": "enough",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "adequate",
+      "kind": "fill",
+      "answer": "inadequate",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "substantial",
+      "kind": "fill",
+      "answer": "substantial",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "substantial",
+      "kind": "fill",
+      "answer": "substancial",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "substantial",
+      "kind": "fill",
+      "answer": "substantail",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "substantial",
+      "kind": "fill",
+      "answer": "large",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "carry out",
+      "kind": "fill",
+      "answer": "carry out",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "carry out",
+      "kind": "fill",
+      "answer": "carryout",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "carry out",
+      "kind": "fill",
+      "answer": "conduct",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "carry out",
+      "kind": "fill",
+      "answer": "carry on",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "undertake",
+      "kind": "fill",
+      "answer": "undertook",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "undertake",
+      "kind": "fill",
+      "answer": "undertake",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "undertake",
+      "kind": "fill",
+      "answer": "undertaken",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "undertake",
+      "kind": "fill",
+      "answer": "start",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    }
+  ]
+}
