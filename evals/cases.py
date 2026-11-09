@@ -11,6 +11,7 @@ from evals.fixtures import (
 )
 from evals.srs_cases import SRS_CASES
 
+
 def require_error(callback, kind):
     try:
         callback()
