@@ -131,8 +131,8 @@ While `pending_action` is `next_question`, `current_question` is still the
 ## Event labels (UI)
 
 `run_started` Bắt đầu xử lý · `node_started` Bước: {node} · `model_started` Đang gọi
-Gemma UIT · `model_completed` Đã nhận phản hồi model · `tool_started` Gọi tool: {tool} ·
-`tool_completed` Tool hoàn tất: {tool} · `skill_loaded` Đã đọc skill speaking-examiner ·
+model {model} · `model_completed` Đã nhận phản hồi model · `tool_started` Gọi tool: {tool} ·
+`tool_completed` Tool hoàn tất: {tool} · `skill_loaded` Đã đọc skill {skill} ·
 `schema_repair` Đang sửa đầu ra theo schema · `final_validated` Đã kiểm tra kết quả ·
 `run_completed` Đã lưu phiên · `run_failed` Bước agent thất bại · `guardrail` Đã áp dụng
 quy tắc của phiên thi · `adaptive_question_plan` Đang chọn cách hỏi tiếp theo từ nội dung
