@@ -20,9 +20,11 @@ from agent.config import ROOT, Settings
 from agent.graph import AgentError
 from agent.provider import ModelError, UITModel
 from agent.service import SpeakingService
+from agent.srs.store import SrsStore
 from agent.storage import Store
 from api.lookup import Ambiguous, Busy, NotFound, read_trace, resolve_session_id
 from api.session_import import load_upload
+from api.srs_routes import build_router as build_srs_router
 from api.views import bank_view, session_code, session_summary, session_view
 
 DESCRIPTORS = ROOT / "runtime" / "knowledge" / "descriptors.json"
@@ -49,7 +51,8 @@ def error(status, detail, **extra):
 
 
 def create_app(service_factory=None, store=None, trace_dir: Path | None = None, clock=None,
-               allowed_hosts=("127.0.0.1", "localhost")):
+               allowed_hosts=("127.0.0.1", "localhost"), srs_store=None,
+               srs_model_factory=None):
     """`service_factory`/`store`/`trace_dir`/`clock` let tests inject offline doubles; the
     store given here must be the one the factory's service writes to."""
     store = store or Store()
@@ -207,7 +210,13 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
     @app.get("/api/sessions/{key}/trace")
     def trace(key: str):
         return read_trace(store.get(resolve_session_id(store, key)), trace_dir)
+    
+    def default_srs_model():
+        return UITModel(Settings.load())
 
+    app.include_router(build_srs_router(
+        srs_store or SrsStore(), srs_model_factory or default_srs_model, clock, trace_dir))
+    
     if (WEB_DIST / "index.html").exists():
         # Mounted last so it never shadows the /api routes.
         app.mount("/", StaticFiles(directory=WEB_DIST, html=True), name="web")

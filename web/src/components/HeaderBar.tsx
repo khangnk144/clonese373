@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
-import { Copy, Check, RefreshCw, LogOut } from 'lucide-react';
+import { Copy, Check, RefreshCw, LogOut, Menu } from 'lucide-react';
 import type { SessionView } from '../types';
+import type { UsecaseId } from '../types/usecases';
 import { MODE_LABELS, copyText } from '../services/sessionDownloads';
 
 interface HeaderBarProps {
+  currentUsecase: UsecaseId;
   currentScreen: 'home' | 'exam' | 'results';
   session: SessionView | null;
   onNavigateHome: () => void;
+  onOpenMobileMenu: () => void;
   /** Re-fetches the session from the server (no local saving exists). */
   onRefresh: () => Promise<void>;
   /** An agent step is in flight: leaving or reloading the session is disabled. */
@@ -14,15 +17,27 @@ interface HeaderBarProps {
 }
 
 export const HeaderBar: React.FC<HeaderBarProps> = ({
+  currentUsecase,
   currentScreen,
   session,
   onNavigateHome,
+  onOpenMobileMenu,
   onRefresh,
   busy,
 }) => {
   const [copied, setCopied] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [refreshError, setRefreshError] = useState<string | null>(null);
+  const pageTitles: Record<UsecaseId, string> = {
+    home: 'Trang chủ',
+    'uc03-speaking': 'Speaking Mock Test',
+    'uc01-placement': 'Kiểm Tra Trình Độ',
+    'uc02-writing': 'Chấm Writing Task 1 & 2',
+    'uc06-srs': 'Ôn Luyện Từ Vựng',
+    'uc07-panel': 'Hội Đồng Giám Khảo',
+    'uc09-longtest': 'Thi Toàn Diện',
+    'uc10-reports': 'Báo Cáo & Nhận Xét',
+  };
 
   const handleCopyCode = () => {
     if (!session) return;
@@ -46,34 +61,23 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#FFE0EC] shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+    <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-[#FFE0EC] shadow-sm">
+      <div className="w-full min-w-0 px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <div className="min-w-0 flex items-center gap-2">
           <button
-            onClick={onNavigateHome}
-            className="flex items-center gap-2.5 text-left group transition-transform active:scale-95"
-            title="Về trang chủ CozySpeak"
+            onClick={onOpenMobileMenu}
+            className="md:hidden shrink-0 p-2 rounded-lg text-[#8B6275] hover:bg-[#FFF0F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E04A86]"
+            title="Mở menu"
+            aria-label="Mở menu"
           >
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#FFE0EC] via-[#FFB8D2] to-[#FF6FA5] flex items-center justify-center text-xl shadow-sm border border-[#FFA6C0]/40 group-hover:rotate-6 transition-transform">
-              🎀
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-extrabold text-base sm:text-lg tracking-tight text-[#5B2B3F] group-hover:text-[#E04A86] transition-colors">
-                  Speaking Practice
-                </span>
-                <span className="hidden md:inline-block text-[11px] font-semibold font-mono px-2 py-0.5 rounded-full bg-[#FFEBF3] text-[#E04A86] border border-[#FFCCD9]">
-                  CozySpeak
-                </span>
-              </div>
-              <p className="text-[11px] text-[#8B6275] -mt-0.5 hidden sm:block">
-                IELTS Mock Test · Pastel Stationery
-              </p>
-            </div>
+            <Menu className="w-5 h-5" />
           </button>
+          <h1 className="min-w-0 truncate font-bold text-base sm:text-lg text-[#5B2B3F]">
+            {pageTitles[currentUsecase]}
+          </h1>
         </div>
 
-        {currentScreen === 'exam' && session ? (
+        {currentUsecase === 'uc03-speaking' && currentScreen === 'exam' && session ? (
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="flex items-center gap-1 bg-[#FFF5F9] border border-[#FFE0EC] rounded-xl px-2.5 py-1 text-xs font-mono font-bold text-[#E04A86]">
               <span className="text-[10px] text-[#8B6275] font-sans font-medium uppercase mr-1 hidden sm:inline">
@@ -82,8 +86,9 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               <span>{session.code}</span>
               <button
                 onClick={handleCopyCode}
-                className="ml-1 p-1 hover:bg-[#FFE0EC] rounded text-[#8B6275] hover:text-[#5B2B3F] transition-colors"
+                className="ml-1 p-1 hover:bg-[#FFE0EC] rounded text-[#8B6275] hover:text-[#5B2B3F] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E04A86]"
                 title="Sao chép mã phiên"
+                aria-label="Sao chép mã phiên"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
               </button>
@@ -99,6 +104,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               disabled={refreshing || busy}
               className="px-3 py-1.5 rounded-xl bg-[#FFF0F5] hover:bg-[#FFE0EC] border border-[#FFB8D2] text-[#E04A86] text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs active:scale-95 disabled:opacity-60"
               title="Tải lại phiên từ máy chủ (máy chủ đã tự lưu mỗi bước)"
+              aria-label="Tải lại phiên"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
               <span className="hidden sm:inline">Tải lại</span>
@@ -112,24 +118,13 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               disabled={busy}
               className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#FFF0F5] border border-[#FFE0EC] text-[#8B6275] hover:text-[#E04A86] text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-xs disabled:opacity-60"
               title="Về trang chủ (các lượt đã gửi đã được máy chủ lưu; câu trả lời chưa gửi sẽ mất)"
+              aria-label="Thoát phòng thi"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Thoát</span>
             </button>
           </div>
-        ) : (
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-[#8B6275] hidden sm:inline-block font-medium">
-              Phòng thi thử thông minh 🌸
-            </span>
-            <button
-              onClick={onNavigateHome}
-              className="text-xs font-semibold px-3.5 py-1.5 rounded-xl bg-[#FFF0F5] border border-[#FFE0EC] text-[#E04A86] hover:bg-[#FFE0EC] transition-colors"
-            >
-              Trang chủ
-            </button>
-          </div>
-        )}
+        ) : null}
       </div>
     </header>
   );

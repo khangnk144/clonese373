@@ -14,7 +14,6 @@ import {
 import type { BankItemView, HealthStatus, Mode, SessionSummary, SessionView } from '../types';
 import { api, ApiError } from '../services/api-client';
 import { MODE_LABELS } from '../services/sessionDownloads';
-import { PippiMascot } from './PippiMascot';
 import { ModeCards } from './ModeCards';
 import { HistoryModal } from './HistoryModal';
 
@@ -131,65 +130,22 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenSession, onDeleted
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8 animate-fade-in">
       <input type="file" ref={fileInputRef} onChange={handleImport} accept=".json" className="hidden" />
 
-      {/* Hero */}
-      <section className="stationery-card rounded-3xl p-6 sm:p-8 relative overflow-hidden bg-gradient-to-r from-[#FFF5F9] via-[#FFEBF3] to-[#FFF0F5] border border-[#FFE0EC]">
-        <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-[#FFD6E5]/40 blur-2xl pointer-events-none" />
-        <div className="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-[#FFE5B4]/30 blur-2xl pointer-events-none" />
-        <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-3 text-center md:text-left max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-[#FFCCD9] text-xs font-semibold text-[#E04A86] shadow-xs">
-              <span>🌸</span>
-              <span>IELTS Speaking Mock Test Interactive Simulator</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#5B2B3F] tracking-tight">
-              Chào mừng bạn đến với <span className="text-[#E04A86]">CozySpeak</span>! 🎀
-            </h1>
-            <p className="text-sm sm:text-base text-[#8B6275] leading-relaxed">
-              Giám khảo agent hỏi từng câu một, Part 3 được sinh từ chính câu trả lời của bạn, và bài được
-              đánh giá theo band descriptors. Mỗi bước đều được máy chủ lưu lại.
-            </p>
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-1 text-xs text-[#8B6275]">
-              <span className="flex items-center gap-1.5 font-medium">
-                <CheckCircle2 className="w-4 h-4 text-[#FF6FA5]" /> Hỏi đáp từng lượt
-              </span>
-              <span className="flex items-center gap-1.5 font-medium">
-                <CheckCircle2 className="w-4 h-4 text-[#FF6FA5]" /> Nghe câu hỏi bằng TTS
-              </span>
-              <span className="flex items-center gap-1.5 font-medium">
-                <CheckCircle2 className="w-4 h-4 text-[#FF6FA5]" /> Lưu phiên trên máy chủ & xuất file
-              </span>
-            </div>
-          </div>
-          <div className="flex-shrink-0 flex flex-col items-center">
-            <div className="relative">
-              <PippiMascot mood="waving" size={145} />
-              <div
-                className="absolute -top-2 -right-6 bg-white/95 border border-[#FFE0EC] rounded-2xl px-3 py-1.5 shadow-sm text-[11px] font-bold text-[#E04A86] whitespace-nowrap animate-bounce"
-                style={{ animationDuration: '3s' }}
-              >
-                Hi, I'm Pippi! 🌸
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Alerts */}
       {warnings.map((w) => (
         <div key={w} className="p-4 bg-[#FFFDF7] border border-[#FFE499] rounded-2xl text-xs text-[#A66300] flex items-center gap-2.5">
-          <AlertCircle className="w-4 h-4 text-amber-600 flex-shrink-0" />
+          <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
           <span>{w}</span>
         </div>
       ))}
       {errorMessage && (
         <div className="p-4 bg-[#FFF0F2] border border-[#FFB8C6] rounded-2xl text-xs text-red-800 flex items-center gap-2.5 animate-shake">
-          <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0" />
+          <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
           <span>{errorMessage}</span>
         </div>
       )}
       {successMessage && (
         <div className="p-4 bg-[#F2FBF5] border border-[#B3E8C3] rounded-2xl text-xs text-emerald-800 flex items-center gap-2.5">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>{successMessage}</span>
         </div>
       )}
@@ -300,7 +256,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenSession, onDeleted
                 <button
                   type="submit"
                   disabled={busy}
-                  className="px-3.5 py-2 rounded-xl bg-[#FF6FA5] hover:bg-[#E04A86] disabled:opacity-50 text-white text-xs font-bold flex-shrink-0 transition-colors cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-[#FF6FA5] hover:bg-[#E04A86] disabled:opacity-50 text-white text-xs font-bold shrink-0 transition-colors cursor-pointer"
                 >
                   Mở phiên
                 </button>
@@ -343,7 +299,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenSession, onDeleted
             value={selectedItemId}
             onChange={(e) => setSelectedItemId(e.target.value)}
             disabled={bank.length === 0}
-            className="w-full sm:w-auto min-w-[280px] px-3.5 py-2 rounded-xl bg-[#FFF9FC] border border-[#FFCCD9] text-xs font-semibold text-[#5B2B3F] focus:outline-none focus:ring-2 focus:ring-[#FF6FA5] cursor-pointer"
+            className="w-full sm:w-auto min-w-70 px-3.5 py-2 rounded-xl bg-[#FFF9FC] border border-[#FFCCD9] text-xs font-semibold text-[#5B2B3F] focus:outline-none focus:ring-2 focus:ring-[#FF6FA5] cursor-pointer"
           >
             {bank.map((b) => (
               <option key={b.item_id} value={b.item_id}>

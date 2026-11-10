@@ -120,3 +120,63 @@ export interface HealthStatus {
   descriptors_installed: boolean;
   model_configured: boolean;
 }
+
+
+// ---- UC-06: ôn từ vựng SRS (docs/uc06-vocab-srs.md) ----
+export interface SrsCard {
+  card_id: string;
+  word: string;
+  meaning: string;
+  collocations: string[];
+  example: string;
+  source: string;
+  ease: number;
+  interval: number;
+  repetitions: number;
+  lapses: number;
+  due_date: string;
+  created_at: string;
+  last_reviewed: string | null;
+}
+
+export interface SrsStats {
+  total: number;
+  due: number;
+  new: number;
+  mature: number;
+  reviews_total: number;
+  reviews_today: number;
+  lapses: number;
+}
+
+export interface SrsQuestion {
+  card_id: string;
+  kind: 'fill' | 'use';
+  prompt: string;
+  hint: string;
+  instruction: string;
+}
+
+export interface SrsNext {
+  done: boolean;
+  remaining: number;
+  question: SrsQuestion | null;
+}
+
+export interface SrsReviewResult {
+  label: 'correct' | 'minor_typo' | 'wrong';
+  quality: number;
+  feedback: string;
+  word: string;
+  example: string;
+  card: { card_id: string; due_date: string; interval: number; ease: number; repetitions: number };
+  remaining: number;
+}
+
+export interface SrsAddCardInput {
+  word: string;
+  context?: string;
+  source?: 'manual' | 'topic' | 'writing_lexis' | 'speaking_lexis';
+  meaning?: string;
+  example?: string;
+}

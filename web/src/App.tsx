@@ -3,11 +3,20 @@ import type { SessionView } from './types';
 import { api, ApiError } from './services/api-client';
 import { HeaderBar } from './components/HeaderBar';
 import { HomeScreen } from './components/HomeScreen';
+import { HomeOverview } from './components/HomeOverview';
 import { ExamRoom } from './components/ExamRoom';
 import { ResultsScreen } from './components/ResultsScreen';
+import { AppSidebar } from './components/AppSidebar';
+import { UC01PlacementTest } from './components/usecases/UC01PlacementTest';
+import { UC02WritingGrader } from './components/usecases/UC02WritingGrader';
+import { VocabScreen } from './components/VocabScreen';import { UC07DualExaminerPanel } from './components/usecases/UC07DualExaminerPanel';
+import { UC09LongMockTest } from './components/usecases/UC09LongMockTest';
+import { UC10TeacherReports } from './components/usecases/UC10TeacherReports';
+import type { UsecaseId } from './types/usecases';
 
 type Screen = 'home' | 'exam' | 'results';
 const ACTIVE_KEY = 'speaking.activeSessionId';
+const SIDEBAR_KEY = 'cozyspeak.sidebarCollapsed';
 
 // The only thing kept in the browser: which session to reopen after a reload.
 function rememberActive(id: string | null): void {
@@ -32,8 +41,25 @@ export const App: React.FC = () => {
   const [session, setSession] = useState<SessionView | null>(null);
   const [busy, setBusy] = useState(false); // an agent step is in flight
   const [draftDirty, setDraftDirty] = useState(false); // unsent answer text in the exam room
+  const [currentUsecase, setCurrentUsecase] = useState<UsecaseId>('home');
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem(SIDEBAR_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   // Id of the session currently shown (null on home). Late responses for any other id are dropped.
   const activeIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(SIDEBAR_KEY, String(sidebarCollapsed));
+    } catch {
+      // Sidebar state remains usable when browser storage is unavailable.
+    }
+  }, [sidebarCollapsed]);
 
   const show = useCallback((s: SessionView) => {
     setSession(s);
@@ -46,6 +72,7 @@ export const App: React.FC = () => {
     (s: SessionView) => {
       activeIdRef.current = s.session_id;
       setDraftDirty(false);
+      setCurrentUsecase('uc03-speaking');
       show(s);
     },
     [show]
@@ -83,6 +110,16 @@ export const App: React.FC = () => {
     setScreen('home');
   };
 
+  const handleSelectUsecase = (usecase: UsecaseId) => {
+    if (busy) return;
+    if (usecase !== currentUsecase && currentUsecase === 'uc03-speaking' && screen === 'exam' && draftDirty) {
+      if (!window.confirm('Câu trả lời chưa gửi sẽ mất. Bạn vẫn muốn chuyển trang?')) return;
+      setDraftDirty(false);
+    }
+    setCurrentUsecase(usecase);
+    setMobileMenuOpen(false);
+  };
+
   const handleDeleted = (deletedId: string) => {
     if (session?.session_id === deletedId) {
       setSession(null);
@@ -95,49 +132,67 @@ export const App: React.FC = () => {
     activeIdRef.current = null;
     setSession(null);
     setScreen('home');
+    setCurrentUsecase('uc03-speaking');
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF5F9] text-[#5B2B3F] selection:bg-[#FFCCE1] selection:text-[#5B2B3F]">
-      <HeaderBar
-        currentScreen={screen}
-        session={session}
-        onNavigateHome={goHome}
-        busy={busy}
-        onRefresh={async () => {
-          if (session) updateSession(await api.getSession(session.session_id));
-        }}
+    <div className="min-h-screen flex bg-[#FFF5F9] text-[#5B2B3F] selection:bg-[#FFCCE1] selection:text-[#5B2B3F]">
+      <AppSidebar
+        currentUsecase={currentUsecase}
+        onSelectUsecase={handleSelectUsecase}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed((collapsed) => !collapsed)}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
       />
 
-      <main className="flex-1">
-        {screen === 'home' && (
-          <HomeScreen onOpenSession={openSession} onDeleted={handleDeleted} />
-        )}
+      <div className="min-w-0 flex-1 flex flex-col">
+        <HeaderBar
+          currentUsecase={currentUsecase}
+          currentScreen={screen}
+          session={session}
+          onNavigateHome={goHome}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          busy={busy}
+          onRefresh={async () => {
+            if (session) updateSession(await api.getSession(session.session_id));
+          }}
+        />
 
-        {screen === 'exam' && session && (
-          <ExamRoom
-            session={session}
-            onSessionChange={updateSession}
-            onBusyChange={setBusy}
-            onDraftDirtyChange={setDraftDirty}
-          />
-        )}
+        <main className="min-w-0 flex-1">
+          {currentUsecase === 'home' && (
+            <HomeOverview />
+          )}
 
-        {screen === 'results' && session && (
-          <ResultsScreen session={session} onNewPractice={handleNewPractice} />
-        )}
-      </main>
+          {currentUsecase === 'uc03-speaking' && screen === 'home' && (
+            <HomeScreen onOpenSession={openSession} onDeleted={handleDeleted} />
+          )}
 
-      <footer className="border-t border-[#FFE0EC] bg-white/70 py-4 px-4 text-center text-xs text-[#8B6275]">
-        <div className="max-w-4xl mx-auto space-y-1">
-          <p className="font-medium text-[#5B2B3F]">
-            🎀 Speaking Practice (CozySpeak IELTS Mock Test) · SE373
-          </p>
-          <p className="text-[11px] text-[#8B6275]">
-            Kết quả chỉ mang tính luyện tập, do agent đánh giá từ văn bản; không phải điểm IELTS chính thức.
-          </p>
-        </div>
-      </footer>
+          {currentUsecase === 'uc03-speaking' && screen === 'exam' && session && (
+            <ExamRoom
+              session={session}
+              onSessionChange={updateSession}
+              onBusyChange={setBusy}
+              onDraftDirtyChange={setDraftDirty}
+            />
+          )}
+
+          {currentUsecase === 'uc03-speaking' && screen === 'results' && session && (
+            <ResultsScreen session={session} onNewPractice={handleNewPractice} />
+          )}
+
+          {currentUsecase === 'uc01-placement' && <UC01PlacementTest />}
+          {currentUsecase === 'uc02-writing' && <UC02WritingGrader />}
+          {currentUsecase === 'uc06-srs' && <VocabScreen />}
+          {currentUsecase === 'uc07-panel' && <UC07DualExaminerPanel />}
+          {currentUsecase === 'uc09-longtest' && <UC09LongMockTest />}
+          {currentUsecase === 'uc10-reports' && <UC10TeacherReports />}
+        </main>
+
+        <footer className="border-t border-[#FFE0EC] bg-white/70 py-3 px-2 text-center text-[11px] text-[#8B6275] whitespace-nowrap">
+          🎀 CozySpeak — Luyện thi IELTS Thông minh cùng Giám khảo Ảo
+        </footer>
+      </div>
     </div>
   );
 };

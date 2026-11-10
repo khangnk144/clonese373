@@ -9,6 +9,7 @@ from evals.fixtures import (
     complete_session,
     make_service,
 )
+from evals.srs_cases import SRS_CASES
 
 
 def require_error(callback, kind):
@@ -210,3 +211,5 @@ CASES = [
     ("15_no_duplicate_questions", no_duplicate_questions),
     ("16_trace_privacy_delete", trace_privacy_and_delete),
 ]
+
+CASES += SRS_CASES
