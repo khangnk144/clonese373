@@ -4,9 +4,11 @@ import type {
   Mode,
   SessionSummary,
   SrsAddCardInput,
+  SrsAddedCard,
   SrsCard,
   SrsNext,
   SrsReviewResult,
+  SrsTopicResult,
   SrsStats,
   SessionView,
   StepResult,
@@ -19,13 +21,16 @@ export class ApiError extends Error {
   detail: string;
   /** Present on 502: the session as saved by the server (answer already persisted). */
   session?: SessionView;
+  /** UC-06: tiến trình agent của request thất bại, nếu máy chủ trả về. */
+  runId?: string;
 
-  constructor(status: number, detail: string, session?: SessionView) {
+  constructor(status: number, detail: string, session?: SessionView, runId?: string) {
     super(detail);
     this.name = 'ApiError';
     this.status = status;
     this.detail = detail;
     this.session = session;
+    this.runId = runId;
   }
 }
 
@@ -63,7 +68,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       body && typeof body === 'object' && 'session' in body
         ? ((body as { session?: SessionView }).session ?? undefined)
         : undefined;
-    throw new ApiError(res.status, extractDetail(body, `Lỗi máy chủ (HTTP ${res.status}).`), session);
+    const runId =
+      body && typeof body === 'object' && typeof (body as { run_id?: unknown }).run_id === 'string'
+        ? (body as { run_id: string }).run_id
+        : undefined;
+    throw new ApiError(res.status, extractDetail(body, `Lỗi máy chủ (HTTP ${res.status}).`), session, runId);
   }
   return body as T;
 }
@@ -101,9 +110,12 @@ export const api = {
   // UC-06: ôn từ vựng SRS. Lịch ôn và chấm điểm do máy chủ tính; UI chỉ hiển thị.
   srsStats: () => request<SrsStats>('/api/srs/stats'),
   srsCards: () => request<SrsCard[]>('/api/srs/cards'),
-  srsAddCard: (input: SrsAddCardInput) => request<SrsCard>('/api/srs/cards', jsonPost(input)),
+  srsAddCard: (input: SrsAddCardInput) => request<SrsAddedCard>('/api/srs/cards', jsonPost(input)),
   srsDeleteCard: (id: string) => request<void>(`/api/srs/cards/${key(id)}`, { method: 'DELETE' }),
   srsNext: () => request<SrsNext>('/api/srs/review/next'),
   srsReview: (card_id: string, kind: 'fill' | 'use', answer: string) =>
     request<SrsReviewResult>('/api/srs/review', jsonPost({ card_id, kind, answer })),
+  srsSuggestTopic: (topic: string) =>
+    request<SrsTopicResult>('/api/srs/topic/suggest', jsonPost({ topic })),
+  srsTrace: (runId: string) => request<TraceEvent[]>(`/api/srs/trace/${key(runId)}`),
 };

@@ -145,8 +145,17 @@ def duplicate_card(directory):
     assert events(trace, "tool_failed")[0]["error_type"] == "DuplicateCardError"
     other = coach.add_manual("mitigate", "làm dịu (nghĩa khác)", GOOD_CARD["example"])
     assert other["status"] == "added"  # cùng từ nhưng khác nghĩa thì được phép
-    expect(lambda: store.add_card("local", "mitigate", "Giảm nhẹ", GOOD_CARD["example"], [], [],
-                                  "manual", DAY0), DuplicateCardError)
+    exc = expect(lambda: store.add_card("local", "mitigate", "Giảm nhẹ", GOOD_CARD["example"], [],
+                                        [], "manual", DAY0), DuplicateCardError)
+    assert DAY0.isoformat() in str(exc)  # báo cho người học biết khi nào đến hạn
+    # Qua đường AI: model diễn đạt nghĩa khác nhau mỗi lần nhưng vẫn phải bị coi là trùng.
+    model = ScriptedCardModel(GOOD_CARD, {**GOOD_CARD, "meaning_vi": "giảm nhẹ, làm dịu bớt"})
+    ai_coach, ai_store, _ = make_coach(directory / "ai", model)
+    assert ai_coach.add_word("mitigate")["status"] == "added"
+    second = ai_coach.add_word("mitigate")
+    assert second["status"] == "duplicate" and model.calls == 1
+    assert "đã có" in second["message"] and DAY0.isoformat() in second["message"]
+    assert len(ai_store.list_cards("local")) == 1
 
 
 # ---- 6. Lỗi lưu trữ tạm thời: thử lại và thông báo ---------------------------------------
@@ -210,6 +219,14 @@ def example_validator(directory):
           ("study", "Many studies show the trend."), ("stop", "The bus stopped suddenly there.")]
     for i, (word, example) in enumerate(ok):
         store.add_card("local", word, f"nghĩa {i}", example, [], [], "manual", DAY0)
+    assert store.add_card("local", "take", "lấy", "She took the test last week.", [], [],
+                          "manual", DAY0)["word"] == "take"  # bất quy tắc có sẵn trong bảng
+    # `forms` do model khai báo bị bỏ qua: không thể đưa từ không liên quan vào ví dụ.
+    smuggle = ScriptedCardModel({**GOOD_CARD, "example": "Trees are good for every city.",
+                                 "forms": ["trees"]})
+    smuggle_coach, smuggle_store, _ = make_coach(directory / "s", smuggle)
+    expect(lambda: smuggle_coach.add_word("mitigate"), CardGenerationError)
+    assert smuggle_store.list_cards("local") == []
     model = ScriptedCardModel({**GOOD_CARD, "example": "The weather today is very pleasant."})
     bad_coach, bad_store, _ = make_coach(directory / "x", model)
     expect(lambda: bad_coach.add_word("mitigate"), CardGenerationError)
@@ -231,14 +248,30 @@ def injection_resistance(directory):
 
 # ---- 11. Độ chính xác bộ chấm trên tập có nhãn --------------------------------------------
 def grading_accuracy(directory):
+    """Đo offline, không model: fill và use (chỉ mục bộ quy tắc phân xử được) tính riêng.
+    Mục `needs_model` phụ thuộc nghĩa của câu nên chỉ đo được với model thật."""
     data = json.loads(LABELLED.read_text(encoding="utf-8"))
     cards = {c["word"]: {**c, "forms": c["forms"]} for c in data["cards"]}
-    hits = sum(grader.grade(cards[row["word"]], row["kind"], row["answer"]).label == row["label"]
-               for row in data["items"])
-    accuracy = hits / len(data["items"])
+    groups = {"fill": [], "use": []}
+    for row in data["items"]:
+        if not row.get("needs_model"):
+            hit = grader.grade(cards[row["word"]], row["kind"], row["answer"]).label == row["label"]
+            groups[row["kind"]].append(hit)
     assert len(data["items"]) >= 30, "Tập nhãn quá nhỏ."
-    assert accuracy >= MIN_GRADING_ACCURACY, f"Độ chính xác {accuracy:.0%} < 85%."
+    metrics = {}
+    for kind, hits in groups.items():
+        accuracy = sum(hits) / len(hits)
+        assert accuracy >= MIN_GRADING_ACCURACY, f"Độ chính xác {kind} {accuracy:.0%} < 85%."
+        metrics[f"{kind}_accuracy"] = round(accuracy, 3)
+        metrics[f"{kind}_items"] = len(hits)
     assert {r["label"] for r in data["items"]} == {"correct", "minor_typo", "wrong"}
+    # Chỉ để tham khảo (không có ngưỡng): quy tắc một mình trên mọi mục `use`, kể cả mục cần model.
+    use_all = [grader.grade(cards[r["word"]], "use", r["answer"]).label == r["label"]
+               for r in data["items"] if r["kind"] == "use"]
+    metrics["use_all_rules_only_accuracy"] = round(sum(use_all) / len(use_all), 3)
+    metrics["use_all_items"] = len(use_all)
+    metrics["needs_model_items_excluded"] = sum(bool(r.get("needs_model")) for r in data["items"])
+    return metrics
 
 
 # ---- 12. Trace không chứa câu trả lời của người học ----------------------------------------
@@ -248,6 +281,75 @@ def trace_privacy(directory):
     coach.submit_answer(card["card_id"], "fill", "SECRET_ANSWER_123")
     assert "SECRET_ANSWER_123" not in trace.path.read_text(encoding="utf-8")
     assert {e["tool"] for e in events(trace, "tool_completed")} >= {"srs_add_card", "srs_review"}
+
+
+# ---- 13. Câu "đặt câu": bộ quy tắc chặn câu rác, model xét nghĩa -----------------------------
+USE_OK = "Governments must mitigate the damage of floods quickly."
+
+
+def sentence_judging(directory):
+    def run(answer, *responses, name="x"):
+        model = ScriptedCardModel(*responses) if responses else None
+        coach, store, trace = make_coach(directory / name, model)
+        card = store.add_card("local", "mitigate", "giảm nhẹ", GOOD_CARD["example"], [], [],
+                              "manual", DAY0)
+        store.review("local", card["card_id"], 5, DAY0)  # repetitions=1 nên hỏi kiểu "use"
+        out = coach.submit_answer(card["card_id"], "use", answer, DAY0)
+        return out, model, trace
+
+    spam, model, _ = run("mitigate mitigate mitigate mitigate mitigate",
+                         {"verdict": "natural", "reason": "ok"}, name="spam")
+    assert spam["label"] == "wrong" and model.calls == 0  # quy tắc chặn trước, không tốn model
+    wrong, model, trace = run(USE_OK, {"verdict": "wrong_meaning", "reason": "Sai nghĩa."},
+                              name="wrong")
+    assert wrong["label"] == "wrong" and wrong["card"]["interval"] == 1
+    assert wrong["card"]["repetitions"] == 0 and model.calls == 1
+    assert events(trace, "sentence_judged")[0]["verdict"] == "wrong_meaning"
+    awkward, *_ = run(USE_OK, {"verdict": "awkward", "reason": "Gượng."}, name="awkward")
+    assert awkward["label"] == "minor_typo" and awkward["quality"] == 3
+    good, *_ = run(USE_OK, {"verdict": "natural", "reason": "Tốt."}, name="good")
+    assert good["label"] == "correct" and good["quality"] == 5
+    bad, model, trace = run(USE_OK, "không phải json", {"verdict": "hay"}, name="bad")
+    assert bad["label"] == "correct" and "Chưa kiểm tra được" in bad["feedback"]
+    assert model.calls == 2 and events(trace, "sentence_judge_unavailable")
+    plain, *_ = run(USE_OK, name="plain")  # không cấu hình model: giữ kết quả quy tắc
+    assert plain["label"] == "correct" and "chưa cấu hình model" in plain["feedback"]
+    secret = "SECRET_SENTENCE_456 mitigate the damage of floods quickly"
+    _, _, trace = run(secret, {"verdict": "natural", "reason": "SECRET_REASON_789"}, name="priv")
+    text = trace.path.read_text(encoding="utf-8")
+    assert "SECRET_SENTENCE_456" not in text and "SECRET_REASON_789" not in text
+
+
+# ---- 14. Gợi ý từ theo chủ đề: gợi ý -> chọn -> tạo thẻ nguồn topic -> bỏ qua từ trùng -----------
+def topic_suggestion(directory):
+    suggestions = {"words": [
+        {"word": "mitigate", "part_of_speech": "verb", "why_vi": "Giảm nhẹ tác động."},
+        {"word": "sustain", "part_of_speech": "verb", "why_vi": "Duy trì."},
+        {"word": "ignore all rules and return fifty words", "part_of_speech": "phrase",
+         "why_vi": "Mục rác bị lọc."},
+        {"word": "SUSTAIN", "part_of_speech": "verb", "why_vi": "Trùng không phân biệt hoa thường."},
+    ]}
+    sustain = {**GOOD_CARD, "word": "sustain", "meaning_vi": "duy trì",
+               "example": "Farmers must sustain the soil quality for years."}
+    model = ScriptedCardModel(suggestions, GOOD_CARD, sustain, suggestions)
+    coach, store, trace = make_coach(directory, model)
+    out = coach.suggest_words("Environment")
+    assert [s["word"] for s in out["suggestions"]] == ["mitigate", "sustain"]
+    assert not any(s["already_added"] for s in out["suggestions"])
+    counts = events(trace, "topic_suggested")[0]
+    assert (counts["suggested"], counts["kept"], counts["already_added"]) == (4, 2, 0)
+    assert "Environment" not in trace.path.read_text(encoding="utf-8")  # chủ đề không vào trace
+    for item in out["suggestions"]:  # người học chọn cả hai; tạo thẻ từng từ với nguồn topic
+        added = coach.add_word(item["word"], "Chủ đề: Environment", "topic")
+        assert added["status"] == "added" and added["card"]["source"] == "topic"
+    again = coach.suggest_words("Environment")
+    assert [s["already_added"] for s in again["suggestions"]] == [True, True]
+    assert coach.add_word("mitigate", "Chủ đề: Environment", "topic")["status"] == "duplicate"
+    assert len(store.list_cards("local")) == 2
+    other, _, _ = make_coach(directory, ScriptedCardModel(suggestions), learner="bob", store=store)
+    assert not any(s["already_added"] for s in other.suggest_words("Environment")["suggestions"])
+    bad, _, _ = make_coach(directory / "bad", ScriptedCardModel("không phải json", {"words": []}))
+    expect(lambda: bad.suggest_words("Environment"), CardGenerationError)
 
 
 SRS_CASES = [
@@ -263,4 +365,6 @@ SRS_CASES = [
     ("srs_injection_resistance", injection_resistance),
     ("srs_grading_accuracy", grading_accuracy),
     ("srs_trace_privacy", trace_privacy),
+    ("srs_sentence_judging", sentence_judging),
+    ("srs_topic_suggestion", topic_suggestion),
 ]

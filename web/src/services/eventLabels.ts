@@ -2,10 +2,18 @@ import type { TraceEvent } from '../types';
 
 const text = (v: unknown): string => (typeof v === 'string' && v ? v : '…');
 
+const num = (v: unknown): number => (typeof v === 'number' ? v : 0);
+
+const VERDICTS: Record<string, string> = {
+  natural: 'tự nhiên',
+  awkward: 'chưa tự nhiên',
+  wrong_meaning: 'sai nghĩa',
+};
+
 const LABELS: Record<string, (e: TraceEvent) => string> = {
   run_started: () => 'Bắt đầu xử lý',
   node_started: (e) => `Bước: ${text(e.node)}`,
-  model_started: () => 'Đang gọi Gemma UIT',
+  model_started: (e) => (typeof e.model === 'string' && e.model ? `Đang gọi model ${e.model}` : 'Đang gọi model'),
   model_completed: () => 'Đã nhận phản hồi model',
   tool_started: (e) => `Gọi tool: ${text(e.tool)}`,
   tool_completed: (e) => `Tool hoàn tất: ${text(e.tool)}`,
@@ -17,6 +25,13 @@ const LABELS: Record<string, (e: TraceEvent) => string> = {
   run_failed: () => 'Bước agent thất bại',
   guardrail: () => 'Đã áp dụng quy tắc của phiên thi',
   adaptive_question_plan: () => 'Đang chọn cách hỏi tiếp theo từ nội dung bạn đã trả lời',
+  model_error: () => 'Model báo lỗi',
+  tool_error: (e) => `Tool báo lỗi: ${text(e.tool)}`,
+  sentence_judged: (e) => `Đã chấm nghĩa câu: ${VERDICTS[String(e.verdict)] ?? '…'}`,
+  sentence_judge_unavailable: () => 'Không chấm được nghĩa câu bằng model, dùng quy tắc',
+  topic_suggested: (e) =>
+    `Đã gợi ý ${num(e.kept)} từ theo chủ đề (${num(e.already_added)} từ đã có trong bộ thẻ)`,
+  duplicate_detected: () => 'Từ đã có trong bộ thẻ, không tạo thẻ mới',
   semantic_question_review: () => 'Đã kiểm tra câu hỏi có lặp ý trước đó không',
 };
 

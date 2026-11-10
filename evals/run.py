@@ -21,8 +21,10 @@ def main():
         for name, case in CASES:
             start = time.perf_counter()
             try:
-                case(Path(temp) / name)
+                metrics = case(Path(temp) / name)
                 row = {"case": name, "passed": True}
+                if isinstance(metrics, dict):  # case có thể trả số đo (vd. độ chính xác chấm)
+                    row["metrics"] = metrics
             except Exception as error:
                 row = {"case": name, "passed": False, "error": f"{type(error).__name__}: {error}"}
             row["duration_ms"] = round((time.perf_counter() - start) * 1000)

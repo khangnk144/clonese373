@@ -37,11 +37,11 @@ class SrsTools:
         return result
 
     def srs_add_card(self, word, meaning, example, collocations=None, forms=None,
-                     source="manual") -> dict:
+                     source="manual", unique_word=False) -> dict:
         return self._call(
             "srs_add_card", {"word": word, "source": source},
             lambda: self.store.add_card(self.learner_id, word, meaning, example, collocations,
-                                        forms, source, self.today()),
+                                        forms, source, self.today(), unique_word),
             lambda card: {"card_id": card["card_id"], "due_date": card["due_date"]},
         )
 
