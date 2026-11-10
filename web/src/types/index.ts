@@ -171,6 +171,23 @@ export interface SrsReviewResult {
   example: string;
   card: { card_id: string; due_date: string; interval: number; ease: number; repetitions: number };
   remaining: number;
+  run_id: string;
+}
+
+/** Thẻ vừa tạo kèm run_id của tiến trình agent (xem GET /api/srs/trace/{run_id}). */
+export type SrsAddedCard = SrsCard & { run_id: string };
+
+export interface SrsSuggestion {
+  word: string;
+  part_of_speech: string;
+  why_vi: string;
+  already_added: boolean;
+}
+
+export interface SrsTopicResult {
+  topic: string;
+  suggestions: SrsSuggestion[];
+  run_id: string;
 }
 
 export interface SrsAddCardInput {

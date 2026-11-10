@@ -1,5 +1,7 @@
 """Endpoint UC-06 (ôn từ vựng SRS). Không có logic lịch ôn ở đây: chỉ gọi VocabCoach/SrsTools."""
 
+import json
+import string
 import time
 from datetime import date
 from pathlib import Path
@@ -7,8 +9,9 @@ from typing import Literal
 
 from fastapi import APIRouter, Query
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
+from agent.config import ROOT
 from agent.provider import ModelError
 from agent.srs.coach import CardGenerationError, VocabCoach
 from agent.srs.store import (
@@ -21,6 +24,10 @@ from agent.srs.store import (
 )
 from agent.srs.tools import ScopeError, SrsTools
 from agent.trace import Trace
+from api.lookup import HEX32
+
+# Ký tự rộng bằng 0 qua được str.strip() nhưng không phải chủ đề thật.
+INVISIBLE = "\u200b\u200c\u200d\u2060\ufeff"
 
 LEARNER = Query("local", pattern=r"^[A-Za-z0-9_-]{1,40}$")
 
@@ -33,6 +40,18 @@ class AddCardBody(BaseModel):
     example: str | None = Field(default=None, max_length=300)
     collocations: list[str] = Field(default_factory=list, max_length=6)
     forms: list[str] = Field(default_factory=list, max_length=8)
+
+
+class TopicBody(BaseModel):
+    topic: str = Field(min_length=1, max_length=60)
+
+    @field_validator("topic")
+    @classmethod
+    def strip_topic(cls, value: str) -> str:
+        value = value.strip(INVISIBLE + string.whitespace)
+        if not any(ch.isalpha() for ch in value):
+            raise ValueError("Hãy nhập chủ đề.")
+        return value
 
 
 class ReviewBody(BaseModel):
@@ -59,25 +78,51 @@ def build_router(store: SrsStore, model_factory, clock=None, trace_dir: Path | N
         except ValueError:
             raise SrsError("Ngày phải có dạng YYYY-MM-DD.") from None
 
-    def coach(learner_id: str, model=None) -> VocabCoach:
-        trace = Trace(trace_dir)
+    def coach(learner_id: str, model=None, trace: Trace | None = None) -> VocabCoach:
+        trace = trace or Trace(trace_dir)
         return VocabCoach(model, SrsTools(store, learner_id, trace, today), trace)
 
-    def guarded(run):
+    def run_ref(trace: Trace | None) -> dict:
+        # Trace chỉ có tệp khi đã phát sự kiện; lỗi xảy ra trước đó thì không có gì để xem.
+        return {"run_id": trace.run_id} if trace and trace.path.exists() else {}
+
+    def guarded(run, trace: Trace | None = None):
+        """`trace` của request được gắn vào cả lỗi để UI vẫn xem được tiến trình agent."""
+        def fail(status, detail, **extra):
+            return err(status, detail, **run_ref(trace), **extra)
+
         try:
             return run()
         except DuplicateCardError as exc:
-            return err(409, str(exc), card=exc.card)
+            return fail(409, str(exc), card=exc.card)
         except CardNotFound as exc:
-            return err(404, str(exc))
+            return fail(404, str(exc))
         except (InvalidCard, SrsError, ValueError) as exc:
-            return err(400, str(exc))
+            return fail(400, str(exc))
         except ScopeError as exc:
-            return err(403, str(exc))
+            return fail(403, str(exc))
         except StorageUnavailable as exc:
-            return err(503, str(exc))
+            return fail(503, str(exc))
         except (ModelError, CardGenerationError) as exc:
-            return err(502, str(exc))
+            return fail(502, str(exc))
+
+    @router.get("/trace/{run_id}")
+    def run_trace(run_id: str):
+        # run_id đi thẳng vào tên tệp: chỉ nhận đúng 32 ký tự hex để chặn path traversal.
+        if not HEX32.fullmatch(run_id):
+            return err(400, "run_id không hợp lệ.")
+        path = (trace_dir or ROOT / "runtime" / "traces") / f"{run_id}.jsonl"
+        if not path.exists():
+            return err(404, "Không tìm thấy tiến trình này.")
+        rows = []
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            try:
+                row = json.loads(line)
+            except ValueError:  # dòng cuối bị cắt dở khi ghi: bỏ qua, giữ phần còn lại
+                continue
+            if isinstance(row, dict):
+                rows.append(row)
+        return sorted(rows, key=lambda row: row.get("timestamp", 0))
 
     @router.get("/stats")
     def stats(learner_id: str = LEARNER, on: str | None = None):
@@ -89,22 +134,44 @@ def build_router(store: SrsStore, model_factory, clock=None, trace_dir: Path | N
 
     @router.post("/cards", status_code=201)
     def add_card(body: AddCardBody, learner_id: str = LEARNER):
+        trace = Trace(trace_dir)  # một trace cho cả request: kiểm tra trùng, model và lưu thẻ
+
         def run():
             if body.meaning and body.example:  # người học tự nhập: không cần gọi model
-                outcome = coach(learner_id).add_manual(
+                outcome = coach(learner_id, trace=trace).add_manual(
                     body.word, body.meaning, body.example, body.collocations, body.forms,
                     body.source)
             else:
+                # Kiểm tra trùng trước khi dựng model: từ đã có thì báo 409 dù chưa cấu hình model.
+                duplicate = coach(learner_id, trace=trace).find_duplicate(body.word)
+                if duplicate:
+                    return err(409, duplicate["message"], card=duplicate["card"],
+                               **run_ref(trace))
                 try:
                     model = model_factory()
                 except ValueError as exc:
-                    return err(503, str(exc))
-                outcome = coach(learner_id, model).add_word(body.word, body.context, body.source)
+                    return err(503, str(exc), **run_ref(trace))
+                outcome = coach(learner_id, model, trace).add_word(
+                    body.word, body.context, body.source)
             if outcome["status"] == "duplicate":
-                return err(409, outcome["message"], card=outcome["card"])
-            return outcome["card"]
+                return err(409, outcome["message"], card=outcome["card"], **run_ref(trace))
+            return {**outcome["card"], "run_id": trace.run_id}
 
-        return guarded(run)
+        return guarded(run, trace)
+
+    @router.post("/topic/suggest")
+    def suggest_topic(body: TopicBody, learner_id: str = LEARNER):
+        trace = Trace(trace_dir)
+
+        def run():
+            try:
+                model = model_factory()
+            except ValueError as exc:
+                return err(503, str(exc), **run_ref(trace))
+            result = coach(learner_id, model, trace).suggest_words(body.topic)
+            return {**result, "run_id": trace.run_id}
+
+        return guarded(run, trace)
 
     @router.delete("/cards/{card_id}", status_code=204)
     def delete_card(card_id: str, learner_id: str = LEARNER):
@@ -116,7 +183,19 @@ def build_router(store: SrsStore, model_factory, clock=None, trace_dir: Path | N
 
     @router.post("/review")
     def review(body: ReviewBody, learner_id: str = LEARNER, on: str | None = None):
-        return guarded(lambda: coach(learner_id).submit_answer(
-            body.card_id, body.kind, body.answer, parse_day(on)))
+        trace = Trace(trace_dir)
+
+        def run():
+            model = None
+            if body.kind == "use":  # chỉ câu tự đặt cần model chấm nghĩa; điền từ chấm bằng code
+                try:
+                    model = model_factory()
+                except ValueError:  # chưa cấu hình model: chấm bằng quy tắc, không chặn buổi ôn
+                    model = None
+            result = coach(learner_id, model, trace).submit_answer(
+                body.card_id, body.kind, body.answer, parse_day(on))
+            return {**result, "run_id": trace.run_id}
+
+        return guarded(run, trace)
 
     return router

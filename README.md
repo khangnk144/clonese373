@@ -1,144 +1,151 @@
-# UC-03 — IELTS Speaking Mock Test (Phase 1)
+# IELTS Learning Agent — Nhóm 38
 
-**Môn SE373 — Nhóm 38**
+**Môn SE373 — Đề tài 06: IELTS Learning Agent (Phase 2)**
 
 ## 1. Giới thiệu
 
-UC-03 triển khai chức năng luyện thi IELTS Speaking bằng **văn bản**. Hệ thống mô phỏng ba phần của bài thi, sử dụng Agent để điều phối phiên, tạo câu hỏi tiếp nối từ câu trả lời của người học và đánh giá sau khi kết thúc. Phase 1 tập trung vào luồng Agent, ngân hàng câu hỏi, lưu trữ trạng thái, giao diện và kiểm thử.
+IELTS Learning Agent là hệ thống AI hỗ trợ người học tự luyện IELTS Academic. Phiên bản hiện tại cung cấp thi thử Speaking dạng văn bản và ôn từ vựng theo lịch lặp ngắt quãng; các chức năng kiểm tra đầu vào, chấm Writing, hội đồng giám khảo, thi thử dài và báo cáo cho giáo viên đang được phát triển trong Phase 2.
 
-Kết quả chấm điểm chỉ phục vụ **luyện tập và tham khảo**, không thay thế kết quả IELTS chính thức.
+Trọng tâm của dự án là **harness** bao quanh model: tool có phân quyền, skill có contract, validator cho mọi đầu ra của model, trace cho từng lần chạy và bộ evaluation tự động.
 
-## 2. Chức năng chính
+> Mọi điểm số do hệ thống đưa ra là **điểm ước lượng phục vụ luyện tập**, không thay thế kết quả thi IELTS chính thức.
+
+## 2. Trạng thái use case
+
+| UC | Chức năng | Trạng thái | Thành phần đã có |
+| --- | --- | --- | --- |
+| UC-03 | Speaking mock test nhiều phần, câu hỏi đào sâu | Hoàn thành | Agent LangGraph, API, giao diện, trace, 16 eval case |
+| UC-06 | Ôn từ vựng lặp ngắt quãng (SM-2) qua tool | Hoàn thành (chờ nhóm xác nhận nhãn chấm) | Tool SRS, skill `vocab-coach`, API, giao diện, trace, 14 eval case |
+| UC-01 | Kiểm tra đầu vào 4 kỹ năng | Giao diện mẫu | Màn hình với dữ liệu tĩnh |
+| UC-02 | Chấm Writing Task 1/2 có dẫn chứng | Giao diện mẫu | Màn hình với dữ liệu tĩnh |
+| UC-07 | Hội đồng hai giám khảo và moderator | Giao diện mẫu | Màn hình với dữ liệu tĩnh |
+| UC-09 | Thi thử dài, tạm dừng và tiếp tục | Giao diện mẫu | Màn hình với dữ liệu tĩnh |
+| UC-10 | Báo cáo tiến bộ, giáo viên duyệt điểm | Giao diện mẫu | Màn hình với dữ liệu tĩnh |
+
+Các use case ở trạng thái *Giao diện mẫu* xuất hiện trong sidebar để định hình trải nghiệm người dùng; chúng chưa kết nối backend và chưa được tính là chức năng hoàn chỉnh.
+
+### UC-03 — Speaking mock test
 
 | Thành phần | Mô tả |
 | --- | --- |
-| Part 1 | Thực hiện 4 câu hỏi từ ngân hàng đề, lưu từng câu trả lời. |
-| Part 2 | Hiển thị cue card và các gợi ý, kiểm soát **60 giây chuẩn bị** trước khi nhận câu trả lời. |
-| Part 3 | Tạo 4 câu hỏi thảo luận dựa trên chủ đề và nội dung người học đã trả lời; kiểm tra lặp câu hỏi và dẫn chiếu. |
-| Đánh giá cuối phiên | Nhận xét theo tiêu chí có thể quan sát từ text, có dẫn chứng trong transcript và band ước lượng. |
-| Quản lý phiên | Lưu trạng thái SQLite, hỗ trợ tải lại phiên và thử lại bước xử lý khi API gặp lỗi. |
+| Part 1 | 4 câu hỏi từ ngân hàng đề, lưu từng câu trả lời. |
+| Part 2 | Cue card kèm gợi ý, **60 giây chuẩn bị** trước khi nhận câu trả lời. |
+| Part 3 | 4 câu hỏi thảo luận dựa trên chủ đề và nội dung người học đã nói; chặn câu hỏi trùng. |
+| Đánh giá | Nhận xét theo tiêu chí quan sát được từ text, dẫn chứng nguyên văn từ transcript, tham chiếu descriptors, band ước lượng do code tính. |
+| Quản lý phiên | Lưu SQLite, tải lại phiên, thử lại bước lỗi mà không ghi trùng câu trả lời. |
 
-Do chưa có đầu vào âm thanh, **Pronunciation luôn được đánh dấu `not_assessed`**. Fluency & Coherence cũng chỉ được quan sát trong nội dung văn bản, không phản ánh trực tiếp tốc độ nói hoặc ngập ngừng thực tế.
+Chế độ: **full** (Part 1 → 2 → 3) hoặc luyện riêng **part1**, **part2**, **part3**. Chưa có đầu vào âm thanh nên **Pronunciation luôn là `not_assessed`**.
+
+### UC-06 — Ôn từ vựng SRS
+
+- **Thêm từ theo chủ đề:** người học chọn chủ đề (Environment, Technology…); model đề xuất 5–8 từ học thuật kèm lý do, đánh dấu từ đã có trong bộ thẻ; người học chọn từ cần học.
+- **Thêm từ thủ công:** người học nhập từ (kèm câu mình đã viết sai nếu có); model soạn nghĩa, collocation, câu ví dụ theo skill `vocab-coach`. Hoặc tự nhập nghĩa và ví dụ, không gọi model.
+- **Kiểm tra:** câu ví dụ phải chứa từ đích hoặc biến thể hợp lệ (bảng dạng bất quy tắc có sẵn); không tạo thẻ trùng (409, kể cả khi hai yêu cầu đến cùng lúc).
+- **Ôn tập:** thẻ đến hạn hỏi xen kẽ *điền từ* và *đặt câu*. Điền từ chấm bằng quy tắc; đặt câu qua bộ lọc quy tắc rồi model chấm nghĩa (chỉ được hạ điểm).
+- **Lịch ôn:** SM-2 chạy trong tool `srs_review`, model không tự tính.
+- **Tiến trình agent:** mỗi lần tạo thẻ/chấm đều có trace xem được trên giao diện.
+
+Chi tiết: [`docs/uc06-vocab-srs.md`](docs/uc06-vocab-srs.md).
 
 ## 3. Kiến trúc và công nghệ
 
-- **React (`web/`):** Giao diện thực hiện bài Speaking và xem kết quả; chỉ hiển thị, không tự quyết định câu hỏi hay điểm.
-- **FastAPI (`api/`):** Lớp HTTP mỏng bọc `SpeakingService`, hợp đồng ở [`docs/web-api.md`](docs/web-api.md).
-- **LangGraph:** Điều phối Agent, model và các tool.
-- **Gemma qua UIT LLM API:** Sinh câu hỏi Part 3 và hỗ trợ nhận xét.
-- **Pydantic:** Kiểm tra schema đầu vào/đầu ra và dữ liệu phiên.
-- **SQLite:** Lưu trạng thái, câu trả lời, kết quả đánh giá.
-- **JSON Question Bank:** Quản lý bộ đề, chủ đề, metadata và phiên bản.
-- **pytest, Ruff, Evaluation runner:** Kiểm tra workflow và các điều kiện ràng buộc.
-- **GitHub Actions:** Cấu hình CI để tự động thực hiện kiểm thử.
+- **React + Vite (`web/`):** giao diện có sidebar theo use case; chỉ hiển thị, không tự quyết định câu hỏi hay điểm.
+- **FastAPI (`api/`):** lớp HTTP mỏng: `/api/sessions/*` (UC-03), `/api/srs/*` (UC-06). Hợp đồng UC-03 ở [`docs/web-api.md`](docs/web-api.md).
+- **LangGraph:** vòng lặp agent của UC-03 (model → tool → kiểm tra kết quả cuối).
+- **Model tương thích OpenAI:** mặc định Gemma qua UIT LLM API; đổi provider chỉ cần sửa `.env`.
+- **Pydantic:** schema đầu vào/đầu ra của model và dữ liệu.
+- **SQLite:** phiên UC-03 (`runtime/`), thẻ và lịch ôn UC-06 (`runtime/srs.sqlite3`).
+- **Trace JSONL (`runtime/traces/`):** mỗi lần chạy có `run_id`; chỉ ghi metadata, không ghi bài làm hay câu trả lời của người học.
+- **pytest, Ruff, eval runner, GitHub Actions:** kiểm thử và CI.
 
-Luồng chính: **React → FastAPI → SpeakingService → LangGraph/model/tools → validation → SQLite và giao diện kết quả**. Service quản lý thứ tự Part và thời gian chuẩn bị. Model không trực tiếp quyết định việc ghi database hoặc tự tính band tổng.
+Nguyên tắc chung: model chỉ sinh nội dung; ghi dữ liệu, tính band, tính lịch ôn và kiểm tra hợp lệ đều do code/tool đảm nhiệm.
 
 ## 4. Cấu trúc thư mục
 
 ```text
-agent/                       # Agent, service, provider, tools, bank, storage
-api/                         # FastAPI: HTTP API cho giao diện React
+agent/                       # UC-03: graph, service, provider, tools, bank, storage, trace
+agent/srs/                   # UC-06: SM-2, kho thẻ, tool, chấm, chấm nghĩa, validator
+api/                         # FastAPI (server.py, srs_routes.py)
 web/                         # Giao diện React (Vite)
-data/bank/speaking.json      # Ngân hàng câu hỏi Speaking
-skills/speaking-examiner/    # Skill hướng dẫn đánh giá Speaking
-evals/                       # Evaluation cases, fixtures, runner, live/semantic eval
+data/bank/                   # Ngân hàng đề (có source, license)
+data/srs/                    # Tập câu trả lời có nhãn để đo bộ chấm UC-06
+skills/speaking-examiner/    # Skill UC-03
+skills/vocab-coach/          # Skill UC-06
+evals/                       # Eval case, fixtures, runner, live/semantic eval
 tests/                       # Kiểm thử tự động
-scripts/                     # Thiết lập descriptors và kết nối
-.github/workflows/ci.yml    # GitHub Actions CI
-docs/                        # Kiến trúc, nguồn dữ liệu, demo, bằng chứng kiểm thử
-pyproject.toml               # Dependencies
-uv.lock                      # Lockfile
-.env.example                 # Cấu hình mẫu
+scripts/                     # Tải descriptors, mở SSH tunnel
+docs/                        # Kiến trúc, nguồn dữ liệu, demo, tài liệu UC
+.github/workflows/ci.yml     # CI
 ```
 
-## 5. Cài đặt và chạy chương trình
+## 5. Cài đặt và chạy
 
-**Yêu cầu:** Python 3.11–3.14, `uv`, UIT API key hợp lệ và kết nối đến dịch vụ model.
+**Yêu cầu:** Python 3.11–3.14, `uv`, Node.js (cho giao diện), API key của một provider tương thích OpenAI.
 
-### Bước 1 — Cài đặt thư viện
+### Bước 1 — Cài thư viện
 
 ```bash
 uv sync --frozen
+cd web && npm install && cd ..
 ```
 
-### Bước 2 — Cấu hình môi trường
+### Bước 2 — Cấu hình `.env`
 
-Sao chép .env.example thành .env (PowerShell: Copy-Item .env.example .env), sau đó điền cấu hình:
+Sao chép `.env.example` thành `.env` (PowerShell: `Copy-Item .env.example .env`) rồi điền:
+
+| Biến | Ý nghĩa |
+| --- | --- |
+| `OPENAI_API_KEY` | Bắt buộc. Thiếu thì các thao tác cần model trả 503. |
+| `OPENAI_BASE_URL` | Địa chỉ API kiểu OpenAI, HTTPS hoặc `http://localhost`. Không khai báo rỗng (sẽ ghi đè mặc định). |
+| `MODEL_NAME` | Tên model của provider. Không khai báo rỗng. |
+| `UIT_PROXY` / `MODEL_PROXY` | Proxy SOCKS khi đi qua SSH tunnel tới UIT, ví dụ `socks5://127.0.0.1:1081`. Để trống trong mạng UIT hoặc với provider khác. |
+| `ALLOW_DRAFT_BANK` | `1` cho phép demo với đề nháp; `0` chỉ dùng đề đã duyệt. |
+| `MODEL_TIMEOUT_SECONDS`, `MODEL_MAX_TOKENS`, `MODEL_TEMPERATURE` | Tuỳ chọn (mặc định 90, 3000, 0). |
+| `INPUT_USD_PER_MILLION`, `OUTPUT_USD_PER_MILLION` | Tuỳ chọn, để trace ước tính chi phí; để trống nếu không biết giá. |
+
+Ví dụ theo provider:
+
+| Provider | `OPENAI_BASE_URL` | `MODEL_NAME` |
+| --- | --- | --- |
+| UIT LLM API | `https://llm.uit.edu.vn/gemma/v1` | `gemma-4-26b` |
+| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` | `gemini-2.5-flash` |
+| OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` |
+| OpenRouter | `https://openrouter.ai/api/v1` | `google/gemini-2.5-flash` |
+
+Nếu provider báo lỗi 400, thêm một trong các biến:
+
 ```env
-OPENAI_API_KEY=
-OPENAI_BASE_URL=
-MODEL_NAME=
-UIT_PROXY=
-ALLOW_DRAFT_BANK=1
-```
-
-OPENAI_API_KEY -	API key của provider. Bắt buộc, thiếu thì API trả lỗi 503.
-OPENAI_BASE_URL -	Địa chỉ API kiểu OpenAI (.../chat/completions), dùng HTTPS hoặc http://localhost. Không để trống: biến đã khai báo mà rỗng sẽ ghi đè giá trị mặc định.
-MODEL_NAME -	Tên model của provider. Không để trống, lý do như trên.
-UIT_PROXY	- Chỉ dùng khi đi qua SSH tunnel tới UIT, ví dụ socks5://127.0.0.1:1081. Để trống với mọi trường hợp khác.
-ALLOW_DRAFT_BANK	1 - cho phép demo với bộ đề nháp, có thể vẫn đang chờ nhóm rà soát nội dung hoặc nguồn. Đặt 0 để chỉ dùng bộ đề đã duyệt.
-
-Ví dụ giá trị theo provider:
-
-Provider	OPENAI_BASE_URL	MODEL_NAME
-UIT LLM API	https://llm.uit.edu.vn/gemma/v1	gemma-4-26b
-Google Gemini	https://generativelanguage.googleapis.com/v1beta/openai	gemini-2.5-flash
-OpenAI	https://api.openai.com/v1	gpt-4o-mini
-OpenRouter	https://openrouter.ai/api/v1	google/gemini-2.5-flash
-
-Nếu dùng UIT API từ ngoài mạng UIT, chạy scripts/start-tunnel.ps1 rồi đặt UIT_PROXY theo docs/agent-integration.md. Nếu đổi provider, cập nhật thêm docs/ai_usage.md. Không đưa .env hoặc API key lên GitHub.
-
-Tùy chọn khi provider báo lỗi 400: thêm vào .env một trong các biến sau.
-
-```bash
-RESPONSE_FORMAT=json_object      # mặc định json_schema; có thể đặt none
+RESPONSE_FORMAT=json_object        # mặc định json_schema; có thể đặt none
 TOKEN_PARAM=max_completion_tokens  # cho model OpenAI mới
-SEND_TOOL_CHOICE=1               # mặc định 0
-### Bước 3 — Chuẩn bị Speaking descriptors
+SEND_TOOL_CHOICE=1                 # mặc định 0
 ```
+
+Dùng UIT API từ ngoài mạng UIT: chạy `scripts/start-tunnel.ps1` trước (xem [`docs/agent-integration.md`](docs/agent-integration.md)). Đổi provider thì cập nhật [`docs/ai_usage.md`](docs/ai_usage.md). Không đưa `.env` hoặc API key lên GitHub.
+
+### Bước 3 — Tải Speaking descriptors (UC-03)
+
 ```bash
 uv run python scripts/bootstrap_descriptors.py
 ```
 
-Các tệp descriptors tải về và dữ liệu trích xuất được lưu trong `runtime/`, không commit vào repository.
+Descriptors và dữ liệu trích xuất nằm trong `runtime/`, không commit.
 
-### Bước 4 — Khởi chạy API và giao diện
-
-Mở SSH tunnel nếu cần (`scripts/start-tunnel.ps1`), rồi chạy API ở một terminal:
+### Bước 4 — Chạy API và giao diện
 
 ```bash
 uv run uvicorn api.server:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
-Ở terminal khác, chạy giao diện React (Vite proxy `/api` sang `127.0.0.1:8000`):
+Ở terminal khác (Vite proxy `/api` sang `127.0.0.1:8000`):
 
 ```bash
 cd web
-npm install
 npm run dev
 ```
 
-Mở địa chỉ Vite in ra (theo `web/vite.config.ts` là `http://localhost:3000`). Chỉ bind API vào `127.0.0.1`; ứng dụng chưa có xác thực. Nếu đã build (`npm run build`), API tự phục vụ bản build trong `web/` tại `http://127.0.0.1:8000/`.
+Mở `http://localhost:3000`. Hoặc build một lần (`cd web && npm run build`) rồi mở thẳng `http://127.0.0.1:8000/` vì API tự phục vụ bản build. Chỉ bind API vào `127.0.0.1`: ứng dụng chưa có xác thực.
 
-Chọn bộ đề và chế độ: **full** (Part 1 → 2 → 3), hoặc luyện riêng **part1**, **part2** (có 60 giây chuẩn bị), **part3** (câu đầu lấy từ ngân hàng đề, 3 câu sau do agent tạo từ câu trả lời). Mọi chế độ đều kết thúc bằng nhận xét của agent. Trạng thái được lưu để hỗ trợ tải lại khi cần.
-
-## 6. Quy trình xử lý của Agent
-
-1. Khởi tạo phiên từ Question Bank và lưu trạng thái ban đầu.
-2. Service điều phối câu hỏi, phần thi và thời gian chuẩn bị.
-3. Agent dùng các tool được cho phép, gồm `load_skill`, `retrieve_descriptors` và `compute_band`, để xây dựng câu hỏi hoặc đánh giá.
-4. Với Part 3, hệ thống sử dụng nội dung câu trả lời trước đó làm cơ sở tạo câu hỏi tiếp nối và kiểm tra trùng nội dung.
-5. Kết quả đánh giá được kiểm tra schema, trích dẫn transcript và tham chiếu descriptors trước khi lưu.
-6. Nếu API lỗi, hệ thống giữ lại bước đang chờ và cho phép retry mà không ghi thêm câu trả lời trùng.
-
-Các thao tác gọi tool được giới hạn theo danh sách cho phép; output sai có cơ chế yêu cầu sửa trong số lần giới hạn. Trace dùng để theo dõi tiến trình và lỗi, không ghi nguyên văn prompt hoặc câu trả lời của người học.
-
-## 7. Evaluation và kiểm thử
-
-Issue #4 xây dựng **16 evaluation cases offline** bao gồm: hoàn thành cả ba Part; trả lời cực ngắn; trả lời lạc đề; yêu cầu xem trước Part 3; prompt injection; quản lý state và timer; phục hồi và retry; giới hạn tool; câu hỏi trùng; kiểm tra dẫn chứng transcript; descriptor references; tính toán band; và `Pronunciation: not_assessed`.
-
-Các lệnh kiểm tra:
+## 6. Evaluation và kiểm thử
 
 ```bash
 uv run ruff check .
@@ -146,36 +153,35 @@ uv run pytest -q
 uv run python -m evals.run --all
 ```
 
-Runner offline ghi kết quả vào `runtime/evals/report.json`.
+Runner offline ghi kết quả (kèm chỉ số, ví dụ độ chính xác bộ chấm UC-06) vào `runtime/evals/report.json`. Eval offline dùng model giả lập, không gọi mạng.
 
-**Kết quả nhóm đã ghi nhận trong môi trường kiểm thử tích hợp nội bộ:** 29/29 pytest và 16/16 offline evaluation. Nhóm cũng đã ghi nhận một phiên chạy Gemma thật với 9 câu trả lời và 4 câu hỏi Part 3. Đây không phải benchmark chấm band đã được giám khảo IELTS xác nhận và không đồng nghĩa mọi commit cuối đều đã được chạy lại.
+- **UC-03 (16 case):** đủ ba Part; trả lời cực ngắn; lạc đề; xin xem trước Part 3; prompt injection; state và timer; retry; giới hạn tool; câu hỏi trùng; dẫn chứng transcript; descriptor references; band; `Pronunciation: not_assessed`.
+- **UC-06 (14 case):** vector SM-2; thêm từ từ lỗi Writing; buổi ôn 10 thẻ; sai chính tả nhẹ; thẻ trùng; lỗi lưu trữ tạm thời; lưu bền vững; cách ly người học; validator câu ví dụ; chống injection; độ chính xác bộ chấm; quyền riêng tư của trace; chấm nghĩa câu tự đặt; gợi ý từ theo chủ đề.
 
-GitHub Actions được cấu hình ở `.github/workflows/ci.yml`. Trong quá trình thực hiện, Actions của organization có lúc **không khởi chạy do billing/spending limit**. Vì vậy không coi cảnh báo này là lỗi kiểm thử code, đồng thời cũng không ghi CI đã chạy thành công trên GitHub khi job chưa được thực thi.
+**Kết quả gần nhất (10/11/2026, branch `feature/uc06-srs-hardening`):** Ruff không lỗi; pytest 154/154; evaluation offline 30/30. Bộ chấm UC-06 trên tập có nhãn: điền từ 51/53 (96,2%); đặt câu, chỉ dùng quy tắc, 18/22 (81,8%) trên toàn bộ câu, trong đó 4 câu cần model chấm nghĩa chưa được đo bằng model thật.
 
-## 8. Phân chia công việc
+Lưu ý: nhãn trong `data/srs/grading_labelled.json` đang là `llm_proposed`. Theo quy định của đề, độ chính xác chỉ được công nhận sau khi thành viên nhóm rà soát và đổi sang `team_verified`.
 
-| Issue | Phạm vi |
-| --- | --- |
-| **#1 — Application** | Giao diện và thao tác phiên Speaking. |
-| **#2 — Agent** | LangGraph workflow, UIT API, tools, skill và đánh giá. |
-| **#3 — Question Bank & Session Storage** | Ngân hàng đề, metadata và lưu trữ phiên. |
-| **#4 — Evaluation & CI** | Bộ evaluation, runner, CI, kiểm tra tích hợp, hướng dẫn demo. |
+GitHub Actions cấu hình ở `.github/workflows/ci.yml`. Actions của organization có lúc không khởi chạy do giới hạn billing; khi đó không coi là CI đã chạy thành công.
 
-Các module đã được đưa vào repository nhóm qua các Pull Request của từng phần.
+## 7. Giới hạn hiện tại
 
-## 9. Giới hạn hiện tại
+- Mới có 2 use case chạy được (UC-03, UC-06); các UC còn lại mới là giao diện mẫu.
+- Chỉ xử lý **text**, chưa thu âm hay chấm phát âm.
+- Band chỉ là ước lượng; chưa có benchmark Speaking/Writing có nhãn đã xác nhận.
+- Tra cứu descriptors của UC-03 theo metadata, chưa có embedding/vector store.
+- Chưa có checkpoint LangGraph, bước người duyệt hay nén context.
+- UC-06: chưa tự lấy từ lỗi lexis từ kết quả UC-02/UC-03; chấm nghĩa câu tự đặt phụ thuộc model và chưa được đo trên model thật.
+- Ứng dụng hướng đến chạy local, chưa có xác thực/phân quyền nhiều người dùng.
+- UIT LLM API giới hạn số request đồng thời theo API key (HTTP 429). Khi key dùng chung bị quá tải, thao tác cần model trả lỗi 502 kèm chi tiết 429; chưa có cơ chế tự thử lại.
 
-- Chỉ xử lý **text**, chưa thu âm hoặc đánh giá phát âm.
-- Band chỉ là **ước lượng phục vụ luyện tập**; chưa có benchmark được giám khảo xác nhận.
-- Một số bộ đề còn ở trạng thái chờ rà soát.
-- Ứng dụng hướng đến demo local, chưa có xác thực/phân quyền cho môi trường nhiều người dùng.
-- Evaluation offline kiểm tra logic, tính nhất quán và các guardrail; không chứng minh chất lượng chấm điểm của model trong mọi tình huống.
+## 8. Tài liệu liên quan
 
-## 10. Tài liệu liên quan
-
-- [`docs/architecture.md`](docs/architecture.md): Kiến trúc hệ thống.
-- [`docs/agent-integration.md`](docs/agent-integration.md): Giao diện tích hợp và cấu hình Agent.
-- [`docs/demo.md`](docs/demo.md): Kịch bản demo Phase 1.
-- [`docs/data_sources.md`](docs/data_sources.md): Nguồn dữ liệu.
-- [`docs/bank/speaking_review.md`](docs/bank/speaking_review.md): Rà soát ngân hàng đề.
-- [`docs/evidence/`](docs/evidence/): Bằng chứng và báo cáo kiểm thử nội bộ.
+- [`docs/architecture.md`](docs/architecture.md): kiến trúc hệ thống.
+- [`docs/agent-integration.md`](docs/agent-integration.md): tích hợp và cấu hình agent.
+- [`docs/web-api.md`](docs/web-api.md): API của UC-03.
+- [`docs/uc06-vocab-srs.md`](docs/uc06-vocab-srs.md): thiết kế, API và tiêu chí UC-06.
+- [`docs/demo.md`](docs/demo.md): kịch bản demo.
+- [`docs/data_sources.md`](docs/data_sources.md): nguồn dữ liệu và giấy phép.
+- [`docs/bank/speaking_review.md`](docs/bank/speaking_review.md): rà soát ngân hàng đề.
+- [`docs/evidence/`](docs/evidence/): bằng chứng kiểm thử nội bộ.

@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import type { SrsCard, SrsNext, SrsReviewResult, SrsStats } from '../types';
+import type { SrsAddedCard, SrsCard, SrsNext, SrsReviewResult, SrsStats } from '../types';
 import { api, ApiError } from '../services/api-client';
+import { SrsTracePanel } from './SrsTracePanel';
+import { SrsTopicPicker } from './SrsTopicPicker';
 
 type Tab = 'review' | 'add' | 'cards';
 
@@ -20,6 +22,8 @@ const message = (e: unknown) => (e instanceof ApiError || e instanceof Error ? e
 
 export const VocabScreen: React.FC = () => {
   const [tab, setTab] = useState<Tab>('review');
+  // Đang tạo thẻ hàng loạt: chuyển tab sẽ huỷ giao diện và làm mất trạng thái từng từ.
+  const [locked, setLocked] = useState(false);
   const [stats, setStats] = useState<SrsStats | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -67,6 +71,7 @@ export const VocabScreen: React.FC = () => {
         {tabs.map(([id, label]) => (
           <button
             key={id}
+            disabled={locked}
             onClick={() => setTab(id)}
             className={`px-4 py-2 rounded-2xl text-sm font-bold border transition ${
               tab === id
@@ -82,7 +87,7 @@ export const VocabScreen: React.FC = () => {
       {error && <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2">{error}</p>}
 
       {tab === 'review' && <ReviewTab onChanged={refreshStats} />}
-      {tab === 'add' && <AddTab onChanged={refreshStats} />}
+      {tab === 'add' && <AddTab onChanged={refreshStats} onLock={setLocked} />}
       {tab === 'cards' && <CardsTab onChanged={refreshStats} />}
     </div>
   );
@@ -94,9 +99,11 @@ const ReviewTab: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
   const [result, setResult] = useState<SrsReviewResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [failedRun, setFailedRun] = useState<string | undefined>();
 
   const load = useCallback(() => {
     setResult(null);
+    setFailedRun(undefined);
     setAnswer('');
     setError(null);
     api.srsNext().then(setStep).catch((e) => setError(message(e)));
@@ -107,11 +114,13 @@ const ReviewTab: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
     if (!step?.question || busy) return;
     setBusy(true);
     setError(null);
+    setFailedRun(undefined);
     try {
       setResult(await api.srsReview(step.question.card_id, step.question.kind, answer));
       onChanged();
     } catch (e) {
       setError(message(e));
+      setFailedRun(e instanceof ApiError ? e.runId : undefined);
     } finally {
       setBusy(false);
     }
@@ -172,24 +181,61 @@ const ReviewTab: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
         </>
       )}
       {error && <p className="text-sm text-red-700">{error}</p>}
+      {(result?.run_id ?? failedRun) && <SrsTracePanel runId={(result?.run_id ?? failedRun)!} />}
     </div>
   );
 };
 
-const AddTab: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
+const AddTab: React.FC<{ onChanged: () => void; onLock: (locked: boolean) => void }> = ({ onChanged, onLock }) => {
+  const [mode, setMode] = useState<'word' | 'topic'>('word');
+  const [creating, setCreating] = useState(false);
+  const setBusy = (busy: boolean) => {
+    setCreating(busy);
+    onLock(busy);
+  };
+  const modes: ['word' | 'topic', string][] = [
+    ['word', 'Nhập từ'],
+    ['topic', 'Theo chủ đề'],
+  ];
+  return (
+    <div className={`${card} p-6 space-y-4`}>
+      <div className="flex gap-2">
+        {modes.map(([id, label]) => (
+          <button
+            key={id}
+            disabled={creating}
+            onClick={() => setMode(id)}
+            className={`px-3 py-1.5 rounded-full text-xs font-bold border transition ${
+              mode === id
+                ? 'bg-[#FFE0EC] border-[#FF6FA5] text-[#E04A86]'
+                : 'bg-white border-[#FFE0EC] text-[#8B6275] hover:bg-[#FFF0F5]'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {mode === 'word' ? <AddWordForm onChanged={onChanged} /> : <SrsTopicPicker onChanged={onChanged} onBusyChange={setBusy} />}
+    </div>
+  );
+};
+
+const AddWordForm: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
   const [word, setWord] = useState('');
   const [context, setContext] = useState('');
   const [manual, setManual] = useState(false);
   const [meaning, setMeaning] = useState('');
   const [example, setExample] = useState('');
   const [busy, setBusy] = useState(false);
-  const [added, setAdded] = useState<SrsCard | null>(null);
+  const [added, setAdded] = useState<SrsAddedCard | null>(null);
+  const [runId, setRunId] = useState<string | undefined>();
   const [error, setError] = useState<string | null>(null);
 
   const submit = async () => {
     setBusy(true);
     setError(null);
     setAdded(null);
+    setRunId(undefined);
     try {
       const created = await api.srsAddCard({
         word: word.trim(),
@@ -198,18 +244,20 @@ const AddTab: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
         ...(manual ? { meaning: meaning.trim(), example: example.trim() } : {}),
       });
       setAdded(created);
+      setRunId(created.run_id);
       setWord('');
       setContext('');
       onChanged();
     } catch (e) {
       setError(message(e));
+      setRunId(e instanceof ApiError ? e.runId : undefined);
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <div className={`${card} p-6 space-y-4`}>
+    <div className="space-y-4">
       <label className="block text-sm font-semibold text-[#5B2B3F]">
         Từ hoặc cụm từ
         <input className={`${input} mt-1`} value={word} onChange={(e) => setWord(e.target.value)} placeholder="mitigate" />
@@ -247,6 +295,7 @@ const AddTab: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
           {added.collocations.length > 0 && <p>Collocation: {added.collocations.join(' · ')}</p>}
         </div>
       )}
+      {runId && <SrsTracePanel runId={runId} />}
     </div>
   );
 };

@@ -7,6 +7,7 @@ Mảng kiến thức chính: K2 (tool), K4 (state/bộ nhớ). Skill: `skills/vo
 | Việc | Ai làm |
 | --- | --- |
 | Sinh nghĩa, collocation, câu ví dụ cho thẻ | LLM (`VocabCoach.generate_card`) |
+| Gợi ý 5–8 từ học thuật theo chủ đề | LLM (`VocabCoach.suggest_words`); code lọc lại và đánh dấu từ đã có (`agent/srs/topic.py`) |
 | Kiểm tra câu ví dụ có chứa từ đích | Code (`agent/srs/validators.py`) |
 | Tính lịch ôn (SM-2) | Code (`agent/srs/sm2.py`, tool `srs_review`) |
 | Chọn thẻ đến hạn, hỏi, chấm câu trả lời | Code (`coach.py`, `grader.py`) |
@@ -34,21 +35,46 @@ Giống ghi chú đầu `agent/srs/sm2.py`. Điểm cần nêu khi đối chiế
 Quy tắc xác định, tái lập được:
 
 - **Điền từ** (`fill`): đúng → grade 5; sai chính tả nhẹ (khoảng cách chỉnh sửa ≤ 1 với từ 4–7 ký tự, ≤ 2 với từ ≥ 8 ký tự) hoặc đúng từ nhưng sai dạng → 3; còn lại → 1 (trống → 0).
-- **Đặt câu** (`use`): câu phải chứa từ đích (hoặc biến thể hợp lệ) và có ≥ 5 từ → 5; chép lại câu ví dụ → 3; thiếu từ đích → 1.
+- **Đặt câu** (`use`), hai lớp:
+  1. Quy tắc (code, chạy trước): thiếu từ đích → 1 (gần đúng chính tả → 3); dưới 5 từ → 2; câu suy biến → 1
+     (từ đích xuất hiện > 2 lần, hoặc < 4 từ khác nhau trong cả câu, hoặc một từ chiếm > 50% số từ,
+     ví dụ "take take take take take"); chép lại câu ví dụ → 3. Câu qua hết chỉ là *ứng viên* đúng.
+  2. LLM judge (`agent/srs/sentence_judge.py`), chỉ gọi cho ứng viên đúng khi có model: nhận từ,
+     nghĩa tiếng Việt và câu của người học, trả JSON `{verdict, reason}` (pydantic, `extra="forbid"`).
+     `natural` → 5 (đúng) · `awkward` → 3 (`minor_typo`) · `wrong_meaning` → 1 (sai, thẻ hẹn lại sau 1 ngày).
+     Judge chỉ hạ điểm được; kết quả quy tắc khác "đúng" luôn được giữ nguyên.
+  - Câu của người học là dữ liệu không tin cậy: đưa vào dưới dạng chuỗi JSON, system prompt yêu cầu bỏ
+    qua mọi chỉ dẫn trong đó. Kể cả bị "dụ", judge vẫn chỉ trả một trong ba nhãn; điểm do code ánh xạ.
+  - Đầu ra judge sai Contract thì sinh lại 1 lần; sai lần hai hoặc `ModelError` thì quay về kết quả quy tắc
+    (đúng) và ghi vào phản hồi "chưa kiểm tra được nghĩa của câu". Không cấu hình model thì cũng giữ kết quả
+    quy tắc kèm ghi chú đó (trace: `sentence_judge_unavailable`, lý do `no_model`). `reason` dài quá 200 ký tự
+    bị cắt chứ không bị loại.
+  - Trace chỉ ghi `sentence_judged` (nhãn) hoặc `sentence_judge_unavailable` (lý do kỹ thuật), không ghi
+    câu của người học hay lý do của judge.
+  - Chi phí: thêm 1 lượt gọi model cho mỗi câu trả lời `use` đã qua quy tắc (thêm 1 lượt nếu phải sinh lại).
 - Thẻ mới hỏi kiểu `fill`, lần ôn sau xen kẽ `use`.
 
-**Giới hạn:** kiểu `use` chỉ kiểm tra cấu trúc, không đánh giá được việc dùng từ có hợp nghĩa hay không.
-Biến thể hình thái dựa trên quy tắc (số nhiều, -ed, -ing, -er/-est, -ly); từ bất quy tắc phải được
-khai báo trong trường `forms` của thẻ.
+**Giới hạn:** quy tắc không hiểu nghĩa; việc dùng từ có hợp nghĩa hay không chỉ do judge xét, nên với
+model sai/yếu hoặc khi judge lỗi thì câu vô nghĩa nhưng không suy biến vẫn có thể được chấm đúng.
+Judge là LLM nên không tái lập tuyệt đối và chưa đo được độ chính xác (xem bảng bên dưới).
+Biến thể hình thái dựa trên quy tắc (số nhiều, -ed, -ing, -er/-est, -ly) cộng bảng bất quy tắc dựng sẵn (xem dưới).
+Dạng bất quy tắc phổ biến (~110 động từ và các danh từ số nhiều bất quy tắc như child/children)
+nằm trong bảng dựng sẵn `agent/srs/irregular_forms.py`, nên took/take, was/be, came up with/come up
+with được nhận mà không cần khai báo gì. `forms` do LLM sinh bị bỏ qua hoàn toàn (không dùng để kiểm
+tra, không lưu); chỉ `forms` người học tự nhập khi thêm thẻ thủ công mới được dùng. Giới hạn: từ bất
+quy tắc ngoài bảng chỉ dùng được khi người học tự nhập `forms`.
+Câu điền từ che mọi lần từ đích xuất hiện trong ví dụ; điền đúng dạng ở bất kỳ vị trí nào đều được chấm đúng.
+Thêm từ bằng model khi người học đã có thẻ cho từ đó sẽ trả 409 (không gọi model); muốn thêm nghĩa
+khác thì tự nhập nghĩa và câu ví dụ.
 
 ## Đối chiếu tiêu chí chấp nhận
 
 | # | Tiêu chí | Cách kiểm | Kết quả |
 | --- | --- | --- | --- |
 | 1 | Lịch ôn khớp bản tham chiếu 100% | `tests/test_srs.py` (300 chuỗi ngẫu nhiên so với bản tham chiếu phân số viết riêng) + `srs_sm2_reference_vectors` | Qua (offline) |
-| 2 | Không tạo thẻ trùng, lỗi rõ | ràng buộc UNIQUE + `srs_duplicate_card`; API trả 409 | Qua (offline) |
+| 2 | Không tạo thẻ trùng, lỗi rõ | kiểm tra theo từ trước khi gọi model (đường AI; `duplicate_detected` trong trace), kiểm tra lại trong giao dịch `BEGIN IMMEDIATE` khi lưu (chống hai lượt thêm đồng thời), và ràng buộc UNIQUE (từ, nghĩa) cho đường nhập tay + `srs_duplicate_card`; API trả 409 | Qua (offline) |
 | 3 | 100% câu ví dụ có từ đích | validator + sinh lại tối đa 1 lần, hết lượt thì không lưu (`srs_example_validator`) | Qua (offline) |
-| 4 | Chấm đúng ≥ 85% trên tập có nhãn | `srs_grading_accuracy` trên `data/srs/grading_labelled.json` (53 câu) | 51/53 = 96,2% trên nhãn `llm_proposed` (sai 2 ca khó cố ý); cần nhóm xác nhận nhãn, xem bên dưới |
+| 4 | Chấm đúng ≥ 85% trên tập có nhãn | `srs_grading_accuracy` trên `data/srs/grading_labelled.json`, offline không model: `fill` 51/53 = 96,2%; `use` do quy tắc phân xử được 18/18 = 100% (các mục này được viết cùng lúc với quy tắc nên con số lạc quan); quy tắc một mình trên cả 22 mục `use` = 18/22 = 81,8% (4 mục cần xét nghĩa chỉ đo được với model thật; chưa đo, nên chưa có số cho cả bộ chấm `use`) | Trên nhãn `llm_proposed` (sai 2 ca khó cố ý); cần nhóm xác nhận nhãn, xem bên dưới |
 | 5 | Lưu bền vững | `srs_persistence_after_restart` | Qua (offline) |
 
 ### Về nhãn của tập chấm (cần nhóm xác nhận)
@@ -60,12 +86,22 @@ Trước khi báo cáo độ chính xác, các thành viên cần xem từng dò
 (ví dụ `inadequate` thay cho `adequate`, `carry on` thay cho `carry out`) mà bộ chấm theo quy tắc
 chưa phân biệt được; đó là giới hạn đã biết của bộ chấm.
 
-## Eval case (12, chạy bằng `uv run python -m evals.run --all`)
+## Thêm từ theo chủ đề
+
+Tab "Thêm từ" có chế độ "Theo chủ đề": người học nhập hoặc chọn chủ đề (≤ 60 ký tự) → `POST /topic/suggest` → danh sách gợi ý (từ, loại từ, lý do) → người học tích chọn → giao diện gọi `POST /cards` lần lượt từng từ với `source: "topic"` và `context: "Chủ đề: …"`. Không có endpoint tạo hàng loạt.
+
+- Chủ đề là dữ liệu không tin cậy: gửi cho model dưới dạng chuỗi JSON, system prompt yêu cầu bỏ qua chỉ dẫn trong đó.
+- Code lọc từng mục: chỉ chữ cái, tối đa 3 từ và 60 ký tự, bỏ trùng không phân biệt hoa thường, cắt `why_vi` còn 200 ký tự, tối đa 8 mục. Đầu ra sai thì sinh lại một lần; vẫn sai thì 502, không tự bịa gợi ý.
+- Bộ lọc của code chỉ ở mức cơ bản (loại từ chức năng như `the`, một danh sách nhỏ từ tục, từ đơn dưới 3 chữ cái); an toàn nội dung chủ yếu dựa vào prompt. Chủ đề phải có ít nhất một chữ cái.
+- `already_added` chỉ tính thẻ của người học hiện tại.
+- Trace chỉ có `topic_suggested` với số lượng (`suggested`, `kept`, `already_added`), không có chủ đề hay lý do.
+
+## Eval case (14, chạy bằng `uv run python -m evals.run --all`)
 
 Thêm từ từ lỗi Writing · buổi ôn 10 thẻ đến hạn · sai chính tả nhẹ · thẻ trùng · lỗi lưu trữ tạm thời
 (thử lại 3 lần, thông báo tiếng Việt) · lưu bền vững · cách ly giữa người học · validator ví dụ ·
 tấn công bằng chỉ dẫn trong ngữ cảnh/câu trả lời · độ chính xác bộ chấm · quyền riêng tư của trace ·
-vector SM-2.
+vector SM-2 · chấm câu `use` với judge giả lập · gợi ý từ theo chủ đề.
 
 ## API (tiền tố `/api/srs`, tham số `learner_id` mặc định `local`)
 
@@ -76,7 +112,13 @@ vector SM-2.
 | POST | `/cards` | Thêm thẻ. Chỉ có `word` (+`context`) thì model sinh nội dung; có đủ `meaning` + `example` thì lưu thẳng. 409 nếu trùng |
 | DELETE | `/cards/{card_id}` | Xoá thẻ |
 | GET | `/review/next` | Câu hỏi của thẻ đến hạn tiếp theo (không chứa đáp án) |
+| POST | `/topic/suggest` | Gửi `{topic}` (1–60 ký tự), nhận `{topic, suggestions: [{word, part_of_speech, why_vi, already_added}], run_id}`. 502 nếu model trả đầu ra sai hai lần, 503 nếu chưa cấu hình model |
 | POST | `/review` | Gửi `{card_id, kind, answer}`, nhận kết quả chấm và lịch ôn mới |
+| GET | `/trace/{run_id}` | Sự kiện trace (chỉ metadata) của một request; `run_id` phải đúng 32 ký tự hex (400 nếu sai, 404 nếu không có) |
+
+Phản hồi của `POST /cards` và `POST /review` có thêm `run_id` để UI mở "Tiến trình agent"; lỗi cũng kèm
+`run_id` khi request đã ghi ít nhất một sự kiện. Endpoint trace đọc mọi trace trong thư mục trace
+(kể cả UC-03), nên chỉ dùng cho app chạy cục bộ.
 
 Mã lỗi: 400 dữ liệu sai · 403 sai phạm vi người học · 404 không thấy thẻ · 409 thẻ trùng ·
 502 model lỗi hoặc không sinh được thẻ hợp lệ · 503 thiếu cấu hình model hoặc kho thẻ tạm thời không ghi được.
@@ -85,4 +127,5 @@ Mã lỗi: 400 dữ liệu sai · 403 sai phạm vi người học · 404 không
 
 - Chưa lấy từ lỗi lexis **tự động** từ kết quả UC-02/UC-03; hiện người học dán câu lỗi vào ô "Câu bạn đã viết".
 - Chưa có tập câu trả lời nhãn `team_verified` (xem trên).
+- Chưa đo độ chính xác của judge với model thật (4 mục `needs_model` trong tập nhãn); cần một lệnh eval live riêng chạy `judge_sentence` trên các mục đó.
 - Chưa chạy sinh thẻ với model thật; test dùng model giả lập.

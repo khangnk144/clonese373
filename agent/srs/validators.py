@@ -3,6 +3,8 @@
 import re
 import unicodedata
 
+from agent.srs.irregular_forms import IRREGULAR
+
 TOKEN = re.compile(r"[A-Za-z]+(?:['’-][A-Za-z]+)*")
 VOWELS = set("aeiou")
 
@@ -17,11 +19,11 @@ def tokens(text: str) -> list[str]:
 
 
 def word_variants(word: str) -> set[str]:
-    """Biến thể hình thái theo quy tắc (số nhiều, -ed, -ing, -er/-est, -ly). Từ bất quy tắc
-    được khai báo qua `forms` của thẻ."""
+    """Biến thể hình thái theo quy tắc (số nhiều, -ed, -ing, -er/-est, -ly) cộng dạng bất quy tắc
+    trong bảng `IRREGULAR`."""
     w = word.lower()
     out = {w, w + "s", w + "es", w + "ed", w + "d", w + "ing", w + "er", w + "ers", w + "est",
-           w + "ly"}
+           w + "ly"} | IRREGULAR.get(w, frozenset())
     if w.endswith("e"):
         out |= {w[:-1] + "ing", w + "r", w + "rs", w + "st"}
     if w.endswith("y") and len(w) > 2 and w[-2] not in VOWELS:
@@ -35,7 +37,10 @@ def word_variants(word: str) -> set[str]:
 
 
 def accepted_forms(word: str, forms: list[str] | None = None) -> list[set[str]]:
-    """Với từ đơn: một tập; với cụm: một tập cho từng token (mỗi token có thể chia dạng)."""
+    """Với từ đơn: một tập; với cụm: một tập cho từng token (mỗi token có thể chia dạng).
+
+    `forms` chỉ do người học tự nhập mới được truyền vào; dạng bất quy tắc phổ biến đã có sẵn
+    trong `IRREGULAR`. Từ bất quy tắc ngoài bảng cần người học khai báo `forms`."""
     parts = tokens(word)
     sets = [word_variants(p) for p in parts]
     for form in forms or []:
@@ -46,19 +51,29 @@ def accepted_forms(word: str, forms: list[str] | None = None) -> list[set[str]]:
     return sets
 
 
-def find_surface(sentence: str, word: str, forms: list[str] | None = None) -> str | None:
-    """Trả về đoạn chữ đúng như trong câu nếu câu chứa từ/cụm đích, ngược lại None."""
+def find_spans(sentence: str, word: str, forms: list[str] | None = None) -> list[tuple[int, int]]:
+    """Mọi vị trí (start, end) không chồng lấn của từ/cụm đích trong câu, theo thứ tự xuất hiện."""
     sets = accepted_forms(word, forms)
     if not sets:
-        return None
+        return []
     matches = list(TOKEN.finditer(sentence))
     size = len(sets)
-    for start in range(len(matches) - size + 1):
+    spans, start = [], 0
+    while start <= len(matches) - size:
         window = matches[start:start + size]
         if all(m.group().lower().replace("’", "'") in s
                for m, s in zip(window, sets, strict=True)):
-            return sentence[window[0].start():window[-1].end()]
-    return None
+            spans.append((window[0].start(), window[-1].end()))
+            start += size
+        else:
+            start += 1
+    return spans
+
+
+def find_surface(sentence: str, word: str, forms: list[str] | None = None) -> str | None:
+    """Trả về đoạn chữ đúng như trong câu nếu câu chứa từ/cụm đích, ngược lại None."""
+    spans = find_spans(sentence, word, forms)
+    return sentence[spans[0][0]:spans[0][1]] if spans else None
 
 
 def contains_target(sentence: str, word: str, forms: list[str] | None = None) -> bool:

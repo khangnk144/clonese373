@@ -1,16 +1,21 @@
 """Chấm câu trả lời ôn từ bằng quy tắc xác định (không gọi LLM) để kết quả tái lập được.
 
 Nhãn: correct (đúng) · minor_typo (sai chính tả nhẹ hoặc đúng từ nhưng sai dạng) · wrong (sai).
-Giới hạn: kiểu "use" chỉ kiểm tra có dùng đúng từ trong một câu đầy đủ; không đánh giá được
-việc dùng từ có hợp nghĩa hay không.
+Kiểu "use": quy tắc ở đây chỉ loại câu thiếu từ, quá ngắn, lặp từ để đủ chữ hoặc chép ví dụ.
+Câu qua hết quy tắc chỉ là ứng viên "correct"; việc dùng từ có hợp nghĩa hay không do
+`sentence_judge` xét sau, và chỉ được hạ điểm, không được nâng điểm.
 """
 
+from collections import Counter
 from dataclasses import dataclass
 
-from agent.srs.validators import find_surface, normalize, tokens
+from agent.srs.validators import find_spans, find_surface, normalize, tokens
 
 QUALITY = {"correct": 5, "minor_typo": 3, "wrong": 1}
 MIN_SENTENCE_WORDS = 5
+MAX_TARGET_USES = 2  # câu thật hiếm khi cần lặp từ đích quá 2 lần
+MIN_DISTINCT_WORDS = 4  # số từ khác nhau tối thiểu của cả câu (tính cả từ đích, kể cả cụm)
+MAX_REPEAT_SHARE = 0.5  # một từ chiếm quá nửa số từ của câu thì là lặp để đủ chữ
 
 
 @dataclass(frozen=True)
@@ -42,12 +47,13 @@ def typo_budget(target: str) -> int:
 
 
 def grade_fill(card: dict, answer: str) -> Grade:
-    surface = find_surface(card["example"], card["word"], card["forms"])
-    expected = normalize(surface or card["word"])
+    example = card["example"]
+    surfaces = [normalize(example[s:e]) for s, e in find_spans(example, card["word"], card["forms"])]
+    expected = surfaces[0] if surfaces else normalize(card["word"])
     given = normalize(answer)
     if not given:
         return Grade("wrong", 0, f"Chưa có câu trả lời. Đáp án: «{expected}».")
-    if given == expected:
+    if given in surfaces:  # mọi chỗ trống đều là từ đích nên dạng nào trong câu cũng được nhận
         return Grade("correct", 5, "Chính xác!")
     base = normalize(card["word"])
     if given == base:
@@ -56,6 +62,15 @@ def grade_fill(card: dict, answer: str) -> Grade:
     if distance <= typo_budget(expected):
         return Grade("minor_typo", 3, f"Gần đúng, chú ý chính tả: «{expected}».")
     return Grade("wrong", 1, f"Chưa đúng. Đáp án: «{expected}».")
+
+
+def is_degenerate(card: dict, answer: str, words: list[str]) -> bool:
+    spans = find_spans(answer, card["word"], card["forms"])
+    if len(spans) > MAX_TARGET_USES:
+        return True
+    if len(set(words)) < MIN_DISTINCT_WORDS:
+        return True
+    return max(Counter(words).values()) / len(words) > MAX_REPEAT_SHARE
 
 
 def grade_use(card: dict, answer: str) -> Grade:
@@ -70,6 +85,9 @@ def grade_use(card: dict, answer: str) -> Grade:
         return Grade("wrong", 1, f"Câu chưa dùng từ «{card['word']}».")
     if len(words) < MIN_SENTENCE_WORDS:
         return Grade("wrong", 2, f"Hãy viết câu đầy đủ (ít nhất {MIN_SENTENCE_WORDS} từ).")
+    if is_degenerate(card, answer, words):
+        return Grade("wrong", 1, "Câu lặp từ hoặc quá nghèo từ, chưa phải một câu có nghĩa. "
+                                 "Hãy đặt câu đầy đủ với nhiều từ khác nhau.")
     if normalize(answer) == normalize(card["example"]):
         return Grade("minor_typo", 3, "Bạn chép lại câu ví dụ; lần sau hãy tự đặt câu mới.")
     return Grade("correct", 5, "Bạn đã dùng đúng từ trong một câu đầy đủ.")

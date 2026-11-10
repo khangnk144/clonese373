@@ -21,7 +21,8 @@ class SrsError(ValueError):
 
 class DuplicateCardError(SrsError):
     def __init__(self, card: dict):
-        super().__init__(f"Thẻ cho từ «{card['word']}» với nghĩa này đã có.")
+        super().__init__(f"Thẻ cho từ «{card['word']}» với nghĩa này đã có "
+                         f"(đến hạn ôn: {card['due_date']}).")
         self.card = card
 
 
@@ -109,13 +110,22 @@ class SrsStore:
     # ---- thao tác -------------------------------------------------------------------------
     def add_card(self, learner_id: str, word: str, meaning: str, example: str,
                  collocations: list[str] | None, forms: list[str] | None, source: str,
-                 today: date) -> dict:
+                 today: date, unique_word: bool = False) -> dict:
         forms = [f.strip() for f in (forms or []) if f.strip()][:8]
         collocations = [c.strip() for c in (collocations or []) if c.strip()][:6]
         validate_card_fields(word, meaning, example, forms)
         card_id = uuid4().hex[:12]
 
         def work(db):
+            if unique_word:
+                # BEGIN IMMEDIATE giữ khoá ghi từ lúc kiểm tra: hai lượt thêm đồng thời không thể
+                # cùng thấy "chưa có" rồi cùng chèn.
+                db.execute("BEGIN IMMEDIATE")
+                existing = db.execute(
+                    "SELECT * FROM srs_cards WHERE learner_id=? AND word_key=? "
+                    "ORDER BY rowid LIMIT 1", (learner_id, normalize(word))).fetchone()
+                if existing:
+                    raise DuplicateCardError(self._card(existing))
             try:
                 db.execute(
                     "INSERT INTO srs_cards VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
@@ -142,6 +152,15 @@ class SrsStore:
             if not row:
                 raise CardNotFound("Không tìm thấy thẻ này của bạn.")
             return self._card(row)
+
+        return self._run(work)
+
+    def find_by_word(self, learner_id: str, word: str) -> dict | None:
+        def work(db):
+            row = db.execute(
+                "SELECT * FROM srs_cards WHERE learner_id=? AND word_key=? "
+                "ORDER BY rowid LIMIT 1", (learner_id, normalize(word))).fetchone()
+            return self._card(row) if row else None
 
         return self._run(work)
 

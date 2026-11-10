@@ -1,5 +1,5 @@
 {
-  "description": "Tập câu trả lời điền từ có nhãn để đo độ chính xác bộ chấm UC-06. Nhãn: correct, minor_typo (sai chính tả nhẹ hoặc đúng từ nhưng sai dạng), wrong.",
+  "description": "Tập câu trả lời có nhãn để đo độ chính xác bộ chấm UC-06 (kiểu fill và use). Nhãn: correct, minor_typo (sai chính tả nhẹ, đúng từ nhưng sai dạng, hoặc dùng gượng), wrong. Mục có needs_model=true cần model xét nghĩa; bộ chấm quy tắc không phân biệt được nên không tính vào độ chính xác offline.",
   "label_status": "llm_proposed",
   "label_method": "Nhãn do LLM đề xuất theo tiêu chí ghi trong docs/uc06-vocab-srs.md; CHƯA được nhóm kiểm tra. Chỉ đổi sang team_verified sau khi các thành viên rà soát từng dòng.",
   "cards": [
@@ -437,6 +437,164 @@
       "answer": "start",
       "label": "wrong",
       "label_status": "llm_proposed"
+    },
+    {
+      "word": "mitigate",
+      "kind": "use",
+      "answer": "Governments must mitigate the damage of floods quickly.",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "reduce",
+      "kind": "use",
+      "answer": "Governments must reduce plastic waste.",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "sustainable",
+      "kind": "use",
+      "answer": "Cities need sustainable transport systems for the future.",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "impact",
+      "kind": "use",
+      "answer": "Social media has a strong impact on teenagers every day.",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "carry out",
+      "kind": "use",
+      "answer": "Scientists will carry out another experiment next week.",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "undertake",
+      "kind": "use",
+      "answer": "She undertook a difficult journey across the desert.",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "fluctuate",
+      "kind": "use",
+      "answer": "Tomato prices fluctuate depending on the season.",
+      "label": "correct",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "mitigate",
+      "kind": "use",
+      "answer": "mitigate mitigate mitigate mitigate mitigate",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "reduce",
+      "kind": "use",
+      "answer": "reduce reduce reduce reduce reduce reduce",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "impact",
+      "kind": "use",
+      "answer": "impact impact impact good bad nice",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "significant",
+      "kind": "use",
+      "answer": "This is very very very very significant",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "adequate",
+      "kind": "use",
+      "answer": "Adequate adequate.",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "substantial",
+      "kind": "use",
+      "answer": "A substantial gap.",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "mitigate",
+      "kind": "use",
+      "answer": "Planting trees can help mitigate the effects of urban heat.",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "sustainable",
+      "kind": "use",
+      "answer": "Cities need sustainable transport to cut emissions",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "reduce",
+      "kind": "use",
+      "answer": "We should lower the waste in the oceans every day.",
+      "label": "wrong",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "significant",
+      "kind": "use",
+      "answer": "There was a signifficant change in the results.",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "adequate",
+      "kind": "use",
+      "answer": "Rural clinics need adequte equipment and trained staff.",
+      "label": "minor_typo",
+      "label_status": "llm_proposed"
+    },
+    {
+      "word": "mitigate",
+      "kind": "use",
+      "answer": "I mitigate my breakfast every single morning.",
+      "label": "wrong",
+      "label_status": "llm_proposed",
+      "needs_model": true
+    },
+    {
+      "word": "fluctuate",
+      "kind": "use",
+      "answer": "The mountain fluctuates beautifully in my bedroom.",
+      "label": "wrong",
+      "label_status": "llm_proposed",
+      "needs_model": true
+    },
+    {
+      "word": "substantial",
+      "kind": "use",
+      "answer": "I bought a substantial yesterday at the market.",
+      "label": "wrong",
+      "label_status": "llm_proposed",
+      "needs_model": true
+    },
+    {
+      "word": "impact",
+      "kind": "use",
+      "answer": "The new law impacts to small business very strong.",
+      "label": "minor_typo",
+      "label_status": "llm_proposed",
+      "needs_model": true
     }
   ]
 }
