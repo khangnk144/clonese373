@@ -48,7 +48,8 @@ def finished(client, mode="part1"):
 def test_health_and_bank(api):
     client, _ = api
     health = client.get("/api/health").json()
-    assert health["ok"] is True and set(health) == {"ok", "descriptors_installed", "model_configured"}
+    assert health["ok"] is True and set(health) == {
+        "ok", "descriptors_installed", "model_configured", "writing_index_installed"}
     bank = client.get("/api/bank").json()
     assert any(item["item_id"] == ITEM and item["part1_count"] == 4 for item in bank)
     assert set(bank[0]) == {"item_id", "topic", "part1_count", "cue_card", "verification"}

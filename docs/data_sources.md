@@ -34,6 +34,31 @@ và page. Kiểm tra đủ 27 chunks cho ba tiêu chí text, band 1–9. PDF hi�
 được 36 chunks gồm cả Pronunciation; tool assessment text chỉ cho truy xuất ba
 tiêu chí được chấm. Retrieval là metadata/rule-based, không giả nhận là vector RAG.
 
+## Đề Writing
+
+`data/bank/writing.json` là 20 đề (10 Task 1, 10 Task 2; mỗi question_type 2 đề)
+do nhóm soạn nháp với ChatGPT trong `DoAn/writing_bank_draft`, import nguyên văn.
+Giữ `source=llm_generated`, `verification.status=pending_human_review`, người
+duyệt và thời điểm duyệt để null; chưa phải bank đã được nhóm xác nhận.
+`ALLOW_DRAFT_BANK=1` cho phép dùng thử; giá trị 0 chặn nạp các đề này.
+
+Phần câu hỏi mới dự kiến CC BY 4.0, không áp dụng cho tài liệu tham khảo. Số liệu
+biểu đồ Task 1 do nhóm tự dựng để luyện tập, không phải thống kê thật
+(`data_note`). Mã IELTS-W01..W03 trong `reference_ids` chỉ dùng để tham chiếu
+định dạng đề, không sao chép nội dung. Nguồn và tự rà soát: [writing_sources.md](bank/writing_sources.md),
+[writing_review.md](bank/writing_review.md). Loader `agent/writing/bank.py` áp
+cùng quy tắc nguồn gốc/giấy phép như bank Speaking.
+
+## Writing descriptors chính thức
+
+Nguồn: [IELTS Writing Band Descriptors](https://ielts.org/cdn/ielts-guides/ielts-writing-band-descriptors.pdf),
+tài liệu bản quyền của chủ sở hữu IELTS. Repo chỉ có URL và script
+`scripts/bootstrap_writing_descriptors.py`; PDF, chunks và chỉ mục vector nằm ở
+`runtime/knowledge/` (Git ignore). Chunk theo task × criterion × band (72 chunk:
+2 task × 4 tiêu chí × band 1–9), embedding cục bộ `BAAI/bge-small-en-v1.5`
+(fastembed, cache ở `runtime/models/`), lưu SQLite do dự án quản lý và lọc
+metadata trước khi xếp hạng cosine.
+
 ## Eval và người học
 
 Toàn bộ câu trả lời ở `evals/fixtures.py` và `scripts/smoke_live.py` là giả lập.

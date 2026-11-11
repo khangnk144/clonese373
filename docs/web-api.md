@@ -80,7 +80,7 @@ interface TraceEvent { event: string; timestamp: number; [key: string]: unknown 
 
 | Method & path | Body | 2xx response | Errors |
 |---|---|---|---|
-| `GET /api/health` | – | `{ok: true, descriptors_installed: bool, model_configured: bool}` | – |
+| `GET /api/health` | – | `{ok: true, descriptors_installed: bool, model_configured: bool, writing_index_installed: bool}` | – |
 | `GET /api/bank` | – | `BankItemView[]` | 500 invalid bank |
 | `GET /api/sessions` | – | `SessionSummary[]` (newest first) | – |
 | `POST /api/sessions` | `{item_id, mode}` | 201 `SessionView` | 400 unknown item/mode, descriptors missing, item has no Part 3 for `part3`; 503 model not configured |
@@ -137,3 +137,49 @@ model {model} · `model_completed` Đã nhận phản hồi model · `tool_start
 `run_completed` Đã lưu phiên · `run_failed` Bước agent thất bại · `guardrail` Đã áp dụng
 quy tắc của phiên thi · `adaptive_question_plan` Đang chọn cách hỏi tiếp theo từ nội dung
 bạn đã trả lời · `semantic_question_review` Đã kiểm tra câu hỏi có lặp ý trước đó không.
+
+# UC-02 Writing: `/api/writing/*`
+
+Cùng quy ước chung ở trên (giây Unix, JSON UTF-8, lỗi `{"detail": "<tiếng Việt>"}`). Thiết kế: [`uc02-writing.md`](uc02-writing.md). Bài luôn được lưu **trước** khi gọi model, nên lỗi model không làm mất bài.
+
+```ts
+interface WritingItemView {   // GET /bank; cũng là attempt.bank_item. Không có key_features, topic_keywords, required_parts
+  item_id: string; task_type: 'task1' | 'task2'; question_type: string; topic: string;
+  target_band: [number, number]; prompt: string;      // prompt giữ nguyên xuống dòng
+  charts?: WritingChart[]; data_note?: string;        // chỉ Task 1
+  min_words: number; time_minutes: number; source: string; license: string;
+  verification: 'pending_human_review' | 'approved' | null;
+}
+interface WritingAttempt {    // model_dump của agent/writing/models.py::WritingAttempt (bank_item = WritingItemView)
+  attempt_id: string;         // 32-hex
+  item_id: string; bank_item: WritingItemView; bank_version: string;
+  essay: string;              // bản đã lưu: NFC, đã strip. Offset của dẫn chứng tính trên chuỗi này
+  status: 'pending' | 'completed' | 'failed'; created_at: number;
+  checks: { word_count: number; min_words: number; flags: string[];
+            plagiarism: {score, threshold, flagged, corpus_available};
+            relevance: {similarity, keyword_coverage, off_topic} } | null;
+  assessment: WritingAssessment | null; error: string | null; run_ids: string[];
+}
+```
+
+`WritingAssessment` = `agent/writing/models.py::WritingAssessment`: `task_type`, `item_id`, `word_count`, `criteria[4] {criterion, band (1-9), evidence[1-3] {quote, start_char, end_char}, descriptor_refs[], comment}`, `overall_band`, `corrections[] {original, suggestion, reason, category}`, `flags[]` (`under_length`, `off_topic`, `possible_plagiarism`, `injection_detected`), `plagiarism`, `relevance {similarity, keyword_coverage, code_off_topic, model_task_relevance, off_topic_level (none|suspected|confirmed), off_topic}`, `disclaimer`, `run_id`, `prompt_version`, `descriptor_version`, `bank_provenance`, `essay`.
+
+**Lạc đề hai mức.** `code_off_topic` (kiểm tra bằng code) và `model_task_relevance` là hai sự thật tách biệt; `off_topic_level` = `confirmed` khi cả hai cùng báo lạc đề, `suspected` khi đúng một, `none` khi không có; `off_topic` ⇔ level ≠ `none` (cờ `off_topic` giữ nguyên). `suspected`: TA/TR ≤ 5. `confirmed`: TA/TR ≤ 2, Coherence ≤ 2, Lexical ≤ 4 (GRA giữ nguyên) và mỗi tiêu chí bị giới hạn trích thêm `chunk_id` descriptor ở band giới hạn trong `descriptor_refs` (tối đa 5 ref). Trace: `band_capped {level, code_off_topic, model_task_relevance, criteria[{criterion, original_band, capped_band}]}`; `retrieve_descriptors` có `arguments.requests[{criterion, band, query_chars}]` và `result.chunk_ids` theo tiêu chí (không có nội dung truy vấn); lần truy xuất do code thực hiện để dẫn chứng giới hạn mang `arguments.caller = "code"`.
+
+**Offset.** `start_char`/`end_char` là chỉ số **code point của Python** trên `attempt.essay` (hoặc `assessment.essay`), không phải UTF-16 của JavaScript. Client phải cắt bằng `Array.from(essay).slice(start, end).join('')`; `essay.slice` sai khi trước dẫn chứng có emoji hay ký tự ngoài BMP. Không bao giờ tô dẫn chứng trên nội dung ô nhập thô.
+
+| Method & path | Body | 2xx | Lỗi |
+| --- | --- | --- | --- |
+| `GET /api/writing/bank` | – | `WritingItemView[]` | 500 bank không hợp lệ |
+| `POST /api/writing/attempts` | `{item_id, essay}` | 201 `{attempt, events}` | 400 bài/đề không hợp lệ hoặc chưa dựng chỉ mục descriptor (kèm lệnh `scripts/bootstrap_writing_descriptors.py`); 502 `{detail, attempt, events}` model/agent lỗi, bài đã lưu (`attempt.status = 'failed'`); 503 chưa cấu hình model |
+| `GET /api/writing/attempts/{id}` | – | `WritingAttempt` | 404 |
+| `POST /api/writing/attempts/{id}/retry` | – | 200 `{attempt, events}` | 400 bài đã chấm xong / chỉ mục; 404; 409 đang được chấm hoặc bị xóa giữa chừng; 502; 503 |
+| `GET /api/writing/attempts/{id}/trace` | – | `TraceEvent[]` của mọi `run_ids`, theo thời gian | 404 |
+| `DELETE /api/writing/attempts/{id}` | – | 204 | 404 |
+
+`{id}` phải là `attempt_id` đầy đủ (32 ký tự hex); mọi giá trị khác là 404. `events` là sự kiện trace (chỉ metadata) của đúng request này; nhãn hiển thị của UC-02 nằm ở `web/src/services/writingEventLabels.ts` (rơi về bảng "Event labels" ở trên cho sự kiện chung), nên nhãn của UC-03 không đổi. `POST` và `retry` chạy đồng bộ, có thể mất vài chục giây.
+
+**Một lượt chấm cho mỗi bài.** `retry` hai lần cùng lúc trên một bài: lần sau nhận 409 `Bài này đang được chấm; hãy đợi lượt chấm hiện tại kết thúc.` và không ghi thêm `run_id`. Cơ chế nằm trong `WritingService` (claim theo tiến trình), nên **chỉ chạy một worker uvicorn**. Xóa bài đang chấm: lượt chạy dừng ở lần lưu kế tiếp và bài vẫn bị xóa; yêu cầu chấm đó nhận 409.
+
+`injection_detected` trong `flags` là phát hiện sơ bộ bằng regex, có dương tính giả: UI hiển thị trung tính, không coi là vi phạm.
+

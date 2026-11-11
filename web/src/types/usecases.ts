@@ -30,41 +30,8 @@ export interface PlacementResult {
   disclaimer: string;
 }
 
-// UC-02
-export type WritingTaskType = 'task1' | 'task2';
-export type WritingCorrectionCategory = 'grammar' | 'lexis' | 'cohesion' | 'task';
-export type WritingFlag = 'under_length' | 'off_topic' | 'possible_plagiarism' | 'injection_detected';
-
-export interface WritingEvidence {
-  quote: string;
-  start_char: number;
-  end_char: number;
-}
-
-export interface WritingCriterion {
-  criterion: 'Task Achievement' | 'Task Response' | 'Coherence and Cohesion' | 'Lexical Resource' | 'Grammatical Range and Accuracy';
-  band: number;
-  evidence: WritingEvidence[];
-  descriptor_refs: string[];
-  comment: string;
-}
-
-export interface WritingCorrection {
-  original: string;
-  suggestion: string;
-  reason: string;
-  category: WritingCorrectionCategory;
-}
-
-export interface WritingAssessment {
-  task_type: WritingTaskType;
-  word_count: number;
-  criteria: WritingCriterion[];
-  overall_band: number;
-  corrections: WritingCorrection[];
-  flags: WritingFlag[];
-  disclaimer: string;
-}
+// UC-02 types live in ./writing (re-exported here so existing imports keep working)
+export * from './writing';
 
 // UC-06
 export interface SRSCard {

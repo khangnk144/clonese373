@@ -14,6 +14,7 @@ import type {
   StepResult,
   TraceEvent,
 } from '../types';
+import type { WritingAttempt, WritingAttemptResult, WritingItemView } from '../types/usecases';
 
 /** Thrown for every non-2xx response (status 0 = server unreachable). */
 export class ApiError extends Error {
@@ -23,14 +24,17 @@ export class ApiError extends Error {
   session?: SessionView;
   /** UC-06: tiến trình agent của request thất bại, nếu máy chủ trả về. */
   runId?: string;
+  /** UC-02 502: the attempt as saved by the server (essay kept, retry possible). */
+  attempt?: WritingAttempt;
 
-  constructor(status: number, detail: string, session?: SessionView, runId?: string) {
+  constructor(status: number, detail: string, session?: SessionView, runId?: string, attempt?: WritingAttempt) {
     super(detail);
     this.name = 'ApiError';
     this.status = status;
     this.detail = detail;
     this.session = session;
     this.runId = runId;
+    this.attempt = attempt;
   }
 }
 
@@ -72,7 +76,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       body && typeof body === 'object' && typeof (body as { run_id?: unknown }).run_id === 'string'
         ? (body as { run_id: string }).run_id
         : undefined;
-    throw new ApiError(res.status, extractDetail(body, `Lỗi máy chủ (HTTP ${res.status}).`), session, runId);
+    const attempt =
+      body && typeof body === 'object' && 'attempt' in body
+        ? ((body as { attempt?: WritingAttempt }).attempt ?? undefined)
+        : undefined;
+    throw new ApiError(res.status, extractDetail(body, `Lỗi máy chủ (HTTP ${res.status}).`), session, runId, attempt);
   }
   return body as T;
 }
@@ -118,4 +126,12 @@ export const api = {
   srsSuggestTopic: (topic: string) =>
     request<SrsTopicResult>('/api/srs/topic/suggest', jsonPost({ topic })),
   srsTrace: (runId: string) => request<TraceEvent[]>(`/api/srs/trace/${key(runId)}`),
+
+  // UC-02: chấm Writing. Band, cờ và vị trí trích dẫn do máy chủ tính; UI chỉ hiển thị.
+  writingBank: () => request<WritingItemView[]>('/api/writing/bank'),
+  writingSubmit: (item_id: string, essay: string) =>
+    request<WritingAttemptResult>('/api/writing/attempts', jsonPost({ item_id, essay })),
+  writingRetry: (id: string) =>
+    request<WritingAttemptResult>(`/api/writing/attempts/${key(id)}/retry`, jsonPost()),
+  writingTrace: (id: string) => request<TraceEvent[]>(`/api/writing/attempts/${key(id)}/trace`),
 };

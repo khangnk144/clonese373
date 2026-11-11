@@ -10,6 +10,7 @@ from evals.fixtures import (
     make_service,
 )
 from evals.srs_cases import SRS_CASES
+from evals.writing_cases import WRITING_CASES
 
 
 def require_error(callback, kind):
@@ -213,3 +214,4 @@ CASES = [
 ]
 
 CASES += SRS_CASES
+CASES += WRITING_CASES
