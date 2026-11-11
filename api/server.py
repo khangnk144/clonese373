@@ -22,10 +22,18 @@ from agent.provider import ModelError, UITModel
 from agent.service import SpeakingService
 from agent.srs.store import SrsStore
 from agent.storage import Store
+from agent.writing.embedder import LocalEmbedder
+from agent.writing.model_settings import writing_settings
+from agent.writing.service import DEFAULT_INDEX as DEFAULT_WRITING_INDEX
+from agent.writing.service import WritingService
+from agent.writing.storage import WritingStore
+from agent.writing.token_budget import BudgetedModel
 from api.lookup import Ambiguous, Busy, NotFound, read_trace, resolve_session_id
 from api.session_import import load_upload
 from api.srs_routes import build_router as build_srs_router
 from api.views import bank_view, session_code, session_summary, session_view
+from api.writing_routes import ConfigError as WritingConfigError
+from api.writing_routes import build_router as build_writing_router
 
 DESCRIPTORS = ROOT / "runtime" / "knowledge" / "descriptors.json"
 WEB_DIST = ROOT / "web" / "dist"
@@ -52,7 +60,8 @@ def error(status, detail, **extra):
 
 def create_app(service_factory=None, store=None, trace_dir: Path | None = None, clock=None,
                allowed_hosts=("127.0.0.1", "localhost"), srs_store=None,
-               srs_model_factory=None):
+               srs_model_factory=None, writing_service_factory=None, writing_store=None,
+               writing_index_path: Path | None = None):
     """`service_factory`/`store`/`trace_dir`/`clock` let tests inject offline doubles; the
     store given here must be the one the factory's service writes to."""
     store = store or Store()
@@ -126,7 +135,8 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
     def health():
         load_dotenv(ROOT / ".env")
         return {"ok": True, "descriptors_installed": DESCRIPTORS.exists(),
-                "model_configured": bool(os.getenv("OPENAI_API_KEY"))}
+                "model_configured": bool(os.getenv("OPENAI_API_KEY")),
+                "writing_index_installed": (writing_index_path or DEFAULT_WRITING_INDEX).exists()}
 
     @app.get("/api/bank")
     def bank():
@@ -217,6 +227,28 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
     app.include_router(build_srs_router(
         srs_store or SrsStore(), srs_model_factory or default_srs_model, clock, trace_dir))
     
+    writing = {}  # built on first use: importing/creating the app opens no Writing database
+
+    def once(key, make):
+        if key not in writing:  # `setdefault(key, make())` would run make() (DDL, model load) every time
+            writing[key] = make()
+        return writing[key]
+
+    def get_writing_store():
+        return once("store", lambda: writing_store or WritingStore())
+
+    def default_writing_service():
+        try:
+            model = BudgetedModel(UITModel(writing_settings(Settings.load())))
+        except ValueError as exc:
+            raise WritingConfigError(str(exc)) from None
+        embedder = once("embedder", LocalEmbedder)  # keep the ONNX model loaded
+        return WritingService(model, get_writing_store(), index_path=writing_index_path,
+                              embedder=embedder, clock=clock, trace_dir=trace_dir)
+
+    app.include_router(build_writing_router(
+        get_writing_store, writing_service_factory or default_writing_service, trace_dir))
+
     if (WEB_DIST / "index.html").exists():
         # Mounted last so it never shadows the /api routes.
         app.mount("/", StaticFiles(directory=WEB_DIST, html=True), name="web")
