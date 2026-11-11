@@ -1,6 +1,8 @@
 fastapi>=0.115,<1
+fastembed>=0.9,<1
 httpx[socks]>=0.28,<0.29
 langgraph>=1.0,<2
+numpy>=1.26,<3
 pydantic>=2.10,<3
 pymupdf>=1.25,<2
 python-dotenv>=1.0,<2
