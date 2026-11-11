@@ -1,0 +1,1247 @@
+[
+  {
+    "item_id": "wt1-da-nang-study-spaces",
+    "skill": "writing",
+    "task_type": "task1",
+    "question_type": "line_graph",
+    "topic": "Evening study-space visits",
+    "target_band": [
+      4.5,
+      6.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 20,
+    "min_words": 150,
+    "prompt": "The line graph below shows the average number of evening visits per month to three study areas at a learning centre in Da Nang between 2022 and 2026.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+    "charts": [
+      {
+        "chart_type": "line",
+        "title": "Average monthly evening visits by study area, Da Nang, 2022–2026",
+        "unit": "visits per month",
+        "columns": [
+          "Year",
+          "Quiet reading area",
+          "Group study area",
+          "Computer area"
+        ],
+        "rows": [
+          [
+            "2022",
+            420,
+            260,
+            180
+          ],
+          [
+            "2023",
+            510,
+            310,
+            210
+          ],
+          [
+            "2024",
+            600,
+            390,
+            200
+          ],
+          [
+            "2025",
+            690,
+            450,
+            170
+          ],
+          [
+            "2026",
+            780,
+            510,
+            140
+          ]
+        ]
+      }
+    ],
+    "data_note": "Illustrative data invented for practice; not real statistics.",
+    "key_features": [
+      "Overall, visits to the quiet reading and group study areas increased throughout, while computer-area visits declined after an early peak; the quiet reading area remained the most visited.",
+      "Quiet reading-area visits rose from 420 per month in 2022 to 780 in 2026, an increase of 360.",
+      "Group study-area visits increased from 260 to 510 per month, a rise of 250, between 2022 and 2026.",
+      "Computer-area visits peaked at 210 per month in 2023 before falling to 140 in 2026, a decrease of 70 from the peak."
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt1-can-tho-clothing-repairs",
+    "skill": "writing",
+    "task_type": "task1",
+    "question_type": "line_graph",
+    "topic": "Clothing repair demand",
+    "target_band": [
+      4.5,
+      6.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 20,
+    "min_words": 150,
+    "prompt": "The line graph below shows the average number of garments repaired per month in three categories at a repair centre in Can Tho between 2022 and 2026.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+    "charts": [
+      {
+        "chart_type": "line",
+        "title": "Average monthly garments repaired by category, Can Tho, 2022–2026",
+        "unit": "garments per month",
+        "columns": [
+          "Year",
+          "Trousers",
+          "Jackets",
+          "Shirts"
+        ],
+        "rows": [
+          [
+            "2022",
+            80,
+            70,
+            120
+          ],
+          [
+            "2023",
+            95,
+            75,
+            115
+          ],
+          [
+            "2024",
+            110,
+            60,
+            110
+          ],
+          [
+            "2025",
+            130,
+            75,
+            105
+          ],
+          [
+            "2026",
+            150,
+            85,
+            100
+          ]
+        ]
+      }
+    ],
+    "data_note": "Illustrative data invented for practice; not real statistics.",
+    "key_features": [
+      "Overall, trouser repairs rose steadily and became the largest category, while shirt repairs declined; jacket repairs increased overall despite a temporary dip.",
+      "Trouser repairs increased from 80 garments per month in 2022 to 150 in 2026, a rise of 70.",
+      "Shirt repairs fell from 120 garments per month in 2022 to 100 in 2026, a decrease of 20; trousers and shirts were level at 110 in 2024.",
+      "Jacket repairs fell from 75 garments per month in 2023 to 60 in 2024, then recovered to 85 in 2026."
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt1-hue-exercise-classes",
+    "skill": "writing",
+    "task_type": "task1",
+    "question_type": "bar_chart",
+    "topic": "Community exercise-class attendance",
+    "target_band": [
+      4,
+      6
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 20,
+    "min_words": 150,
+    "prompt": "The bar chart below shows average weekly attendances at three exercise classes at a community centre in Hue between 2023 and 2026.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+    "charts": [
+      {
+        "chart_type": "bar",
+        "title": "Average weekly exercise-class attendances, Hue, 2023–2026",
+        "unit": "attendances per week",
+        "columns": [
+          "Year",
+          "Yoga",
+          "Dance",
+          "Gentle exercise"
+        ],
+        "rows": [
+          [
+            "2023",
+            110,
+            140,
+            90
+          ],
+          [
+            "2024",
+            130,
+            160,
+            100
+          ],
+          [
+            "2025",
+            150,
+            175,
+            100
+          ],
+          [
+            "2026",
+            170,
+            190,
+            80
+          ]
+        ]
+      }
+    ],
+    "data_note": "Illustrative data invented for practice; not real statistics.",
+    "key_features": [
+      "Overall, yoga and dance attendances increased each year, with dance consistently the most popular, whereas gentle exercise ended below its initial level.",
+      "Dance attendances rose from 140 per week in 2023 to 190 in 2026, an increase of 50.",
+      "Yoga attendances increased from 110 to 170 per week between 2023 and 2026, a rise of 60; its gap behind dance narrowed from 30 to 20.",
+      "Gentle exercise recorded 100 attendances per week in both 2024 and 2025 before falling to 80 in 2026, a decrease of 20."
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt1-hanoi-device-helpdesk",
+    "skill": "writing",
+    "task_type": "task1",
+    "question_type": "bar_chart",
+    "topic": "Digital helpdesk enquiries",
+    "target_band": [
+      4.5,
+      6.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 20,
+    "min_words": 150,
+    "prompt": "The bar chart below shows the number of enquiries received each year on three topics at a digital helpdesk in Hanoi between 2023 and 2026.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+    "charts": [
+      {
+        "chart_type": "bar",
+        "title": "Annual digital-helpdesk enquiries by topic, Hanoi, 2023–2026",
+        "unit": "enquiries per year",
+        "columns": [
+          "Year",
+          "Device setup",
+          "Account access",
+          "File backup"
+        ],
+        "rows": [
+          [
+            "2023",
+            240,
+            180,
+            80
+          ],
+          [
+            "2024",
+            220,
+            200,
+            90
+          ],
+          [
+            "2025",
+            200,
+            250,
+            110
+          ],
+          [
+            "2026",
+            180,
+            300,
+            150
+          ]
+        ]
+      }
+    ],
+    "data_note": "Illustrative data invented for practice; not real statistics.",
+    "key_features": [
+      "Overall, account-access and file-backup enquiries increased, while device-setup enquiries declined; account access became the leading topic and file backup remained the smallest category.",
+      "Account-access enquiries increased from 180 in 2023 to 300 in 2026, a rise of 120 enquiries per year.",
+      "Device-setup enquiries fell from 240 in 2023 to 180 in 2026, a decrease of 60; account access first overtook device setup in 2025, at 250 compared with 200.",
+      "File-backup enquiries rose from 80 in 2023 to 150 in 2026, an increase of 70 enquiries per year."
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt1-hoi-an-craft-materials",
+    "skill": "writing",
+    "task_type": "task1",
+    "question_type": "pie_chart",
+    "topic": "Craft-material spending shares",
+    "target_band": [
+      5,
+      7
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 20,
+    "min_words": 150,
+    "prompt": "The pie charts below show how a craft studio in Hoi An divided its materials spending among four categories in 2022, 2024 and 2026, expressed as percentages.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+    "charts": [
+      {
+        "chart_type": "pie",
+        "title": "Materials expenditure at a craft studio, Hoi An, 2022, 2024 and 2026",
+        "unit": "%",
+        "columns": [
+          "Material",
+          "2022",
+          "2024",
+          "2026"
+        ],
+        "rows": [
+          [
+            "Clay",
+            40,
+            35,
+            30
+          ],
+          [
+            "Fabric",
+            30,
+            28,
+            25
+          ],
+          [
+            "Wood",
+            20,
+            25,
+            35
+          ],
+          [
+            "Recycled paper",
+            10,
+            12,
+            10
+          ]
+        ]
+      }
+    ],
+    "data_note": "Illustrative data invented for practice; not real statistics.",
+    "key_features": [
+      "Overall, spending shifted from clay and fabric towards wood, which became the largest category; recycled paper remained the smallest share and returned to its initial proportion.",
+      "Wood increased from 20% in 2022 to 35% in 2026, a rise of 15 percentage points, and exceeded clay by 5 percentage points in 2026.",
+      "Clay and fabric together fell from 70% in 2022 to 55% in 2026, a decrease of 15 percentage points.",
+      "Recycled paper accounted for 10% in 2022, rose to 12% in 2024 and returned to 10% in 2026."
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt1-da-nang-family-activities",
+    "skill": "writing",
+    "task_type": "task1",
+    "question_type": "pie_chart",
+    "topic": "Shared family activity time",
+    "target_band": [
+      4.5,
+      6.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 20,
+    "min_words": 150,
+    "prompt": "The pie charts below show how a sample of households in Da Nang divided their time among four shared activities in 2022, 2024 and 2026, as percentages of the total time spent on these activities.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+    "charts": [
+      {
+        "chart_type": "pie",
+        "title": "Shares of time spent on four family activities, Da Nang, 2022, 2024 and 2026",
+        "unit": "%",
+        "columns": [
+          "Activity",
+          "2022",
+          "2024",
+          "2026"
+        ],
+        "rows": [
+          [
+            "Cooking together",
+            30,
+            35,
+            40
+          ],
+          [
+            "Playing board games",
+            25,
+            30,
+            30
+          ],
+          [
+            "Gardening together",
+            20,
+            15,
+            20
+          ],
+          [
+            "Watching screens together",
+            25,
+            20,
+            10
+          ]
+        ]
+      }
+    ],
+    "data_note": "Illustrative data invented for practice; not real statistics.",
+    "key_features": [
+      "Overall, cooking and board games took a larger combined share of time, while watching screens lost share; gardening fluctuated but finished at its starting proportion.",
+      "Cooking increased from 30% in 2022 to 40% in 2026, a rise of 10 percentage points, and remained the largest category.",
+      "Watching screens fell from 25% in 2022 to 10% in 2026, a decrease of 15 percentage points; cooking and board games together rose from 55% to 70% over the same period.",
+      "Gardening fell from 20% in 2022 to 15% in 2024 and recovered to 20% in 2026, while board games remained at 30% in both 2024 and 2026."
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt1-ho-chi-minh-city-parcel-waits",
+    "skill": "writing",
+    "task_type": "task1",
+    "question_type": "table",
+    "topic": "Residential parcel-collection waits",
+    "target_band": [
+      4,
+      6
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 20,
+    "min_words": 150,
+    "prompt": "The table below shows average waiting times, in minutes, for collecting parcels at four residential buildings in Ho Chi Minh City between 2023 and 2026.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+    "charts": [
+      {
+        "chart_type": "table",
+        "title": "Average parcel-collection waiting times, Ho Chi Minh City, 2023–2026",
+        "unit": "minutes per collection visit",
+        "columns": [
+          "Year",
+          "Building A",
+          "Building B",
+          "Building C",
+          "Building D"
+        ],
+        "rows": [
+          [
+            "2023",
+            12,
+            9,
+            6,
+            15
+          ],
+          [
+            "2024",
+            10,
+            8,
+            7,
+            12
+          ],
+          [
+            "2025",
+            8,
+            7,
+            8,
+            9
+          ],
+          [
+            "2026",
+            6,
+            5,
+            9,
+            7
+          ]
+        ]
+      }
+    ],
+    "data_note": "Illustrative data invented for practice; not real statistics.",
+    "key_features": [
+      "Overall, waiting times shortened at most buildings, but increased at Building C, which changed from the shortest wait to the longest.",
+      "Building D had the largest reduction, from 15 minutes per visit in 2023 to 7 in 2026, a decrease of 8 minutes.",
+      "Building C rose from 6 minutes per visit in 2023 to 9 in 2026, an increase of 3 minutes; in 2026 its wait exceeded Building B's 5 minutes by 4 minutes.",
+      "Building A fell from 12 to 6 minutes per visit between 2023 and 2026, while Building B fell from 9 to 5 minutes."
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt1-alderwick-bicycle-hire",
+    "skill": "writing",
+    "task_type": "task1",
+    "question_type": "table",
+    "topic": "Bicycle-hire journey duration",
+    "target_band": [
+      4.5,
+      6.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 20,
+    "min_words": 150,
+    "prompt": "The table below shows average journey times, in minutes, for three types of hired bicycle in the fictional town of Alderwick between 2023 and 2026.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+    "charts": [
+      {
+        "chart_type": "table",
+        "title": "Average bicycle-hire journey durations, fictional Alderwick, 2023–2026",
+        "unit": "minutes per journey",
+        "columns": [
+          "Year",
+          "Standard bicycles",
+          "Electric bicycles",
+          "Family bicycles"
+        ],
+        "rows": [
+          [
+            "2023",
+            45,
+            32,
+            65
+          ],
+          [
+            "2024",
+            48,
+            35,
+            61
+          ],
+          [
+            "2025",
+            50,
+            38,
+            58
+          ],
+          [
+            "2026",
+            52,
+            41,
+            55
+          ]
+        ]
+      }
+    ],
+    "data_note": "Illustrative data invented for practice; not real statistics.",
+    "key_features": [
+      "Overall, standard and electric bicycle journeys became longer, while family bicycle journeys became shorter; family bicycles still had the longest average journeys throughout.",
+      "Standard bicycle journeys increased from 45 minutes in 2023 to 52 in 2026, a rise of 7 minutes.",
+      "Electric bicycle journeys rose from 32 minutes in 2023 to 41 in 2026, an increase of 9 minutes, but remained the shortest category.",
+      "Family bicycle journeys fell from 65 minutes in 2023 to 55 in 2026, a reduction of 10 minutes; their lead over standard bicycles narrowed from 20 to 3 minutes."
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt1-nha-trang-small-lodgings",
+    "skill": "writing",
+    "task_type": "task1",
+    "question_type": "mixed_charts",
+    "topic": "Small-lodging use and capacity",
+    "target_band": [
+      5.5,
+      7.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 20,
+    "min_words": 150,
+    "prompt": "The line graph and bar chart below show annual guest nights (in thousands) and the number of beds, respectively, at a sample of small lodgings in Nha Trang in 2022, 2024 and 2026.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+    "charts": [
+      {
+        "chart_type": "line",
+        "title": "Annual guest nights by accommodation type in a fixed sample of small lodgings, Nha Trang, 2022, 2024 and 2026",
+        "unit": "thousand guest nights per year",
+        "columns": [
+          "Year",
+          "Guesthouses",
+          "Serviced flats",
+          "Hostels"
+        ],
+        "rows": [
+          [
+            "2022",
+            18,
+            12,
+            15
+          ],
+          [
+            "2024",
+            22,
+            19,
+            14
+          ],
+          [
+            "2026",
+            25,
+            28,
+            13
+          ]
+        ]
+      },
+      {
+        "chart_type": "bar",
+        "title": "Bed capacity by accommodation type in the same fixed lodging sample, Nha Trang, 2022, 2024 and 2026",
+        "unit": "number of beds",
+        "columns": [
+          "Year",
+          "Guesthouses",
+          "Serviced flats",
+          "Hostels"
+        ],
+        "rows": [
+          [
+            "2022",
+            120,
+            80,
+            100
+          ],
+          [
+            "2024",
+            140,
+            120,
+            100
+          ],
+          [
+            "2026",
+            160,
+            180,
+            100
+          ]
+        ]
+      }
+    ],
+    "data_note": "Illustrative data invented for practice; not real statistics.",
+    "key_features": [
+      "Overall, guest nights and bed capacity grew for guesthouses and serviced flats, with serviced flats becoming the largest category on both measures; hostels recorded fewer guest nights despite unchanged bed capacity.",
+      "Serviced-flat guest nights rose from 12 thousand in 2022 to 28 thousand in 2026, an increase of 16 thousand, while available beds grew from 80 to 180, an increase of 100.",
+      "Guesthouse guest nights increased from 18 thousand in 2022 to 25 thousand in 2026, a rise of 7 thousand; their bed capacity increased from 120 to 160.",
+      "Hostel guest nights fell from 15 thousand in 2022 to 13 thousand in 2026, a decrease of 2 thousand, while capacity stayed at 100 beds in all years.",
+      "In 2026, serviced flats exceeded guesthouses by 3 thousand guest nights and 20 beds."
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt1-brindleford-market-stalls",
+    "skill": "writing",
+    "task_type": "task1",
+    "question_type": "mixed_charts",
+    "topic": "Neighbourhood market trading",
+    "target_band": [
+      5.5,
+      7.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 20,
+    "min_words": 150,
+    "prompt": "The bar chart and line graph below show average weekly sales per stall (in pounds sterling) and the number of stalls, respectively, in three categories at a market in the fictional town of Brindleford between 2023 and 2026.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+    "charts": [
+      {
+        "chart_type": "bar",
+        "title": "Average weekly sales per active stall, fictional Brindleford market, 2023–2026",
+        "unit": "pounds sterling per stall per week",
+        "columns": [
+          "Year",
+          "Vegetables",
+          "Baked goods",
+          "Plants"
+        ],
+        "rows": [
+          [
+            "2023",
+            650,
+            520,
+            400
+          ],
+          [
+            "2024",
+            700,
+            580,
+            450
+          ],
+          [
+            "2025",
+            760,
+            650,
+            430
+          ],
+          [
+            "2026",
+            820,
+            720,
+            410
+          ]
+        ]
+      },
+      {
+        "chart_type": "line",
+        "title": "Annual numbers of active stalls, fictional Brindleford market, 2023–2026",
+        "unit": "number of stalls",
+        "columns": [
+          "Year",
+          "Vegetables",
+          "Baked goods",
+          "Plants"
+        ],
+        "rows": [
+          [
+            "2023",
+            12,
+            8,
+            6
+          ],
+          [
+            "2024",
+            13,
+            9,
+            7
+          ],
+          [
+            "2025",
+            14,
+            10,
+            8
+          ],
+          [
+            "2026",
+            15,
+            12,
+            9
+          ]
+        ]
+      }
+    ],
+    "data_note": "Illustrative data invented for practice; not real statistics.",
+    "key_features": [
+      "Overall, the number of active stalls grew in every category, while weekly sales per stall rose steadily for vegetables and baked goods; plant sales per stall declined after an early peak despite a continuing rise in stall numbers.",
+      "Vegetable sales increased from 650 pounds per stall per week in 2023 to 820 in 2026, a rise of 170 pounds, while vegetable stalls increased from 12 to 15.",
+      "Baked-goods sales rose from 520 pounds per stall per week in 2023 to 720 in 2026, an increase of 200 pounds; their stall count rose from 8 to 12, the largest increase at 4 stalls.",
+      "Plant sales peaked at 450 pounds per stall per week in 2024 and fell to 410 in 2026, a decrease of 40 pounds, while plant stall numbers rose from 7 to 9 over that interval."
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt2-university-peer-feedback",
+    "skill": "writing",
+    "task_type": "task2",
+    "question_type": "opinion",
+    "topic": "Peer feedback in university classes",
+    "target_band": [
+      5.5,
+      7.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 40,
+    "min_words": 250,
+    "prompt": "Some people believe that university students should spend more class time discussing and improving each other's written work, even if this leaves less time for teachers to introduce new material.\n\nTo what extent do you agree or disagree?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+    "required_parts": [
+      "extent of agreement or disagreement with giving more class time to peer feedback on written work",
+      "reasons for that position, addressing the reduced time available for teachers to introduce new material",
+      "relevant examples supporting the argument"
+    ],
+    "topic_keywords": [
+      "university students",
+      "peer feedback",
+      "written work",
+      "class time",
+      "classmates",
+      "teachers",
+      "new material",
+      "revision"
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02",
+      "IELTS-W03"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt2-grocery-substitution-delivery-fees",
+    "skill": "writing",
+    "task_type": "task2",
+    "question_type": "opinion",
+    "topic": "Delivery fees for grocery substitutions",
+    "target_band": [
+      5.5,
+      7.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 40,
+    "min_words": 250,
+    "prompt": "When online grocery shops replace unavailable products with alternatives, customers should be able to reject the entire order without paying for delivery.\n\nTo what extent do you agree or disagree?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+    "required_parts": [
+      "extent of agreement or disagreement with allowing customers to reject an entire grocery order without a delivery charge when products have been substituted",
+      "reasons for that position concerning substitutions, customer choice and delivery charges",
+      "relevant examples supporting the argument"
+    ],
+    "topic_keywords": [
+      "online groceries",
+      "substitutions",
+      "unavailable products",
+      "delivery charge",
+      "customer choice",
+      "rejected order",
+      "alternative products",
+      "delivery costs"
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02",
+      "IELTS-W03"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt2-walking-tour-photo-stops",
+    "skill": "writing",
+    "task_type": "task2",
+    "question_type": "discussion",
+    "topic": "Photography stops on guided tours",
+    "target_band": [
+      5.0,
+      7.0
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 40,
+    "min_words": 250,
+    "prompt": "Some people think tour guides should decide when visitors can stop to take photographs. Others believe visitors should be free to make this decision themselves.\n\nDiscuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+    "required_parts": [
+      "view that tour guides should decide when visitors can stop for photographs",
+      "view that visitors should decide for themselves when to stop for photographs",
+      "writer's own opinion about who should control photography stops",
+      "reasons and relevant examples supporting the discussion"
+    ],
+    "topic_keywords": [
+      "guided tours",
+      "photography stops",
+      "tour guide",
+      "group pace",
+      "visitor freedom",
+      "itinerary",
+      "sightseeing",
+      "photographs"
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02",
+      "IELTS-W03"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt2-neighbourhood-news-follow-ups",
+    "skill": "writing",
+    "task_type": "task2",
+    "question_type": "discussion",
+    "topic": "Follow-up reporting on local projects",
+    "target_band": [
+      6.0,
+      8.0
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 40,
+    "min_words": 250,
+    "prompt": "Some people believe local news organisations should focus on reporting new community projects. Others think they should give more attention to whether previously reported projects have achieved their aims.\n\nDiscuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+    "required_parts": [
+      "view that local news organisations should prioritise new community projects",
+      "view that local news organisations should prioritise follow-up reports on the outcomes of previously covered projects",
+      "writer's own opinion about these reporting priorities",
+      "reasons and relevant examples supporting the discussion"
+    ],
+    "topic_keywords": [
+      "local news",
+      "community projects",
+      "follow-up reports",
+      "new projects",
+      "reporting priorities",
+      "readers",
+      "project outcomes",
+      "news coverage"
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02",
+      "IELTS-W03"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt2-unused-shared-desk-bookings",
+    "skill": "writing",
+    "task_type": "task2",
+    "question_type": "problem_solution",
+    "topic": "Unused shared-office desk bookings",
+    "target_band": [
+      5.0,
+      7.0
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 40,
+    "min_words": 250,
+    "prompt": "In workplaces with shared desks, some employees reserve a desk for much longer than they actually use it, leaving other staff without a place to work.\n\nWhat problems can this cause? What measures could employers take to address these problems?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+    "required_parts": [
+      "problems caused by reserving shared desks for longer than they are used",
+      "measures employers could take to address those problems",
+      "reasons and relevant examples explaining the problems and proposed measures"
+    ],
+    "topic_keywords": [
+      "shared office",
+      "desk reservations",
+      "unused desks",
+      "workspace availability",
+      "booking rules",
+      "employees",
+      "employers",
+      "office management"
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02",
+      "IELTS-W03"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt2-canteen-meal-take-up",
+    "skill": "writing",
+    "task_type": "task2",
+    "question_type": "problem_solution",
+    "topic": "Workplace canteen meal choices",
+    "target_band": [
+      5.0,
+      7.0
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 40,
+    "min_words": 250,
+    "prompt": "Some employees prefer to buy lunch outside their workplace, even when healthy meals are available in the staff canteen.\n\nWhy is this the case? What could employers do to encourage staff to use the canteen?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+    "required_parts": [
+      "possible reasons employees choose to buy lunch elsewhere despite healthy meals being available in the staff canteen",
+      "measures employers could take to encourage staff to use the canteen",
+      "reasons and relevant examples linking proposed measures to possible causes"
+    ],
+    "topic_keywords": [
+      "workplace canteen",
+      "healthy meals",
+      "lunch choices",
+      "menu",
+      "food prices",
+      "taste preferences",
+      "service",
+      "canteen use"
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02",
+      "IELTS-W03"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt2-returnable-plant-pots",
+    "skill": "writing",
+    "task_type": "task2",
+    "question_type": "advantages_disadvantages",
+    "topic": "Returnable plant pots",
+    "target_band": [
+      5.0,
+      7.0
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 40,
+    "min_words": 250,
+    "prompt": "Some plant shops ask customers to pay a deposit for reusable pots, which is refunded when the pots are returned.\n\nWhat are the advantages and disadvantages of this system for shops and customers?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+    "required_parts": [
+      "advantages of the deposit-and-return system for plant shops",
+      "disadvantages of the system for plant shops",
+      "advantages of the system for customers",
+      "disadvantages of the system for customers",
+      "reasons and relevant examples supporting the evaluation"
+    ],
+    "topic_keywords": [
+      "plants",
+      "reusable pots",
+      "deposit",
+      "pot returns",
+      "plant shops",
+      "customers",
+      "refund",
+      "reuse"
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02",
+      "IELTS-W03"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt2-family-shared-digital-calendar",
+    "skill": "writing",
+    "task_type": "task2",
+    "question_type": "advantages_disadvantages",
+    "topic": "Shared household digital calendars",
+    "target_band": [
+      5.5,
+      7.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 40,
+    "min_words": 250,
+    "prompt": "Some families use a shared digital calendar to organise household duties and personal plans, so that all family members can see each other's arrangements.\n\nDo the advantages of this approach outweigh the disadvantages?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+    "required_parts": [
+      "advantages of using a household digital calendar with entries visible to all family members",
+      "disadvantages of this approach",
+      "writer's overall judgement on whether the advantages outweigh the disadvantages",
+      "reasons and relevant examples supporting the comparison and judgement"
+    ],
+    "topic_keywords": [
+      "shared calendar",
+      "family members",
+      "personal plans",
+      "household duties",
+      "arrangements",
+      "visible entries",
+      "coordination",
+      "privacy"
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02",
+      "IELTS-W03"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt2-makers-audio-exhibitions",
+    "skill": "writing",
+    "task_type": "task2",
+    "question_type": "two_part_question",
+    "topic": "Makers' voices in exhibitions",
+    "target_band": [
+      5.5,
+      7.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 40,
+    "min_words": 250,
+    "prompt": "Some exhibitions allow visitors to listen to recordings of the people who made the objects on display.\n\nWhy might visitors choose to listen to these recordings? How could this affect their experience of an exhibition?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+    "required_parts": [
+      "reasons visitors might listen to recordings made by the creators of displayed objects",
+      "effects of listening to these recordings on visitors' experience of an exhibition",
+      "relevant examples supporting the answers"
+    ],
+    "topic_keywords": [
+      "exhibitions",
+      "objects on display",
+      "makers' accounts",
+      "audio recordings",
+      "visitor experience",
+      "interpretation",
+      "attention",
+      "understanding"
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02",
+      "IELTS-W03"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "wt2-bus-seat-reservations",
+    "skill": "writing",
+    "task_type": "task2",
+    "question_type": "two_part_question",
+    "topic": "Advance booking for bus seats",
+    "target_band": [
+      5.5,
+      7.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — ChatGPT-assisted draft",
+    "created_at": "2026-11-10",
+    "time_minutes": 40,
+    "min_words": 250,
+    "prompt": "Some bus services allow passengers to reserve seats in advance, while keeping other seats available for people without a booking.\n\nWhy might passengers prefer to reserve a seat? What effects could this system have on people who travel without a booking?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+    "required_parts": [
+      "reasons passengers might prefer to reserve bus seats in advance",
+      "effects of a system combining reserved and unreserved seats on passengers who travel without a booking",
+      "relevant examples supporting the answers"
+    ],
+    "topic_keywords": [
+      "bus services",
+      "seat reservations",
+      "advance booking",
+      "unreserved seats",
+      "passengers",
+      "seat availability",
+      "booking flexibility",
+      "travel plans"
+    ],
+    "reference_ids": [
+      "IELTS-W01",
+      "IELTS-W02",
+      "IELTS-W03"
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  }
+]

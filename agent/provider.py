@@ -27,10 +27,11 @@ class OpenAICompatModel:
                 "OPENAI_BASE_URL phải là HTTPS (hoặc http://localhost cho model chạy local)."
             )
 
-    def _payload(self, messages: list[dict], schema: dict | None = None) -> dict:
+    def _payload(self, messages: list[dict], schema: dict | None = None,
+                 max_tokens: int | None = None) -> dict:
         s = self.settings
         payload = {"model": s.model, "messages": messages, "stream": False}
-        payload[s.token_param] = s.max_tokens
+        payload[s.token_param] = max_tokens or s.max_tokens
         if s.temperature is not None:
             payload["temperature"] = s.temperature
         if s.send_tool_choice:
@@ -48,9 +49,12 @@ class OpenAICompatModel:
         # "none": không gửi response_format; prompt đã yêu cầu JSON, parse_action tự bóc ```json.
         return payload
 
-    def complete(self, messages: list[dict], trace, schema: dict | None = None) -> str:
+    def complete(self, messages: list[dict], trace, schema: dict | None = None,
+                 prompt_version: str = PROMPT_VERSION, max_tokens: int | None = None) -> str:
         settings = self.settings
-        trace.emit("model_started", model=settings.model, prompt_version=PROMPT_VERSION)
+        max_tokens = max_tokens or settings.max_tokens
+        trace.emit("model_started", model=settings.model, prompt_version=prompt_version,
+                   max_tokens=max_tokens)
         started = time.perf_counter()
         try:
             with httpx.Client(
@@ -60,7 +64,7 @@ class OpenAICompatModel:
                 response = client.post(
                     settings.base_url + "/chat/completions",
                     headers={"Authorization": f"Bearer {settings.api_key}"},
-                    json=self._payload(messages, schema),
+                    json=self._payload(messages, schema, max_tokens),
                 )
                 if response.status_code != 200:
                     raise ModelError(
