@@ -62,3 +62,23 @@ Toàn bộ kết quả cuối được kiểm tra bằng SpeakingAssessment trư
   bổ sung. Text pronunciation được khóa bởi code dù model bị tác động.
 - Phiên có thể retry hữu hạn từng tác vụ; không tự retry vô hạn khi API lỗi.
 - Không có band reference được con người xác nhận; chưa thể đánh giá grading accuracy.
+
+## UC-02 Writing (thêm sau Phase 1)
+
+```mermaid
+flowchart TD
+    UI[React web/] --> API[api/writing_routes.py] --> W[WritingService]
+    W --> C[Kiểm tra bằng code: đếm từ, đạo văn, lạc đề, injection]
+    W --> DB[(runtime/writing.sqlite3)]
+    W --> G[LangGraph: model, tool, validate_final]
+    G --> T[load_skill, retrieve_descriptors, compute_band]
+    T --> VS[(SQLite vector store: 72 descriptor chunk)]
+    VS --- E[fastembed bge-small, chạy cục bộ]
+    G --> M[Model tương thích OpenAI]
+    G --> F[assemble + WritingAssessment: offset, band, cờ]
+    F --> W
+    W --> LOG[Trace metadata JSONL]
+```
+
+Cùng nguyên tắc với Speaking: model chỉ viết nhận xét, chọn band nguyên và trích dẫn chứng; code đếm từ, gắn cờ, giới hạn band khi lạc đề (hai mức, có dẫn chứng descriptor), tính offset và band tổng, rồi kiểm tra toàn bộ bằng `WritingAssessment`. Bài làm là dữ liệu không tin cậy (đặt giữa marker `<<<CANDIDATE_ESSAY_START/END>>>`). Khác Speaking: descriptor được truy xuất bằng embedding cục bộ (RAG thật, lọc metadata rồi cosine), và mỗi bài có claim riêng trong tiến trình (chạy một worker). Chi tiết, ngưỡng và giới hạn: [`uc02-writing.md`](uc02-writing.md).
+
