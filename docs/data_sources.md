@@ -59,6 +59,54 @@ tài liệu bản quyền của chủ sở hữu IELTS. Repo chỉ có URL và s
 (fastembed, cache ở `runtime/models/`), lưu SQLite do dự án quản lý và lọc
 metadata trước khi xếp hạng cosine.
 
+## Đề Reading (Task 7)
+
+`data/bank/reading.json` chứa các đoạn văn bản (Passages) và câu hỏi (Multiple Choice, True/False/Not Given) được lấy nguồn từ Simple English Wikipedia, phân phối dưới giấy phép CC BY-SA 3.0. Dữ liệu này do nhóm LLM-assisted draft, với `verification.status=pending_human_review`. 
+
+Các bài đọc (Passages) được tham khảo trực tiếp và trích xuất/làm sạch từ các nguồn sau (không áp dụng bản quyền của IELTS lên các nguồn mở này):
+- [Global warming](https://simple.wikipedia.org/wiki/Global_warming)
+- [Artificial intelligence](https://simple.wikipedia.org/wiki/Artificial_intelligence)
+- [Chocolate](http://simple.wikipedia.org/wiki/Chocolate)
+- [Gothic cathedrals](https://simple.wikipedia.org/wiki/Gothic_cathedrals)
+- [Ancient Egypt](https://simple.wikipedia.org/wiki/Ancient_Egypt)
+- [Sleep](https://simple.wikipedia.org/wiki/Sleep)
+
+## Đề Listening
+
+`data/bank/listening.json` hiện có 1 đề (`ls-teens-english`), do nhóm soạn nháp
+với LLM hỗ trợ (`author=nhom-38 — LLM-assisted draft`). Giữ
+`verification.status=pending_human_review`, người duyệt và thời điểm duyệt để
+null; chưa phải bank đã được nhóm xác nhận.
+
+Bài nghe lấy từ VOA Learning English: [Study Looks at How 15-year-olds Learn English](https://learningenglish.voanews.com/a/study-looks-at-how-15-year-olds-learn-english/7514595.html)
+(Dan Novak, 12/03/2024). Audio:
+[MP3](https://voa-audio.voanews.eu/vle/2024/03/07/01000000-0aff-0242-71de-08dc3eba397d.mp3)
+(5 phút 47 giây). Theo trang [Request Our Content](https://learningenglish.voanews.com/p/6861.html)
+của VOA, văn bản, MP3, ảnh và video của Learning English thuộc public domain,
+nên `license=Public Domain`. Giấy phép này chỉ áp dụng cho nội dung do VOA tạo
+ra, không áp dụng cho ảnh của hãng tin (AP, Reuters).
+
+Quy tắc chọn bài VOA cho bank:
+- Chỉ dùng văn bản và audio, không dùng ảnh.
+- Không dùng American Stories và Words and Their Stories (VOA ghi script của hai
+  chương trình này bị hạn chế vì bản quyền).
+- Chỉ chọn bài có dòng ghi "wrote this story for VOA Learning English". Tránh bài
+  "reported this story for the Associated Press" vì phần chuyển soạn có thể vẫn
+  mang bản quyền của AP (đã loại "Scientists Link Gene to Human Speech" vì lý do này).
+
+Transcript là phần thân bài viết trên trang VOA, giữ nguyên chữ, bỏ ảnh, bài quiz,
+danh sách từ vựng và dòng ghi công. Nhóm chưa đối chiếu từng chữ với giọng đọc
+trong audio. Transcript dài khoảng 723 từ, vượt mức 400–700 từ của đề Listening,
+cần cắt bớt hoặc nới giới hạn (nếu cắt thì sửa lại `evidence_span`). Bài có trích
+dẫn ngắn lời của các nhà nghiên cứu OECD, nằm trong văn bản của VOA.
+
+Câu hỏi (10 câu: 4 trắc nghiệm, 6 điền đáp án ngắn) do LLM soạn nháp. Mỗi câu có
+`evidence_span` là đoạn nguyên văn trong transcript (đã kiểm tự động), nhưng chưa
+được người kiểm tra nội dung. `target_band` [4.5, 6.5] là ước lượng, chưa hiệu
+chuẩn. VOA Learning English dùng từ vựng mức trung cấp thấp và đọc chậm hơn bình
+thường một phần ba, nên đề dễ hơn Listening IELTS thật; hợp cho mức band thấp của
+UC-01. Dự kiến các đề Section 1 và 3 do nhóm tự soạn; khi thêm sẽ ghi nguồn vào mục này.
+
 ## Eval và người học
 
 Toàn bộ câu trả lời ở `evals/fixtures.py` và `scripts/smoke_live.py` là giả lập.
