@@ -1,0 +1,944 @@
+[
+  {
+    "item_id": "rd-global-warming-02",
+    "skill": "reading",
+    "question_type": "mixed_reading",
+    "topic": "Global Warming: Causes, Impacts, and Mitigation",
+    "target_band": [
+      4.5,
+      7
+    ],
+    "source": "Provided Text / Simple English Wikipedia Adaptation",
+    "license": "CC BY-SA 3.0",
+    "author": "nhom-38 — LLM-assisted draft",
+    "created_at": "2026-11-13",
+    "passage": "GLOBAL WARMING: CAUSES, IMPACTS, AND MITIGATION\n\nA\nGlobal warming or global heating is the rise in temperature of Earth's air and oceans. It is happening mainly because humans burn coal, oil, natural gas, and cut down forests. Average temperatures today are about 1.3 °C (2.3 °F) higher than before people started burning a lot of coal around 1750. By the year 2100 temperatures will very likely be 1.5 °C to 4.5 °C higher than before 1900. The present global warming is mostly because of people burning things, such as gasoline for cars and natural gas to keep houses warm. But the heat from the burning itself only makes the world a tiny bit warmer: it is the carbon dioxide from the burning which is the biggest part of the problem. When people burn fossil fuels, this adds carbon dioxide to the air, since fossil fuels contain lots of carbon and burning means joining most of the atoms in the fuel with oxygen. Furthermore, when people cut down many trees (deforestation), it means less carbon dioxide is taken out of the atmosphere by those plants.\n\nB\nBesides carbon dioxide, agricultural practices also significantly contribute to the issue. Animals who have four places in their stomachs, like cows and sheep, cause global warming because their burps contain a greenhouse gas called methane. Although methane remains in the atmosphere for a shorter time than CO₂—roughly 12 years compared to centuries—it has a much stronger heat-trapping ability, making it a critical target for short-term climate mitigation. According to the Intergovernmental Panel on Climate Change (IPCC), human-caused methane emissions have increased dramatically since pre-industrial times, accounting for roughly 30% of the rise in global temperatures since the 1800s. Additionally, dust and aerosol particles in the atmosphere can make the earth colder, temporarily cancelling out some effects of greenhouse gases. However, carbon dioxide stays in the atmosphere much longer and keeps on warming the earth.\n\nC\nClimate change has happened constantly over the history of the Earth, including the coming and going of ice ages. But modern climate change is different because people are putting carbon dioxide into the atmosphere more quickly than before. Since the 1800s, people have recorded daily temperatures, and by 1850, scientists could determine the global average temperature. In 1979, satellites started measuring the temperature of the Earth. Climatologists also measure other things to figure out past temperatures before there were thermometers. One way is to cut into a tree and measure how far apart the growth rings are, a method called dendrochronology. Trees that live a long time can give us an idea of how temperature and rain changed while they were alive. Ice cores are also used to find out the temperature back to almost a million years ago.\n\nD\nAs the Earth's surface temperature becomes hotter, the sea level rises. This is partly because water over 4 °C expands when it gets warmer, and partly because warm temperatures make glaciers and ice caps melt. The sea level rise causes coastal areas to flood. Weather patterns, including where and how much rain or snow falls, are changing, and deserts will probably become larger. Furthermore, global warming can produce extreme weather challenges such as severe droughts and wildfires, which heavily impact agriculture, food, and water supplies. People can face health issues due to heatwaves, such as heat strokes and severe dehydration. Warmer temperatures over the sea can also bring more destructive hurricanes, causing coastal erosion, damaging infrastructure, and displacing communities.\n\nE\nIn the Paris Agreement, almost all countries agreed to keep temperature rise below 2 °C, but current plans are not enough to limit global warming as much. Slowing climate change requires efforts at multiple levels. Some things can be done by individuals, but systemic changes require people working together in business or government. Energy conservation is used to burn less fossil fuel; for example, people in cold countries can put insulation on their houses to keep them warm so they don't have to burn so much gas. People can also shift to energy sources that don't burn fossil fuel, like solar panels or electricity from nuclear or wind power. Dealing with the impacts of climate change also requires adaptation, such as building walls around cities to keep flood water out or making more parks in cities to cool environments and absorb rainfall.",
+    "questions": [
+      {
+        "question_id": "rd-gw2-q1",
+        "question_type": "multiple_choice",
+        "question_text": "Why is modern climate change considered different from historical climate change?",
+        "options": [
+          "A. It is caused entirely by the coming and going of ice ages.",
+          "B. People are putting carbon dioxide into the atmosphere at a faster rate.",
+          "C. It only affects the temperature of the world's oceans.",
+          "D. The Earth's surface is expanding due to extreme heat."
+        ],
+        "answer_key": "B. People are putting carbon dioxide into the atmosphere at a faster rate.",
+        "evidence_span": "But modern climate change is different because people are putting carbon dioxide into the atmosphere more quickly than before.",
+        "explanation": "Paragraph C clearly contrasts modern climate change with historical changes by pointing out the rapid rate at which humans are releasing carbon dioxide."
+      },
+      {
+        "question_id": "rd-gw2-q2",
+        "question_type": "multiple_choice",
+        "question_text": "What is the primary reason that burning fossil fuels contributes to global warming?",
+        "options": [
+          "A. The heat generated directly warms the atmosphere significantly.",
+          "B. It destroys the natural habitats of animals.",
+          "C. It adds large amounts of carbon dioxide to the air.",
+          "D. It causes a rapid increase in agricultural methane."
+        ],
+        "answer_key": "C. It adds large amounts of carbon dioxide to the air.",
+        "evidence_span": "But the heat from the burning itself only makes the world a tiny bit warmer: it is the carbon dioxide from the burning which is the biggest part of the problem.",
+        "explanation": "Paragraph A states that the carbon dioxide released from burning fossil fuels is the biggest part of the problem, rather than the heat of the fire itself."
+      },
+      {
+        "question_id": "rd-gw2-q3",
+        "question_type": "multiple_choice",
+        "question_text": "What makes methane a critical target for short-term climate mitigation despite its shorter lifespan in the atmosphere?",
+        "options": [
+          "A. It remains in the atmosphere for centuries.",
+          "B. It is the only greenhouse gas responsible for global warming.",
+          "C. It has a much stronger heat-trapping ability than carbon dioxide.",
+          "D. It completely cancels out the effects of aerosol particles."
+        ],
+        "answer_key": "C. It has a much stronger heat-trapping ability than carbon dioxide.",
+        "evidence_span": "Although methane remains in the atmosphere for a shorter time than CO₂... it has a much stronger heat-trapping ability, making it a critical target for short-term climate mitigation.",
+        "explanation": "Paragraph B explains that methane's potent heat-trapping ability makes it crucial for short-term mitigation, even though it breaks down faster than CO2."
+      },
+      {
+        "question_id": "rd-gw2-q4",
+        "question_type": "multiple_choice",
+        "question_text": "How do climatologists use dendrochronology to understand past climates?",
+        "options": [
+          "A. By examining the chemical composition of deep ice cores.",
+          "B. By recording daily temperatures using satellites.",
+          "C. By measuring the distance between tree growth rings.",
+          "D. By observing the melting rate of glaciers."
+        ],
+        "answer_key": "C. By measuring the distance between tree growth rings.",
+        "evidence_span": "One way is to cut into a tree and measure how far apart the growth rings are, a method called dendrochronology.",
+        "explanation": "Paragraph C defines dendrochronology as the method of measuring how far apart tree growth rings are to gauge past temperature and rain."
+      },
+      {
+        "question_id": "rd-gw2-q5",
+        "question_type": "multiple_choice",
+        "question_text": "Which of the following is mentioned as an adaptation strategy to deal with the impacts of climate change?",
+        "options": [
+          "A. Increasing the production of natural gas.",
+          "B. Building walls around cities to keep floodwater out.",
+          "C. Expanding deserts to absorb more rainfall.",
+          "D. Releasing dust into the atmosphere to block sunlight."
+        ],
+        "answer_key": "B. Building walls around cities to keep floodwater out.",
+        "evidence_span": "Dealing with the impacts of climate change also requires adaptation, such as building walls around cities to keep flood water out...",
+        "explanation": "Paragraph E lists building walls around cities as an example of an adaptation strategy to deal with rising floodwaters."
+      },
+      {
+        "question_id": "rd-gw2-q6",
+        "question_type": "true_false_not_given",
+        "question_text": "Methane emissions caused by humans have accounted for more than half of the rise in global temperatures since the 1800s.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "...accounting for roughly 30% of the rise in global temperatures since the 1800s.",
+        "explanation": "Paragraph B states that methane accounts for roughly 30% of the rise, which contradicts the claim of 'more than half' (>50%)."
+      },
+      {
+        "question_id": "rd-gw2-q7",
+        "question_type": "true_false_not_given",
+        "question_text": "Satellites have been used to measure the Earth's temperature since the early 1900s.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "In 1979, satellites started measuring the temperature of the Earth.",
+        "explanation": "Paragraph C states that satellites began measuring the temperature in 1979, which is the late 1900s, not the early 1900s."
+      },
+      {
+        "question_id": "rd-gw2-q8",
+        "question_type": "true_false_not_given",
+        "question_text": "Water expands when it is heated above 4 °C, which contributes to the rising of sea levels.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "This is partly because water over 4 °C expands when it gets warmer, and partly because warm temperatures make glaciers and ice caps melt.",
+        "explanation": "Paragraph D confirms that the expansion of water over 4 °C as it warms is a contributing factor to rising sea levels."
+      },
+      {
+        "question_id": "rd-gw2-q9",
+        "question_type": "true_false_not_given",
+        "question_text": "The Paris Agreement was signed by exactly 195 countries in order to keep the temperature rise below 2 °C.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "Not Given",
+        "evidence_span": "In the Paris Agreement, almost all countries agreed to keep temperature rise below 2 °C...",
+        "explanation": "The text states 'almost all countries' agreed to the temperature limit, but it does not specify the exact number of countries (195)."
+      },
+      {
+        "question_id": "rd-gw2-q10",
+        "question_type": "true_false_not_given",
+        "question_text": "Adding insulation to houses in cold countries is cited as an example of energy conservation.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "Energy conservation is used to burn less fossil fuel; for example, people in cold countries can put insulation on their houses to keep them warm...",
+        "explanation": "Paragraph E explicitly uses putting insulation on houses in cold countries as an example of energy conservation."
+      }
+    ],
+    "verification": {
+      "status": "approved",
+      "reviewer": "Tran Bao Ngoc",
+      "reviewed_at": "2026-11-13"
+    }
+  },
+  {
+    "item_id": "rd-gothic-evo-03",
+    "skill": "reading",
+    "question_type": "mixed_reading",
+    "topic": "The Evolution of Gothic Cathedrals",
+    "target_band": [
+      4.5,
+      7
+    ],
+    "source": "Provided Text",
+    "license": "CC BY-SA 3.0",
+    "author": "nhom-38 — LLM-assisted draft",
+    "created_at": "2026-11-13",
+    "passage": "THE EVOLUTION OF GOTHIC CATHEDRALS\n\nA\nGothic cathedrals are important examples of Gothic Architecture, a style of planning and designing buildings that began in Western Europe in the Late Middle Ages. Gothic architecture started evolving out of Romanesque architecture in France in the 1100s, and its popularity gradually spread across Europe. It remained the dominant building style until the 1500s when Renaissance architecture became more widely used. Many church buildings from the Gothic era have survived the test of time. Even some of the smallest Gothic churches evoke a sense of grandeur, and many of the larger cathedrals are considered priceless works of art, frequently listed as UNESCO World Heritage Sites. Interestingly, in the 19th century, this style saw a resurgence known as the Gothic Revival architecture, which was mostly applied to new churches and universities.\n\nB\nThe term \"Gothic\" was not the original name for this architectural style. Initially, it was referred to as \"the French Style\" (Opus Francigenum) because it originated in France. The word \"Gothic\" was later used during the Renaissance as an insult. The ancient Goths were Germanic people living near the lower Vistula river who were considered uncivilized. The Italian writer Giorgio Vasari used the word \"Gothic\" in the 1530s because he believed buildings from the Middle Ages lacked the precise planning and measurements characteristic of Renaissance buildings or ancient Roman architecture. Vasari claimed that since the Goths had destroyed the classical world, naming this architecture after them was an ironic revenge. Over time, however, the term lost its negative connotation and became the standard name for architecture featuring pointed arches.\n\nC\nThe socio-political landscape of Western Europe during the Late Middle Ages heavily influenced the development of Gothic architecture. By the end of the 12th century, Europe was divided into different states and kingdoms, such as the Holy Roman Empire, France, England, and various Italian city-states. As trade between towns and states expanded, cities in regions like Germany, the Netherlands, and Belgium grew large and wealthy. Enjoying peace and prosperity, these towns demonstrated their civic pride by constructing huge town halls and magnificent churches, often featuring exceptionally tall towers. This architectural 'beauty competition' among emerging powers was a significant driving force behind the widespread adoption and refinement of the Gothic style across the continent.\n\nD\nReligion also played a central role in the spread of Gothic architecture. In medieval Western Europe, the Roman Catholic Church held immense power. Cathedrals, which housed the thrones of local bishops, were often the largest and most beautifully designed structures in a region. The transition from Romanesque to Gothic was pioneered by Abbot Suger, the head of a large monastery just north of Paris. In 1127, Suger decided to rebuild the great Abbey of Saint-Denis. He wanted the eastern end of the church to symbolize Heaven, designing it to be exceptionally light and bright with massive stained-glass windows. By combining the most modern architectural concepts of his time, Suger created the first truly \"Gothic\" building, though it was then known simply as the French Style.\n\nE\nThe most defining feature of Gothic architecture is the pointed arch, which represents a crucial departure from the rounded arches of the preceding Romanesque era. This innovation, along with the \"flying buttress,\" allowed for profound structural changes. While Romanesque buildings required thick walls, small windows, and flat buttresses to support their weight, Gothic buildings could afford thinner walls, much larger windows, and grand proportions. When viewed from above, most Gothic churches are shaped like a cross. The long central body is called the \"nave,\" which is intersected by arms called the \"transept.\" The upper section of the nave, known as the clerestory, houses high windows that illuminate the vast interior space, perfectly demonstrating the Gothic emphasis on height and divine light.",
+    "questions": [
+      {
+        "question_id": "rd-gothic3-q1",
+        "question_type": "multiple_choice",
+        "question_text": "During which century did the Gothic style experience a resurgence known as Gothic Revival architecture?",
+        "options": [
+          "A. The 11th century",
+          "B. The 12th century",
+          "C. The 16th century",
+          "D. The 19th century"
+        ],
+        "answer_key": "D. The 19th century",
+        "evidence_span": "Interestingly, in the 19th century, this style saw a resurgence known as the Gothic Revival architecture...",
+        "explanation": "Paragraph A states that the Gothic style saw a resurgence in the 19th century, which became known as Gothic Revival architecture."
+      },
+      {
+        "question_id": "rd-gothic3-q2",
+        "question_type": "multiple_choice",
+        "question_text": "Why did Giorgio Vasari use the term \"Gothic\" to describe the architecture of the Middle Ages?",
+        "options": [
+          "A. To praise the precise planning of the buildings.",
+          "B. To insult the style by associating it with the uncivilized Goths.",
+          "C. To honor the ancient Roman architects.",
+          "D. To describe the French origins of the pointed arches."
+        ],
+        "answer_key": "B. To insult the style by associating it with the uncivilized Goths.",
+        "evidence_span": "The word \"Gothic\" was later used during the Renaissance as an insult... Vasari claimed that since the Goths had destroyed the classical world, naming this architecture after them was an ironic revenge.",
+        "explanation": "Paragraph B explains that Vasari used the term as an insult, comparing the architecture's perceived lack of planning to the uncivilized Goths who destroyed the classical world."
+      },
+      {
+        "question_id": "rd-gothic3-q3",
+        "question_type": "multiple_choice",
+        "question_text": "What primarily funded the construction of massive town halls and magnificent churches in Germany, the Netherlands, and Belgium?",
+        "options": [
+          "A. The wealth generated from expanding trade.",
+          "B. The military conquests of the Holy Roman Empire.",
+          "C. The taxes collected by local bishops.",
+          "D. The unified political power of Italian city-states."
+        ],
+        "answer_key": "A. The wealth generated from expanding trade.",
+        "evidence_span": "As trade between towns and states expanded, cities in regions like Germany, the Netherlands, and Belgium grew large and wealthy... these towns demonstrated their civic pride by constructing huge town halls and magnificent churches...",
+        "explanation": "Paragraph C clearly links the construction of these magnificent buildings to the wealth and prosperity generated by expanding trade."
+      },
+      {
+        "question_id": "rd-gothic3-q4",
+        "question_type": "multiple_choice",
+        "question_text": "What was Abbot Suger's primary goal when he redesigned the eastern end of the Abbey of Saint-Denis?",
+        "options": [
+          "A. To create a fortress to protect the local bishop.",
+          "B. To build the tallest stone tower in France.",
+          "C. To design a structure that symbolized Heaven with abundant light.",
+          "D. To return to the thick walls and small windows of Romanesque style."
+        ],
+        "answer_key": "C. To design a structure that symbolized Heaven with abundant light.",
+        "evidence_span": "He wanted the eastern end of the church to symbolize Heaven, designing it to be exceptionally light and bright with massive stained-glass windows.",
+        "explanation": "Paragraph D states that Suger wanted the church to symbolize Heaven by making it exceptionally light and bright."
+      },
+      {
+        "question_id": "rd-gothic3-q5",
+        "question_type": "multiple_choice",
+        "question_text": "Which architectural innovation allowed Gothic buildings to have thinner walls and much larger windows?",
+        "options": [
+          "A. The flat buttress and rounded arch.",
+          "B. The cross-shaped floor plan.",
+          "C. The nave and transept.",
+          "D. The pointed arch and the flying buttress."
+        ],
+        "answer_key": "D. The pointed arch and the flying buttress.",
+        "evidence_span": "This innovation [the pointed arch], along with the \"flying buttress,\" allowed for profound structural changes... Gothic buildings could afford thinner walls, much larger windows...",
+        "explanation": "Paragraph E explicitly states that the pointed arch and the flying buttress were the innovations that allowed for thinner walls and larger windows."
+      },
+      {
+        "question_id": "rd-gothic3-q6",
+        "question_type": "true_false_not_given",
+        "question_text": "Renaissance architecture had completely replaced Gothic architecture in Western Europe by the year 1200.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "It remained the dominant building style until the 1500s when Renaissance architecture became more widely used.",
+        "explanation": "Paragraph A states that Gothic architecture remained dominant until the 1500s, contradicting the claim that it was replaced by 1200."
+      },
+      {
+        "question_id": "rd-gothic3-q7",
+        "question_type": "true_false_not_given",
+        "question_text": "The Germanic people known as the Goths were the original inventors of the pointed arch.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "Not Given",
+        "evidence_span": "",
+        "explanation": "The text mentions the Goths were considered uncivilized and their name was used as an insult by Vasari. It does not state that they invented the pointed arch (which originated in France)."
+      },
+      {
+        "question_id": "rd-gothic3-q8",
+        "question_type": "true_false_not_given",
+        "question_text": "The Abbey of Saint-Denis, rebuilt by Abbot Suger, is considered the first truly Gothic building.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "By combining the most modern architectural concepts of his time, Suger created the first truly \"Gothic\" building...",
+        "explanation": "Paragraph D confirms that Abbot Suger's redesign of the Abbey of Saint-Denis created the first truly Gothic building."
+      },
+      {
+        "question_id": "rd-gothic3-q9",
+        "question_type": "true_false_not_given",
+        "question_text": "Romanesque architecture typically featured thinner walls and larger windows than Gothic architecture.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "While Romanesque buildings required thick walls, small windows, and flat buttresses to support their weight, Gothic buildings could afford thinner walls, much larger windows...",
+        "explanation": "Paragraph E states the exact opposite: Romanesque buildings had thick walls and small windows, while Gothic buildings had thinner walls and larger windows."
+      },
+      {
+        "question_id": "rd-gothic3-q10",
+        "question_type": "true_false_not_given",
+        "question_text": "The clerestory is the upper section of the nave that contains high windows to illuminate the church's interior.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "The upper section of the nave, known as the clerestory, houses high windows that illuminate the vast interior space...",
+        "explanation": "Paragraph E explicitly defines the clerestory as the upper section of the nave housing high windows for illumination."
+      }
+    ],
+    "verification": {
+      "status": "approved",
+      "reviewer": "Tran Bao Ngoc",
+      "reviewed_at": "2026-11-13"
+    }
+  },
+  {
+    "item_id": "rd-chocolate-04",
+    "skill": "reading",
+    "question_type": "mixed_reading",
+    "topic": "The History and Science of Chocolate",
+    "target_band": [
+      4.5,
+      7
+    ],
+    "source": "Provided Text",
+    "license": "CC BY-SA 3.0",
+    "author": "nhom-38 — LLM-assisted draft",
+    "created_at": "2026-11-13",
+    "passage": "THE HISTORY AND SCIENCE OF CHOCOLATE\n\nA\nChocolate, a globally consumed food derived from cacao beans, boasts a history that spans millennia. Originally utilized by the Olmec, Mayan, and Aztec civilizations in Mesoamerica, the cacao tree's seeds were first harvested for human consumption approximately two thousand years ago. Early Mesoamerican peoples used these seeds to concoct a bitter, unsweetened beverage reserved exclusively for the elite. The word \"chocolate\" itself originates from the Nahuatl language of Mexico, specifically the word chocolatl. Archaeological evidence from an Olmec site on the Gulf Coast of Veracruz dates the consumption of cacao by pre-Olmec peoples to as early as 1750 BC. Furthermore, residues found on vessels from a Mokaya site on the Pacific coast of Chiapas suggest that cocoa's initial use was not merely as a beverage, but as a source of fermentable sugars for alcoholic drinks.\n\nB\nPrior to the 16th century, the cacao tree remained entirely unknown to Europeans. Historical accounts note that the Aztec emperor Montezuma was served a cacao-based drink in golden goblets. Following the Spanish conquest of the Aztecs, chocolate was imported to Europe. Spanish explorers were instrumental in popularizing the beverage, eventually modifying the recipe by adding sweeteners. As sweetened chocolate transformed into a confection, it became a highly sought-after treat across Europe. Initially, due to its exorbitant cost, only the nobility and the wealthy, particularly in France, could afford it. Over time, however, production methods evolved, making it accessible to the general public. Today, the epicenter of cocoa cultivation has shifted significantly, with the majority of the world's cocoa produced in African nations such as Côte d'Ivoire and Nigeria.\n\nC\nThe transformation of raw cacao into finished chocolate is a complex, multi-stage manufacturing process. Initially, cocoa beans are harvested and gathered into piles or containers to undergo fermentation. This crucial step converts the natural sugars within the beans into alcohol. Following fermentation, the beans are thoroughly dried, cleaned, and roasted. Manufacturers then crush the roasted beans to extract two primary components: cocoa butter and chocolate liquor. These elements are subsequently blended with various ingredients depending on the desired product. However, the mixture is not yet complete. A vital refining step known as \"conching\" is required. During conching, heavy rollers plow back and forth through the heated, liquid chocolate paste under strictly regulated speeds and temperatures. This process, which can last from several hours to several days, eliminates the naturally rough texture of the paste, resulting in a smooth mouthfeel. The final stage is \"tempering,\" which involves precisely heating, agitating, and cooling the chocolate multiple times to stabilize it.\n\nD\nThe specific blend of ingredients during the manufacturing process yields several distinct classifications of chocolate. Dark chocolate, composed primarily of sugar, cocoa butter, and chocolate liquor, possesses a strong, bitter flavor profile. Milk chocolate incorporates the same base ingredients but includes the addition of milk and vanilla for a sweeter, milder taste. Conversely, white chocolate contains no chocolate liquor at all, relying entirely on cocoa butter mixed with sugar, milk, and vanilla. Beyond these traditional varieties, recent innovations have introduced \"ruby chocolate,\" made from the Ruby cocoa bean, which features a distinct red color and a sweet-sour flavor. In the realm of baking, cocoa powder—the pulverized solids left after extracting cocoa butter—is widely utilized. This powder comes in two main forms: natural cocoa, which retains its natural acidity, and Dutch-process cocoa, which is treated with alkali to neutralize acidity, resulting in a milder taste and darker color.\n\nE\nFrom a chemical and physiological standpoint, chocolate contains several notable compounds, most prominently theobromine and caffeine. The concentration of these closely related chemicals varies depending on the tree's genetics and the environmental stresses experienced during the growing season. While chocolate is generally safe for human consumption, it can be highly toxic to certain animals, such as dogs and cats, even in minimal quantities. For humans, moderation is key, particularly for individuals with conditions like diabetes due to the sugar content in commercial products. However, dark chocolate, in particular, offers documented health benefits. Research indicates that the polyphenols present in dark chocolate can help lower blood pressure and reduce the risk of cardiovascular disease, provided it is consumed in appropriately small amounts.",
+    "questions": [
+      {
+        "question_id": "rd-choc-q1",
+        "question_type": "multiple_choice",
+        "question_text": "What was the original primary use of cacao seeds by early Mesoamerican peoples?",
+        "options": [
+          "A. To produce a sweet confection for the general public.",
+          "B. To create a bitter, unsweetened beverage for the elite.",
+          "C. To extract cocoa butter for culinary baking.",
+          "D. To trade with European explorers for gold."
+        ],
+        "answer_key": "B. To create a bitter, unsweetened beverage for the elite.",
+        "evidence_span": "Early Mesoamerican peoples used these seeds to concoct a bitter, unsweetened beverage reserved exclusively for the elite.",
+        "explanation": "Paragraph A states that the early Mesoamericans used the seeds to make a bitter, unsweetened drink that was only for the elite."
+      },
+      {
+        "question_id": "rd-choc-q2",
+        "question_type": "multiple_choice",
+        "question_text": "Why was chocolate initially restricted to the nobility and wealthy in Europe?",
+        "options": [
+          "A. It was too bitter for the general public to enjoy.",
+          "B. It was kept entirely unknown to the common people.",
+          "C. Its high cost made it unaffordable for most people.",
+          "D. It was reserved for the Spanish explorers."
+        ],
+        "answer_key": "C. Its high cost made it unaffordable for most people.",
+        "evidence_span": "Initially, due to its exorbitant cost, only the nobility and the wealthy, particularly in France, could afford it.",
+        "explanation": "Paragraph B explains that the exorbitant cost of chocolate meant only the wealthy and nobility could afford it at first."
+      },
+      {
+        "question_id": "rd-choc-q3",
+        "question_type": "multiple_choice",
+        "question_text": "What is the primary purpose of the \"conching\" process in chocolate manufacturing?",
+        "options": [
+          "A. To convert the natural sugars in the beans into alcohol.",
+          "B. To extract cocoa butter and chocolate liquor from the beans.",
+          "C. To precisely heat and cool the chocolate to stabilize it.",
+          "D. To eliminate the rough texture and create a smooth mouthfeel."
+        ],
+        "answer_key": "D. To eliminate the rough texture and create a smooth mouthfeel.",
+        "evidence_span": "This process... eliminates the naturally rough texture of the paste, resulting in a smooth mouthfeel.",
+        "explanation": "Paragraph C describes conching as a refining step using heavy rollers that eliminates rough texture to give the chocolate a smooth mouthfeel."
+      },
+      {
+        "question_id": "rd-choc-q4",
+        "question_type": "multiple_choice",
+        "question_text": "How is Dutch-process cocoa different from natural cocoa powder?",
+        "options": [
+          "A. It is treated with alkali to reduce acidity and create a darker color.",
+          "B. It retains its natural acidity, giving it a strong and sour flavor.",
+          "C. It contains a higher concentration of chocolate liquor.",
+          "D. It is made exclusively from the newly discovered Ruby cocoa bean."
+        ],
+        "answer_key": "A. It is treated with alkali to reduce acidity and create a darker color.",
+        "evidence_span": "...Dutch-process cocoa, which is treated with alkali to neutralize acidity, resulting in a milder taste and darker color.",
+        "explanation": "Paragraph D clarifies that Dutch-process cocoa is treated with alkali to neutralize acidity, making it milder and darker."
+      },
+      {
+        "question_id": "rd-choc-q5",
+        "question_type": "multiple_choice",
+        "question_text": "According to research mentioned in the text, what is a potential health benefit of consuming dark chocolate in moderation?",
+        "options": [
+          "A. It eliminates the risk of developing diabetes.",
+          "B. It helps lower blood pressure and reduces cardiovascular disease risk.",
+          "C. It removes toxic compounds like theobromine from the human body.",
+          "D. It completely cures high blood pressure due to its polyphenol content."
+        ],
+        "answer_key": "B. It helps lower blood pressure and reduces cardiovascular disease risk.",
+        "evidence_span": "Research indicates that the polyphenols present in dark chocolate can help lower blood pressure and reduce the risk of cardiovascular disease...",
+        "explanation": "Paragraph E highlights that polyphenols in dark chocolate can lower blood pressure and reduce cardiovascular risks when consumed in small amounts."
+      },
+      {
+        "question_id": "rd-choc-q6",
+        "question_type": "true_false_not_given",
+        "question_text": "The word 'chocolate' originated from the Nahuatl language spoken in Mexico.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "The word \"chocolate\" itself originates from the Nahuatl language of Mexico, specifically the word chocolatl.",
+        "explanation": "The text directly confirms that the word chocolate comes from the Nahuatl language in Mexico."
+      },
+      {
+        "question_id": "rd-choc-q7",
+        "question_type": "true_false_not_given",
+        "question_text": "The Aztec emperor Montezuma was responsible for adding sweeteners to the cacao beverage before introducing it to Europe.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "Spanish explorers were instrumental in popularizing the beverage, eventually modifying the recipe by adding sweeteners.",
+        "explanation": "The text attributes the addition of sweeteners to Spanish explorers, not the Aztec emperor Montezuma."
+      },
+      {
+        "question_id": "rd-choc-q8",
+        "question_type": "true_false_not_given",
+        "question_text": "White chocolate contains more milk and sugar than standard milk chocolate.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "Not Given",
+        "evidence_span": "Conversely, white chocolate contains no chocolate liquor at all, relying entirely on cocoa butter mixed with sugar, milk, and vanilla.",
+        "explanation": "While the passage lists the ingredients of white chocolate, it never compares the exact amounts of milk and sugar between white and milk chocolate."
+      },
+      {
+        "question_id": "rd-choc-q9",
+        "question_type": "true_false_not_given",
+        "question_text": "During the tempering stage, chocolate is cooled rapidly just once to ensure it maintains a smooth texture.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "The final stage is \"tempering,\" which involves precisely heating, agitating, and cooling the chocolate multiple times to stabilize it.",
+        "explanation": "The passage states that tempering involves heating and cooling the chocolate 'multiple times', not just once."
+      },
+      {
+        "question_id": "rd-choc-q10",
+        "question_type": "true_false_not_given",
+        "question_text": "Environmental stresses during the growing season can affect the concentration of caffeine and theobromine in cacao beans.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "The concentration of these closely related chemicals varies depending on the tree's genetics and the environmental stresses experienced during the growing season.",
+        "explanation": "Paragraph E explicitly states that environmental stresses during growth impact the chemical concentrations in the beans."
+      }
+    ],
+    "verification": {
+      "status": "approved",
+      "reviewer": "Tran Bao Ngoc",
+      "reviewed_at": "2026-11-13"
+    }
+  },
+  {
+    "item_id": "rd-ai-evo-05",
+    "skill": "reading",
+    "question_type": "mixed_reading",
+    "topic": "The Evolution and Trajectory of Artificial Intelligence",
+    "target_band": [
+      4.5,
+      7
+    ],
+    "source": "Provided Text",
+    "license": "CC BY-SA 3.0",
+    "author": "nhom-38 — LLM-assisted draft",
+    "created_at": "2026-11-13",
+    "passage": "THE EVOLUTION AND TRAJECTORY OF ARTIFICIAL INTELLIGENCE\n\nA\nArtificial intelligence (AI) is broadly defined as the capacity of a computer program or machine to simulate human cognitive functions, learn from external data, and adaptively achieve specific objectives. The formal genesis of the field dates back to 1956 when computer scientist John McCarthy coined the term during a month-long collaborative symposium at Dartmouth College. During this seminal event, researchers developed foundational programs capable of solving algebraic word problems and defeating humans at checkers. This early success sparked immense optimism, prompting substantial financial investment from institutions such as the US Department of Defense and leading to the establishment of AI laboratories globally.\n\nB\nHowever, the initial euphoria was eventually tempered by significant technological bottlenecks. In the 1970s, mathematician James Lighthill published a highly critical report stating that discoveries in the discipline had failed to produce the revolutionary impacts previously anticipated. Consequently, government funding from the US and UK was drastically reduced, ushering in a prolonged period of stagnation known as the \"AI winter.\" The field only experienced a robust resurgence in the 1990s and early 2000s, driven by exponential increases in computational power and a strategic shift towards solving highly specific, delineated problems. This era was marked by landmark achievements, such as IBM’s Deep Blue defeating world chess champion Garry Kasparov in 1997, and later, Google's AlphaGo outperforming a human world champion in the complex board game Go.\n\nC\nAs the discipline matured, academics began categorizing AI systems based on their operational paradigms and capabilities. Researchers Kaplan and Haenlein delineate three primary typologies: analytical, human-inspired, and humanized artificial intelligence. Analytical AI parallels fundamental cognitive intelligence, focusing on processing environmental data to formulate decisions based on probability theory and statistics. Human-inspired AI attempts to integrate elements of emotional intelligence alongside cognitive processing. Ultimately, humanized AI represents a theoretical zenith where systems can genuinely comprehend complex social dynamics and exhibit self-awareness. At present, the industry remains dominated by \"weak\" or \"narrow\" AI—systems meticulously designed to execute specific tasks, contrasting sharply with the elusive \"strong\" AI, which aims to replicate the full spectrum of human intellect.\n\nD\nIn contemporary society, narrow AI has become inextricably woven into various sectors. In healthcare, machine learning algorithms assist medical professionals in diagnosing pathologies and formulating bespoke treatment protocols. The financial sector relies heavily on AI for real-time fraud detection and algorithmic trading. Furthermore, the advent of Generative AI and advanced language models has revolutionized customer service, entertainment, and content creation, with platforms capable of generating dynamic texts and highly realistic videos. These breakthroughs are largely underpinned by artificial neural networks and the unprecedented availability of \"big data,\" allowing systems to excel in pattern recognition, natural language processing, and computer vision.\n\nE\nDespite these profound advancements, AI possesses intrinsic limitations and poses significant ethical challenges. Current systems fundamentally lack genuine comprehension, emotional nuance, and common sense. They operate effectively within rigid computational boundaries but fail to contextually understand the physical world as humans do. Furthermore, the phenomenon of \"AI hallucinations\"—where systems confidently generate fictitious or erroneous information—remains a critical concern. A recent controversy in a Norwegian municipality vividly illustrated this risk: officials utilized an AI-generated report containing fabricated academic sources to justify the closure of local schools. The decision was ultimately halted upon the discovery of the algorithmic fabrication, leading to high-profile resignations.\n\nF\nRecognizing these immense societal implications, global legislative bodies have initiated unprecedented regulatory frameworks. In a historic move in 2024, the European Union passed the world's first comprehensive AI legislation to mitigate risks associated with automated decision-making, while various US states have attempted to implement similar guidelines. Moving forward, the ultimate aspiration of researchers is the realization of Artificial General Intelligence (AGI)—flexible, autonomous \"agentic\" systems capable of independent reasoning and creativity across diverse domains. Until such milestones are achieved, balancing rapid technological innovation with rigorous ethical oversight will remain the most pressing imperative of the AI revolution.",
+    "questions": [
+      {
+        "question_id": "rd-ai-q1",
+        "question_type": "multiple_choice",
+        "question_text": "What event marked the formal genesis of the Artificial Intelligence field in 1956?",
+        "options": [
+          "A. The publication of a highly critical report by mathematician James Lighthill.",
+          "B. The defeat of a world chess champion by IBM's Deep Blue.",
+          "C. A month-long collaborative symposium held at Dartmouth College.",
+          "D. The establishment of AI laboratories by the US Department of Defense."
+        ],
+        "answer_key": "C. A month-long collaborative symposium held at Dartmouth College.",
+        "evidence_span": "The formal genesis of the field dates back to 1956 when computer scientist John McCarthy coined the term during a month-long collaborative symposium at Dartmouth College.",
+        "explanation": "Paragraph A identifies the month-long symposium at Dartmouth College in 1956 as the formal genesis of the AI field where the term was coined."
+      },
+      {
+        "question_id": "rd-ai-q2",
+        "question_type": "multiple_choice",
+        "question_text": "What primarily caused the field of AI to experience a robust resurgence in the 1990s and early 2000s?",
+        "options": [
+          "A. Exponential increases in computational power and a focus on highly specific problems.",
+          "B. The introduction of comprehensive AI legislation by the European Union.",
+          "C. A massive reduction in government funding from the US and UK.",
+          "D. The achievement of humanized AI that can exhibit self-awareness."
+        ],
+        "answer_key": "A. Exponential increases in computational power and a focus on highly specific problems.",
+        "evidence_span": "The field only experienced a robust resurgence in the 1990s and early 2000s, driven by exponential increases in computational power and a strategic shift towards solving highly specific, delineated problems.",
+        "explanation": "Paragraph B states that the resurgence was driven by more computational power and a strategic shift to solving specific problems."
+      },
+      {
+        "question_id": "rd-ai-q3",
+        "question_type": "multiple_choice",
+        "question_text": "According to researchers Kaplan and Haenlein, which type of AI integrates elements of emotional intelligence with cognitive processing?",
+        "options": [
+          "A. Analytical AI",
+          "B. Narrow AI",
+          "C. Humanized AI",
+          "D. Human-inspired AI"
+        ],
+        "answer_key": "D. Human-inspired AI",
+        "evidence_span": "Human-inspired AI attempts to integrate elements of emotional intelligence alongside cognitive processing.",
+        "explanation": "Paragraph C explicitly defines Human-inspired AI as the typology that attempts to integrate emotional intelligence with cognitive processing."
+      },
+      {
+        "question_id": "rd-ai-q4",
+        "question_type": "multiple_choice",
+        "question_text": "Despite profound advancements, what are current AI systems fundamentally lacking?",
+        "options": [
+          "A. The ability to excel in pattern recognition and computer vision.",
+          "B. Genuine comprehension, emotional nuance, and common sense.",
+          "C. The capacity to operate within rigid computational boundaries.",
+          "D. Algorithms necessary for real-time fraud detection."
+        ],
+        "answer_key": "B. Genuine comprehension, emotional nuance, and common sense.",
+        "evidence_span": "Current systems fundamentally lack genuine comprehension, emotional nuance, and common sense.",
+        "explanation": "Paragraph E states that despite advancements, current systems fundamentally lack genuine comprehension, emotional nuance, and common sense."
+      },
+      {
+        "question_id": "rd-ai-q5",
+        "question_type": "multiple_choice",
+        "question_text": "What term describes the phenomenon where AI systems confidently generate fictitious or erroneous information?",
+        "options": [
+          "A. Algorithmic trading",
+          "B. Automated decision-making",
+          "C. AI hallucinations",
+          "D. Artificial General Intelligence"
+        ],
+        "answer_key": "C. AI hallucinations",
+        "evidence_span": "Furthermore, the phenomenon of \"AI hallucinations\"—where systems confidently generate fictitious or erroneous information—remains a critical concern.",
+        "explanation": "Paragraph E defines \"AI hallucinations\" as the phenomenon where systems confidently generate fictitious or erroneous information."
+      },
+      {
+        "question_id": "rd-ai-q6",
+        "question_type": "true_false_not_given",
+        "question_text": "James Lighthill's highly critical report in the 1970s resulted in a significant increase in government funding for AI research.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "In the 1970s, mathematician James Lighthill published a highly critical report... Consequently, government funding from the US and UK was drastically reduced...",
+        "explanation": "Paragraph B states that Lighthill's report led to government funding being drastically reduced, which contradicts the statement that it increased."
+      },
+      {
+        "question_id": "rd-ai-q7",
+        "question_type": "true_false_not_given",
+        "question_text": "The AI industry today is primarily dominated by \"weak\" or \"narrow\" AI rather than \"strong\" AI.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "At present, the industry remains dominated by \"weak\" or \"narrow\" AI—systems meticulously designed to execute specific tasks...",
+        "explanation": "Paragraph C confirms that the industry is currently dominated by \"weak\" or \"narrow\" AI, which is designed for specific tasks."
+      },
+      {
+        "question_id": "rd-ai-q8",
+        "question_type": "true_false_not_given",
+        "question_text": "John McCarthy was awarded the Nobel Prize in Physics for his foundational work on Artificial Intelligence in 1956.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "Not Given",
+        "evidence_span": "",
+        "explanation": "While the passage mentions that John McCarthy coined the term in 1956, it contains no information regarding him receiving a Nobel Prize."
+      },
+      {
+        "question_id": "rd-ai-q9",
+        "question_type": "true_false_not_given",
+        "question_text": "Current Generative AI platforms are capable of generating dynamic texts, but they are still unable to create highly realistic videos.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "...with platforms capable of generating dynamic texts and highly realistic videos.",
+        "explanation": "Paragraph D explicitly states that these platforms are capable of generating both dynamic texts and highly realistic videos."
+      },
+      {
+        "question_id": "rd-ai-q10",
+        "question_type": "true_false_not_given",
+        "question_text": "The European Union passed the world's first comprehensive AI legislation in 2024 to mitigate risks associated with automated decision-making.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "In a historic move in 2024, the European Union passed the world's first comprehensive AI legislation to mitigate risks associated with automated decision-making...",
+        "explanation": "Paragraph F directly confirms that the EU passed this comprehensive legislation in 2024 to mitigate automated decision-making risks."
+      }
+    ],
+    "verification": {
+      "status": "approved",
+      "reviewer": "Tran Bao Ngoc",
+      "reviewed_at": "2026-11-13"
+    }
+  },
+  {
+    "item_id": "rd-egypt-06",
+    "skill": "reading",
+    "question_type": "mixed_reading",
+    "topic": "The Enduring Legacy of Ancient Egypt",
+    "target_band": [
+      4.5,
+      7
+    ],
+    "source": "Provided Text",
+    "license": "CC BY-SA 3.0",
+    "author": "nhom-38 — LLM-assisted draft",
+    "created_at": "2026-11-13",
+    "passage": "THE ENDURING LEGACY OF ANCIENT EGYPT\n\nA\nThe civilization of Ancient Egypt, emerging around 3150 BCE and enduring until its annexation by the Roman Empire in 30 BCE, stands as one of humanity's most remarkable societal achievements. Situated along the fertile floodplains of the Nile River, this society transitioned from a nomadic hunter-gatherer existence to a settled, agriculturally driven civilization by the 10th millennium BCE. The Nile’s predictable annual inundation, divided into three distinct seasons—Akhet (flooding), Peret (planting), and Shemu (harvesting)—deposited mineral-rich silt ideal for cultivating cereal grains such as wheat and barley. This agricultural surplus not only sustained a growing population but also liberated citizens to engage in cultural, technological, and architectural pursuits, laying the foundation for a complex hierarchical society.\n\nB\nTo manage its vast territories spanning from the Nile Delta to Nubia, the Egyptian state developed a sophisticated bureaucratic administration. The land was divided into 42 regional districts, originally known as sepats and later referred to as nomes, each overseen by a royally appointed governor or nomarch. In the absence of a standardized monetary system, the state functioned on a barter economy underpinned by a rigorous taxation system. Citizens remitted taxes in the form of agricultural produce, crafted goods, or manual labor. This labor tax, or corvée, mandated that households contribute to monumental public works, such as canal excavation and pyramid construction, thereby intertwining civic duty with infrastructural development.\n\nC\nA cornerstone of Egyptian civilization was its mastery of written communication, which evolved through several distinct phases over millennia. Initially, the Egyptians developed hieroglyphics, an intricate system comprising hundreds of pictorial symbols utilized primarily for monumental inscriptions, artistic expression, and state propaganda. Recognizing the need for a more efficient method for daily administrative and religious documentation, priests developed the Hieratic script—a cursive adaptation written on papyrus or cloth. Subsequently, the Demotic script emerged as the standard practical writing style for the general populace. The eventual decipherment of these complex writing systems was made possible by the discovery of the Rosetta Stone, which featured parallel texts in formal hieroglyphs, Demotic script, and ancient Greek, thus providing modern linguists with the crucial key to unlocking Egypt's historical archives.\n\nD\nBeyond linguistic achievements, Ancient Egypt is universally renowned for its unparalleled engineering and architectural feats. Constructed primarily during the Old and Middle Kingdoms as monumental tombs for the pharaohs, over 130 of these shaped stone masonry structures have been identified. The Step Pyramid at Saqqara, designed by the pioneering architect Imhotep for Pharaoh Djoser in 2630 BCE, represents the earliest surviving colossal stone building. This architectural evolution culminated in the Great Pyramid of Giza, commissioned by Pharaoh Khufu. Reaching an original height of over 140 meters, its construction demanded extraordinary geometric precision, sophisticated surveying techniques, and the application of mathematical principles such as the golden ratio.\n\nE\nThe empirical prowess of the Egyptians extended profoundly into the realm of medicine. Far surpassing the rudimentary healthcare of contemporary ancient societies, Egyptian physicians demonstrated advanced anatomical knowledge and surgical proficiency. The Edwin Smith Papyrus, dating to approximately 1600 BCE, remains the world's oldest surviving surgical treatise, detailing the systematic examination, diagnosis, treatment, and prognosis of 48 distinct medical conditions. While their medical practice occasionally intertwined with religious mysticism—incorporating substances like honey or gazelle's milk to ward off perceived evil spirits—their foundational techniques in setting fractures and utilizing early pharmacopeia profoundly influenced the trajectory of medical science.",
+    "questions": [
+      {
+        "question_id": "rd-egypt-q1",
+        "question_type": "multiple_choice",
+        "question_text": "What was a direct result of the agricultural surplus created by the Nile's predictable flooding?",
+        "options": [
+          "A. The immediate annexation of Egypt by the Roman Empire.",
+          "B. A reversion back to a nomadic hunter-gatherer existence.",
+          "C. The liberation of citizens to engage in cultural, technological, and architectural pursuits.",
+          "D. The division of the Egyptian year into four distinct seasons."
+        ],
+        "answer_key": "C. The liberation of citizens to engage in cultural, technological, and architectural pursuits.",
+        "evidence_span": "This agricultural surplus not only sustained a growing population but also liberated citizens to engage in cultural, technological, and architectural pursuits...",
+        "explanation": "Paragraph A explains that the surplus of crops allowed the population to focus on cultural, technological, and architectural developments."
+      },
+      {
+        "question_id": "rd-egypt-q2",
+        "question_type": "multiple_choice",
+        "question_text": "Under the Egyptian labor tax (corvée), what were households required to do?",
+        "options": [
+          "A. Serve as royally appointed governors called nomarchs.",
+          "B. Pay their taxes using a standardized monetary system of gold coins.",
+          "C. Contribute manual labor to monumental public works like canal excavation.",
+          "D. Cultivate cereal grains exclusively for the royal family."
+        ],
+        "answer_key": "C. Contribute manual labor to monumental public works like canal excavation.",
+        "evidence_span": "This labor tax, or corvée, mandated that households contribute to monumental public works, such as canal excavation and pyramid construction...",
+        "explanation": "Paragraph B states that the corvée was a labor tax where citizens had to work on public projects like canals and pyramids."
+      },
+      {
+        "question_id": "rd-egypt-q3",
+        "question_type": "multiple_choice",
+        "question_text": "Which Egyptian writing system was developed specifically as a cursive adaptation for daily administrative and religious documentation?",
+        "options": [
+          "A. Hieroglyphics",
+          "B. Hieratic script",
+          "C. Demotic script",
+          "D. Ancient Greek"
+        ],
+        "answer_key": "B. Hieratic script",
+        "evidence_span": "Recognizing the need for a more efficient method for daily administrative and religious documentation, priests developed the Hieratic script—a cursive adaptation written on papyrus or cloth.",
+        "explanation": "Paragraph C clearly identifies the Hieratic script as the cursive adaptation created for daily administrative and religious documentation."
+      },
+      {
+        "question_id": "rd-egypt-q4",
+        "question_type": "multiple_choice",
+        "question_text": "Who was the architect responsible for designing the earliest surviving colossal stone building in Egypt?",
+        "options": [
+          "A. Pharaoh Djoser",
+          "B. Pharaoh Khufu",
+          "C. Imhotep",
+          "D. Edwin Smith"
+        ],
+        "answer_key": "C. Imhotep",
+        "evidence_span": "The Step Pyramid at Saqqara, designed by the pioneering architect Imhotep for Pharaoh Djoser in 2630 BCE, represents the earliest surviving colossal stone building.",
+        "explanation": "Paragraph D states that the pioneering architect Imhotep designed the Step Pyramid at Saqqara."
+      },
+      {
+        "question_id": "rd-egypt-q5",
+        "question_type": "multiple_choice",
+        "question_text": "What does the Edwin Smith Papyrus primarily contain?",
+        "options": [
+          "A. Parallel texts used to decipher ancient Egyptian writing systems.",
+          "B. The geometric blueprints for constructing the Great Pyramid of Giza.",
+          "C. The administrative tax records of the 42 regional districts.",
+          "D. Detailed medical examinations, diagnoses, and treatments for 48 conditions."
+        ],
+        "answer_key": "D. Detailed medical examinations, diagnoses, and treatments for 48 conditions.",
+        "evidence_span": "The Edwin Smith Papyrus... remains the world's oldest surviving surgical treatise, detailing the systematic examination, diagnosis, treatment, and prognosis of 48 distinct medical conditions.",
+        "explanation": "Paragraph E describes the Edwin Smith Papyrus as a surgical treatise containing medical details for 48 conditions."
+      },
+      {
+        "question_id": "rd-egypt-q6",
+        "question_type": "true_false_not_given",
+        "question_text": "The Egyptian season of Shemu was dedicated exclusively to the flooding of the Nile River.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "...divided into three distinct seasons—Akhet (flooding), Peret (planting), and Shemu (harvesting)...",
+        "explanation": "Paragraph A states that Akhet was the flooding season, while Shemu was the harvesting season."
+      },
+      {
+        "question_id": "rd-egypt-q7",
+        "question_type": "true_false_not_given",
+        "question_text": "Ancient Egypt utilized a standardized gold and silver coin system to collect taxes from its citizens.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "In the absence of a standardized monetary system, the state functioned on a barter economy underpinned by a rigorous taxation system.",
+        "explanation": "Paragraph B explicitly states there was no standardized monetary system; instead, they used a barter economy."
+      },
+      {
+        "question_id": "rd-egypt-q8",
+        "question_type": "true_false_not_given",
+        "question_text": "The Rosetta Stone featured the same text written in formal hieroglyphs, Demotic script, and ancient Greek.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "...the Rosetta Stone, which featured parallel texts in formal hieroglyphs, Demotic script, and ancient Greek...",
+        "explanation": "Paragraph C confirms that the Rosetta Stone had parallel (matching) texts in these three languages/scripts."
+      },
+      {
+        "question_id": "rd-egypt-q9",
+        "question_type": "true_false_not_given",
+        "question_text": "The construction of the Great Pyramid of Giza took exactly twenty years and a workforce of 100,000 men to complete.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "Not Given",
+        "evidence_span": "",
+        "explanation": "While Paragraph D mentions the Great Pyramid's height and the precision required to build it, it provides no specific numbers regarding the duration of construction or the size of the workforce."
+      },
+      {
+        "question_id": "rd-egypt-q10",
+        "question_type": "true_false_not_given",
+        "question_text": "Egyptian medical practices occasionally incorporated substances like honey or gazelle's milk in an attempt to ward off perceived evil spirits.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "While their medical practice occasionally intertwined with religious mysticism—incorporating substances like honey or gazelle's milk to ward off perceived evil spirits...",
+        "explanation": "Paragraph E explicitly states that honey and gazelle's milk were used as part of religious mysticism to ward off evil spirits."
+      }
+    ],
+    "verification": {
+      "status": "approved",
+      "reviewer": "Tran Bao Ngoc",
+      "reviewed_at": "2026-11-13"
+    }
+  },
+  {
+    "item_id": "rd-sleep-07",
+    "skill": "reading",
+    "question_type": "mixed_reading",
+    "topic": "The Science of Sleep: Mechanisms, Consequences, and Pathologies",
+    "target_band": [
+      4.5,
+      7
+    ],
+    "source": "Provided Text",
+    "license": "CC BY-SA 3.0",
+    "author": "nhom-38 — LLM-assisted draft",
+    "created_at": "2026-11-13",
+    "passage": "THE SCIENCE OF SLEEP: MECHANISMS, CONSEQUENCES, AND PATHOLOGIES\n\nA\nSleep is a complex, active physiological state characterized by profound muscle relaxation and a significantly reduced perception of environmental stimuli. Although historically perceived as a mere passive state of rest, contemporary somnology reveals it to be a period of intense neurological and physical maintenance. While the precise evolutionary origins of sleep remain a subject of scientific inquiry, it is universally observed across all species with complex nervous systems, from mammals and birds to reptiles and fish. During this state of unconsciousness, the voluntary musculature becomes largely inactive, allowing the body to conserve and replenish metabolic energy. Consequently, regular and sufficient sleep is not merely a restorative luxury but an absolute biological imperative for survival and optimal diurnal functioning.\n\nB\nThe architecture of human sleep is systematically bifurcated into two primary categories: Non-Rapid Eye Movement (NREM) and Rapid Eye Movement (REM) sleep. NREM sleep is a progressive descent through three or four distinct phases. It begins with light dozing (Stage I and II), characterized by regularized breathing, a drop in core body temperature, and environmental disconnection. It eventually culminates in deep sleep (Stages III and IV), which is dominated by slow delta brain waves. This deep NREM phase is critical for physical healing, tissue repair, and growth hormone secretion. Conversely, REM sleep is characterized by vigorous brain wave activity, vivid dreaming, and rapid ocular movements. This phase plays an indispensable role in cognitive synthesis, procedural memory consolidation, and creative problem-solving. A healthy adult seamlessly cycles through these NREM and REM stages every 90 to 110 minutes throughout the night.\n\nC\nThe physiological and psychological tolls of sleep deprivation are profound and multifaceted. Chronic insufficiency severely compromises the immune system; specifically, it inhibits the release of cytokines, specialized proteins essential for combatting infections and systemic inflammation. Neurologically, a deficit in sleep impairs the brain's ability to complete memory consolidation, leading to acute amnesia, diminished focus, and severe mood volatility, including heightened irritability. Furthermore, prolonged sleep deprivation manifests physically through heightened pain sensitivity, frequently resulting in pervasive back and neck aches. The cognitive impairment associated with exhaustion is so severe that operating heavy machinery or driving while sleep-deprived carries risks comparable to alcohol intoxication.\n\nD\nSleep requirements fluctuate significantly across the human lifespan, governed intricately by the body's internal circadian rhythm. While infants require up to 17 hours of sleep to support rapid developmental growth, adolescents need approximately 9 to 11 hours, and adults generally function optimally on 7 to 9 hours. Beyond nocturnal sleep, daytime napping constitutes an important aspect of rest in many cultures. In regions with warmer climates, such as Latin America and Spain, the tradition of the 'siesta'—an early afternoon resting period—allows populations to avoid strenuous activity during the peak solar heat. However, the duration of a nap is critical; while a 15 to 30-minute interval can enhance alertness, extending it beyond 30 minutes often plunges the brain into deeper sleep stages, resulting in severe grogginess and sleep inertia upon waking.\n\nE\nIn contemporary society, optimal rest is increasingly undermined by detrimental lifestyle habits and clinical sleep disorders. Clinical pathologies, such as insomnia (chronic inability to initiate or maintain sleep), sleep apnea (intermittent respiratory cessation causing fragmented rest), and narcolepsy (neurological inability to regulate sleep-wake cycles), severely diminish quality of life. Even among individuals without diagnosed clinical conditions, sleep architecture is frequently disrupted by poor 'sleep hygiene'. The pervasive use of electronic devices before bedtime emits powerful blue light luminescence that suppresses melatonin production, tricking the circadian rhythm into a state of wakefulness. Combined with late-night caffeine consumption, stress, and heavy late-evening meals that overburden the digestive system, modern lifestyles have cultivated an epidemic of chronic exhaustion.",
+    "questions": [
+      {
+        "question_id": "rd-sleep-q1",
+        "question_type": "multiple_choice",
+        "question_text": "According to contemporary somnology, how is sleep best described?",
+        "options": [
+          "A. As a purely passive state of rest.",
+          "B. As an intense period of neurological and physical maintenance.",
+          "C. As an unnecessary restorative luxury.",
+          "D. As a state where environmental stimuli are highly magnified."
+        ],
+        "answer_key": "B. As an intense period of neurological and physical maintenance.",
+        "evidence_span": "Although historically perceived as a mere passive state of rest, contemporary somnology reveals it to be a period of intense neurological and physical maintenance.",
+        "explanation": "Paragraph A states that contemporary somnology views sleep not as passive rest, but as a period of intense neurological and physical maintenance."
+      },
+      {
+        "question_id": "rd-sleep-q2",
+        "question_type": "multiple_choice",
+        "question_text": "What is the primary function of the deep NREM sleep phase (Stages III and IV)?",
+        "options": [
+          "A. Vivid dreaming and rapid ocular movements.",
+          "B. Cognitive synthesis and creative problem-solving.",
+          "C. Physical healing, tissue repair, and growth hormone secretion.",
+          "D. Tricking the circadian rhythm into a state of wakefulness."
+        ],
+        "answer_key": "C. Physical healing, tissue repair, and growth hormone secretion.",
+        "evidence_span": "This deep NREM phase is critical for physical healing, tissue repair, and growth hormone secretion.",
+        "explanation": "Paragraph B explicitly mentions that the deep NREM phase is critical for physical healing, tissue repair, and growth hormone secretion."
+      },
+      {
+        "question_id": "rd-sleep-q3",
+        "question_type": "multiple_choice",
+        "question_text": "How does chronic sleep deprivation directly affect the immune system?",
+        "options": [
+          "A. It overburdens the digestive system.",
+          "B. It increases the secretion of growth hormones.",
+          "C. It inhibits the release of cytokines.",
+          "D. It triggers intermittent respiratory cessation."
+        ],
+        "answer_key": "C. It inhibits the release of cytokines.",
+        "evidence_span": "Chronic insufficiency severely compromises the immune system; specifically, it inhibits the release of cytokines...",
+        "explanation": "Paragraph C details that sleep deprivation compromises the immune system by inhibiting the release of cytokines."
+      },
+      {
+        "question_id": "rd-sleep-q4",
+        "question_type": "multiple_choice",
+        "question_text": "What is the potential negative outcome of a daytime nap extending beyond 30 minutes?",
+        "options": [
+          "A. It causes the brain to enter deeper sleep stages, resulting in grogginess and sleep inertia.",
+          "B. It completely repairs all muscle tissue and secretes maximum growth hormones.",
+          "C. It leads to chronic insomnia and narcolepsy in adults.",
+          "D. It replaces the need for nocturnal sleep entirely."
+        ],
+        "answer_key": "A. It causes the brain to enter deeper sleep stages, resulting in grogginess and sleep inertia.",
+        "evidence_span": "...extending it beyond 30 minutes often plunges the brain into deeper sleep stages, resulting in severe grogginess and sleep inertia upon waking.",
+        "explanation": "Paragraph D explains that naps over 30 minutes plunge the brain into deeper sleep, causing grogginess and sleep inertia."
+      },
+      {
+        "question_id": "rd-sleep-q5",
+        "question_type": "multiple_choice",
+        "question_text": "How does the blue light emitted from electronic devices before bedtime disrupt sleep?",
+        "options": [
+          "A. By causing physical pain such as back and neck aches.",
+          "B. By suppressing melatonin production and tricking the circadian rhythm into wakefulness.",
+          "C. By accelerating the progression from NREM to REM sleep.",
+          "D. By causing intermittent respiratory cessation during the night."
+        ],
+        "answer_key": "B. By suppressing melatonin production and tricking the circadian rhythm into wakefulness.",
+        "evidence_span": "The pervasive use of electronic devices before bedtime emits powerful blue light luminescence that suppresses melatonin production, tricking the circadian rhythm into a state of wakefulness.",
+        "explanation": "Paragraph E states that blue light suppresses melatonin production, which tricks the body into staying awake."
+      },
+      {
+        "question_id": "rd-sleep-q6",
+        "question_type": "true_false_not_given",
+        "question_text": "Scientists have definitively proven the exact evolutionary origins of sleep in complex nervous systems.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "While the precise evolutionary origins of sleep remain a subject of scientific inquiry, it is universally observed across all species with complex nervous systems...",
+        "explanation": "Paragraph A states that the precise evolutionary origins are still a subject of scientific inquiry, meaning they have not been definitively proven."
+      },
+      {
+        "question_id": "rd-sleep-q7",
+        "question_type": "true_false_not_given",
+        "question_text": "A healthy adult typically cycles through NREM and REM sleep stages every 90 to 110 minutes.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "A healthy adult seamlessly cycles through these NREM and REM stages every 90 to 110 minutes throughout the night.",
+        "explanation": "Paragraph B directly confirms that the cycle occurs every 90 to 110 minutes."
+      },
+      {
+        "question_id": "rd-sleep-q8",
+        "question_type": "true_false_not_given",
+        "question_text": "Driving while severely sleep-deprived carries risks that are comparable to driving under the influence of alcohol.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "The cognitive impairment associated with exhaustion is so severe that operating heavy machinery or driving while sleep-deprived carries risks comparable to alcohol intoxication.",
+        "explanation": "Paragraph C clearly equates the cognitive impairment and risks of sleep-deprived driving to alcohol intoxication."
+      },
+      {
+        "question_id": "rd-sleep-q9",
+        "question_type": "true_false_not_given",
+        "question_text": "Adolescents require exactly the same amount of daily sleep as adults do.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "...adolescents need approximately 9 to 11 hours, and adults generally function optimally on 7 to 9 hours.",
+        "explanation": "Paragraph D provides different sleep requirements: 9 to 11 hours for adolescents versus 7 to 9 hours for adults."
+      },
+      {
+        "question_id": "rd-sleep-q10",
+        "question_type": "true_false_not_given",
+        "question_text": "Sleep apnea is the most frequently diagnosed clinical sleep disorder in contemporary society.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "Not Given",
+        "evidence_span": "Clinical pathologies, such as insomnia... sleep apnea... and narcolepsy... severely diminish quality of life.",
+        "explanation": "Paragraph E lists sleep apnea alongside insomnia and narcolepsy, but does not provide any statistical information regarding which disorder is the most frequently diagnosed."
+      }
+    ],
+    "verification": {
+      "status": "approved",
+      "reviewer": "Tran Bao Ngoc",
+      "reviewed_at": "2026-11-13"
+    }
+  }
+]

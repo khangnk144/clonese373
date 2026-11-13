@@ -1,0 +1,842 @@
+[
+    {
+        "essay_id": "kaggle_001",
+        "question": "The pie graphs show the nutritional consistency of two dinners. Write a report to a university lecturer describing the data.You should write at least 150 words.",
+        "essay": "The graphic illustrates the nutritional consistency of two different types of dinners, medium baked potato and macaroni.\nBoth dinners are more constituents of carbohydrates, coloured in green,with respectively the 35% in the baked potato and 52% in the macaroni.\nIn the first dinner, the protein, in purple, occupie the second place in the pie with the 25%, followed by the glucose, in yellow, that represents just the 15% of the pie .\nIn the macaroni, the glucose and the protein occupies exactly the same amount of the pie with the 11% while the second place is occupied by the saturated fat, in dark blue, with the 21%, that, in contrast, it's only the 10% in the medium baked potato. The last 15% of the pie of the first dinner is completed by other nutrients, in light blue, while, in the second dinner, the other nutrients occupie just the 5% of the pie graph.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 6.5
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_002",
+        "question": "Competitiveness is a positive quality for people in most societies. How does competitiveness affect individuals? Is it a positive or negative trend?",
+        "essay": "Life is full of competition. Soon after the release from competitive university exams, the hard fighting for higher positions in a company will be waiting for you. While the competitiveness has been bringing us a convenient society, no small number of employments have been tired of never-ending competitions. No doubt about a positive effect on societies, but when we start to argue about the effect on individuals, it becomes more controversial. This essay will argue the drawbacks of competitiveness for individuals, especially from the perspective of Japanese modern society and typical Japanese office workers. I believe that cooperativeness and uniqueness are sometimes more important attitude than competitiveness.\nFirstly, competitiveness causes less diversity. If there is a competition, there must be the same evaluation metrics to differentiate winners and losers. The evaluation procedure needs to limit the metrics into specific aspects of the human being. Therefore, it is extremely difficult to prove that the metrics are proper for all of the possible cases and effective for the HR evaluation. For example, Japanese companies are likely to judge quantitatively based on the numbers related to performance. However, how can we evaluate the cooperativity or the non-quantitative performance like in creative jobs? Most Japanese companies adopted the HR evaluation methods based on average working hours per day and number of reports monthly. That’s why the Japanese tend to overwork to fulfill this requirement. In addition, as a result of placing more importance in quantity of reports, rather than quality, Japanese employees are prone to choose easy and short-term tasks or outsourcing instead of building by their own methods. This tendency causes fewer complicated and long-term tasks.\nSecondly, competitiveness causes less cooperativeness. Fewer people volunteer to play a disadvantageous role for smooth teamwork. Moreover, some people play an evil role by blaming or cheating the competitors in order to be superior to them. As a consequence, overall efficiency will decline and some people will be overestimated. Even if there are no problems temporarily, the long-lasting large companies will eventually become corrupt, and those who have the most political power, rather than real power, will remain at the top.\nConsequently, competitiveness is the basis of capitalism which brings us a brighter and more convenient society, however, biased evaluation and less cooperative working environment possibly drive people into nervous breakdowns. Karoshi, overwork death derived from too much stress and less sleeping, is one of the most serious social problems in Japan. We may need to rethink about the competitiveness.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 7.5
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_003",
+        "question": "People are having more and more sugar-based drinks. What are the reasons? What are the solutions to make people drink less.",
+        "essay": "Sugar-based drinks has become a popular beverage amongst the people especially in today's generation, the millenials. This essay will outline possible reasons on why people are consuming such drinks and also some ways for them to consume less.\nTo start, sugar is the main component of this beverage. Study shows that consuming this can boost a person's energy levels. Hence athelete ae addicted to this refreshments such as energy drinks. Furthermore, this can increase mental alertness especially to working individuals. For instance, not all workers has the capability to maintain their energy at work, sometimes they tend to get sleepy leading them to buy sugary drinks like milk teas. Not only that, advertisement can also be a factor. For example, young people gets curious whenever new sugared drinks is advertised especially if this is shown by their favorite icon. Lastly, consumer's lack of knowledge and misinformation regarding their product as evident by the coca cola lawsuit.\nAlthough it may be difficut for people to stay away from this. There are ways that can help them drink less. One solution is for government to impose a price hike. Meaning high price can discourage them to buy this drinks. Second, just like alcohol, buying sugar-based drinks at malls or grocery store should have time limit. For instance, whoever will buy and sell beyond the allotted time should pay a fine. Also, Educating the public about the health issue of drinking too much sugar-based drinks should be prioritize. Finally, government should encourage company such as pepsiCo, and the Coca-cola company to be transparent of their nutritional facts.\nIn conclusion, sugar-based drinks has become popular due to advertisements and society's thinking that it can replenish their energy levels. In contrast, goverment should take the first step educate and encourage individuals to mimimize drinking this.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 7.0
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_004",
+        "question": "In many countries children are engaged in some kind of paid work. Some people regard this as completely wrong, while others consider it to be a valuable work experience, which is important for learning and taking responsibility. What is your opinion on this?",
+        "essay": "In the Third World, children are usually sent to factories for laborious work. Many people believe that it is merely exploitation, while others think it is a good opportunity for them to life experience. In any case, children have their right to live and study in peaceful conditions. Therefore, using them as workforce is considered an unacceptable action.First of all, children are not workers. They have just learned about the vast world and do not have any experience or concept of working. Since these innocent children are naive and , they can be easily cheated and exploited. There are many examples of this in poor nations. Because using children is cheap and to control, many enterprises hire them and don’t pay them much. Although the government in these countries has tried its best, this kind of taking advantage of children cannot be eliminated.Moreover, children do not need such thing as ‘valuable work experience’ that is supposedly ‘important for learning and taking responsibility’. The brief responsibility of children is learning. They are not old enough to understand what working experiences are. Nevertheless, they can help parents do chores or housework. This will be a much better way for them to become more responsible for . In addition, childhood is one of the most remarkable memories and must not be taken away by forcing them to work.In conclusion, since all children are the great concern of parent and society, they should be allowed to enjoy life and rather than to work. Hence, one must ponder what view is actually appropriate for the sake of the children.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 6.0
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_005",
+        "question": "The graph below shows the number of university graduates in Canada from 1992 to 2007.Summarise the information by selecting and reporting the main features and make comparisons where relevant.",
+        "essay": "The line graph illustrates the proportion of male and female students graduated from Canadian universities from 1992 to 2007.\nOverall, there were 40. 000 more female graduates than male graduates in 1992 and this trend remained constant for the given time period.\nIn the starting year, in 1992 the rate of the female gender representatives was slight below 100.000, after which line grew up to approximately 105.000 in 1995 and again dropped down to 100.000 between 1997 and 1998. This graph steadily increased in 1998 and peaked at over 148. 000 in 2007.\nThe male line graph showed a fluctuation. It's started from the rate 70.000 in 1992 and slowly went up to approximately 78. 000 in 1995 and then went down to above 72. 000 in 1998. In 1998 line dropped, and then showed a slight increase and again a decrease to the rate of about 73.000. In 2001 line indicator grew dramatically and reached at the point of 95. 000 in 2007.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 5.5
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_006",
+        "question": "The use of corporal punishment (physically hitting students) in schools is in decline, yet it should be used to improve behaviour.To what extent do you agree or disagree with this statement?Give reasons for your answer, and include any relevant examples from your own knowledge or experience.",
+        "essay": "Despite the fact that physical punishment of pupils at schools is decreasing, it is considered by many that it improves discipline. This essay completely disagrees with this view because such measures are applied to those who are unable to counterattack and it maybe the easiest way but also the most inhumane.\nFirstly, physical assault is usually applied by teachers against children who are not able to stop the violence. In other words, it is not highly probable that an adolescent will try to hurt a teenager who may stop the hitting or even push it back. Thus, kids are at higher risk because the only thing they are able to do in such cases is just try to run away. Moreover, children should understand that they earn what they deserve meaning that the level of repercussions should correspond to the seriousness of so called crime. For example, Sweden schools have publicly available the set of rules and non-physical measures that will be taken against the violators, that confirms that other methods are also effective to keep appropriate kids’ behaviour.\nSecondly, it is much more easier for many to maintain a discipline using the fear of corporal punishment. This means that it seems unnecessary and time-waste for grown-ups to try to apply other methods while a hectic kid may be calmed down just in few seconds using the fear of pain. Pupils may not be involved in a lesson and interrupt a teacher because they are not interested in the subject that may be caused by the fact that the teacher was not able to select appropriate technics to convey knowledge. For example, a research conducted by a US institution revealed that 90% of corporal punishments were applied to pupils who did not l listened to their teachers during a lesson.\nIn conclusion, physical violence should be discontinued in schools because mostly weak kids are in danger and they are subject for such punishments because adolescents chose the simplest way of violence and fear to better the behaviour.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 6.5
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_007",
+        "question": "Write about the following topic.In many countries, a small number of people earn extremely high salaries. Some people believe that this is good for the country, but others think that governments should not allow salaries above a certain level.Discuss both these views and give your own opinion.Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+        "essay": "Nowadays having a job is a common type of lifestyle for all individuals. As a matter of fact, jobs are very important because is the only way that people have to earn money. However, in many countries, the distribution of salary is not equal and a small number of people earn higher salaries than others.\nSome individuals think that this is good for the country because goverment encourage only categories that are more in touch with money, such as employees who work in banks, offices and who has a business. In other words, the economy of the country can increase in a significant way since goverments incentivate these categories by giving them extremely high salaries.\nOn the other hand, there are those who argue that goverments should not allow salaries above a certain level because there are a lot of employees, such as workers and teachers that have a very small salary. In fact, they are the ones who works for the wealth and the future of the society and it is unfair that they are discourage. Moreover, I also believe that these kind of jobs are more stressful and challenging than others and they work as good as categories that have higher salaries.\nIn conclusion, I hold the view that everybody should have an equal distribution of salary and it is unfair that goverments incentivate only a certain category of workers. All individuals should be paid according to the commitment they give and we should not think only about the economy of the country.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 6.5
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_008",
+        "question": "The proportion of older people is increasing, what problems will this cause and what solutions can be suggested?",
+        "essay": "In many countries the proportion of older people is steadily increasing. What problems will this cause for individuals and society? Suggest some measures that could be taken to reduce the impact of ageing populations.It is true that nowadays people in industrialised nations can expect to live longer than ever before. Although there will undoubtedly be some negative consequences to this trend, societies can take steps to mitigate these potential problems.As people live longer and the populations of developed countries grow older, several related problems can be anticipated. The main issue is that there will obviously be more people of retirement age who will be eligible to receive a pension. The proportion of younger, working adults will be smaller, and governments will therefore receive less money in taxes in relation to the size of the population. In other words, an ageing population will mean a greater tax burden working adults. Further pressures will include a rise in the demand for healthcare, and the adults will increasingly have to look after their elderly relatives.There are several actions that governments could take to solve the problems described above. Firstly, a simple solution would be to increase the retirement age for working adults, perhaps from 65 to 70. Nowadays, people of this age tend to be healthy enough to continue a productive working life. A second measure would be for governments to encourage immigration in order to increase the number of working adults who pay taxes. Finally, money from national budgets will need to be taken from other areas and spent vital healthcare, accommodation and transport facilities for the rising numbers of senior citizens.In conclusion, various measures can be taken to tackle the problems that are certain to arise as the populations of countries grow older.This essay covers the task requirements, however some problems of aging population get only a brief mention. The linking of sentences in the second body paragraph is somewhat ‘mechanical’ and could have been improved. Information sequencing and organisation in paragraphs are done well. The range of vocabulary and the fluency of its use, as well as lack of errors are impressive. Overall, this is a good example of how to get Band 8 without writing a very long essay.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 8.0
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_009",
+        "question": "Reporting of crimes and other kinds of violent news on television and in newspapers can have adverse consquences. This kind of information should be restricted from being shown in the media. To what extent do you agree or disagree with this statement?",
+        "essay": "Nowadays, more and more criminal activities and violent events are showed on television and in newspapers. Some people consider that we should restrict those kinds of information because of the adverse outcomes. However, in my opinion, those events shown in the media should not be restricted for the following reasons.\nFirstly, reporting of criminal activities and other violent news can reduce crimes. If those criminal and violent information can be showed to the public, people can clearly understand the whole process and detailed scenes of crimes, provoking them more easily think critically serious consquences. Abusing durgs, for example, people will be afarid of the severe effects on both social and personal areas when they vivily see real outcomes it may bring, thus prevent them from committing criminal acts. Hence, there will be fewer criminal activities or violent events occurring on our society. That is why we should not restrict criminal activities being shown in the media.\nIn addition, restricting the criminal activities may lead to a high rate of crimes. If people cannot easily obtain those information, they may consider that no one care about it and even take part in some criminal activities without thinking. Because they cannot image detailed impacts on social and personal aspects when they think wether can do it or not. Finally, to a large extent, they may commit cirmes and cause some severe consquences, which may bring nagative effects on society.\nIn conclusion, I agree that we should show criminal activities and violent events in the media , which can largely reduce crimes. Moreover, we should also think much more about that restricting this kind of information may lead to a high rate of crimes.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 6.5
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_010",
+        "question": "The bar charts below shows the number of visits to a community website in the first and second year of use.Summarize the information by selecting and reporting the main features and mae comparisons with relevant.",
+        "essay": "The bar chart illustrates the figure for uses of a community website during the first and the second year after it is created.\nOverall, it can be seen that the number of visits to the website in each month in the second year is more than the figure in the first year noticeably, except for August. Additionally, the website gains popularity differently, depending on the periods of the year.\nLooking at the detail, at the beginning of each year the record commences at below 5,000 uses. This figure then plateaus to 10,000 uses and around 17,500 uses in December of the first and the second year respectively. After that, from December to February the website popularity declines to almost zero for the first year which is the lowest record and 10,000 uses for the second year. In the following month, even though the number in the first year increases slightly, the number in the second year remains unchanged.\nNevertheless, between March and June the figure starts to rise for a second time to approximately 12,500 uses in the first year and more than 20,000 uses in the second year. Then, the number of both years stays at this level until July. On August, the popularity in the second year drops to below 15,000 uses while the number in the first year continues increasing, exceeding the number in the second year.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 6.5
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_011",
+        "question": "The bar chart below shows the number of houses built per year in two cities, Derby and Nottingham, Between 2000 and 2009. Write a report for a university lecturer describing the information shown below.You should write at least 150 words.",
+        "essay": "The bar chart depicts the number of houses constructed per year ni two cities between 2000 to 2009. Overall, it is clear that the number of houses built in Derby steadily increased, while there are huge variations in the number of houses in Nottingham like a seesaw.\nInitially, the number of houses newly built started at less than 50 in Derby in 2000. Then the number of houses increased and exceeded 100 in 2003. The number of houses remained almost the same until 2007, but the number of houses suddenly skyrocketed to 250 in 2008. As a result, the number of houses had nearly 350 in 2009.\nWhen it comes to Nottingham, the number of houses built was 50 in 2000. It increased more than 50 in 2001, but the number of houses abruptly dropped less than 20 in 2002. Then the number started to soar steadily and had apploximately 75 in 2005. Despite of increase in 2005, the number of houses built drastically plummeted, it is about 10 in 2006. In 2007, the number of houses dramatically flied up. Specifically, it was close to 200. Although the number of houses surged in 2007, the number went down again. It is similar to 2006 and it seems to be tiny larger than 2006. Finally, the number skyrocketed again in 2009, it reached a peak of 250 in 2009. This city's number of houses is unpredictable every year.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 6.5
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_012",
+        "question": "Present a written argument or case to an educated non-specialist audience on the following topic:Some employers reward members of staff for their exceptional contribution to the company by giving them extra money. This practice can act as an incentive for some but may also have a negative impact on others.To what extent is this style of management effective?Are there better ways of encouraging employees to work hard?Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+        "essay": "There is no doubt that rewarding employees wirh extra money can have positive effects on the quality of work. However, there are many different ways is which employers can implement to increase theit employees satisfaction in the work environment. In this essay, I will discuss why money incetives can be beneficial, and mention different alternatives.\nRewarding employees with money is one of the best ways to guarantee employees retantion and prevent employees tunrover. This is because most people work to provide better life for them and their families, and extra money can help them achieve that. As a result, companies can increase their employees satisfaction and encourage them turn off job offers. For example, yearly bounses are one of the main incentives to encourage people to work harder. However, companies who do not pay enough bounses can loss many special employees.\nWhile money is considerd as one of the main reasons why employees are satisfied, it can add extra expenses on the companies, which can affect their future success. Managers can use different ways to encourage employees to work harder by saying thank you or giving them extra day off after a long project, which can have a positive effect on the work quality. For instance, in some private companies in Saudi Arabia, managers usually reward their staff by giving them day off when there is an important football match or when the weather is great.\nIn conclusion, while money incentives can reduce employees turnover, not all companies have the ability to implement this soultion. However, a much cheaper incentives can be used to achieve the same results.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 5.5
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_013",
+        "question": "The bar charts below show the number of hours each teacher spent teaching in different schools in four different countries in 2001.Write a report for a university, lecturer describing the information shown below.",
+        "essay": "The given bar charts display the number of hours each teacher spent education in different schools in four different countries in 2001. Overall, it is clear that the USA spent much higher hours in lower secondary and upper secondary school than the three countries, whereas there are no significant differences in the number of hours in primary school in the four countries.\nInitially, the USA spent much higher hours in lower secondary school and upper secondary school. Specifically, it was aroud 1000, and nearly 1200 hours respectively. The second highest country which spent in upper secondary school was 900, Iceland(almost the same as Spain). There are three hundred gaps. In addition, there is a huge gap in the number of hours in lower secondary school between the USA and Spain. Spain had around eight hundred hours and it also have approximately two hundred gaps between the USA and Spain.\nInterestingly, it can be seen that there are the lowest gaps in hours from primary school to upper secondary school in Japan. It is the lowest hours teachers spent hours in upper secondary school. Specifically, it was 600 in primary shool, 650 hours in lower secondary shool, and around seven hundred hours respectively.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 5.5
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_014",
+        "question": "In many countries people increasingly talk about money (how much they earn or how much they pay for things in their daily conversations). Why? Is this a positive or negative development?",
+        "essay": "Money can not buy happiness! Is one of the most famous sayings while talking about finances. It is argued that topics around money, wealth, and poverty are becoming dramatically more frequent between humans in different countries around the world. In my opinion, the extream part of it is a negative development; although, it has some positivities. I will address some of both sides in this essay.\nTalking about money during the major part of the day might make the person look stingy and this is an attitude that majority of the community would not like, thus, might effect on the person's social life. Moreover, having the same topic in mind all day might lead to an obsession, and as a result, this could lead to a depression because the person might not find the proper way to reach to the financial position that meets their satisfaction, which could lead to depression, or even worse such as going through illegal paths where it could destroy their lives entirely!\nNevertheless, the person should be aware of his /her income and spendings and try to enhance their financial position to the best possible way. Also, the inflation that we are currently living and the noticable increase in prices could be a driver for people to talk about money more often.\nIn conclusion, people should not be obssessed in money and to talk with everyone about it all the time. However, I believe that people should discuss this matter in order to benefit from each other, and to find more ways to enhance their quality of life.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 7.0
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_015",
+        "question": "We are becoming increasingly dependent on computers. They are used in business, crime detection and even to fly planes. What things will they be used for in future? Is this dependence on computers a good thing or should we be more suspicious of their benefits?",
+        "essay": "Today computers are used almost everywhere, it is impossible to imagine our life without PCs, Internet, mobile phones and other computer devices. It is reasonable to think that people look forward to the future of computers., computers make our life easier, we can easily get information about any product we plan to buy or place we plan to visit in a second using a personal computer and . Scientists predict that in the nearest future it will be possible to smell a new perfume using the Internet and watch 3D scenes at home like we do in the movie theater. According to forecasts of HR agencies machines will replace jobs of cashiers, and civil and military pilots. Some corporations in Japan are already sellinghousewife-robots, which help old people to keep their homes clean.Despite the fact that computers help us, they make us dependent. Apparently, people spend more time behind monitors than ever before. And some of them feel a need for more time to be spent with people in live contact. In addition, a breakdown of one of the important modules of a specific computer can entail serious consequences. to mention the computer problem that occurred in the end of 1990s, a problem related to the coming year 2000 (Y2K) and catastrophes that were predicted. Fortunately imminent disasters did not happen. However, it is difficult to imagine what could if all the predictions came true.We live in a technological era, computers penetrated everywhere with all benefits they provide and all dangers they hide. However we are satisfied with them and sometimes we even thank them because they help us in communicating, studying, doing business, entertaining and saving lives in critical situations.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 7.0
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_016",
+        "question": "The charts below compare the age structure of the populations of France and India in 1984.Write a report for a university, lecturer describing the information shown below.",
+        "essay": "The charts demonstrate the sex distribution in a various of age groups between France and India in 1984.\nBy and large, the males and females in the population of France almost balanced each other particularly in the age groups of 0-65 years old in 1984 with a symmetric sex composition. The age group 30-35 was revealed to be the highest percentages of population in France whereas the largest proportion of Indian population was in the age group 0-5 with a skewed sex ratio.\nGoing into more details, in regard to age structure of population, India had a vast majority of population in younger groups, constituting for 49% of population in the age groups of 0-20 years old. In particular, the highest percentages of Indian population presented in the age group 0-5 with the males to felamles ratio around 7% to 6.5%. Indian aged 70 years old or more was shown a steep decline, reaching less than 2% of population with balanced sex distribution.\nIn contrast, French people aged 10 - 40 years old made up the largest section in demographic structure, accounting for approximately 45% of population. The age group 30-35 reported as the highest proportion of population in France with around 4% of population in each gender. The males to females ratio in the age group 85 years old or more was represented to be the smallest of population in France, by 0.2% males to 1% females of population.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 8.0
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_017",
+        "question": "Write about the following topic.Many people use written language in a less formal and more relaxed way. Why? Does this development have advantages and disadvantages?Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+        "essay": "Nowadays, written language is used in comparatively more informal and relaxed way. I assume that it happens because of the need of making communication easier and faster. Without features of formal written language it is simplier to share your idea in a shorter period of time. This option is essential in a modern temp of life. This essay will cover both advantages and disadvantages of this development.\nThe less formal and tense written language provides some pros. First of all, without formalization the process of communication requires less amount of time. Then letters consists of less number of symbols and can help to solve the discussed problem much faster. Moreover, this way of communication does not support formal borders between members of a dialogue. Then it is easier to come closer with the interlocutor and feel no pressure during the using of written language.\nOn the other hand, development of making written language more informal and relaxed has some cons. Firstly, communication goes less respectful. Then interlocutors have almost no opportunity to pay a respect to each other. Formalized written language is significant in issue of social borders that can hihlight a paid respect. Secondly, sometimes the main gist of the letter goes unclear, because informal language is more relaxed. In these conditions, the quidity of the letter can be hidden with less formal features. If participants of the communication are not close, they will not understand each other correctly.\nIn conclusion I would like to say that the process of using written language in a more informal way has both advantages and disadvantages. It can be revealed in different situations. That is why everyone should have their own opinion based on the information discussed in this essay.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 5.0
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_018",
+        "question": "The table describes the changes of people who went for international travel in 1990, 1995, 2000 and 2005. (million).Summarise the information by selecting and reporting the main features and make comparisons where relevant.",
+        "essay": "Information regarding the millions of overseas journeys from five different regions every five years from 1990 to 2005 is provided in the table.\nOverall, it can be seen that the total number of international trips grew substantially over the 15-year period. Of those millions of travels, Europe represented the highest and the Middle East represented the lowest.\nOne of the most notorious characteristics of the table was the increase in the total of travels from 448.9 million in 1990 to 693.7 million in 2005. European travelled the most during the 15-years period, accounting for 400.2 million in 2005, accounting for around third-fifths of the total. Those in the Middle East went to overseas more too, but they remained with the lowest numbers from 9.8 in 1990 to 15.8 million in 2005.\nIn Africa, Asia and the pacific regions the international visits experienced growth during the 15 years. The former grew by 10,000 milion and the latter by more than the double in 2005. Similarly, those in America travelled more during the first 10 years, however, they experienced a slight drop of 5 million at the end of the period.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 7.5
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_019",
+        "question": "The chart below shows the results of a survey of people who visited four types of tourist attraction in Britain in 1999.Summarise the information by selecting and reporting the main features and make comparisons where relevant.",
+        "essay": "The pie chart and table gives us an information about the various places that are visited by the tourists in Britain in the year of 1999. It can be be observed that tourists showed interested in four major attractions.\nOverall, the tourists are visited the theme parks the most, and their favourite place is Blackpool Pleasure Beach with a significant margin.\nTaking a closer look at the pie chart, it can be seen that theme parks and museums & galleries are the two major attractions for the visitors. 38% of the tourists prefered to visit the theme parks which makes it the highest attraction in Britain. The second on the chart is museums and galleries with 37% and it is followed by historic houses and monuments with 16%. The last place on the chart is wildlife parks and zoos which is only 9% of the visitors are traveled in 1999.\nMeanwhile, the theme parks are the favourite place for the tourists, one place is attracted nearly half of these visitors. 47% of the theme park visitors went to Blackpool Pleasure Beach which is the highest percentage. Next is Alton Towers with 17% and Pleasureland in Southport comes third with 16%. The same percentage of theme parks visitors traveled to Chessington World of Adventures and Legoland in Windsor which is 10%.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 7.0
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_020",
+        "question": "Write about the following topic.Group or team activities can teach more important skills for life than those activities which are done alone.Do you agree or disagree?Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+        "essay": "Group or team activities are great ways of teaching more important life skills, however, there are activities which can be done alone that will also teach some important skills. Both ones are important in teaching life skills. Below, we will see which one of them is a great way of teaching more important life skills.\nFirst of all, we need to understand that doing activities in group, or as a team can help us deepen our knowlodge, because they provide us with the ability to share ideas and learn from each other which is something crucial in our daily lives as human being as we were all created to live together as communities. In addition, group or team activities will not only allow us to know the other person living next us but to figure out what their feelings are and to be patient to them when they need us. However, doing activities alone have also its own benefits.\nIn fact, personal activities or some of them we do alone can give us some understanding about how the world is spinning around us as well. Firsthand, sometimes we need to do a few activities alone as this can help us to develop some personal important life skills to know exacly who we really are and what is our mission on the earth. Second, doing personal activities such as walking out, or going for a walk will not only strengthen our physical being but also to be mentally healthy.\nIn conclusion, both of them have positive and negative aspects to consider. However, in my opinion, doing activities in group or as a team can teach more important life skills than those activities which are done alone because group activities let us explore the world around us which will later teach us important skills which are necessary for our survival.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 6.5
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_021",
+        "question": "Write about the following topic.Some people believe that one of the best ways to solve environmental problem is to increase the cost of fuel for cars and other vehicles. To what extent do you agree or disagree?Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+        "essay": "Most vehicles release a toxic amount of fumes into the atmosphere. This, in turn, has grown into an environmental issue of global concern that governments across the world believe can be mitigated by adding on to the price of fuels. I chiefly disagree with the effectiveness of this method as next to nothing had been altered since the policy enforcement due to convenience issues.\nThe number of cars utilizing fuel has not dwindled. Even though many alternatives had been suggested, there was no mass production of transportation units for the use of average salary workers. The middle crust of society does not possess sufficient income to shift to environmentally friendly solutions for the fear of maintenance hardships. For instance, an electrical car would necessitate a spacious charging spot in front of a garage that not many possess. As a consequence, the more convenient and trustworthy solution to buy fuel is resorted to.\nThe population of the world as a whole does not stay in one place. As more and more people are born, there is a growing need for transport to be manufactured in a short span of time. Although a part of the population may be able to abandon their cars in exchange for bikes or buses, a significant portion of the growing society still opts for refueling cars in gas stations to get to places faster.\nIn conclusion, while the idea of the price policy introduction bore few fruits, they had not been enough to make a contribution to solving the carbon footprint. Ironically, people would rather overspend for their comfort than think about nature.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 9.0
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_022",
+        "question": "Write about the following topic.Although there are a lot of translation software available, learning a language could still be advantageous. To what extent do you agree or disagree?Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+        "essay": "Some people claim that language knowledge has still benefited inspite of appearance of applications and websites providing translation in real time. Modern special software is able to give quite quality translation into different languages, and it seems that it will soon replace the translators and will get rid of necessity to learn new languages. However, in my opinion, there are still some essential advantages to know foreign languages.\nFirst of all, any language is so complicated and constantly changing system that it is impossible to automized translation process to keep all senses. For instance, if you interlocutor creates a joke based on words game, it will unlikely recognise by AI. Thus, it is too hard to teach a computer to uderstand all meanings that you want to provide.\nAnother important aspect of learning languages is knowing new cultures. Language is the great source for understanding other nations and countries. If you use online translator, you will never know the origine of some idioms or phrases that contain culture code.\nMoreover, learning new language is a tool of training your brain. It helps to develop memory and imagination. For instance, people didn't refuse studying maths after calculation device had been invented, because it is still important to understand how it works and it is necessary for developing other sciences.\nFinally, there is a lot of places and occasions when you do not have internet access. Then online translators are not available. But if you need help or ask a path being abroad, it is better to know at least some phrases. Otherwise, you can occur in unpleasant situation.\nTo sum up, I definitely agree the statement that learning languages is essential in spite of techology progress. Although artificial intelligence is able to translate everything you want, it is crucial to continue learning languages in order to understand all sense and meanings in conversation with foreigners, to know new cultures and understand their peculiarities and, of course, to make your brain work.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 6.5
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_023",
+        "question": "Every year an increasing number of students choose to go to another country for their higher education. Do you think the benefits of this development outweigh the problems associated with it?",
+        "essay": "The past twenty years have seen a dramatic change the number of students who go abroad . In this essay, I will explore the advantages and disadvantages of this trend.On the one hand, both students and their country can benefit from this trend. First, students can choose more suitable methods for themselves because there are more options. The and teaching methods are quite different . According to foreign experts, Secondly, people can improve their foreign language, they can contact with when they are in a foreign country, and they quickly master the foreign language. Thirdly, it helps to promote the mutual understanding between their mother land and their destination countries. These students exchange information with the locals. Students can get better understanding of the countries. People in their home country will get more vivid information about other countries . Similarly, the locals also can get more clear recognition about other countries.On the other hand, there are disadvantages too. Firstly, it costs people a lot of money to begin college in foreign countries. Many families have to take out all their savings to support their children abroad. Secondly, some students cannot stand the big difference the new environment, they quit their study and come back home.To conclude, given the fact that in foreign countries helps students with their studies and promotes the mutual understanding countries, even if there are some drawbacks, I think the benefits outweigh the problems.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 6.0
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_024",
+        "question": "The process below shows how to make dough for a pizza.Summarise the information by selecting and reporting the main features and make comparisons where relevant.",
+        "essay": "In the diagram, the steps needed to obtain a dough for a pizza are shown, figures are given for grams and time required for the process.\nIn the initial stage, the staple ingredients, namely, 4 coup of 00 flour, 325 gr of water ( roughly one and a half cups) and a half teaspoon of dry active yeast respectively, are blended together in a cup.\nAfter being placed in a stand mixer, the primordial dough undergo through 3 mixing stages, with the first and the third at slow speed for 2 minutes each, and the second at medium speed for 5 minutes.\nSubsequently, the dough is going to be left to rest as long as its thickness has increased twofold, which it would takes at least 2 Hours.\nHaving gotten rid of the bubbles by squeezing them manually, the resulting portion of dough is either divided thoroughly into 3 slices equally sized or making each of the three parts weigh 275 grams.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 6.0
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_025",
+        "question": "The diagram below shows how coffee is produced and prepared for sale in supermarkets and shops.Summarise the information by selecting and reporting the main features and make comparisons where relevant.",
+        "essay": "The diagram shows the process of coffee from production to preparing for sale in supermarkets and shops.\nOverall, it is certain that coffee goes through 11 different stages from picking the beans to packing in jars.\nFirstly, coffee beans are picked and then dried by humans. The dried beans are later roasted in a machine then in the blast freezer machine, it's cooled down rapidly. Furthermore, after cooling out they go through a grinding process where they turned into powder, then mixed with high-temperature water after a while, it goes from straining process.\nWe are now arriving at the later process where coffee is now frozen in the refrigerator. In the third last stage, again it goes from the grinding process but this time it is frozen and after this, they put them in a vacuum machine where it evaporates the water from coffee to make them dry.\nLastly, the coffee is ready to pack in the jar and ready to sell on the market.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 5.0
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_026",
+        "question": "The graph and chart below give information on the average daily maximum and minimum temperatures in degrees Celsius (°C) and the average number of days with rainfall each month for two Australian cities.Write a report for a university, lecturer describing the information shown below.",
+        "essay": "The line graph and chart below show data on the average daily maximum and minimum temperatures in degrees Celsius and the average number of days with rainfall each month, from January to December, for Brisbane and Canberra in Australia.\nOverall, both cities have similar tendencies throughout the entire period. Likewise, Canberra has lower temperatures than Brisbane during the whole year. In addition, Brisbane has a higher average number of days with rainfall than Canberra during most of the year.\nTo start with, Canberra's maximum average daily temperatures have a significant decrease in tendency, from 27 degrees in January to only 11 degrees in July. In contrast, Brisbane's daily maximum temperatures present lower fluctuations from 28 degrees in January to just 21 degrees in July. Additionally, Brisbane reaches its highest maximum average daily temperature in February at 30 degrees, whilst Canberra reaches its lowest minimum average daily temperature in June and July at 2 degrees. Furthermore, the average number of days with rainfall decreases moderately during the winter season in Brisbane, from 14 days in February to 7 days in June, July and August. However, this is the opposite tendency in the average number of days with rainfall in Canberra which slightly increases from 7 days in February to 10 days in June, July and August.\nTo sum up, Canberra has rainy and cold winters, whilst Brisbane has rainy and warm summers.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 7.0
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_027",
+        "question": "Nowadays many teenagers have a celebrity who they follow as a role model. Some people think this is not a good idea, because celebrities often set a bad example. Do you agree or disagree?",
+        "essay": "It is not uncommon for teenagers to worship celebrities. From singers to actors, many young people around the world look up to these stars and attempt to emulate their lifestyles. In my opinion, allowing children to idolize celebrities can often be detrimental, as they frequently set a poor example.Many of today’s celebrities tend to lack moral values, and they promote behaviour inappropriate for young people. For instance, some music videos feature explicit lyrics glorifying drug use and violence. In addition, the media often reports on celebrities who indulge in excessive partying or drinking alcohol despite being underage. These types of headlines can have a negative influence on impressionable teens who might falsely believe that they should follow suit to appear cool or successful.Poor morals aren’t the only issue, as many popular stars are also well-known for their irresponsible spending habits. They routinely splurge on luxury items such as designer clothing or expensive cars without any consideration for budgeting or saving money responsibly. This kind of behaviour is dangerous because it is normalizing materialism and teaching teens that costly possessions will bring them happiness instead of focusing on what really matters in life: meaningful relationships, knowledge, and hard work.To conclude, young adults should keep in mind that society’s perception of fame and fortune is based on temporary, insubstantial things rather than what actually matters. In the grand scheme of things, it would be far more beneficial for teenagers to spend time developing their own set of values rooted in quality education and strong family relationships.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 8.0
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_028",
+        "question": "The bar chart shows the percentage of the total world population in 4 countries in 1950 and 2002, and projections for 2050.Summarise the information by selecting and reporting the main features and make comparisons where relevant.",
+        "essay": "The bar chart depicts the proportion of the total world population in 4 countries in 1950 and 2002, and predictions for 2050. Overall, it can be seen India and China occupy much higher percentage in all periods while the USA, and Japan tend to be much smaller and drop down in 2002.\nIt is clear that India steadily increases the percentage of its population since 1950. Specifically, the percentage in each period is 15 percent, around 17 percent, and will be approximately 18 percent, in 1950, 2002, and 2050 respectively. In contrast, China used to be the highest percentage of population in 1950 and 2002. The each percentage indicates more than 23 percent in 1950 and dropped to 20 percent in 2002. Furthermore, the prediction about population will plummet to 15 percent.\nInterestingly, firstly Japan was the smallest percentage in 4 countries in 1950 and slightly goes down in 2002. The percentage seems to be about 4 percent in 1950 and its percentage will plummet to approximately 1 percent in 2050. The USA also goes down population 5 percent in 2002, but the percentage will stay the same in 2050.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 6.5
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_029",
+        "question": "The world health organization recommends that people should eat five or more portion of fruit and vegetables per day. The bar chart shows the percentage of males and females in the UK by age group in 2006.You should write at least 150 words.",
+        "essay": "This chart illustrates the proportion of British male and female in different age group buying fruit and vegetables as recommended by the world health organization per day in the year 2006.\nIn general, 55-64 years old British residents consume the most fruit and vegetables, while female spend more money on fruit and vegetables.\nTo be specific, it can be identified that elderly people would like to consume more healthy food than young people, of these, residents aged 55-64 years bought the most amount the whold age group, with approximately 32% and 35% of men and women respectively. It is worth to mention that among the elderly age group, 75 years old group is the only age group that different gender consume the same percentage fruit and vegetables in this chart.\nAs for the young and middle and people, people aged between 19 and 24 consume the least healthy food compare with the rest of the age group in this bar chart, which is around 15%, while female consume slightly higher than man. By contrast, in the age group of 45-54, the percentage between male (around 23%) and female (around 27%) has the gap compare with the rest of the age group.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 4.5
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    },
+    {
+        "essay_id": "kaggle_030",
+        "question": "The table below shows the consumption of three basic foods (wheat, maize, rice) by people in four different countries.Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+        "essay": "THe given chart illustrates the comsuption of three basic foods(wheat, maize, rice) by people in four different countries which are Cambodia, Poland, Egypt and mexico. The measurement used per basic food is calories per person per day.\nIf we analyse rice consumption first, we can observe that Cambodia leads the consumption rate, followed by far by Egypt, Mexico and Poland. However over wheat the country with highest consumption rate is Egypt closely followed by Poland. Regarding maize the country with a higher consumption rate is Mexico, followed by Egypt, nevertheless the maize consumption in Mexico almost doubles Egipt´s consumption.\nTo summarise the consumption of rice in Cambodia is almost 300% over the rice consumption in Egypt, and very far away from the consumption in Mexico and Poland. The wheat consumption in Egypt is high, and is over a 30% beyond Poland´s consumption. To finalize the consumption of maize is high in Mexico being almost 100% over Egypt´s consumption.",
+        "ground_truth": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": 6.0
+        },
+        "llm_draft": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null,
+            "feedback": ""
+        },
+        "human_adjusted": {
+            "Task_Response": null,
+            "Coherence_Cohesion": null,
+            "Lexical_Resource": null,
+            "Grammatical_Range_Accuracy": null,
+            "Overall": null
+        },
+        "human_notes": ""
+    }
+]

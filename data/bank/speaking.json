@@ -45,9 +45,9 @@
       "IDP-01"
     ],
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Tran Bao Ngoc",
+      "reviewed_at": "10/12/2026"
     }
   },
   {
@@ -96,9 +96,9 @@
       "IDP-01"
     ],
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Tran Bao Ngoc",
+      "reviewed_at": "10/12/2026"
     }
   },
   {
@@ -147,9 +147,9 @@
       "IDP-01"
     ],
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Tran Bao Ngoc",
+      "reviewed_at": "10/12/2026"
     }
   },
   {
@@ -198,9 +198,9 @@
       "IDP-01"
     ],
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Tran Bao Ngoc",
+      "reviewed_at": "10/12/2026"
     }
   },
   {
@@ -249,9 +249,9 @@
       "BC-02"
     ],
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Tran Bao Ngoc",
+      "reviewed_at": "10/12/2026"
     }
   },
   {
@@ -300,9 +300,9 @@
       "IDP-01"
     ],
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Tran Bao Ngoc",
+      "reviewed_at": "10/12/2026"
     }
   },
   {
@@ -351,9 +351,9 @@
       "IDP-01"
     ],
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Tran Bao Ngoc",
+      "reviewed_at": "10/12/2026"
     }
   },
   {
@@ -402,9 +402,9 @@
       "BC-03"
     ],
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Tran Bao Ngoc",
+      "reviewed_at": "10/12/2026"
     }
   },
   {
@@ -453,9 +453,9 @@
       "IDP-01"
     ],
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Tran Bao Ngoc",
+      "reviewed_at": "10/12/2026"
     }
   },
   {
@@ -504,9 +504,9 @@
       "IDP-01"
     ],
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Tran Bao Ngoc",
+      "reviewed_at": "10/12/2026"
     }
   }
 ]

@@ -1,0 +1,135 @@
+[
+  {
+    "item_id": "ls-teens-english",
+    "skill": "listening",
+    "question_type": "mixed_listening",
+    "topic": "How teenagers learn English outside the classroom",
+    "target_band": [
+      4.5,
+      6.5
+    ],
+    "source": "VOA Learning English (Dan Novak, 2024-03-12) — https://learningenglish.voanews.com/a/study-looks-at-how-15-year-olds-learn-english/7514595.html",
+    "license": "Public Domain",
+    "author": "nhom-38 — LLM-assisted draft",
+    "created_at": "2026-11-10",
+    "transcript": "Today’s English students have a lot of exposure to the language outside of the classroom. By using the internet, social media, and other digital technologies, they can watch videos, hear music, and play video games in English.\n\nBut teachers are not so sure that digital exposure results in better English-speaking abilities. That is the finding of a new study on how teenagers learn English. The Organization for Economic Cooperation and Development, or OECD, a group that studies economic activities in large economies, supported the study.\n\nThe study is called “How 15-Year-Olds Learn English.” It provides case studies of teaching teenagers English from five countries: Finland, Greece, Israel, the Netherlands and Portugal. The researchers gathered information by visiting schools and observing English lessons in each country. They also interviewed teachers, students and school administrators.\n\nThe study findings will be used to support the OECD’s 2025 Programme for International Student Assessment (PISA), said Catalina Covacevich. She was one of the study’s main researchers. PISA studies the school systems of about 90 countries by measuring the performance of 15-year-olds in reading, writing and math. In 2025, PISA will aim to measure 22 of those countries’ English language skills for the first time.\n\n“It’s an obvious statement that English transcends classroom walls,” Christa Rawkins told VOA. She was another one of the researchers for the study.\n\nTeens spoke “about the ways they used English with people on those sorts of social networking sites and other media. But it was rarer that they were talking about sitting down to learn English via those platforms.”\n\nSome students in Greece said it is easier to search for English-language information on the internet because more of it is available. In the Netherlands, 15-year-olds described watching English YouTube videos. In a written opinion study, half of students in the Netherlands reported always using English when using digital tools.\n\nTeachers however are unsure whether digital tools are improving students’ English knowledge. While teachers said using English platforms might increase students’ motivation to learn and help them get used to the language, the platforms “are not necessarily teaching them English,” Rawkins said.\n\nOne teacher in Finland, for example, said students might get the false idea that they do not need to study English because of how often they use English outside of school.\n\n“They think they know it better than I do because they use it in computer games and it’s present in their lives all the time,” the teacher said. “They think they don’t have to listen to me in English classes, I feel that is a challenge.\n\nRawkins said there is a “slight disconnect” between the kind of English students are learning outside of school “and the kind of English they're being asked to learn and study in classrooms.” Students might feel that “studying English at school is just about studying grammar whereas outside (of) school they can communicate and interact in the language,” the report said.\n\nA large part of OECD’s work with PISA, the researchers said, is examining inequities in education. Rawkins said there can be large inequities that arise from the kinds of out-of-school exposure kids get to English. Kids from wealthy families are able to travel to English-speaking countries or attend summer camps where they can speak English to international friends, for example. Some students can pay for private lessons.\n\n“Kids living in cities were more likely to be using English out and about in their daily lives compared to their counterparts in more rural areas,” Rawkins added.\n\nThere has been a big change in how students are exposed to English outside of school. But within the classroom, things “hadn’t really changed.” The report noted how digital technologies are used within the classroom, but traditional teaching methods, like textbooks, were still used in every school observed.\n\nTeachers in all five countries said their students struggled the most with writing and speaking English rather than in reading and listening. Researchers noted that students might feel a lack of self-confidence when it comes to speaking. They might also be less likely to speak and write English outside of school.\n\n“Outside school they're doing a lot of reading and listening to English because that's what the majority of their exposure is, particularly when it comes to digital technologies,” Rawkins said. “They're not doing so much speaking or writing.”\n\nI’m Dan Novak.",
+    "audio_url": "https://voa-audio.voanews.eu/vle/2024/03/07/01000000-0aff-0242-71de-08dc3eba397d.mp3",
+    "questions": [
+      {
+        "question_id": "ls-teens-english-q1",
+        "question_type": "multiple_choice",
+        "question_text": "Which organization supported the study?",
+        "options": [
+          "A. PISA",
+          "B. OECD",
+          "C. VOA",
+          "D. UNESCO"
+        ],
+        "answer_key": "B. OECD",
+        "evidence_span": "The Organization for Economic Cooperation and Development, or OECD, a group that studies economic activities in large economies, supported the study.",
+        "explanation": "The OECD is named as the group that supported the study."
+      },
+      {
+        "question_id": "ls-teens-english-q2",
+        "question_type": "short_answer",
+        "question_text": "How many countries are included in the case studies? (NO MORE THAN ONE WORD)",
+        "word_limit": 1,
+        "answer_key": "five",
+        "evidence_span": "It provides case studies of teaching teenagers English from five countries: Finland, Greece, Israel, the Netherlands and Portugal.",
+        "explanation": "Five countries are listed. Accept the numeral 5."
+      },
+      {
+        "question_id": "ls-teens-english-q3",
+        "question_type": "short_answer",
+        "question_text": "In which country did a teacher say students think they do not need to study English? (NO MORE THAN ONE WORD)",
+        "word_limit": 1,
+        "answer_key": "Finland",
+        "evidence_span": "One teacher in Finland, for example, said students might get the false idea that they do not need to study English because of how often they use English outside of school.",
+        "explanation": "The teacher who made this comment was in Finland."
+      },
+      {
+        "question_id": "ls-teens-english-q4",
+        "question_type": "multiple_choice",
+        "question_text": "Which skills did teachers say students struggled with the most?",
+        "options": [
+          "A. reading and listening",
+          "B. writing and speaking",
+          "C. grammar and vocabulary",
+          "D. reading and writing"
+        ],
+        "answer_key": "B. writing and speaking",
+        "evidence_span": "Teachers in all five countries said their students struggled the most with writing and speaking English rather than in reading and listening.",
+        "explanation": "Teachers said writing and speaking were harder than reading and listening."
+      },
+      {
+        "question_id": "ls-teens-english-q5",
+        "question_type": "short_answer",
+        "question_text": "Half of the students in the Netherlands reported always using English when using what? (NO MORE THAN TWO WORDS)",
+        "word_limit": 2,
+        "answer_key": "digital tools",
+        "evidence_span": "In a written opinion study, half of students in the Netherlands reported always using English when using digital tools.",
+        "explanation": "The answer is digital tools."
+      },
+      {
+        "question_id": "ls-teens-english-q6",
+        "question_type": "multiple_choice",
+        "question_text": "What did teachers say about English-language platforms?",
+        "options": [
+          "A. They are the best way to learn English.",
+          "B. They may increase motivation but are not necessarily teaching English.",
+          "C. They replace the need for classroom lessons.",
+          "D. They make students worse at reading."
+        ],
+        "answer_key": "B. They may increase motivation but are not necessarily teaching English.",
+        "evidence_span": "While teachers said using English platforms might increase students’ motivation to learn and help them get used to the language, the platforms “are not necessarily teaching them English,” Rawkins said.",
+        "explanation": "Teachers saw a possible motivation benefit but doubted that the platforms teach English."
+      },
+      {
+        "question_id": "ls-teens-english-q7",
+        "question_type": "short_answer",
+        "question_text": "Which kids can travel to English-speaking countries or attend summer camps? (NO MORE THAN TWO WORDS)",
+        "word_limit": 2,
+        "answer_key": "wealthy families",
+        "evidence_span": "Kids from wealthy families are able to travel to English-speaking countries or attend summer camps where they can speak English to international friends, for example.",
+        "explanation": "Kids from wealthy families have these opportunities."
+      },
+      {
+        "question_id": "ls-teens-english-q8",
+        "question_type": "short_answer",
+        "question_text": "Kids living in ______ were more likely to use English in their daily lives. (NO MORE THAN ONE WORD)",
+        "word_limit": 1,
+        "answer_key": "cities",
+        "evidence_span": "Kids living in cities were more likely to be using English out and about in their daily lives compared to their counterparts in more rural areas",
+        "explanation": "City kids were more likely to use English daily than kids in rural areas."
+      },
+      {
+        "question_id": "ls-teens-english-q9",
+        "question_type": "multiple_choice",
+        "question_text": "Which traditional teaching method was still used in every school observed?",
+        "options": [
+          "A. textbooks",
+          "B. online games",
+          "C. group projects",
+          "D. oral exams"
+        ],
+        "answer_key": "A. textbooks",
+        "evidence_span": "traditional teaching methods, like textbooks, were still used in every school observed.",
+        "explanation": "The report says textbooks were still used in every school observed."
+      },
+      {
+        "question_id": "ls-teens-english-q10",
+        "question_type": "short_answer",
+        "question_text": "About how many countries’ school systems does PISA study? (NO MORE THAN ONE WORD)",
+        "word_limit": 1,
+        "answer_key": "90",
+        "evidence_span": "PISA studies the school systems of about 90 countries by measuring the performance of 15-year-olds in reading, writing and math.",
+        "explanation": "PISA studies about 90 countries."
+      }
+    ],
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  }
+]
