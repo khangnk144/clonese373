@@ -1,0 +1,78 @@
+/* Global classes that reused v1 screens rely on, re-declared with the v2 palette. */
+.stationery-card {
+  background: #FFFFFF;
+  border: 1px solid #F3E3E3;
+  box-shadow: 0 2px 14px rgba(199, 60, 120, 0.06);
+}
+
+.stationery-card-soft {
+  background: #FFFCFA;
+  border: 1px solid #F8E8EA;
+}
+
+.highlight-mode mark,
+.highlighter-text {
+  background-color: #FFE7A8;
+  color: #4A2800;
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+}
+
+.highlighter-text-pink {
+  background-color: #FAD0DF;
+  color: #45303F;
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #F5B3CB;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E86A9A;
+}
+
+/* Readability pass for v1 screens (scoped to .legacy-screen, set by app.tsx). v1 packs many 10-12px labels in
+   bold/extrabold and wide-tracked uppercase; at those sizes heavy weights and Title-Case Vietnamese look cramped.
+   Unlayered rules here win over Tailwind's utilities layer, so no !important is needed. */
+.legacy-screen {
+  line-height: 1.6;
+}
+.legacy-screen .text-\[10px\] {
+  font-size: 11.5px;
+}
+.legacy-screen .text-\[11px\] {
+  font-size: 12.5px;
+}
+.legacy-screen .text-xs {
+  font-size: 13px;
+  line-height: 1.55;
+}
+.legacy-screen .text-sm {
+  line-height: 1.6;
+}
+.legacy-screen .font-black,
+.legacy-screen .font-extrabold {
+  font-weight: 700;
+}
+.legacy-screen .text-xs.font-bold,
+.legacy-screen .text-\[10px\].font-bold,
+.legacy-screen .text-\[11px\].font-bold {
+  font-weight: 600;
+}
+.legacy-screen .uppercase {
+  letter-spacing: 0.04em;
+}
+.legacy-screen h1,
+.legacy-screen h2,
+.legacy-screen h3 {
+  letter-spacing: -0.01em;
+}

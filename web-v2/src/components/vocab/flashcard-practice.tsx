@@ -1,0 +1,143 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { ChevronsRight, Frown, Meh, Smile, X } from 'lucide-react';
+import type { SrsCard } from '@legacy/types';
+import { FlipCard } from './flip-card';
+import { isFinished, rateCurrent, startPractice, type PracticeState, type Rating } from './practice-queue';
+
+interface FlashcardPracticeProps {
+  cards: SrsCard[];
+  shuffled: boolean;
+  onExit: () => void;
+  onGoToExercise: () => void;
+}
+
+const RATINGS: { rating: Rating; label: string; key: string; icon: React.ElementType; color: string }[] = [
+  { rating: 'easy', label: 'Dễ', key: '1', icon: Smile, color: 'text-emerald-700' },
+  { rating: 'medium', label: 'Trung bình', key: '2', icon: Meh, color: 'text-amber-700' },
+  { rating: 'hard', label: 'Khó', key: '3', icon: Frown, color: 'text-red-700' },
+  { rating: 'known', label: 'Đã biết, bỏ qua', key: '4', icon: ChevronsRight, color: 'text-ink-soft' },
+];
+
+const isTextField = (t: EventTarget | null): boolean =>
+  t instanceof HTMLElement && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName));
+const isClickable = (t: EventTarget | null): boolean =>
+  t instanceof HTMLElement && ['BUTTON', 'A'].includes(t.tagName);
+
+export const FlashcardPractice: React.FC<FlashcardPracticeProps> = ({ cards, shuffled, onExit, onGoToExercise }) => {
+  const [state, setState] = useState<PracticeState>(() => startPractice(cards, shuffled));
+  const [flipped, setFlipped] = useState(false);
+  const finished = isFinished(state);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // Like study4, the card and the rating bar should fit on screen together: skip past the page header and stats.
+  // scroll-mt on the root leaves room for the sticky header (2 rows below lg, 1 row from lg).
+  useEffect(() => {
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    rootRef.current?.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
+  }, []);
+
+  const rate = useCallback((rating: Rating) => {
+    // Drop focus from the button that was just pressed so Space/Enter do not re-trigger it on the next card.
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    setState((s) => rateCurrent(s, rating));
+    setFlipped(false);
+  }, []);
+
+  const restart = () => {
+    setState(startPractice(cards, shuffled));
+    setFlipped(false);
+  };
+
+  // Latest handlers in a ref so the window listener is registered once.
+  const handlers = useRef({ rate, flip: () => setFlipped((f) => !f), finished });
+  handlers.current = { rate, flip: () => setFlipped((f) => !f), finished };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.repeat) return;
+      if (isTextField(e.target) || handlers.current.finished) return;
+      const item = RATINGS.find((r) => r.key === e.key);
+      if (item) {
+        e.preventDefault();
+        handlers.current.rate(item.rating);
+      } else if ((e.key === ' ' || e.key === 'Enter') && !isClickable(e.target)) {
+        e.preventDefault();
+        handlers.current.flip();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  if (finished) {
+    return (
+      <div className="space-y-5 rounded-3xl border border-line bg-surface p-8 text-center shadow-[0_2px_12px_rgba(74,58,64,0.06)]">
+        <p className="font-display text-2xl font-bold text-ink">🎉 Xong lượt luyện</p>
+        <ul className="mx-auto grid max-w-md grid-cols-2 gap-2 text-sm text-ink sm:grid-cols-4">
+          {RATINGS.map(({ rating, label, icon: Icon, color }) => (
+            <li key={rating} className="rounded-2xl bg-cream-100 px-3 py-2">
+              <Icon className={`mx-auto h-5 w-5 ${color}`} aria-hidden="true" />
+              <span className="block text-xs text-ink-soft">{label}</span>
+              <span className="font-bold">{state.counts[rating]}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap justify-center gap-3">
+          <button type="button" onClick={restart} className="rounded-full border border-blush-200 bg-blush-50 px-5 py-2 text-sm font-semibold text-blush-600 hover:bg-blush-100 hover:text-blush-700">
+            Luyện lại
+          </button>
+          <button type="button" onClick={onGoToExercise} className="rounded-full bg-blush-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blush-700">
+            Làm bài tập
+          </button>
+          <button type="button" onClick={onExit} className="rounded-full px-4 py-2 text-sm font-semibold text-ink-soft hover:bg-cream-100">
+            Về danh sách
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const current = state.queue[0];
+  const pressCount = Object.values(state.counts).reduce((sum, n) => sum + n, 0);
+  const position = Math.min(state.done + 1, state.total);
+  return (
+    <div ref={rootRef} className="scroll-mt-32 space-y-4 lg:scroll-mt-24">
+      <p role="note" className="rounded-2xl bg-butter px-4 py-3 text-sm text-ink">
+        Luyện nhanh bằng flashcards — không thay đổi lịch ôn. Muốn agent chấm và xếp lịch SM-2, hãy làm phần Bài tập.
+      </p>
+      <div className="flex items-center gap-3">
+        <span className="text-sm font-semibold text-ink" aria-live="polite">Thẻ {position}/{state.total}</span>
+        <div
+          role="progressbar"
+          aria-label="Tiến độ lượt luyện"
+          aria-valuemin={0}
+          aria-valuemax={state.total}
+          aria-valuenow={state.done}
+          className="h-2 flex-1 overflow-hidden rounded-full bg-blush-100"
+        >
+          <div className="h-full rounded-full bg-blush-500 transition-[width]" style={{ width: `${(state.done / state.total) * 100}%` }} />
+        </div>
+        <button type="button" onClick={onExit} className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-ink-soft hover:bg-cream-100">
+          <X className="h-4 w-4" aria-hidden="true" />
+          Thoát
+        </button>
+      </div>
+      {/* New key per rating: the next card mounts fresh and unflipped, so it never animates back from the
+          flipped side (which would flash the next card's definition). */}
+      <FlipCard key={pressCount} card={current} flipped={flipped} onFlip={() => setFlipped((f) => !f)} />
+      <div className="grid grid-cols-4 gap-2 rounded-3xl border border-line bg-surface p-2 shadow-[0_2px_12px_rgba(74,58,64,0.06)]">
+        {RATINGS.map(({ rating, label, key, icon: Icon, color }) => (
+          <button
+            key={rating}
+            type="button"
+            onClick={() => rate(rating)}
+            aria-keyshortcuts={key}
+            className={`flex flex-col items-center gap-1 rounded-2xl px-1 py-3 text-center text-xs font-semibold hover:bg-cream-100 sm:text-sm ${color}`}
+          >
+            <Icon className="h-6 w-6" aria-hidden="true" />
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
