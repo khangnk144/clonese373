@@ -12,23 +12,8 @@ export type UsecaseId =
 
 export type SkillName = 'listening' | 'reading' | 'writing' | 'speaking';
 
-// UC-01
-export interface SkillPlacement {
-  skill: SkillName;
-  band_estimate: number;
-  band_range: [number, number];
-  confidence: 'low' | 'medium' | 'high';
-  evidence: string;
-}
-
-export interface PlacementResult {
-  skills: SkillPlacement[];
-  overall_estimate: number;
-  items_answered: number;
-  path: string[]; // e.g. ["mid", "high", "high"]
-  recommended_focus: string[];
-  disclaimer: string;
-}
+// UC-01 types live in ./placement (re-exported here so existing imports keep working)
+export * from './placement';
 
 // UC-02 types live in ./writing (re-exported here so existing imports keep working)
 export * from './writing';

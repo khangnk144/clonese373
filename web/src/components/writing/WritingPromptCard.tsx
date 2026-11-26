@@ -2,7 +2,7 @@ import React from 'react';
 import { Clock, Info } from 'lucide-react';
 import type { WritingItemView } from '../../types/usecases';
 import { TASK_TYPE_NAMES, questionTypeName } from '../../services/writingLabels';
-import { WritingChartTable } from './WritingChartTable';
+import { WritingChartFigure } from './WritingChartFigure';
 
 export const WritingPromptCard: React.FC<{ item: WritingItemView }> = ({ item }) => (
   <div className="space-y-4">
@@ -25,7 +25,7 @@ export const WritingPromptCard: React.FC<{ item: WritingItemView }> = ({ item })
     {item.charts && item.charts.length > 0 && (
       <div className="space-y-3">
         {item.charts.map((chart, i) => (
-          <WritingChartTable key={i} chart={chart} />
+          <WritingChartFigure key={i} chart={chart} />
         ))}
       </div>
     )}

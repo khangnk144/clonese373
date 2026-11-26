@@ -1,0 +1,172 @@
+/* Question content and answer options inside the exam card. Scoped under .uc01. */
+/* question content */
+.uc01-question {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.uc01-center {
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 14px;
+  text-align: center;
+}
+.uc01-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: -6px;
+}
+.uc01-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--exam-accent-soft);
+  color: var(--exam-accent-strong);
+  font-size: 13px;
+  font-weight: 700;
+}
+.uc01-qnum {
+  margin-bottom: -10px;
+  color: var(--exam-muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.uc01-instruction {
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+}
+.uc01-divider {
+  width: 100%;
+  margin: 2px 0;
+  border: 0;
+  border-top: 1px solid var(--exam-border-soft);
+}
+.uc01-passage {
+  max-height: min(36vh, 360px);
+  overflow-y: auto;
+  padding: 20px 24px;
+  border: 1px solid var(--exam-border-soft);
+  border-radius: 14px;
+  background: #fbfaff;
+  font-size: 16px;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+.uc01-passage h3 {
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.uc01-prompt {
+  font-size: 17px;
+  line-height: 1.65;
+  font-weight: 600;
+  white-space: pre-line;
+}
+.uc01-ok {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--exam-ok-bg);
+  color: var(--exam-ok);
+}
+.uc01-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--exam-accent-soft);
+  color: var(--exam-accent-strong);
+  font-size: 16px;
+  font-weight: 700;
+}
+.uc01-note {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* answer options: full-width rows, letter circle, stable border width across states */
+.uc01-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.uc01-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 58px;
+  padding: 12px 18px 12px 14px;
+  border: 2px solid var(--exam-border-soft);
+  border-radius: 14px;
+  background: var(--exam-surface);
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.5;
+  transition: background-color 0.12s, border-color 0.12s, box-shadow 0.12s;
+}
+.uc01-option-letter {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--exam-border);
+  border-radius: 50%;
+  background: var(--exam-surface);
+  color: var(--exam-muted);
+  font-size: 14px;
+  font-weight: 700;
+  transition: inherit;
+}
+.uc01-option:hover:not(:disabled) {
+  border-color: #d6c9ee;
+  background: var(--exam-accent-tint);
+}
+.uc01-option:hover:not(:disabled) .uc01-option-letter {
+  border-color: #c3b2e6;
+  color: var(--exam-accent-strong);
+}
+.uc01-option.is-selected {
+  border-color: var(--exam-accent);
+  background: var(--exam-accent-soft);
+  box-shadow: 0 6px 16px -10px rgba(92, 66, 155, 0.6);
+  font-weight: 600;
+}
+.uc01-option.is-selected .uc01-option-letter {
+  border-color: var(--exam-accent);
+  background: var(--exam-accent);
+  color: #fff;
+}
+.uc01-option:disabled {
+  cursor: default;
+}
+.uc01-option:disabled:not(.is-selected) {
+  opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+  .uc01-question { gap: 16px; }
+  .uc01-instruction { font-size: 18px; }
+  .uc01-passage { padding: 14px 16px; }
+  .uc01-option { min-height: 54px; padding: 10px 14px 10px 10px; }
+}

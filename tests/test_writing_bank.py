@@ -20,6 +20,13 @@ def item(bank, qtype):
     return copy.deepcopy(next(i for i in bank if i["question_type"] == qtype))
 
 
+def draft(bank, qtype):
+    pending = item(bank, qtype)
+    pending["source"] = "llm_generated"
+    pending["verification"] = {"status": "pending_human_review", "reviewer": None, "reviewed_at": None}
+    return pending
+
+
 def reject(items, message, *, drafts=True):
     with pytest.raises(ValueError, match=message):
         validate_writing_bank(items, allow_drafts=drafts)
@@ -30,9 +37,9 @@ def test_real_bank_validates(bank):
     assert {i["task_type"] for i in bank} == {"task1", "task2"}
 
 
-def test_draft_gate_blocks_pending_items():
-    with pytest.raises(ValueError, match="Draft bank disabled"):
-        load_writing_bank(allow_drafts=False)
+def test_draft_gate_blocks_pending_items(bank):
+    reject([draft(bank, "opinion")], "Draft bank disabled", drafts=False)
+    assert validate_writing_bank([draft(bank, "opinion")], allow_drafts=True)
 
 
 def test_pie_columns_must_sum_to_100(bank):
@@ -50,10 +57,13 @@ def test_missing_or_unsupported_license_rejected(bank):
 
 
 def test_fake_verification_rejected(bank):
-    fake = item(bank, "opinion")
+    fake = draft(bank, "opinion")
     fake["verification"]["reviewer"] = "Someone"
     reject([fake], "must not claim")
-    unapproved = item(bank, "opinion")
+    approved_draft = draft(bank, "opinion")
+    approved_draft["verification"]["status"] = "approved"
+    reject([approved_draft], "must honestly retain")
+    unapproved = draft(bank, "opinion")
     unapproved["source"] = "llm_generated_verified"
     reject([unapproved], "recorded human approval")
 

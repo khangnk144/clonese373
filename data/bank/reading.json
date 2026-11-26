@@ -17,6 +17,7 @@
       {
         "question_id": "rd-gw2-q1",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "Why is modern climate change considered different from historical climate change?",
         "options": [
           "A. It is caused entirely by the coming and going of ice ages.",
@@ -31,6 +32,7 @@
       {
         "question_id": "rd-gw2-q2",
         "question_type": "multiple_choice",
+        "difficulty": "mid",
         "question_text": "What is the primary reason that burning fossil fuels contributes to global warming?",
         "options": [
           "A. The heat generated directly warms the atmosphere significantly.",
@@ -45,6 +47,7 @@
       {
         "question_id": "rd-gw2-q3",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "What makes methane a critical target for short-term climate mitigation despite its shorter lifespan in the atmosphere?",
         "options": [
           "A. It remains in the atmosphere for centuries.",
@@ -59,6 +62,7 @@
       {
         "question_id": "rd-gw2-q4",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "How do climatologists use dendrochronology to understand past climates?",
         "options": [
           "A. By examining the chemical composition of deep ice cores.",
@@ -73,6 +77,7 @@
       {
         "question_id": "rd-gw2-q5",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "Which of the following is mentioned as an adaptation strategy to deal with the impacts of climate change?",
         "options": [
           "A. Increasing the production of natural gas.",
@@ -87,6 +92,7 @@
       {
         "question_id": "rd-gw2-q6",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "Methane emissions caused by humans have accounted for more than half of the rise in global temperatures since the 1800s.",
         "options": [
           "True",
@@ -100,6 +106,7 @@
       {
         "question_id": "rd-gw2-q7",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "Satellites have been used to measure the Earth's temperature since the early 1900s.",
         "options": [
           "True",
@@ -113,6 +120,7 @@
       {
         "question_id": "rd-gw2-q8",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "Water expands when it is heated above 4 °C, which contributes to the rising of sea levels.",
         "options": [
           "True",
@@ -126,6 +134,7 @@
       {
         "question_id": "rd-gw2-q9",
         "question_type": "true_false_not_given",
+        "difficulty": "mid",
         "question_text": "The Paris Agreement was signed by exactly 195 countries in order to keep the temperature rise below 2 °C.",
         "options": [
           "True",
@@ -139,6 +148,7 @@
       {
         "question_id": "rd-gw2-q10",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "Adding insulation to houses in cold countries is cited as an example of energy conservation.",
         "options": [
           "True",
@@ -150,6 +160,14 @@
         "explanation": "Paragraph E explicitly uses putting insulation on houses in cold countries as an example of energy conservation."
       }
     ],
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — LLM-assisted draft",
+      "proposed_at": "2026-11-25",
+      "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
+      "reviewer": null,
+      "reviewed_at": null
+    },
     "verification": {
       "status": "approved",
       "reviewer": "Tran Bao Ngoc",
@@ -174,6 +192,7 @@
       {
         "question_id": "rd-gothic3-q1",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "During which century did the Gothic style experience a resurgence known as Gothic Revival architecture?",
         "options": [
           "A. The 11th century",
@@ -188,6 +207,7 @@
       {
         "question_id": "rd-gothic3-q2",
         "question_type": "multiple_choice",
+        "difficulty": "mid",
         "question_text": "Why did Giorgio Vasari use the term \"Gothic\" to describe the architecture of the Middle Ages?",
         "options": [
           "A. To praise the precise planning of the buildings.",
@@ -202,6 +222,7 @@
       {
         "question_id": "rd-gothic3-q3",
         "question_type": "multiple_choice",
+        "difficulty": "mid",
         "question_text": "What primarily funded the construction of massive town halls and magnificent churches in Germany, the Netherlands, and Belgium?",
         "options": [
           "A. The wealth generated from expanding trade.",
@@ -216,6 +237,7 @@
       {
         "question_id": "rd-gothic3-q4",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "What was Abbot Suger's primary goal when he redesigned the eastern end of the Abbey of Saint-Denis?",
         "options": [
           "A. To create a fortress to protect the local bishop.",
@@ -230,6 +252,7 @@
       {
         "question_id": "rd-gothic3-q5",
         "question_type": "multiple_choice",
+        "difficulty": "mid",
         "question_text": "Which architectural innovation allowed Gothic buildings to have thinner walls and much larger windows?",
         "options": [
           "A. The flat buttress and rounded arch.",
@@ -244,6 +267,7 @@
       {
         "question_id": "rd-gothic3-q6",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "Renaissance architecture had completely replaced Gothic architecture in Western Europe by the year 1200.",
         "options": [
           "True",
@@ -257,6 +281,7 @@
       {
         "question_id": "rd-gothic3-q7",
         "question_type": "true_false_not_given",
+        "difficulty": "mid",
         "question_text": "The Germanic people known as the Goths were the original inventors of the pointed arch.",
         "options": [
           "True",
@@ -270,6 +295,7 @@
       {
         "question_id": "rd-gothic3-q8",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "The Abbey of Saint-Denis, rebuilt by Abbot Suger, is considered the first truly Gothic building.",
         "options": [
           "True",
@@ -283,6 +309,7 @@
       {
         "question_id": "rd-gothic3-q9",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "Romanesque architecture typically featured thinner walls and larger windows than Gothic architecture.",
         "options": [
           "True",
@@ -296,6 +323,7 @@
       {
         "question_id": "rd-gothic3-q10",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "The clerestory is the upper section of the nave that contains high windows to illuminate the church's interior.",
         "options": [
           "True",
@@ -307,6 +335,14 @@
         "explanation": "Paragraph E explicitly defines the clerestory as the upper section of the nave housing high windows for illumination."
       }
     ],
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — LLM-assisted draft",
+      "proposed_at": "2026-11-25",
+      "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
+      "reviewer": null,
+      "reviewed_at": null
+    },
     "verification": {
       "status": "approved",
       "reviewer": "Tran Bao Ngoc",
@@ -331,6 +367,7 @@
       {
         "question_id": "rd-choc-q1",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "What was the original primary use of cacao seeds by early Mesoamerican peoples?",
         "options": [
           "A. To produce a sweet confection for the general public.",
@@ -345,6 +382,7 @@
       {
         "question_id": "rd-choc-q2",
         "question_type": "multiple_choice",
+        "difficulty": "mid",
         "question_text": "Why was chocolate initially restricted to the nobility and wealthy in Europe?",
         "options": [
           "A. It was too bitter for the general public to enjoy.",
@@ -359,6 +397,7 @@
       {
         "question_id": "rd-choc-q3",
         "question_type": "multiple_choice",
+        "difficulty": "mid",
         "question_text": "What is the primary purpose of the \"conching\" process in chocolate manufacturing?",
         "options": [
           "A. To convert the natural sugars in the beans into alcohol.",
@@ -373,6 +412,7 @@
       {
         "question_id": "rd-choc-q4",
         "question_type": "multiple_choice",
+        "difficulty": "mid",
         "question_text": "How is Dutch-process cocoa different from natural cocoa powder?",
         "options": [
           "A. It is treated with alkali to reduce acidity and create a darker color.",
@@ -387,6 +427,7 @@
       {
         "question_id": "rd-choc-q5",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "According to research mentioned in the text, what is a potential health benefit of consuming dark chocolate in moderation?",
         "options": [
           "A. It eliminates the risk of developing diabetes.",
@@ -401,6 +442,7 @@
       {
         "question_id": "rd-choc-q6",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "The word 'chocolate' originated from the Nahuatl language spoken in Mexico.",
         "options": [
           "True",
@@ -414,6 +456,7 @@
       {
         "question_id": "rd-choc-q7",
         "question_type": "true_false_not_given",
+        "difficulty": "mid",
         "question_text": "The Aztec emperor Montezuma was responsible for adding sweeteners to the cacao beverage before introducing it to Europe.",
         "options": [
           "True",
@@ -427,6 +470,7 @@
       {
         "question_id": "rd-choc-q8",
         "question_type": "true_false_not_given",
+        "difficulty": "high",
         "question_text": "White chocolate contains more milk and sugar than standard milk chocolate.",
         "options": [
           "True",
@@ -440,6 +484,7 @@
       {
         "question_id": "rd-choc-q9",
         "question_type": "true_false_not_given",
+        "difficulty": "mid",
         "question_text": "During the tempering stage, chocolate is cooled rapidly just once to ensure it maintains a smooth texture.",
         "options": [
           "True",
@@ -453,6 +498,7 @@
       {
         "question_id": "rd-choc-q10",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "Environmental stresses during the growing season can affect the concentration of caffeine and theobromine in cacao beans.",
         "options": [
           "True",
@@ -464,6 +510,14 @@
         "explanation": "Paragraph E explicitly states that environmental stresses during growth impact the chemical concentrations in the beans."
       }
     ],
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — LLM-assisted draft",
+      "proposed_at": "2026-11-25",
+      "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
+      "reviewer": null,
+      "reviewed_at": null
+    },
     "verification": {
       "status": "approved",
       "reviewer": "Tran Bao Ngoc",
@@ -488,6 +542,7 @@
       {
         "question_id": "rd-ai-q1",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "What event marked the formal genesis of the Artificial Intelligence field in 1956?",
         "options": [
           "A. The publication of a highly critical report by mathematician James Lighthill.",
@@ -502,6 +557,7 @@
       {
         "question_id": "rd-ai-q2",
         "question_type": "multiple_choice",
+        "difficulty": "mid",
         "question_text": "What primarily caused the field of AI to experience a robust resurgence in the 1990s and early 2000s?",
         "options": [
           "A. Exponential increases in computational power and a focus on highly specific problems.",
@@ -516,6 +572,7 @@
       {
         "question_id": "rd-ai-q3",
         "question_type": "multiple_choice",
+        "difficulty": "mid",
         "question_text": "According to researchers Kaplan and Haenlein, which type of AI integrates elements of emotional intelligence with cognitive processing?",
         "options": [
           "A. Analytical AI",
@@ -530,6 +587,7 @@
       {
         "question_id": "rd-ai-q4",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "Despite profound advancements, what are current AI systems fundamentally lacking?",
         "options": [
           "A. The ability to excel in pattern recognition and computer vision.",
@@ -544,6 +602,7 @@
       {
         "question_id": "rd-ai-q5",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "What term describes the phenomenon where AI systems confidently generate fictitious or erroneous information?",
         "options": [
           "A. Algorithmic trading",
@@ -558,6 +617,7 @@
       {
         "question_id": "rd-ai-q6",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "James Lighthill's highly critical report in the 1970s resulted in a significant increase in government funding for AI research.",
         "options": [
           "True",
@@ -571,6 +631,7 @@
       {
         "question_id": "rd-ai-q7",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "The AI industry today is primarily dominated by \"weak\" or \"narrow\" AI rather than \"strong\" AI.",
         "options": [
           "True",
@@ -584,6 +645,7 @@
       {
         "question_id": "rd-ai-q8",
         "question_type": "true_false_not_given",
+        "difficulty": "mid",
         "question_text": "John McCarthy was awarded the Nobel Prize in Physics for his foundational work on Artificial Intelligence in 1956.",
         "options": [
           "True",
@@ -597,6 +659,7 @@
       {
         "question_id": "rd-ai-q9",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "Current Generative AI platforms are capable of generating dynamic texts, but they are still unable to create highly realistic videos.",
         "options": [
           "True",
@@ -610,6 +673,7 @@
       {
         "question_id": "rd-ai-q10",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "The European Union passed the world's first comprehensive AI legislation in 2024 to mitigate risks associated with automated decision-making.",
         "options": [
           "True",
@@ -621,6 +685,14 @@
         "explanation": "Paragraph F directly confirms that the EU passed this comprehensive legislation in 2024 to mitigate automated decision-making risks."
       }
     ],
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — LLM-assisted draft",
+      "proposed_at": "2026-11-25",
+      "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
+      "reviewer": null,
+      "reviewed_at": null
+    },
     "verification": {
       "status": "approved",
       "reviewer": "Tran Bao Ngoc",
@@ -645,6 +717,7 @@
       {
         "question_id": "rd-egypt-q1",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "What was a direct result of the agricultural surplus created by the Nile's predictable flooding?",
         "options": [
           "A. The immediate annexation of Egypt by the Roman Empire.",
@@ -659,6 +732,7 @@
       {
         "question_id": "rd-egypt-q2",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "Under the Egyptian labor tax (corvée), what were households required to do?",
         "options": [
           "A. Serve as royally appointed governors called nomarchs.",
@@ -673,6 +747,7 @@
       {
         "question_id": "rd-egypt-q3",
         "question_type": "multiple_choice",
+        "difficulty": "mid",
         "question_text": "Which Egyptian writing system was developed specifically as a cursive adaptation for daily administrative and religious documentation?",
         "options": [
           "A. Hieroglyphics",
@@ -687,6 +762,7 @@
       {
         "question_id": "rd-egypt-q4",
         "question_type": "multiple_choice",
+        "difficulty": "mid",
         "question_text": "Who was the architect responsible for designing the earliest surviving colossal stone building in Egypt?",
         "options": [
           "A. Pharaoh Djoser",
@@ -701,6 +777,7 @@
       {
         "question_id": "rd-egypt-q5",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "What does the Edwin Smith Papyrus primarily contain?",
         "options": [
           "A. Parallel texts used to decipher ancient Egyptian writing systems.",
@@ -715,6 +792,7 @@
       {
         "question_id": "rd-egypt-q6",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "The Egyptian season of Shemu was dedicated exclusively to the flooding of the Nile River.",
         "options": [
           "True",
@@ -728,6 +806,7 @@
       {
         "question_id": "rd-egypt-q7",
         "question_type": "true_false_not_given",
+        "difficulty": "mid",
         "question_text": "Ancient Egypt utilized a standardized gold and silver coin system to collect taxes from its citizens.",
         "options": [
           "True",
@@ -741,6 +820,7 @@
       {
         "question_id": "rd-egypt-q8",
         "question_type": "true_false_not_given",
+        "difficulty": "mid",
         "question_text": "The Rosetta Stone featured the same text written in formal hieroglyphs, Demotic script, and ancient Greek.",
         "options": [
           "True",
@@ -754,6 +834,7 @@
       {
         "question_id": "rd-egypt-q9",
         "question_type": "true_false_not_given",
+        "difficulty": "mid",
         "question_text": "The construction of the Great Pyramid of Giza took exactly twenty years and a workforce of 100,000 men to complete.",
         "options": [
           "True",
@@ -767,6 +848,7 @@
       {
         "question_id": "rd-egypt-q10",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "Egyptian medical practices occasionally incorporated substances like honey or gazelle's milk in an attempt to ward off perceived evil spirits.",
         "options": [
           "True",
@@ -778,6 +860,14 @@
         "explanation": "Paragraph E explicitly states that honey and gazelle's milk were used as part of religious mysticism to ward off evil spirits."
       }
     ],
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — LLM-assisted draft",
+      "proposed_at": "2026-11-25",
+      "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
+      "reviewer": null,
+      "reviewed_at": null
+    },
     "verification": {
       "status": "approved",
       "reviewer": "Tran Bao Ngoc",
@@ -802,6 +892,7 @@
       {
         "question_id": "rd-sleep-q1",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "According to contemporary somnology, how is sleep best described?",
         "options": [
           "A. As a purely passive state of rest.",
@@ -816,6 +907,7 @@
       {
         "question_id": "rd-sleep-q2",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "What is the primary function of the deep NREM sleep phase (Stages III and IV)?",
         "options": [
           "A. Vivid dreaming and rapid ocular movements.",
@@ -830,6 +922,7 @@
       {
         "question_id": "rd-sleep-q3",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "How does chronic sleep deprivation directly affect the immune system?",
         "options": [
           "A. It overburdens the digestive system.",
@@ -844,6 +937,7 @@
       {
         "question_id": "rd-sleep-q4",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "What is the potential negative outcome of a daytime nap extending beyond 30 minutes?",
         "options": [
           "A. It causes the brain to enter deeper sleep stages, resulting in grogginess and sleep inertia.",
@@ -858,6 +952,7 @@
       {
         "question_id": "rd-sleep-q5",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "How does the blue light emitted from electronic devices before bedtime disrupt sleep?",
         "options": [
           "A. By causing physical pain such as back and neck aches.",
@@ -872,6 +967,7 @@
       {
         "question_id": "rd-sleep-q6",
         "question_type": "true_false_not_given",
+        "difficulty": "mid",
         "question_text": "Scientists have definitively proven the exact evolutionary origins of sleep in complex nervous systems.",
         "options": [
           "True",
@@ -885,6 +981,7 @@
       {
         "question_id": "rd-sleep-q7",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "A healthy adult typically cycles through NREM and REM sleep stages every 90 to 110 minutes.",
         "options": [
           "True",
@@ -898,6 +995,7 @@
       {
         "question_id": "rd-sleep-q8",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "Driving while severely sleep-deprived carries risks that are comparable to driving under the influence of alcohol.",
         "options": [
           "True",
@@ -911,6 +1009,7 @@
       {
         "question_id": "rd-sleep-q9",
         "question_type": "true_false_not_given",
+        "difficulty": "low",
         "question_text": "Adolescents require exactly the same amount of daily sleep as adults do.",
         "options": [
           "True",
@@ -924,6 +1023,7 @@
       {
         "question_id": "rd-sleep-q10",
         "question_type": "true_false_not_given",
+        "difficulty": "mid",
         "question_text": "Sleep apnea is the most frequently diagnosed clinical sleep disorder in contemporary society.",
         "options": [
           "True",
@@ -935,10 +1035,628 @@
         "explanation": "Paragraph E lists sleep apnea alongside insomnia and narcolepsy, but does not provide any statistical information regarding which disorder is the most frequently diagnosed."
       }
     ],
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — LLM-assisted draft",
+      "proposed_at": "2026-11-25",
+      "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
+      "reviewer": null,
+      "reviewed_at": null
+    },
     "verification": {
       "status": "approved",
       "reviewer": "Tran Bao Ngoc",
       "reviewed_at": "2026-11-13"
+    }
+  },
+  {
+    "item_id": "rd-can-gio-mangrove-08",
+    "skill": "reading",
+    "question_type": "mixed_reading",
+    "topic": "Restoring the Cần Giờ mangrove forest",
+    "target_band": [
+      5.0,
+      6.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — LLM-assisted draft",
+    "created_at": "2026-11-25",
+    "passage": "THE FOREST THAT CAME BACK\n\nA\nForty kilometres south-east of central Ho Chi Minh City, the motorbikes and high-rise towers give way to something few visitors expect: a vast, flat maze of brackish rivers and dense green forest. This is Cần Giờ, the city's only coastal district and the site of one of the largest areas of replanted mangrove forest in South-East Asia. Today it is a quiet place of fishing villages, monkeys and migrating birds. Fifty years ago, much of it was bare mud.\n\nB\nThe damage was done during the war. Between the mid-1960s and the early 1970s, large quantities of herbicides were sprayed over the area, and much of the remaining wood was later cut for fuel. By the end of the conflict, most of the original forest had died, leaving a landscape that local people described as a \"dead zone\". The soil was exposed, the fish and crabs that families depended on had largely disappeared, and salt water moved further inland with every high tide.\n\nC\nReplanting began in 1978. The work was carried out mainly by members of the city's youth volunteer brigades, who lived in simple camps on the mudflats and planted seedlings by hand. Most of what they planted was a single species, the red mangrove Rhizophora apiculata, known locally as đước. The choice was a practical one. Its long seed pods could be collected in large numbers from forests further south in the Mekong delta, and they could simply be pushed into the soft mud, where they took root within weeks. Over roughly two decades, tens of thousands of hectares were replanted in this way.\n\nD\nPlanting trees, however, was only half of the task; keeping them alive was the other half. In the 1990s, the district introduced an arrangement under which areas of forest were assigned to individual households and state-run units under long-term contracts. Families received a small annual payment and were allowed to collect fallen wood and catch fish, but they were not permitted to cut living trees, and they were expected to report anyone who did. Researchers who have studied the scheme argue that it worked largely because it gave local people a reason to protect the forest rather than clear it.\n\nE\nIn 2000, Cần Giờ became the first place in Vietnam to be recognised by UNESCO as a biosphere reserve. The recognition did not come with large amounts of money, but it brought international attention and encouraged scientific research. Surveys since then have recorded a steady return of wildlife, including long-tailed macaques, many species of water birds, and the crabs and small fish on which much of the local economy still depends.\n\nF\nThe forest also provides services that are harder to see. Mangrove roots trap sediment and slow down waves, which helps to protect the coastline and the farmland behind it from storms. Mangroves also store carbon in their wood and, even more importantly, in the waterlogged soil beneath them, where dead leaves and roots decompose very slowly. For a low-lying city that is increasingly worried about flooding, these benefits are of growing practical interest.\n\nG\nYet the restored forest is not without problems. Because so much of it was planted with one species, some ecologists consider it less varied than a natural mangrove forest, and therefore possibly more vulnerable to disease or changing conditions. Tourism is growing quickly, bringing income but also litter and disturbance to wildlife. And as Ho Chi Minh City expands, there is pressure to build on the coast: plans for a large new urban area on reclaimed land near the shore have raised hopes of economic growth and, at the same time, concerns about the effect on the forest. How the city balances these demands will decide whether the story of Cần Giờ remains one of recovery.",
+    "questions": [
+      {
+        "question_id": "rd-cg8-q1",
+        "question_type": "true_false_not_given",
+        "difficulty": "low",
+        "question_text": "Cần Giờ is the only part of Ho Chi Minh City that is next to the sea.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "This is Cần Giờ, the city's only coastal district",
+        "explanation": "Paragraph A: 'the city's only coastal district' means it is the only district on the coast."
+      },
+      {
+        "question_id": "rd-cg8-q2",
+        "question_type": "true_false_not_given",
+        "difficulty": "mid",
+        "question_text": "After the war, families found more fish and crabs than before because fewer people were fishing.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "the fish and crabs that families depended on had largely disappeared",
+        "explanation": "Paragraph B says fish and crabs had largely disappeared, which contradicts 'more fish and crabs'. The reason given in the statement is invented."
+      },
+      {
+        "question_id": "rd-cg8-q3",
+        "question_type": "true_false_not_given",
+        "difficulty": "high",
+        "question_text": "The volunteers who replanted the forest found life in their camps difficult.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "Not Given",
+        "evidence_span": "The work was carried out mainly by members of the city's youth volunteer brigades, who lived in simple camps on the mudflats and planted seedlings by hand.",
+        "explanation": "The passage says the camps were simple, but it never says how the volunteers felt about living there. 'Simple' does not mean the writer reports that they found life difficult."
+      },
+      {
+        "question_id": "rd-cg8-q4",
+        "question_type": "true_false_not_given",
+        "difficulty": "mid",
+        "question_text": "Red mangrove seedlings had to be raised in nurseries before they could be planted.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "they could simply be pushed into the soft mud, where they took root within weeks",
+        "explanation": "Paragraph C says the seed pods were simply pushed into the mud, so no nursery stage was needed."
+      },
+      {
+        "question_id": "rd-cg8-q5",
+        "question_type": "true_false_not_given",
+        "difficulty": "mid",
+        "question_text": "Families with forest contracts were allowed to earn money by selling timber from living trees.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "they were not permitted to cut living trees",
+        "explanation": "Paragraph D states that contract families were not permitted to cut living trees, so they could not sell timber from them."
+      },
+      {
+        "question_id": "rd-cg8-q6",
+        "question_type": "multiple_choice",
+        "difficulty": "mid",
+        "question_text": "Why did the volunteers mainly plant red mangrove?",
+        "options": [
+          "A. It was the only species able to grow in salt water.",
+          "B. Its seeds were easy to collect and plant.",
+          "C. It had been the main species in the original forest.",
+          "D. It produced wood that could be sold for fuel."
+        ],
+        "answer_key": "B. Its seeds were easy to collect and plant.",
+        "evidence_span": "Its long seed pods could be collected in large numbers from forests further south in the Mekong delta, and they could simply be pushed into the soft mud, where they took root within weeks.",
+        "explanation": "Paragraph C calls the choice 'practical': the pods were easy to gather and to plant. A and C are not stated; D reuses 'fuel' from paragraph B."
+      },
+      {
+        "question_id": "rd-cg8-q7",
+        "question_type": "multiple_choice",
+        "difficulty": "mid",
+        "question_text": "According to researchers, the contract scheme was successful mainly because it",
+        "options": [
+          "A. paid families a large annual salary.",
+          "B. gave local people a motive to protect the forest.",
+          "C. moved families away from the forest.",
+          "D. allowed state-run units to replace households."
+        ],
+        "answer_key": "B. gave local people a motive to protect the forest.",
+        "evidence_span": "it worked largely because it gave local people a reason to protect the forest rather than clear it.",
+        "explanation": "'A reason to protect the forest' is paraphrased as 'a motive'. A contradicts 'a small annual payment'."
+      },
+      {
+        "question_id": "rd-cg8-q8",
+        "question_type": "multiple_choice",
+        "difficulty": "mid",
+        "question_text": "What does the writer say about Cần Giờ's recognition by UNESCO?",
+        "options": [
+          "A. It paid for most of the replanting work.",
+          "B. It was shared with several other Vietnamese sites.",
+          "C. It raised the area's profile and supported research.",
+          "D. It led directly to the return of the macaques."
+        ],
+        "answer_key": "C. It raised the area's profile and supported research.",
+        "evidence_span": "The recognition did not come with large amounts of money, but it brought international attention and encouraged scientific research.",
+        "explanation": "'International attention' = a higher profile. A is contradicted ('did not come with large amounts of money'); B is contradicted ('the first place in Vietnam'); D is not claimed — the surveys record a return of wildlife but do not say UNESCO caused it."
+      },
+      {
+        "question_id": "rd-cg8-q9",
+        "question_type": "multiple_choice",
+        "difficulty": "high",
+        "question_text": "According to paragraph F, where do mangroves store the largest amount of carbon?",
+        "options": [
+          "A. in their leaves",
+          "B. in their wood",
+          "C. in the soil beneath them",
+          "D. in the sediment trapped by their roots"
+        ],
+        "answer_key": "C. in the soil beneath them",
+        "evidence_span": "Mangroves also store carbon in their wood and, even more importantly, in the waterlogged soil beneath them",
+        "explanation": "'Even more importantly' signals that the soil stores more carbon than the wood. B is mentioned first, which makes it a tempting distractor."
+      },
+      {
+        "question_id": "rd-cg8-q10",
+        "question_type": "multiple_choice",
+        "difficulty": "mid",
+        "question_text": "Why do some ecologists have doubts about the restored forest?",
+        "options": [
+          "A. It contains too many competing species.",
+          "B. Its lack of variety may make it less able to cope with change.",
+          "C. Its trees are now too old to store carbon.",
+          "D. Tourists have brought in species from outside the area."
+        ],
+        "answer_key": "B. Its lack of variety may make it less able to cope with change.",
+        "evidence_span": "some ecologists consider it less varied than a natural mangrove forest, and therefore possibly more vulnerable to disease or changing conditions",
+        "explanation": "'Less varied' = lack of variety; 'more vulnerable to ... changing conditions' = less able to cope with change. A is the opposite."
+      },
+      {
+        "question_id": "rd-cg8-q11",
+        "question_type": "short_answer",
+        "difficulty": "low",
+        "question_text": "Complete the sentence. Choose NO MORE THAN TWO WORDS from the passage for your answer. At the end of the war, local people described the landscape as a ______.",
+        "word_limit": 2,
+        "answer_key": "dead zone",
+        "evidence_span": "leaving a landscape that local people described as a \"dead zone\"",
+        "explanation": "Paragraph B quotes local people calling it a 'dead zone'."
+      },
+      {
+        "question_id": "rd-cg8-q12",
+        "question_type": "short_answer",
+        "difficulty": "low",
+        "question_text": "Complete the sentence. Choose NO MORE THAN TWO WORDS from the passage for your answer. Mangrove roots help protect the coast by trapping sediment and slowing down ______.",
+        "word_limit": 2,
+        "answer_key": "waves",
+        "evidence_span": "Mangrove roots trap sediment and slow down waves",
+        "explanation": "Paragraph F: the roots trap sediment and slow down waves."
+      },
+      {
+        "question_id": "rd-cg8-q13",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Complete the sentence. Choose NO MORE THAN TWO WORDS from the passage for your answer. Plans for a new urban area on ______ land near the shore have raised concerns about the forest.",
+        "word_limit": 2,
+        "answer_key": "reclaimed",
+        "evidence_span": "plans for a large new urban area on reclaimed land near the shore",
+        "explanation": "Paragraph G mentions a new urban area on reclaimed land."
+      }
+    ],
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — LLM-assisted draft",
+      "proposed_at": "2026-11-25",
+      "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "rd-pavement-economy-09",
+    "skill": "reading",
+    "question_type": "mixed_reading",
+    "topic": "Street vending and the use of city pavements",
+    "target_band": [
+      6.0,
+      7.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — LLM-assisted draft",
+    "created_at": "2026-11-25",
+    "passage": "WHO OWNS THE PAVEMENT?\n\nA\nWalk along almost any street in Hanoi or Ho Chi Minh City and the pavement will be doing several jobs at once. It is a car park for motorbikes, a dining room for customers perched on low plastic stools, a workshop for a key-cutter or a bicycle repairer and, occasionally, a route for pedestrians. To many visitors this looks like chaos. To the people who earn their living there, it is an economy, one that is rarely counted in official statistics but that feeds, employs and connects a very large number of urban residents.\n\nB\nFor city authorities, the pavement has long presented a dilemma. In 2017, officials in Ho Chi Minh City's central District 1 launched a widely publicised campaign to \"reclaim\" the pavements, removing stalls, signs and shopfronts that had spread on to public land. The campaign was popular with many middle-class residents, who complained that they were forced to walk in the road, and it was presented as part of a broader effort to build a modern, orderly city. Within months, however, many vendors had quietly returned, and the campaign lost momentum. The episode illustrated a pattern familiar to scholars of Asian cities: enforcement tends to come in waves, followed by periods of tolerance, without the underlying question of who the pavement is for ever being resolved.\n\nC\nPart of the difficulty is that street vending is far less marginal than it appears. Urban researchers have long argued that informal trade is not a leftover from rural life that will disappear as incomes rise, but a structural feature of rapidly growing cities. Vendors typically require little capital to start, and they can adjust their hours to childcare or seasonal farm work. For migrants arriving from the countryside without formal qualifications, a mobile stall may be the most realistic route into the urban economy. Customers, too, depend on vendors: a bowl of noodles on the pavement costs a fraction of a restaurant meal, which matters to the factory workers, students and drivers who make up much of the lunchtime crowd.\n\nD\nCritics respond that these benefits come at a cost that is unevenly shared. Pavements obstructed by stalls and parked motorbikes push pedestrians, including elderly people, parents with prams and those with disabilities, into dangerous traffic. Food prepared without running water raises questions of hygiene, and the businesses that pay rent and taxes for shop space argue, not unreasonably, that they face unfair competition. From this perspective, tolerating street vending is less a kindness to the poor than a failure to provide public space that everyone can use.\n\nE\nWhat is striking is how little the two sides actually disagree about the facts. Few defenders of vendors claim that blocked pavements are safe; few critics deny that vending supports livelihoods. The real disagreement is about whether the pavement should be treated as a single-purpose corridor for walking or as a shared space whose uses change throughout the day. Planners in several Asian cities have begun to favour the second view. Rather than banning vendors outright, they mark out zones where trading is permitted at certain hours, require a clear strip for pedestrians, and in some cases charge businesses a fee for the area they occupy. Some districts of Hanoi and Ho Chi Minh City have experimented with similar arrangements.\n\nF\nSuch compromises are not easy to administer. A fee that is affordable for a restaurant may be prohibitive for a woman selling fruit from a basket, and vendors who move from place to place are difficult to register at all. There is also a risk that formal rules, once introduced, will be applied selectively, favouring established businesses with connections over newcomers. Nevertheless, the experiments represent a significant shift in thinking. They treat the pavement not as a problem to be cleared but as a resource to be managed, and they accept that the right answer may differ from one street, and one hour of the day, to the next.\n\nG\nIt would be naive to suppose that a well-designed permit system will settle a question that has divided cities for decades. Yet the alternative, periodic crackdowns that leave both pedestrians and vendors uncertain about the rules, has satisfied almost no one. If the pavement is to remain the lively public space that gives these cities much of their character, the task for planners is to make room on it for walking as well as for working.",
+    "questions": [
+      {
+        "question_id": "rd-pv9-q1",
+        "question_type": "true_false_not_given",
+        "difficulty": "mid",
+        "question_text": "Many residents supported the District 1 campaign because they disliked having to walk in the road.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "The campaign was popular with many middle-class residents, who complained that they were forced to walk in the road",
+        "explanation": "'Popular with' = supported by; 'complained that they were forced to walk in the road' = disliked having to walk in the road."
+      },
+      {
+        "question_id": "rd-pv9-q2",
+        "question_type": "true_false_not_given",
+        "difficulty": "mid",
+        "question_text": "The 2017 campaign removed most vendors from District 1's pavements permanently.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "Within months, however, many vendors had quietly returned, and the campaign lost momentum.",
+        "explanation": "Vendors returned within months, so the removal was not permanent."
+      },
+      {
+        "question_id": "rd-pv9-q3",
+        "question_type": "true_false_not_given",
+        "difficulty": "high",
+        "question_text": "Urban researchers expect street vending to decline as people in cities become richer.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "informal trade is not a leftover from rural life that will disappear as incomes rise, but a structural feature of rapidly growing cities",
+        "explanation": "Researchers argue that informal trade will NOT disappear as incomes rise; it is a structural feature of growing cities. The statement says the opposite."
+      },
+      {
+        "question_id": "rd-pv9-q4",
+        "question_type": "true_false_not_given",
+        "difficulty": "high",
+        "question_text": "The majority of street vendors in Vietnamese cities are migrants from rural areas.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "Not Given",
+        "evidence_span": "For migrants arriving from the countryside without formal qualifications, a mobile stall may be the most realistic route into the urban economy.",
+        "explanation": "The passage says vending may suit rural migrants, but it gives no figure or claim about what share of vendors are migrants."
+      },
+      {
+        "question_id": "rd-pv9-q5",
+        "question_type": "true_false_not_given",
+        "difficulty": "high",
+        "question_text": "The writer considers shop owners' complaints about competition from vendors to be unjustified.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "the businesses that pay rent and taxes for shop space argue, not unreasonably, that they face unfair competition",
+        "explanation": "'Not unreasonably' (litotes) means the writer thinks the complaint is fair, so 'unjustified' contradicts the writer's view."
+      },
+      {
+        "question_id": "rd-pv9-q6",
+        "question_type": "multiple_choice",
+        "difficulty": "high",
+        "question_text": "What does the writer suggest in paragraph B about the authorities' approach to the pavement?",
+        "options": [
+          "A. It has swung between strict enforcement and tolerance without solving the basic issue.",
+          "B. It has become steadily stricter over time.",
+          "C. It has been shaped mainly by the wishes of vendors.",
+          "D. It has succeeded in creating a modern, orderly city."
+        ],
+        "answer_key": "A. It has swung between strict enforcement and tolerance without solving the basic issue.",
+        "evidence_span": "enforcement tends to come in waves, followed by periods of tolerance, without the underlying question of who the pavement is for ever being resolved",
+        "explanation": "'Comes in waves, followed by periods of tolerance' = swings between the two; 'without the underlying question ... being resolved' = without solving the basic issue. D reuses 'modern, orderly city', which was only the stated aim."
+      },
+      {
+        "question_id": "rd-pv9-q7",
+        "question_type": "multiple_choice",
+        "difficulty": "mid",
+        "question_text": "According to paragraph C, why is street vending attractive to new arrivals from rural areas?",
+        "options": [
+          "A. It pays better than factory work.",
+          "B. It needs little money to start and no formal qualifications.",
+          "C. It is supported by low-interest government loans.",
+          "D. It lets them sell produce from their own farms."
+        ],
+        "answer_key": "B. It needs little money to start and no formal qualifications.",
+        "evidence_span": "Vendors typically require little capital to start, and they can adjust their hours to childcare or seasonal farm work. For migrants arriving from the countryside without formal qualifications, a mobile stall may be the most realistic route into the urban economy.",
+        "explanation": "Little capital = little money; migrants 'without formal qualifications' can still start a stall. D reuses 'farm work'; A and C are not mentioned."
+      },
+      {
+        "question_id": "rd-pv9-q8",
+        "question_type": "multiple_choice",
+        "difficulty": "mid",
+        "question_text": "The writer mentions elderly people, parents with prams and people with disabilities in order to",
+        "options": [
+          "A. show who benefits most from cheap street food.",
+          "B. illustrate who is put at risk when pavements are blocked.",
+          "C. explain why vendors prefer certain streets.",
+          "D. argue that vendors should move to indoor markets."
+        ],
+        "answer_key": "B. illustrate who is put at risk when pavements are blocked.",
+        "evidence_span": "Pavements obstructed by stalls and parked motorbikes push pedestrians, including elderly people, parents with prams and those with disabilities, into dangerous traffic.",
+        "explanation": "These groups are examples of pedestrians pushed into dangerous traffic by obstructed pavements."
+      },
+      {
+        "question_id": "rd-pv9-q9",
+        "question_type": "multiple_choice",
+        "difficulty": "high",
+        "question_text": "What is the writer's main point in paragraph E?",
+        "options": [
+          "A. The two sides disagree mainly about the facts.",
+          "B. The central dispute is about what the pavement should be used for.",
+          "C. Planners in Asia have decided to ban vending altogether.",
+          "D. Vendors and their critics have now reached an agreement."
+        ],
+        "answer_key": "B. The central dispute is about what the pavement should be used for.",
+        "evidence_span": "The real disagreement is about whether the pavement should be treated as a single-purpose corridor for walking or as a shared space whose uses change throughout the day.",
+        "explanation": "The paragraph says the sides agree on the facts (so A is wrong) and that the real disagreement is about the pavement's purpose. C is contradicted ('Rather than banning vendors outright'); D is not stated."
+      },
+      {
+        "question_id": "rd-pv9-q10",
+        "question_type": "multiple_choice",
+        "difficulty": "high",
+        "question_text": "Which difficulty with permit systems is NOT mentioned in paragraph F?",
+        "options": [
+          "A. A fee may be too high for the poorest vendors.",
+          "B. Vendors who move around are hard to register.",
+          "C. Rules may be applied in favour of well-connected businesses.",
+          "D. Permits may attract more vendors from the countryside."
+        ],
+        "answer_key": "D. Permits may attract more vendors from the countryside.",
+        "evidence_span": "A fee that is affordable for a restaurant may be prohibitive for a woman selling fruit from a basket, and vendors who move from place to place are difficult to register at all. There is also a risk that formal rules, once introduced, will be applied selectively, favouring established businesses with connections over newcomers.",
+        "explanation": "A ('prohibitive'), B ('difficult to register') and C ('applied selectively, favouring established businesses with connections') are all mentioned. D is not."
+      },
+      {
+        "question_id": "rd-pv9-q11",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Complete the summary. Choose NO MORE THAN TWO WORDS from the passage for your answer. Some planners allow trading in marked zones at certain hours, as long as a clear strip is kept for ______.",
+        "word_limit": 2,
+        "answer_key": "pedestrians",
+        "evidence_span": "require a clear strip for pedestrians",
+        "explanation": "Paragraph E: planners require a clear strip for pedestrians."
+      },
+      {
+        "question_id": "rd-pv9-q12",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Complete the summary. Choose NO MORE THAN TWO WORDS from the passage for your answer. These experiments treat the pavement as a ______ to be managed rather than a problem to be cleared.",
+        "word_limit": 2,
+        "answer_key": "resource",
+        "evidence_span": "They treat the pavement not as a problem to be cleared but as a resource to be managed",
+        "explanation": "Paragraph F: the pavement is treated 'as a resource to be managed'."
+      },
+      {
+        "question_id": "rd-pv9-q13",
+        "question_type": "short_answer",
+        "difficulty": "high",
+        "question_text": "Complete the summary. Choose NO MORE THAN TWO WORDS from the passage for your answer. According to the writer, occasional ______ have left both pedestrians and vendors uncertain about the rules.",
+        "word_limit": 2,
+        "answer_key": "crackdowns",
+        "evidence_span": "periodic crackdowns that leave both pedestrians and vendors uncertain about the rules",
+        "explanation": "Paragraph G: 'periodic crackdowns' (paraphrased as 'occasional') leave both groups uncertain. 'periodic' is already replaced by 'occasional' in the sentence, so only 'crackdowns' fits."
+      }
+    ],
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — LLM-assisted draft",
+      "proposed_at": "2026-11-25",
+      "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "rd-mekong-subsidence-10",
+    "skill": "reading",
+    "question_type": "mixed_reading",
+    "topic": "Land subsidence in the Mekong delta",
+    "target_band": [
+      6.0,
+      7.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — LLM-assisted draft",
+    "created_at": "2026-11-25",
+    "passage": "SINKING GROUND, RISING SEA\n\nA\nFor most of the past few thousand years, the Mekong delta has been growing. Each year the river carried millions of tonnes of silt and sand down from the mountains upstream and spread it across the plain, so that the land slowly built itself outwards into the sea and upwards against the tides. That process created one of the most productive farming regions in Asia: the delta is home to roughly seventeen million people and grows around half of Vietnam's rice. It is also, increasingly, a place where the land is going down.\n\nB\nDiscussions of the delta's future have tended to focus on rising sea levels, which are driven by the warming of the oceans and the melting of land ice. Global sea level is currently rising by a few millimetres a year. Yet for the delta, a less visible process may matter more. Many measurements now indicate that large parts of the plain are subsiding, or sinking, at rates of one to several centimetres a year, several times faster than the sea is rising. Seen from the shoreline, the effect is the same: the sea gains height relative to the land. But the causes, and therefore the possible remedies, are very different.\n\nC\nSome subsidence is natural. Young river sediments contain a great deal of water, and as new layers are deposited on top, the older layers beneath are slowly compressed. Under natural conditions, however, this compaction was more or less balanced by fresh deposits from annual floods. What has upset the balance is the pumping of groundwater. Over recent decades, as towns have grown and farmers have turned to water-hungry crops and shrimp ponds, the number of wells drawing on the aquifers beneath the delta has risen into the hundreds of thousands. When water is removed from layers of clay, the clay compacts, and unlike a sponge it does not readily expand again when conditions change. Much of the sinking is therefore effectively permanent.\n\nD\nAt the same time, the delta is receiving less of the material that once rebuilt it. Dams on the Mekong and its tributaries trap sediment in their reservoirs, and large volumes of sand are dredged from riverbeds, much of it for construction. Researchers disagree about the precise contribution of each, but there is broad agreement that the amount of sediment reaching the delta today is substantially lower than it was in the past. One consequence is visible along the coast and riverbanks, where erosion has destroyed houses, roads and stretches of mangrove forest.\n\nE\nThe scale of the risk depends heavily on a figure that, until recently, was poorly known: the height of the land itself. Older assessments, based on global elevation data, put much of the delta at two metres or more above sea level. A study published in 2019, which used more detailed local measurements, concluded that the average height might be under one metre. If that estimate is correct, a far larger share of the delta is vulnerable to flooding and to salt water than earlier projections suggested, and not at the end of the century but within the working lives of today's farmers.\n\nF\nThe salt is already arriving. In severe dry seasons, such as those of 2016 and 2020, sea water travelled far up the river channels, damaging rice crops and leaving some households without fresh water for drinking. Such episodes are triggered by low river flows and drought, but subsidence makes each one worse, since it reduces the slope that allows fresh water to push the sea back.\n\nG\nThere is, nonetheless, reason for cautious optimism. Unlike sea-level rise, which depends on global emissions, groundwater extraction is something that can be controlled locally. Where cities elsewhere in Asia have sharply reduced pumping, with Tokyo the most frequently cited example, subsidence has slowed dramatically within a few years. In Vietnam, a government resolution adopted in 2017 called for the delta to adapt to salt and water rather than fight against them. In coastal provinces, farmers are being encouraged to alternate rice with shrimp, or to switch to crops that tolerate brackish conditions, while authorities attempt to replace private wells with piped supplies from rivers and reservoirs. Whether these measures can be put in place quickly enough is uncertain. What is clear is that the future height of the delta will be decided, in large part, by choices made on the delta itself.",
+    "questions": [
+      {
+        "question_id": "rd-mk10-q1",
+        "question_type": "true_false_not_given",
+        "difficulty": "low",
+        "question_text": "For most of the last few thousand years, the Mekong delta has been getting bigger.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "For most of the past few thousand years, the Mekong delta has been growing.",
+        "explanation": "The first sentence says the delta has been growing for most of the past few thousand years."
+      },
+      {
+        "question_id": "rd-mk10-q2",
+        "question_type": "true_false_not_given",
+        "difficulty": "mid",
+        "question_text": "In many areas, the land of the delta is sinking more slowly than the sea is rising.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "large parts of the plain are subsiding, or sinking, at rates of one to several centimetres a year, several times faster than the sea is rising",
+        "explanation": "The land is sinking several times FASTER than the sea is rising."
+      },
+      {
+        "question_id": "rd-mk10-q3",
+        "question_type": "true_false_not_given",
+        "difficulty": "high",
+        "question_text": "Compacted clay layers usually recover their original volume once pumping stops.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "When water is removed from layers of clay, the clay compacts, and unlike a sponge it does not readily expand again when conditions change.",
+        "explanation": "The clay 'does not readily expand again', and the next sentence calls the sinking 'effectively permanent', which contradicts recovery."
+      },
+      {
+        "question_id": "rd-mk10-q4",
+        "question_type": "true_false_not_given",
+        "difficulty": "high",
+        "question_text": "Dams are responsible for more of the loss of sediment than sand mining is.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "Not Given",
+        "evidence_span": "Researchers disagree about the precise contribution of each, but there is broad agreement that the amount of sediment reaching the delta today is substantially lower than it was in the past.",
+        "explanation": "Both causes are named, but the writer says researchers disagree about each one's contribution; no comparison is given."
+      },
+      {
+        "question_id": "rd-mk10-q5",
+        "question_type": "true_false_not_given",
+        "difficulty": "high",
+        "question_text": "The salt water intrusion of 2016 and 2020 was caused mainly by subsidence.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "Such episodes are triggered by low river flows and drought, but subsidence makes each one worse",
+        "explanation": "The episodes are triggered by low river flows and drought; subsidence only makes them worse. So subsidence is not the main cause."
+      },
+      {
+        "question_id": "rd-mk10-q6",
+        "question_type": "multiple_choice",
+        "difficulty": "high",
+        "question_text": "In paragraph B, how does the writer distinguish subsidence from sea-level rise?",
+        "options": [
+          "A. They have different causes, so they need different solutions.",
+          "B. Subsidence is easier to observe from the shoreline.",
+          "C. Sea-level rise is the greater threat to the delta.",
+          "D. They affect the coastline in completely different ways."
+        ],
+        "answer_key": "A. They have different causes, so they need different solutions.",
+        "evidence_span": "Seen from the shoreline, the effect is the same: the sea gains height relative to the land. But the causes, and therefore the possible remedies, are very different.",
+        "explanation": "The effect is the same (so D is wrong) but the causes and therefore the remedies differ. B reuses 'shoreline'; C contradicts 'a less visible process may matter more'."
+      },
+      {
+        "question_id": "rd-mk10-q7",
+        "question_type": "multiple_choice",
+        "difficulty": "mid",
+        "question_text": "According to paragraph C, what has upset the natural balance in the delta?",
+        "options": [
+          "A. heavier annual floods",
+          "B. pumping water from underground",
+          "C. the natural compression of young sediment",
+          "D. new towns built along the coast"
+        ],
+        "answer_key": "B. pumping water from underground",
+        "evidence_span": "What has upset the balance is the pumping of groundwater.",
+        "explanation": "'Pumping of groundwater' = pumping water from underground. C is the natural process that was previously balanced."
+      },
+      {
+        "question_id": "rd-mk10-q8",
+        "question_type": "multiple_choice",
+        "difficulty": "high",
+        "question_text": "Why does the writer consider the 2019 study important?",
+        "options": [
+          "A. It showed that sea levels were rising faster than expected.",
+          "B. It suggested the land was lower than thought, putting more of the delta at risk.",
+          "C. It was the first study to use global elevation data.",
+          "D. It showed that flooding would not become serious until after 2100."
+        ],
+        "answer_key": "B. It suggested the land was lower than thought, putting more of the delta at risk.",
+        "evidence_span": "A study published in 2019, which used more detailed local measurements, concluded that the average height might be under one metre. If that estimate is correct, a far larger share of the delta is vulnerable to flooding and to salt water than earlier projections suggested",
+        "explanation": "The study found the land might be under one metre high (lower than older estimates of two metres or more), so a larger share is vulnerable. C reverses the data source (older studies used global data); D contradicts 'not at the end of the century'."
+      },
+      {
+        "question_id": "rd-mk10-q9",
+        "question_type": "multiple_choice",
+        "difficulty": "high",
+        "question_text": "Which statement best reflects the writer's view in the final paragraph?",
+        "options": [
+          "A. The delta's future depends mainly on decisions taken in other countries.",
+          "B. Local decisions will strongly influence how far the delta sinks.",
+          "C. The measures adopted in 2017 have already solved the problem.",
+          "D. There is no real reason to feel hopeful about the delta."
+        ],
+        "answer_key": "B. Local decisions will strongly influence how far the delta sinks.",
+        "evidence_span": "What is clear is that the future height of the delta will be decided, in large part, by choices made on the delta itself.",
+        "explanation": "The writer stresses local control of groundwater and ends by saying choices made on the delta will decide its future height. C contradicts 'Whether these measures can be put in place quickly enough is uncertain'; D contradicts 'reason for cautious optimism'."
+      },
+      {
+        "question_id": "rd-mk10-q10",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Answer the question. Choose NO MORE THAN TWO WORDS from the passage for your answer. Apart from water-hungry crops, what have farmers turned to that has increased the use of groundwater?",
+        "word_limit": 2,
+        "answer_key": "shrimp ponds",
+        "evidence_span": "farmers have turned to water-hungry crops and shrimp ponds",
+        "explanation": "Paragraph C: farmers have turned to water-hungry crops and shrimp ponds."
+      },
+      {
+        "question_id": "rd-mk10-q11",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Answer the question. Choose NO MORE THAN TWO WORDS from the passage for your answer. What is much of the sand dredged from riverbeds used for?",
+        "word_limit": 2,
+        "answer_key": "construction",
+        "evidence_span": "large volumes of sand are dredged from riverbeds, much of it for construction",
+        "explanation": "Paragraph D: much of the sand is used for construction."
+      },
+      {
+        "question_id": "rd-mk10-q12",
+        "question_type": "short_answer",
+        "difficulty": "high",
+        "question_text": "Complete the sentence. Choose NO MORE THAN TWO WORDS from the passage for your answer. In coastal provinces, farmers are being encouraged to grow crops that can survive in ______ conditions.",
+        "word_limit": 2,
+        "answer_key": "brackish",
+        "evidence_span": "or to switch to crops that tolerate brackish conditions",
+        "explanation": "Paragraph G: crops that tolerate brackish (slightly salty) conditions."
+      },
+      {
+        "question_id": "rd-mk10-q13",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Complete the sentence. Choose NO MORE THAN TWO WORDS from the passage for your answer. The authorities are trying to replace private wells with ______ from rivers and reservoirs.",
+        "word_limit": 2,
+        "answer_key": "piped supplies",
+        "evidence_span": "authorities attempt to replace private wells with piped supplies from rivers and reservoirs",
+        "explanation": "Paragraph G: authorities attempt to replace private wells with piped supplies."
+      }
+    ],
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — LLM-assisted draft",
+      "proposed_at": "2026-11-25",
+      "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
     }
   }
 ]

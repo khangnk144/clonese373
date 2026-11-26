@@ -1,7 +1,7 @@
 import React from 'react';
 import { PippiMascot } from '@legacy/components/PippiMascot';
 import type { UsecaseId } from '@legacy/types/usecases';
-import { FEATURE_COUNT, groupById } from '../navigation/nav-items';
+import { FEATURE_COUNT, NAV_BY_ID, SITE_SECTIONS } from '../navigation/nav-items';
 import { TONE_STYLES } from '../navigation/tone-styles';
 import { FeatureCard } from './feature-card';
 import { Sparkle } from './sparkle-decor';
@@ -9,13 +9,6 @@ import { Sparkle } from './sparkle-decor';
 interface HomePageProps {
   onNavigate: (id: UsecaseId) => void;
 }
-
-// Learner-journey order: the two single-item groups first, then the multi-item groups.
-const SECTIONS = [
-  { title: 'Bắt đầu', tone: groupById('placement').tone, items: [...groupById('placement').items, ...groupById('exam').items] },
-  { title: 'Luyện tập', tone: groupById('practice').tone, items: groupById('practice').items },
-  { title: 'Đánh giá', tone: groupById('review').tone, items: groupById('review').items },
-];
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 focus-visible:ring-offset-2';
@@ -58,7 +51,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => (
               onClick={() => onNavigate('uc01-placement')}
               className={`rounded-full border border-line bg-surface px-6 py-3 text-sm font-bold text-ink transition-colors hover:border-blush-200 hover:bg-blush-50 ${FOCUS_RING}`}
             >
-              Kiểm tra trình độ
+              {NAV_BY_ID['uc01-placement'].label}
             </button>
           </div>
 
@@ -79,7 +72,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => (
       </div>
     </section>
 
-    {SECTIONS.map(({ title, tone, items }, index) => (
+    {SITE_SECTIONS.map(({ title, tone, items }, index) => (
       <section key={title} aria-labelledby={`home-section-${index}`}>
         <h2 id={`home-section-${index}`} className="mb-5 flex items-center gap-2 font-display text-2xl font-extrabold text-ink">
           <span aria-hidden="true" className={`text-lg ${TONE_STYLES[tone].marker}`}>✦</span>

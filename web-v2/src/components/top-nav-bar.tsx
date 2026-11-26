@@ -1,11 +1,13 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { Mic } from 'lucide-react';
 import type { UsecaseId } from '@legacy/types/usecases';
-import { NAV_GROUPS, firstItemOf, groupOfItem } from '../navigation/nav-items';
-import type { NavGroup } from '../navigation/nav-items';
+import { NAV_GROUPS } from '../navigation/nav-items';
 import type { SessionView } from '@legacy/types';
+import { NAV_FOCUS_RING as FOCUS_RING, navTopItemClass } from '../navigation/nav-top-item-styles';
+import { useNavDropdownState } from '../navigation/use-nav-dropdown-state';
 import { ExamSessionControls } from './exam-session-controls';
-import { SubTabStrip } from './sub-tab-strip';
+import { MobileNavMenu } from './mobile-nav-menu';
+import { NavDropdownMenu } from './nav-dropdown-menu';
 
 interface TopNavBarProps {
   currentUsecase: UsecaseId;
@@ -18,42 +20,6 @@ interface TopNavBarProps {
   onRefresh: () => Promise<void>;
 }
 
-const FOCUS_RING =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 focus-visible:ring-offset-2';
-
-interface TabsProps {
-  activeGroup: NavGroup;
-  busy: boolean;
-  onSelect: (id: UsecaseId) => void;
-  className: string;
-}
-
-const GroupTabs: React.FC<TabsProps> = ({ activeGroup, busy, onSelect, className }) => (
-  <ul className={className}>
-    {NAV_GROUPS.map((group) => {
-      const active = group.id === activeGroup.id;
-      return (
-        <li key={group.id} className="shrink-0">
-          <button
-            type="button"
-            onClick={() => onSelect(firstItemOf(group))}
-            disabled={busy}
-            aria-current={active ? 'page' : undefined}
-            className={`relative whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${FOCUS_RING} ${
-              active ? 'bg-blush-50 text-blush-600' : 'text-ink-soft hover:bg-cream-100 hover:text-ink'
-            }`}
-          >
-            {group.label}
-            {active && (
-              <span aria-hidden="true" className="absolute inset-x-4 -bottom-0.5 h-[3px] rounded-full bg-blush-500" />
-            )}
-          </button>
-        </li>
-      );
-    })}
-  </ul>
-);
-
 export const TopNavBar: React.FC<TopNavBarProps> = ({
   currentUsecase,
   busy,
@@ -62,19 +28,15 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
   onExit,
   onRefresh,
 }) => {
-  const scrollRowRef = useRef<HTMLElement>(null);
-  const activeGroup = groupOfItem(currentUsecase);
+  const desktopNavRef = useRef<HTMLElement>(null);
+  const dropdown = useNavDropdownState(desktopNavRef, currentUsecase, busy);
 
-  // Keep the active tab visible in the scrollable mobile row.
-  useEffect(() => {
-    const active = scrollRowRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
-    active?.scrollIntoView({ inline: 'center', block: 'nearest' });
-  }, [activeGroup.id]);
-
-  // The sub-tab strip sits outside the sticky header on purpose: v1's exam sidebar is `lg:sticky lg:top-20`,
-  // so the sticky part at lg+ must stay a single 64px row (+1px border).
+  // Single sticky 64px row at every width: v1's exam sidebar is `lg:sticky lg:top-20`, so nothing may stack under it.
+  // During a Speaking exam the 6 entries + session controls don't fit the 1104px row (worse with fallback fonts or
+  // zoom), so the exam uses the hamburger menu at every width.
+  const compact = examSession !== null;
+  // Dropdown panels live inside this z-30 header, so page overlays (modals z-50, exam overlays above) still cover them.
   return (
-    <>
     <header className="sticky top-0 z-30 border-b border-line bg-surface">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <button
@@ -96,45 +58,61 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
           </span>
         </button>
 
-        <nav aria-label="Điều hướng chính" className="hidden lg:block">
-          <GroupTabs
-            activeGroup={activeGroup}
-            busy={busy}
-            onSelect={onSelect}
-            className="flex items-center gap-1"
-          />
+        <nav ref={desktopNavRef} aria-label="Điều hướng chính" className={compact ? 'hidden' : 'hidden lg:block'}>
+          <ul className="flex items-center gap-0.5 xl:gap-1">
+            {NAV_GROUPS.map((group, index) => {
+              if (group.items.length > 1) {
+                return (
+                  <NavDropdownMenu
+                    key={group.id}
+                    group={group}
+                    currentUsecase={currentUsecase}
+                    busy={busy}
+                    dropdown={dropdown}
+                    onSelect={onSelect}
+                    alignEnd={index === NAV_GROUPS.length - 1}
+                  />
+                );
+              }
+              const { id } = group.items[0];
+              const active = id === currentUsecase;
+              return (
+                <li key={group.id} className="shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => onSelect(id)}
+                    disabled={busy}
+                    aria-current={active ? 'page' : undefined}
+                    className={navTopItemClass(active)}
+                  >
+                    {group.label}
+                    {active && (
+                      <span aria-hidden="true" className="absolute inset-x-3 -bottom-0.5 h-[3px] rounded-full bg-blush-500 xl:inset-x-4" />
+                    )}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
 
-        {examSession ? (
-          <ExamSessionControls session={examSession} busy={busy} onExit={onExit} onRefresh={onRefresh} />
-        ) : (
-        <button
-          type="button"
-          onClick={() => onSelect('uc03-speaking')}
-          disabled={busy}
-          className={`hidden shrink-0 items-center gap-2 rounded-full bg-blush-600 px-5 py-2.5 text-sm font-bold text-white shadow-[0_4px_14px_rgba(199,60,120,0.25)] transition-colors hover:bg-blush-700 disabled:cursor-not-allowed disabled:opacity-60 sm:inline-flex ${FOCUS_RING}`}
-        >
-          <Mic className="h-4 w-4" aria-hidden="true" />
-          Luyện Speaking
-        </button>
-        )}
+        <div className="flex shrink-0 items-center gap-2">
+          {examSession ? (
+            <ExamSessionControls session={examSession} busy={busy} onExit={onExit} onRefresh={onRefresh} />
+          ) : (
+            <button
+              type="button"
+              onClick={() => onSelect('uc03-speaking')}
+              disabled={busy}
+              className={`hidden shrink-0 items-center gap-2 rounded-full bg-blush-600 px-5 py-2.5 text-sm font-bold text-white shadow-[0_4px_14px_rgba(199,60,120,0.25)] transition-colors hover:bg-blush-700 disabled:cursor-not-allowed disabled:opacity-60 sm:inline-flex lg:hidden xl:inline-flex ${FOCUS_RING}`}
+            >
+              <Mic className="h-4 w-4" aria-hidden="true" />
+              Luyện Speaking
+            </button>
+          )}
+          <MobileNavMenu currentUsecase={currentUsecase} busy={busy} onSelect={onSelect} allWidths={compact} />
+        </div>
       </div>
-
-      <nav
-        aria-label="Điều hướng chính (di động)"
-        ref={scrollRowRef}
-        className="overflow-x-auto border-t border-line px-4 py-2 [scrollbar-width:none] sm:px-6 lg:hidden [&::-webkit-scrollbar]:hidden"
-      >
-        <GroupTabs
-          activeGroup={activeGroup}
-          busy={busy}
-          onSelect={onSelect}
-          className="flex w-max items-center gap-1"
-        />
-      </nav>
-
     </header>
-    <SubTabStrip group={activeGroup} currentUsecase={currentUsecase} busy={busy} onSelect={onSelect} />
-    </>
   );
 };

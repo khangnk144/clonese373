@@ -108,7 +108,7 @@ Mỗi bài có một "claim" trong tiến trình (`WritingService._claim`, khóa
 
 ## Dữ liệu và nguồn gốc
 
-- Đề: `data/bank/writing.json`, 20 đề (10 Task 1, 10 Task 2) do nhóm soạn nháp với ChatGPT, **giữ nguyên** `source=llm_generated`, `verification.status=pending_human_review`; chưa được nhóm xác nhận. `ALLOW_DRAFT_BANK=0` chặn nạp. Số liệu biểu đồ Task 1 là dữ liệu minh họa tự dựng (`data_note`). Xem [`data_sources.md`](data_sources.md).
+- Đề: `data/bank/writing.json`, 20 đề (10 Task 1, 10 Task 2) do nhóm soạn nháp với ChatGPT, đã được thành viên nhóm duyệt: `source=llm_generated_verified`, `verification.status=approved`, người duyệt và thời điểm duyệt ghi trong `verification`. `ALLOW_DRAFT_BANK=0` vẫn nạp được vì không còn đề nháp. Số liệu biểu đồ Task 1 là dữ liệu minh họa tự dựng (`data_note`). Xem [`data_sources.md`](data_sources.md).
 - API `GET /api/writing/bank` chỉ trả view cho người học: không có `key_features`, `topic_keywords`, `required_parts`, `reference_ids`, `author`. `bank_item` trong bài làm cũng là view này.
 - Mỗi kết quả mang `bank_provenance`, `descriptor_version`, `prompt_version` (`writing-v1.3`), `run_id`.
 - Descriptor chính thức thuộc bản quyền chủ sở hữu IELTS: repo chỉ có URL và script tải.
@@ -157,4 +157,3 @@ Xem mục `/api/writing/*` trong [`web-api.md`](web-api.md).
 ## Chưa làm
 
 - Kho bài mẫu chống đạo văn và benchmark Writing có nhãn.
-- Người trong nhóm xác nhận ngân hàng đề (`pending_human_review`).

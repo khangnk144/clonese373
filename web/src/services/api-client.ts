@@ -26,6 +26,10 @@ export class ApiError extends Error {
   runId?: string;
   /** UC-02 502: the attempt as saved by the server (essay kept, retry possible). */
   attempt?: WritingAttempt;
+  /** Machine-readable error code from the response body, when it is a string. */
+  code?: string;
+  /** Parsed JSON error body (extra fields such as `envelope` or `missing`). */
+  body?: unknown;
 
   constructor(status: number, detail: string, session?: SessionView, runId?: string, attempt?: WritingAttempt) {
     super(detail);
@@ -47,7 +51,7 @@ function extractDetail(body: unknown, fallback: string): string {
   return fallback;
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
     res = await fetch(path, init);
@@ -80,12 +84,18 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       body && typeof body === 'object' && 'attempt' in body
         ? ((body as { attempt?: WritingAttempt }).attempt ?? undefined)
         : undefined;
-    throw new ApiError(res.status, extractDetail(body, `Lỗi máy chủ (HTTP ${res.status}).`), session, runId, attempt);
+    const err = new ApiError(res.status, extractDetail(body, `Lỗi máy chủ (HTTP ${res.status}).`), session, runId, attempt);
+    if (body && typeof body === 'object') {
+      const code = (body as { code?: unknown }).code;
+      if (typeof code === 'string') err.code = code;
+      err.body = body;
+    }
+    throw err;
   }
   return body as T;
 }
 
-const jsonPost = (body?: unknown): RequestInit => ({
+export const jsonPost = (body?: unknown): RequestInit => ({
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: body === undefined ? undefined : JSON.stringify(body),

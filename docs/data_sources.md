@@ -4,9 +4,9 @@
 
 `data/bank/speaking.json` là 10 bộ người dùng cung cấp trong
 `DoAn/speaking_bank_draft`, được import cho demo local theo yêu cầu trực tiếp.
-Giữ `source=llm_generated`, `verification.status=pending_human_review`, người
-duyệt và thời điểm duyệt để null. Đây không phải bank đã được nhóm xác nhận.
-`ALLOW_DRAFT_BANK=1` cho phép dùng thử; giá trị 0 chặn tạo phiên từ draft.
+Cả 10 bộ đã được thành viên nhóm duyệt: `source=llm_generated_verified`,
+`verification.status=approved`, người duyệt và thời điểm duyệt ghi trong
+`verification`.
 
 Phần câu hỏi mới dự kiến CC BY 4.0; không áp dụng giấy phép này lên tài liệu
 tham khảo. Danh sách nguồn và tự rà soát do người dùng cung cấp được giữ ở
@@ -38,9 +38,9 @@ tiêu chí được chấm. Retrieval là metadata/rule-based, không giả nh�
 
 `data/bank/writing.json` là 20 đề (10 Task 1, 10 Task 2; mỗi question_type 2 đề)
 do nhóm soạn nháp với ChatGPT trong `DoAn/writing_bank_draft`, import nguyên văn.
-Giữ `source=llm_generated`, `verification.status=pending_human_review`, người
-duyệt và thời điểm duyệt để null; chưa phải bank đã được nhóm xác nhận.
-`ALLOW_DRAFT_BANK=1` cho phép dùng thử; giá trị 0 chặn nạp các đề này.
+Cả 20 đề đã được thành viên nhóm duyệt: `source=llm_generated_verified`,
+`verification.status=approved`, người duyệt và thời điểm duyệt ghi trong
+`verification`.
 
 Phần câu hỏi mới dự kiến CC BY 4.0, không áp dụng cho tài liệu tham khảo. Số liệu
 biểu đồ Task 1 do nhóm tự dựng để luyện tập, không phải thống kê thật
@@ -61,7 +61,7 @@ metadata trước khi xếp hạng cosine.
 
 ## Đề Reading (Task 7)
 
-`data/bank/reading.json` chứa các đoạn văn bản (Passages) và câu hỏi (Multiple Choice, True/False/Not Given) được lấy nguồn từ Simple English Wikipedia, phân phối dưới giấy phép CC BY-SA 3.0. Dữ liệu này do nhóm LLM-assisted draft, với `verification.status=pending_human_review`. 
+`data/bank/reading.json` chứa các đoạn văn bản (Passages) và câu hỏi (Multiple Choice, True/False/Not Given) được lấy nguồn từ Simple English Wikipedia, phân phối dưới giấy phép CC BY-SA 3.0. Dữ liệu này do nhóm LLM-assisted draft, đã được thành viên nhóm duyệt (`verification.status=approved`).
 
 Các bài đọc (Passages) được tham khảo trực tiếp và trích xuất/làm sạch từ các nguồn sau (không áp dụng bản quyền của IELTS lên các nguồn mở này):
 - [Global warming](https://simple.wikipedia.org/wiki/Global_warming)

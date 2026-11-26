@@ -18,6 +18,8 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from agent.bank import load_bank
 from agent.config import ROOT, Settings
 from agent.graph import AgentError
+from agent.placement.service import PlacementService
+from agent.placement.storage import PlacementStore
 from agent.provider import ModelError, UITModel
 from agent.service import SpeakingService
 from agent.srs.store import SrsStore
@@ -29,6 +31,7 @@ from agent.writing.service import WritingService
 from agent.writing.storage import WritingStore
 from agent.writing.token_budget import BudgetedModel
 from api.lookup import Ambiguous, Busy, NotFound, read_trace, resolve_session_id
+from api.placement_routes import build_router as build_placement_router
 from api.session_import import load_upload
 from api.srs_routes import build_router as build_srs_router
 from api.views import bank_view, session_code, session_summary, session_view
@@ -61,7 +64,7 @@ def error(status, detail, **extra):
 def create_app(service_factory=None, store=None, trace_dir: Path | None = None, clock=None,
                allowed_hosts=("127.0.0.1", "localhost"), srs_store=None,
                srs_model_factory=None, writing_service_factory=None, writing_store=None,
-               writing_index_path: Path | None = None):
+               writing_index_path: Path | None = None, placement_service_factory=None):
     """`service_factory`/`store`/`trace_dir`/`clock` let tests inject offline doubles; the
     store given here must be the one the factory's service writes to."""
     store = store or Store()
@@ -248,6 +251,14 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
 
     app.include_router(build_writing_router(
         get_writing_store, writing_service_factory or default_writing_service, trace_dir))
+
+    def default_placement_service():
+        # One service (one SQLite checkpointer connection) for the app's lifetime, opened lazily.
+        return once("placement", lambda: PlacementService(
+            PlacementStore(), default_srs_model, clock=clock, trace_dir=trace_dir))
+
+    app.include_router(build_placement_router(
+        placement_service_factory or default_placement_service))
 
     if (WEB_DIST / "index.html").exists():
         # Mounted last so it never shadows the /api routes.

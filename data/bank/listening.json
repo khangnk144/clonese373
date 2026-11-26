@@ -18,6 +18,7 @@
       {
         "question_id": "ls-teens-english-q1",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "Which organization supported the study?",
         "options": [
           "A. PISA",
@@ -32,6 +33,7 @@
       {
         "question_id": "ls-teens-english-q2",
         "question_type": "short_answer",
+        "difficulty": "low",
         "question_text": "How many countries are included in the case studies? (NO MORE THAN ONE WORD)",
         "word_limit": 1,
         "answer_key": "five",
@@ -41,6 +43,7 @@
       {
         "question_id": "ls-teens-english-q3",
         "question_type": "short_answer",
+        "difficulty": "low",
         "question_text": "In which country did a teacher say students think they do not need to study English? (NO MORE THAN ONE WORD)",
         "word_limit": 1,
         "answer_key": "Finland",
@@ -50,6 +53,7 @@
       {
         "question_id": "ls-teens-english-q4",
         "question_type": "multiple_choice",
+        "difficulty": "mid",
         "question_text": "Which skills did teachers say students struggled with the most?",
         "options": [
           "A. reading and listening",
@@ -64,6 +68,7 @@
       {
         "question_id": "ls-teens-english-q5",
         "question_type": "short_answer",
+        "difficulty": "mid",
         "question_text": "Half of the students in the Netherlands reported always using English when using what? (NO MORE THAN TWO WORDS)",
         "word_limit": 2,
         "answer_key": "digital tools",
@@ -73,6 +78,7 @@
       {
         "question_id": "ls-teens-english-q6",
         "question_type": "multiple_choice",
+        "difficulty": "mid",
         "question_text": "What did teachers say about English-language platforms?",
         "options": [
           "A. They are the best way to learn English.",
@@ -87,6 +93,7 @@
       {
         "question_id": "ls-teens-english-q7",
         "question_type": "short_answer",
+        "difficulty": "mid",
         "question_text": "Which kids can travel to English-speaking countries or attend summer camps? (NO MORE THAN TWO WORDS)",
         "word_limit": 2,
         "answer_key": "wealthy families",
@@ -96,6 +103,7 @@
       {
         "question_id": "ls-teens-english-q8",
         "question_type": "short_answer",
+        "difficulty": "low",
         "question_text": "Kids living in ______ were more likely to use English in their daily lives. (NO MORE THAN ONE WORD)",
         "word_limit": 1,
         "answer_key": "cities",
@@ -105,6 +113,7 @@
       {
         "question_id": "ls-teens-english-q9",
         "question_type": "multiple_choice",
+        "difficulty": "low",
         "question_text": "Which traditional teaching method was still used in every school observed?",
         "options": [
           "A. textbooks",
@@ -119,6 +128,7 @@
       {
         "question_id": "ls-teens-english-q10",
         "question_type": "short_answer",
+        "difficulty": "low",
         "question_text": "About how many countries’ school systems does PISA study? (NO MORE THAN ONE WORD)",
         "word_limit": 1,
         "answer_key": "90",
@@ -126,6 +136,646 @@
         "explanation": "PISA studies about 90 countries."
       }
     ],
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — LLM-assisted draft",
+      "proposed_at": "2026-11-25",
+      "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "ls-cooking-class",
+    "skill": "listening",
+    "question_type": "mixed_listening",
+    "topic": "Section 1 — Booking a cooking class in Hội An",
+    "target_band": [
+      4.0,
+      5.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — LLM-assisted draft",
+    "created_at": "2026-11-25",
+    "transcript": "RECEPTIONIST: Good morning, Lantern Kitchen Cooking School. How can I help you?\n\nDANIEL: Oh, hello. I'm calling about your cooking classes. I picked up a leaflet at my hotel, and I'd like to book a place for this Saturday, if that's still possible.\n\nRECEPTIONIST: Yes, there are still a few places. We run two kinds of class: a morning class, which starts with a trip to the market, and an evening class, which is just the cooking. Which one were you thinking of?\n\nDANIEL: I was going to choose the evening one, because I'm not great at getting up early. But the market trip sounds too good to miss, so let's say the morning class.\n\nRECEPTIONIST: Good choice. Most people say the market is the best part. Right, let me take some details. Can I have your name, please?\n\nDANIEL: It's Daniel Hartley.\n\nRECEPTIONIST: Could you spell your surname for me?\n\nDANIEL: Sure. H, A, R, T, L, E, Y.\n\nRECEPTIONIST: Thank you, Mr Hartley. And where are you staying? We collect everyone from their hotel.\n\nDANIEL: The Riverside Hotel. Oh, sorry, no, that's where I stayed last week in Huế. Here in Hội An I'm at the Garden Palm Hotel.\n\nRECEPTIONIST: The Garden Palm. That's fine, it's on our route. And how many people is the booking for?\n\nDANIEL: Well, at first there were going to be four of us, but two of my friends have decided to go to the beach instead. So it's just two: me and my sister.\n\nRECEPTIONIST: Two people. The morning class is thirty-five dollars per person. That includes the market tour, all the ingredients and lunch, because of course you eat everything you cook.\n\nDANIEL: Is there a discount for students? My sister's still at university.\n\nRECEPTIONIST: Yes, students pay thirty dollars. She'll just need to show her student card on the day.\n\nDANIEL: Great, I'll remind her.\n\nRECEPTIONIST: Now, does either of you have any allergies, or anything you don't eat?\n\nDANIEL: I'm fine with everything. My sister doesn't eat meat, but she's happy to eat fish.\n\nRECEPTIONIST: No problem at all. We can make most of the dishes with tofu instead.\n\nDANIEL: And what dishes will we make?\n\nRECEPTIONIST: On Saturday there are four: a green papaya salad, fresh spring rolls, a fish soup, which is a speciality of central Vietnam, and a sweet soup made with beans and coconut milk for dessert.\n\nDANIEL: That sounds wonderful. Do we need to bring anything?\n\nRECEPTIONIST: Not really. We give everyone an apron and a recipe book to take home. But I'd suggest bringing a hat, because the market is outdoors and it gets very hot by nine o'clock.\n\nDANIEL: A hat. OK. And where is the class itself? Is it in the old town?\n\nRECEPTIONIST: No, it's on the island, just across the bridge from the old town. Our kitchen is actually on a small farm with a vegetable garden, so after the market you'll pick some herbs there as well.\n\nDANIEL: Lovely. How do I pay?\n\nRECEPTIONIST: You can pay in cash or by card when you arrive. We don't take payment over the phone. Oh, and one last question: how did you hear about us? We ask everyone.\n\nDANIEL: Well, I saw your leaflet, but to be honest it was the hotel receptionist who persuaded me. She said your class was the best in town.\n\nRECEPTIONIST: That's very kind of her. Well, you're all booked, Mr Hartley. See you on Saturday.",
+    "audio_url": "/api/placement/audio/ls-cooking-class.mp3",
+    "audio_file": "data/bank/audio/ls-cooking-class.mp3",
+    "audio_note": "TTS draft audio generated offline with Windows SAPI 5 voices (Microsoft David Desktop / Microsoft Zira Desktop), 22.05 kHz mono, encoded to MP3 40 kbps with lameenc. Served read-only by the API at audio_url (/api/placement/audio/, mp3 only); draft TTS for trial runs, not a human recording.",
+    "questions": [
+      {
+        "question_id": "ls-cooking-class-q1",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Complete the form. Write ONE WORD AND/OR A NUMBER for the answer. Class chosen: the ______ class",
+        "word_limit": 1,
+        "answer_key": "morning",
+        "evidence_span": "But the market trip sounds too good to miss, so let's say the morning class.",
+        "explanation": "Daniel first considers the evening class, then changes his mind and chooses the morning class."
+      },
+      {
+        "question_id": "ls-cooking-class-q2",
+        "question_type": "short_answer",
+        "difficulty": "low",
+        "question_text": "Complete the form. Write ONE WORD AND/OR A NUMBER for the answer. Name: Daniel ______",
+        "word_limit": 1,
+        "answer_key": "Hartley",
+        "evidence_span": "Sure. H, A, R, T, L, E, Y.",
+        "explanation": "The surname is spelled out: H-A-R-T-L-E-Y."
+      },
+      {
+        "question_id": "ls-cooking-class-q3",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Complete the form. Write NO MORE THAN TWO WORDS for the answer. Hotel in Hội An: the ______ Hotel",
+        "word_limit": 2,
+        "answer_key": "Garden Palm",
+        "evidence_span": "Here in Hội An I'm at the Garden Palm Hotel.",
+        "explanation": "Daniel corrects himself: the Riverside Hotel was in Huế; in Hội An he is at the Garden Palm Hotel."
+      },
+      {
+        "question_id": "ls-cooking-class-q4",
+        "question_type": "short_answer",
+        "difficulty": "low",
+        "question_text": "Complete the form. Write ONE WORD AND/OR A NUMBER for the answer. Number of people: ______",
+        "word_limit": 1,
+        "answer_key": "2",
+        "evidence_span": "So it's just two: me and my sister.",
+        "explanation": "The booking was going to be for four, but it is now for two. 'two' and '2' are both accepted by the scorer."
+      },
+      {
+        "question_id": "ls-cooking-class-q5",
+        "question_type": "short_answer",
+        "difficulty": "low",
+        "question_text": "Complete the form. Write ONE WORD AND/OR A NUMBER for the answer. Price for a student: $______",
+        "word_limit": 1,
+        "answer_key": "$30",
+        "evidence_span": "Yes, students pay thirty dollars.",
+        "explanation": "The full price is 35 dollars; students pay 30."
+      },
+      {
+        "question_id": "ls-cooking-class-q6",
+        "question_type": "short_answer",
+        "difficulty": "low",
+        "question_text": "Complete the form. Write ONE WORD AND/OR A NUMBER for the answer. Dietary note: sister does not eat ______",
+        "word_limit": 1,
+        "answer_key": "meat",
+        "evidence_span": "My sister doesn't eat meat, but she's happy to eat fish.",
+        "explanation": "She does not eat meat (she does eat fish)."
+      },
+      {
+        "question_id": "ls-cooking-class-q7",
+        "question_type": "short_answer",
+        "difficulty": "low",
+        "question_text": "Complete the form. Write ONE WORD AND/OR A NUMBER for the answer. Fish soup: a speciality of ______ Vietnam",
+        "word_limit": 1,
+        "answer_key": "central",
+        "evidence_span": "a fish soup, which is a speciality of central Vietnam",
+        "explanation": "The fish soup is a speciality of central Vietnam."
+      },
+      {
+        "question_id": "ls-cooking-class-q8",
+        "question_type": "short_answer",
+        "difficulty": "low",
+        "question_text": "Complete the form. Write ONE WORD AND/OR A NUMBER for the answer. Bring: a ______",
+        "word_limit": 1,
+        "answer_key": "hat",
+        "evidence_span": "But I'd suggest bringing a hat, because the market is outdoors and it gets very hot by nine o'clock.",
+        "explanation": "The apron and recipe book are provided; the only thing to bring is a hat."
+      },
+      {
+        "question_id": "ls-cooking-class-q9",
+        "question_type": "multiple_choice",
+        "difficulty": "low",
+        "question_text": "Where does the class take place?",
+        "options": [
+          "A. in the old town",
+          "B. at the Garden Palm Hotel",
+          "C. on a farm on the island",
+          "D. at the market"
+        ],
+        "answer_key": "C. on a farm on the island",
+        "evidence_span": "Our kitchen is actually on a small farm with a vegetable garden",
+        "explanation": "The kitchen is on a small farm on the island across the bridge from the old town."
+      },
+      {
+        "question_id": "ls-cooking-class-q10",
+        "question_type": "multiple_choice",
+        "difficulty": "mid",
+        "question_text": "Who or what persuaded Daniel to book the class?",
+        "options": [
+          "A. a leaflet",
+          "B. the hotel receptionist",
+          "C. his sister",
+          "D. a website"
+        ],
+        "answer_key": "B. the hotel receptionist",
+        "evidence_span": "Well, I saw your leaflet, but to be honest it was the hotel receptionist who persuaded me.",
+        "explanation": "He saw the leaflet, but it was the hotel receptionist who persuaded him."
+      }
+    ],
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — LLM-assisted draft",
+      "proposed_at": "2026-11-25",
+      "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "ls-river-volunteers",
+    "skill": "listening",
+    "question_type": "mixed_listening",
+    "topic": "Section 2 — Welcome talk for river clean-up volunteers",
+    "target_band": [
+      4.5,
+      6.0
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — LLM-assisted draft",
+    "created_at": "2026-11-25",
+    "transcript": "LINH: Good evening, everyone, and welcome to the Saigon River Volunteers. My name's Linh, and I coordinate our weekend programme. Thank you all for coming along tonight. I know some of you have come straight from work, so I'll try to keep this short, and there'll be time for questions at the end.\n\nLINH: First, a little about who we are. The group was started six years ago by a handful of university students who were tired of seeing plastic bags caught in the water hyacinth along the riverbank. These days we have about three hundred registered volunteers, although on a typical weekend around sixty people turn up. Most of our work is collecting rubbish from the riverbank and the canals, but we also plant trees and run activities for local schools.\n\nLINH: Now, the practical details. Clean-ups take place every Sunday morning. We used to start at half past six, but a lot of people found that too early, so from this month we start at seven. Our meeting point has also changed. For the first few years we met outside the ferry terminal, but that area is being redeveloped, so now we meet at the entrance to the riverside park, next to the bus stop. You'll see our blue flag.\n\nLINH: We provide gloves, bags and grabbers, those long sticks for picking things up, so you don't need to buy anything. What you do need is a pair of closed shoes. Please don't come in sandals; there's broken glass along some parts of the bank, and we've had one or two minor injuries. We'd also recommend long trousers, because of the insects.\n\nLINH: Each clean-up lasts about two and a half hours. We work in teams of five, and every team has a leader who has done at least ten clean-ups with us. The leader will tell you which section of the bank to work on and will keep a record of what you collect. We sort everything into three groups: plastic bottles, which we sell to a recycling company, other plastics, and everything else. The money from the bottles isn't much, but it pays for drinking water and snacks for the volunteers.\n\nLINH: Safety is really important to us. Please never go into the water, even if you see something you want to pick up. The current here is much stronger than it looks. If you find anything dangerous, such as needles or chemical containers, don't touch it. Tell your team leader, who has special equipment for that.\n\nLINH: Some of you have asked about the school programme. Once a month, on a Saturday, we visit a primary school in District 8 to teach children about where the rubbish in the river comes from. We need volunteers who are good with children, and you don't need to be a teacher. If you're interested, please speak to my colleague Minh, that's M, I, N, H, not to me. He organises that side of things.\n\nLINH: Finally, after each clean-up we post photos and the total weight of rubbish collected on our social media page. Last year we collected just over twelve tonnes. This year our target is fifteen, so we need all the help we can get. Right, are there any questions?",
+    "audio_url": "/api/placement/audio/ls-river-volunteers.mp3",
+    "audio_file": "data/bank/audio/ls-river-volunteers.mp3",
+    "audio_note": "TTS draft audio generated offline with Windows SAPI 5 voices (Microsoft David Desktop / Microsoft Zira Desktop), 22.05 kHz mono, encoded to MP3 40 kbps with lameenc. Served read-only by the API at audio_url (/api/placement/audio/, mp3 only); draft TTS for trial runs, not a human recording.",
+    "questions": [
+      {
+        "question_id": "ls-river-volunteers-q1",
+        "question_type": "multiple_choice",
+        "difficulty": "low",
+        "question_text": "Who started the Saigon River Volunteers?",
+        "options": [
+          "A. a group of local fishermen",
+          "B. some university students",
+          "C. the city council",
+          "D. a primary school"
+        ],
+        "answer_key": "B. some university students",
+        "evidence_span": "The group was started six years ago by a handful of university students",
+        "explanation": "The group was started by a handful of university students."
+      },
+      {
+        "question_id": "ls-river-volunteers-q2",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Complete the notes. Write ONE WORD AND/OR A NUMBER for the answer. Volunteers on a typical weekend: about ______",
+        "word_limit": 1,
+        "answer_key": "60",
+        "evidence_span": "These days we have about three hundred registered volunteers, although on a typical weekend around sixty people turn up.",
+        "explanation": "300 are registered, but around 60 take part on a typical weekend. Note: the scorer converts number words only up to 'twenty', so 'sixty' written as a word is marked wrong."
+      },
+      {
+        "question_id": "ls-river-volunteers-q3",
+        "question_type": "multiple_choice",
+        "difficulty": "mid",
+        "question_text": "Where do the volunteers meet now?",
+        "options": [
+          "A. outside the ferry terminal",
+          "B. at the entrance to the riverside park",
+          "C. at the university gate",
+          "D. outside the recycling company"
+        ],
+        "answer_key": "B. at the entrance to the riverside park",
+        "evidence_span": "so now we meet at the entrance to the riverside park, next to the bus stop.",
+        "explanation": "They used to meet outside the ferry terminal, but now meet at the entrance to the riverside park."
+      },
+      {
+        "question_id": "ls-river-volunteers-q4",
+        "question_type": "short_answer",
+        "difficulty": "low",
+        "question_text": "Complete the notes. Write ONE WORD ONLY for the answer. Volunteers must wear closed ______.",
+        "word_limit": 1,
+        "answer_key": "shoes",
+        "evidence_span": "What you do need is a pair of closed shoes.",
+        "explanation": "Volunteers need closed shoes, not sandals."
+      },
+      {
+        "question_id": "ls-river-volunteers-q5",
+        "question_type": "short_answer",
+        "difficulty": "low",
+        "question_text": "Complete the notes. Write ONE WORD AND/OR A NUMBER for the answer. Size of each team: ______ people",
+        "word_limit": 1,
+        "answer_key": "5",
+        "evidence_span": "We work in teams of five",
+        "explanation": "Volunteers work in teams of five. 'five' and '5' are both accepted."
+      },
+      {
+        "question_id": "ls-river-volunteers-q6",
+        "question_type": "multiple_choice",
+        "difficulty": "mid",
+        "question_text": "What must every team leader have done?",
+        "options": [
+          "A. trained as a teacher",
+          "B. at least ten clean-ups with the group",
+          "C. a first-aid course",
+          "D. worked for a recycling company"
+        ],
+        "answer_key": "B. at least ten clean-ups with the group",
+        "evidence_span": "every team has a leader who has done at least ten clean-ups with us.",
+        "explanation": "Each leader has done at least ten clean-ups with the group."
+      },
+      {
+        "question_id": "ls-river-volunteers-q7",
+        "question_type": "multiple_choice",
+        "difficulty": "mid",
+        "question_text": "What is the money from selling plastic bottles used for?",
+        "options": [
+          "A. buying gloves and bags",
+          "B. paying the team leaders",
+          "C. drinking water and snacks",
+          "D. the school programme"
+        ],
+        "answer_key": "C. drinking water and snacks",
+        "evidence_span": "The money from the bottles isn't much, but it pays for drinking water and snacks for the volunteers.",
+        "explanation": "The bottle money pays for drinking water and snacks. Gloves and bags are mentioned earlier but not linked to this money."
+      },
+      {
+        "question_id": "ls-river-volunteers-q8",
+        "question_type": "multiple_choice",
+        "difficulty": "low",
+        "question_text": "What should volunteers do if they find a chemical container?",
+        "options": [
+          "A. put it in the 'everything else' bag",
+          "B. tell their team leader",
+          "C. take it to the bus stop",
+          "D. leave it in the water"
+        ],
+        "answer_key": "B. tell their team leader",
+        "evidence_span": "If you find anything dangerous, such as needles or chemical containers, don't touch it. Tell your team leader, who has special equipment for that.",
+        "explanation": "Volunteers must not touch dangerous items and should tell their team leader."
+      },
+      {
+        "question_id": "ls-river-volunteers-q9",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Complete the notes. Write ONE WORD ONLY for the answer. School programme: speak to ______",
+        "word_limit": 1,
+        "answer_key": "Minh",
+        "evidence_span": "If you're interested, please speak to my colleague Minh, that's M, I, N, H, not to me.",
+        "explanation": "Volunteers should speak to Minh (spelled M-I-N-H), not to Linh."
+      },
+      {
+        "question_id": "ls-river-volunteers-q10",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Complete the notes. Write ONE WORD AND/OR A NUMBER for the answer. Target for this year: ______ tonnes",
+        "word_limit": 1,
+        "answer_key": "15",
+        "evidence_span": "Last year we collected just over twelve tonnes. This year our target is fifteen, so we need all the help we can get.",
+        "explanation": "Last year was just over 12 tonnes; this year's target is 15."
+      }
+    ],
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — LLM-assisted draft",
+      "proposed_at": "2026-11-25",
+      "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "ls-metro-project",
+    "skill": "listening",
+    "question_type": "mixed_listening",
+    "topic": "Section 3 — Students planning a metro commuting survey",
+    "target_band": [
+      5.5,
+      7.0
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — LLM-assisted draft",
+    "created_at": "2026-11-25",
+    "transcript": "JAKE: Hi Hoa, sorry I'm late. The traffic on Điện Biên Phủ Street was terrible, which I suppose is quite relevant to our project.\n\nHOA: It is! OK, we need to finalise our plan before we see Dr Patel on Thursday. Have you read her comments on the proposal?\n\nJAKE: I have. She liked the topic, whether commuters would switch from motorbikes to the metro, but she thought our research question was far too broad.\n\nHOA: Yes. \"Will people in Ho Chi Minh City use the metro?\" is really a question for the whole transport department, not for two students with six weeks.\n\nJAKE: So I was thinking we could narrow it down to one group of commuters. Office workers, maybe?\n\nHOA: I wondered about that, but office workers are quite hard to reach during the day. What about university students? There are thousands of them living near the stations in Thủ Đức, and they're easy for us to contact.\n\nJAKE: True, but wouldn't that make the results less interesting? Students don't have much money, so of course they'll choose whatever's cheapest.\n\nHOA: That's partly the point, though. Price is only one factor. In the pilot survey, cost actually came third. The thing people mentioned most was how they'd get from the station to their final destination, the last few hundred metres.\n\nJAKE: Oh, right. I'd assumed it would be journey time.\n\nHOA: Journey time was second. But several people wrote that the train itself is fast. It's the walk at either end, in the heat, that puts them off.\n\nJAKE: OK, that's convincing. Students, then. Now, the method. We said a questionnaire, but Dr Patel suggested adding interviews.\n\nHOA: I think she's right. The questionnaire tells us what people do, but not really why. If we interview eight or ten students in depth, we'll get much richer explanations.\n\nJAKE: My worry is time. Transcribing interviews takes forever. Could we run focus groups instead? One session gives you the views of six people at once.\n\nHOA: We could, but in a group, people tend to agree with whoever speaks first, especially if they're classmates. I'd rather keep individual interviews and just make them shorter, twenty minutes each.\n\nJAKE: Fair enough, as long as we use the transcription software the library has.\n\nHOA: Definitely. Now, the pilot survey had a few problems. The biggest one was the length. A lot of people gave up halfway through.\n\nJAKE: How many questions were there in the end? Twenty-five?\n\nHOA: Thirty, because we kept adding things. I think we should cut it to fifteen at most.\n\nJAKE: Agreed. And question nine was confusing. We asked people how often they used 'public transport', but some people counted ride-hailing motorbikes as public transport and others didn't.\n\nHOA: Good point. We need to define our terms at the start. And what about the sample? Last time we just put the link in our class group chat.\n\nJAKE: Which meant almost everyone who answered was studying business, like us.\n\nHOA: Exactly. This time I'd like to hand out paper copies near two different stations, at different times of day, so we get a broader mix.\n\nJAKE: Paper copies? Isn't that a lot of extra work entering the data?\n\nHOA: It is, but the response rate is usually much higher face to face. People find it harder to say no.\n\nJAKE: All right. So how shall we divide the work? I'm happy to redesign the questionnaire, since I wrote most of the first one.\n\nHOA: Great. Then I'll prepare the interview questions and contact the student union to help us find participants. And we'll both do the station surveys.\n\nJAKE: Sounds good. Let's send Dr Patel the revised plan by Wednesday evening, so she has time to read it.",
+    "audio_url": "/api/placement/audio/ls-metro-project.mp3",
+    "audio_file": "data/bank/audio/ls-metro-project.mp3",
+    "audio_note": "TTS draft audio generated offline with Windows SAPI 5 voices (Microsoft David Desktop / Microsoft Zira Desktop), 22.05 kHz mono, encoded to MP3 40 kbps with lameenc. Served read-only by the API at audio_url (/api/placement/audio/, mp3 only); draft TTS for trial runs, not a human recording.",
+    "questions": [
+      {
+        "question_id": "ls-metro-project-q1",
+        "question_type": "multiple_choice",
+        "difficulty": "high",
+        "question_text": "What was Dr Patel's view of the original proposal?",
+        "options": [
+          "A. The topic was good, but the research question needed narrowing.",
+          "B. The topic had already been studied too often.",
+          "C. The project should be passed to the transport department.",
+          "D. Six weeks would not be long enough for any survey."
+        ],
+        "answer_key": "A. The topic was good, but the research question needed narrowing.",
+        "evidence_span": "She liked the topic, whether commuters would switch from motorbikes to the metro, but she thought our research question was far too broad.",
+        "explanation": "She liked the topic but found the question 'far too broad'. C and D reuse words from Hoa's joke ('transport department', 'six weeks')."
+      },
+      {
+        "question_id": "ls-metro-project-q2",
+        "question_type": "multiple_choice",
+        "difficulty": "mid",
+        "question_text": "Why does Hoa suggest studying university students?",
+        "options": [
+          "A. They are the metro's main users.",
+          "B. They are easy for the researchers to contact.",
+          "C. They have more free time than office workers.",
+          "D. They care more about the environment."
+        ],
+        "answer_key": "B. They are easy for the researchers to contact.",
+        "evidence_span": "There are thousands of them living near the stations in Thủ Đức, and they're easy for us to contact.",
+        "explanation": "Hoa says students are easy for them to contact; office workers are hard to reach."
+      },
+      {
+        "question_id": "ls-metro-project-q3",
+        "question_type": "multiple_choice",
+        "difficulty": "high",
+        "question_text": "Which factor did people mention most often in the pilot survey?",
+        "options": [
+          "A. ticket prices",
+          "B. journey time",
+          "C. getting between the station and their destination",
+          "D. crowding on the trains"
+        ],
+        "answer_key": "C. getting between the station and their destination",
+        "evidence_span": "The thing people mentioned most was how they'd get from the station to their final destination, the last few hundred metres.",
+        "explanation": "Cost came third and journey time second; getting from the station to the final destination was mentioned most. Jake wrongly assumed journey time."
+      },
+      {
+        "question_id": "ls-metro-project-q4",
+        "question_type": "multiple_choice",
+        "difficulty": "high",
+        "question_text": "Why does Hoa prefer individual interviews to focus groups?",
+        "options": [
+          "A. Focus groups take longer to transcribe.",
+          "B. People in a group may simply agree with the first speaker.",
+          "C. Classmates refuse to take part in focus groups.",
+          "D. Dr Patel has rejected the idea of focus groups."
+        ],
+        "answer_key": "B. People in a group may simply agree with the first speaker.",
+        "evidence_span": "We could, but in a group, people tend to agree with whoever speaks first, especially if they're classmates.",
+        "explanation": "Hoa's concern is that group members agree with whoever speaks first. A reflects Jake's worry about interviews, not focus groups."
+      },
+      {
+        "question_id": "ls-metro-project-q5",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Complete the notes. Write ONE WORD AND/OR A NUMBER for the answer. Length of each interview: ______ minutes",
+        "word_limit": 1,
+        "answer_key": "20",
+        "evidence_span": "I'd rather keep individual interviews and just make them shorter, twenty minutes each.",
+        "explanation": "Each interview will last twenty minutes. 'twenty' and '20' are both accepted."
+      },
+      {
+        "question_id": "ls-metro-project-q6",
+        "question_type": "short_answer",
+        "difficulty": "high",
+        "question_text": "Complete the notes. Write ONE WORD AND/OR A NUMBER for the answer. Maximum number of questions in the new questionnaire: ______",
+        "word_limit": 1,
+        "answer_key": "15",
+        "evidence_span": "I think we should cut it to fifteen at most.",
+        "explanation": "Jake guesses 25, the pilot had 30, and the new version will have 15 at most."
+      },
+      {
+        "question_id": "ls-metro-project-q7",
+        "question_type": "multiple_choice",
+        "difficulty": "high",
+        "question_text": "What was the problem with question nine of the pilot survey?",
+        "options": [
+          "A. It was much too long.",
+          "B. Respondents understood 'public transport' in different ways.",
+          "C. It named a particular ride-hailing company.",
+          "D. It was left out of the paper version."
+        ],
+        "answer_key": "B. Respondents understood 'public transport' in different ways.",
+        "evidence_span": "We asked people how often they used 'public transport', but some people counted ride-hailing motorbikes as public transport and others didn't.",
+        "explanation": "Some respondents counted ride-hailing motorbikes as public transport and others did not, so the term was understood differently. A describes the whole survey's problem."
+      },
+      {
+        "question_id": "ls-metro-project-q8",
+        "question_type": "multiple_choice",
+        "difficulty": "high",
+        "question_text": "What advantage of handing out paper copies does Hoa mention?",
+        "options": [
+          "A. The data can be entered more quickly.",
+          "B. More people agree to take part.",
+          "C. People give more honest answers.",
+          "D. It costs less than an online survey."
+        ],
+        "answer_key": "B. More people agree to take part.",
+        "evidence_span": "It is, but the response rate is usually much higher face to face. People find it harder to say no.",
+        "explanation": "'The response rate is usually much higher' and 'people find it harder to say no' mean more people agree to take part. A is the opposite of Jake's concern."
+      },
+      {
+        "question_id": "ls-metro-project-q9",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Complete the notes. Write ONE WORD ONLY for the answer. Pilot sample: almost all respondents studied ______",
+        "word_limit": 1,
+        "answer_key": "business",
+        "evidence_span": "Which meant almost everyone who answered was studying business, like us.",
+        "explanation": "Because the link was shared in their class chat, almost all respondents studied business."
+      },
+      {
+        "question_id": "ls-metro-project-q10",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Complete the notes. Write ONE WORD ONLY for the answer. Hoa will contact the student ______ to find participants.",
+        "word_limit": 1,
+        "answer_key": "union",
+        "evidence_span": "Then I'll prepare the interview questions and contact the student union to help us find participants.",
+        "explanation": "Hoa will contact the student union."
+      }
+    ],
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — LLM-assisted draft",
+      "proposed_at": "2026-11-25",
+      "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "item_id": "ls-urban-heat",
+    "skill": "listening",
+    "question_type": "mixed_listening",
+    "topic": "Section 4 — Lecture on urban heat islands",
+    "target_band": [
+      6.0,
+      7.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — LLM-assisted draft",
+    "created_at": "2026-11-25",
+    "transcript": "LECTURER: Good morning. In today's lecture I want to look at a problem that affects almost every large city in the tropics, and one that's likely to become more serious over the coming decades: the urban heat island. I'll begin by explaining what it is and why it happens, then look at its consequences, and finish with some of the strategies that cities are using to deal with it.\n\nLECTURER: The term 'urban heat island' simply describes the fact that cities tend to be warmer than the countryside around them. The difference is usually a few degrees, though on some nights it can be considerably more. And that's an important point. It's often assumed that the effect is strongest in the middle of the day, when the sun is at its highest. In fact, in many cities the gap is greatest at night. During the day, concrete, asphalt and brick absorb huge amounts of solar energy, and after sunset they release it slowly, so the city cools down far more gradually than the surrounding fields.\n\nLECTURER: So what causes it? I'd point to four main factors. The first is the materials I've just mentioned. Dark surfaces, such as asphalt roads, reflect very little sunlight, and so they absorb more heat. Second, there's the loss of vegetation. Plants cool the air around them through a process called evapotranspiration. Essentially, they release water vapour, and that process takes energy from the surrounding air. When trees and grass are replaced with buildings, that natural cooling disappears. Third, cities generate their own heat: from vehicles, from industry and, increasingly, from air conditioners, which of course pump heat out of buildings and into the street. And fourth, and this is the one students tend to forget, there's the shape of the city itself. Tall buildings along narrow streets create what are called urban canyons, which trap heat and block the wind that would otherwise carry it away.\n\nLECTURER: Now, why does this matter? The obvious answer is comfort, but the more serious issue is health. Hot nights are particularly dangerous, because the body has no chance to recover from the heat of the day. Older people and outdoor workers, such as builders, street vendors and delivery drivers, are most at risk. There's also an economic cost. Higher temperatures increase the demand for air conditioning, which raises electricity consumption and, in turn, produces even more waste heat. It's a vicious circle.\n\nLECTURER: So what can cities do? I'll outline three broad approaches. The first is to change surfaces. Cool roofs, that is, roofs painted white or covered in reflective material, can lower the temperature inside a building considerably. Some cities have also tried lighter-coloured paving, although there's a drawback: in some cases it simply bounces the heat onto nearby walls and pedestrians.\n\nLECTURER: The second approach is to bring vegetation back. Street trees are probably the best value for money, as they provide shade as well as cooling the air. Singapore is often held up as a model here; planning rules there require developers to replace greenery lost at ground level with gardens on roofs and walls.\n\nLECTURER: The third approach concerns the layout of the city. Planners can protect ventilation corridors, open spaces such as rivers, parks and wide roads that allow cooler air to flow into the centre. For a city like Ho Chi Minh City, the river and the canals are an obvious asset, though only if the buildings along their banks don't block the breeze.\n\nLECTURER: None of these measures is a complete solution on its own. But together, they can make a real difference. Next week, we'll look at some case studies from Southeast Asia.",
+    "audio_url": "/api/placement/audio/ls-urban-heat.mp3",
+    "audio_file": "data/bank/audio/ls-urban-heat.mp3",
+    "audio_note": "TTS draft audio generated offline with Windows SAPI 5 voices (Microsoft David Desktop / Microsoft Zira Desktop), 22.05 kHz mono, encoded to MP3 40 kbps with lameenc. Served read-only by the API at audio_url (/api/placement/audio/, mp3 only); draft TTS for trial runs, not a human recording.",
+    "questions": [
+      {
+        "question_id": "ls-urban-heat-q1",
+        "question_type": "multiple_choice",
+        "difficulty": "high",
+        "question_text": "According to the lecturer, when is the temperature difference between a city and the countryside often greatest?",
+        "options": [
+          "A. in the middle of the day",
+          "B. in the late afternoon",
+          "C. at night",
+          "D. in the early morning"
+        ],
+        "answer_key": "C. at night",
+        "evidence_span": "In fact, in many cities the gap is greatest at night.",
+        "explanation": "The lecturer rejects the common assumption (midday) and says the gap is often greatest at night."
+      },
+      {
+        "question_id": "ls-urban-heat-q2",
+        "question_type": "short_answer",
+        "difficulty": "high",
+        "question_text": "Complete the notes. Write ONE WORD ONLY for the answer. Plants cool the air through a process called ______.",
+        "word_limit": 1,
+        "answer_key": "evapotranspiration",
+        "evidence_span": "Plants cool the air around them through a process called evapotranspiration.",
+        "explanation": "The process is evapotranspiration. Correct spelling is required."
+      },
+      {
+        "question_id": "ls-urban-heat-q3",
+        "question_type": "multiple_choice",
+        "difficulty": "high",
+        "question_text": "What does the lecturer say about the fourth cause of urban heat islands?",
+        "options": [
+          "A. It is the most important of the four.",
+          "B. Students often overlook it.",
+          "C. It mainly affects industrial areas.",
+          "D. It can be solved by planting trees."
+        ],
+        "answer_key": "B. Students often overlook it.",
+        "evidence_span": "And fourth, and this is the one students tend to forget, there's the shape of the city itself.",
+        "explanation": "'The one students tend to forget' = students often overlook it. The lecturer does not rank it as the most important."
+      },
+      {
+        "question_id": "ls-urban-heat-q4",
+        "question_type": "short_answer",
+        "difficulty": "high",
+        "question_text": "Complete the notes. Write ONE WORD ONLY for the answer. Tall buildings along narrow streets form urban ______.",
+        "word_limit": 1,
+        "answer_key": "canyons",
+        "evidence_span": "Tall buildings along narrow streets create what are called urban canyons",
+        "explanation": "These are called urban canyons."
+      },
+      {
+        "question_id": "ls-urban-heat-q5",
+        "question_type": "multiple_choice",
+        "difficulty": "high",
+        "question_text": "Why are hot nights described as particularly dangerous?",
+        "options": [
+          "A. Outdoor workers are on the streets at night.",
+          "B. The body cannot recover from the heat of the day.",
+          "C. Air conditioners are switched off.",
+          "D. Temperatures rise suddenly after sunset."
+        ],
+        "answer_key": "B. The body cannot recover from the heat of the day.",
+        "evidence_span": "Hot nights are particularly dangerous, because the body has no chance to recover from the heat of the day.",
+        "explanation": "The body has no chance to recover. D contradicts the earlier point that cities cool gradually after sunset."
+      },
+      {
+        "question_id": "ls-urban-heat-q6",
+        "question_type": "multiple_choice",
+        "difficulty": "high",
+        "question_text": "What does the lecturer mean by 'a vicious circle'?",
+        "options": [
+          "A. Heat increases air-conditioner use, which creates more heat.",
+          "B. Cities keep spreading into the countryside.",
+          "C. Electricity prices rise every summer.",
+          "D. Outdoor workers lose income in hot weather."
+        ],
+        "answer_key": "A. Heat increases air-conditioner use, which creates more heat.",
+        "evidence_span": "Higher temperatures increase the demand for air conditioning, which raises electricity consumption and, in turn, produces even more waste heat. It's a vicious circle.",
+        "explanation": "Higher temperatures lead to more air conditioning, which produces more waste heat, which raises temperatures again."
+      },
+      {
+        "question_id": "ls-urban-heat-q7",
+        "question_type": "multiple_choice",
+        "difficulty": "high",
+        "question_text": "What drawback of lighter-coloured paving does the lecturer mention?",
+        "options": [
+          "A. It is more expensive than asphalt.",
+          "B. It can redirect heat onto walls and pedestrians.",
+          "C. It wears out quickly in heavy rain.",
+          "D. It makes buildings hotter inside."
+        ],
+        "answer_key": "B. It can redirect heat onto walls and pedestrians.",
+        "evidence_span": "although there's a drawback: in some cases it simply bounces the heat onto nearby walls and pedestrians.",
+        "explanation": "'Bounces the heat onto nearby walls and pedestrians' = redirects heat onto them."
+      },
+      {
+        "question_id": "ls-urban-heat-q8",
+        "question_type": "multiple_choice",
+        "difficulty": "mid",
+        "question_text": "Why does the lecturer mention Singapore?",
+        "options": [
+          "A. Its rules require lost greenery to be replaced on roofs and walls.",
+          "B. It has removed most of its street trees.",
+          "C. It was the first city to use cool roofs.",
+          "D. It has the strongest heat island in Asia."
+        ],
+        "answer_key": "A. Its rules require lost greenery to be replaced on roofs and walls.",
+        "evidence_span": "Singapore is often held up as a model here; planning rules there require developers to replace greenery lost at ground level with gardens on roofs and walls.",
+        "explanation": "Singapore is a model because developers must replace lost greenery with roof and wall gardens."
+      },
+      {
+        "question_id": "ls-urban-heat-q9",
+        "question_type": "short_answer",
+        "difficulty": "high",
+        "question_text": "Complete the notes. Write ONE WORD ONLY for the answer. Open spaces that let cooler air into the centre: ventilation ______",
+        "word_limit": 1,
+        "answer_key": "corridors",
+        "evidence_span": "Planners can protect ventilation corridors, open spaces such as rivers, parks and wide roads that allow cooler air to flow into the centre.",
+        "explanation": "These are called ventilation corridors."
+      },
+      {
+        "question_id": "ls-urban-heat-q10",
+        "question_type": "multiple_choice",
+        "difficulty": "high",
+        "question_text": "What condition does the lecturer attach to Ho Chi Minh City's river and canals being useful?",
+        "options": [
+          "A. Buildings along the banks must not block the breeze.",
+          "B. The canals must be cleaned first.",
+          "C. More bridges must be built.",
+          "D. Boat traffic must be reduced."
+        ],
+        "answer_key": "A. Buildings along the banks must not block the breeze.",
+        "evidence_span": "though only if the buildings along their banks don't block the breeze.",
+        "explanation": "The river and canals help only if buildings along their banks do not block the breeze."
+      }
+    ],
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — LLM-assisted draft",
+      "proposed_at": "2026-11-25",
+      "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
+      "reviewer": null,
+      "reviewed_at": null
+    },
     "verification": {
       "status": "pending_human_review",
       "reviewer": null,

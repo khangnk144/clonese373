@@ -14,7 +14,7 @@ Trọng tâm của dự án là **harness** bao quanh model: tool có phân quy�
 
 | UC | Chức năng | Trạng thái | Thành phần đã có |
 | --- | --- | --- | --- |
-| UC-02 | Chấm Writing Task 1/2 có dẫn chứng | Hoàn thành (chờ nhóm duyệt ngân hàng đề; chưa có benchmark có nhãn) | RAG descriptor (embedding + vector store), agent LangGraph, validator, API `/api/writing/*`, giao diện, trace, 17 eval case offline, eval model thật opt-in |
+| UC-02 | Chấm Writing Task 1/2 có dẫn chứng | Hoàn thành (chưa có benchmark có nhãn) | RAG descriptor (embedding + vector store), agent LangGraph, validator, API `/api/writing/*`, giao diện, trace, 17 eval case offline, eval model thật opt-in |
 | UC-03 | Speaking mock test nhiều phần, câu hỏi đào sâu | Hoàn thành | Agent LangGraph, API, giao diện, trace, 16 eval case |
 | UC-06 | Ôn từ vựng lặp ngắt quãng (SM-2) qua tool | Hoàn thành (chờ nhóm xác nhận nhãn chấm) | Tool SRS, skill `vocab-coach`, API, giao diện, trace, 14 eval case |
 | UC-01 | Kiểm tra đầu vào 4 kỹ năng | Giao diện mẫu | Màn hình với dữ liệu tĩnh |
@@ -40,7 +40,7 @@ Chế độ: **full** (Part 1 → 2 → 3) hoặc luyện riêng **part1**, **pa
 
 | Thành phần | Mô tả |
 | --- | --- |
-| Ngân hàng đề | 20 đề tự soạn (10 Task 1 có bảng số liệu, 10 Task 2 đủ 5 dạng), mỗi đề có `source`, `license`; trạng thái `pending_human_review` cho tới khi nhóm duyệt. |
+| Ngân hàng đề | 20 đề tự soạn (10 Task 1 có bảng số liệu, 10 Task 2 đủ 5 dạng), mỗi đề có `source`, `license`; đã được nhóm duyệt (`source=llm_generated_verified`, `verification.status=approved`). |
 | RAG descriptor | PDF band descriptors chính thức → 72 chunk theo task × tiêu chí × band → embedding `bge-small-en-v1.5` → vector store SQLite → truy xuất lọc theo `test_part` và `criterion` trước khi xếp hạng. |
 | Kiểm tra bằng code | Đếm từ, cờ `under_length`, phát hiện chỉ dẫn chèn trong bài (`injection_detected`), so n-gram với kho bài mẫu (`possible_plagiarism`), đo mức bám đề bằng embedding (`off_topic`). |
 | Agent chấm | Vòng lặp LangGraph với ba tool (`load_skill`, `retrieve_descriptors`, `compute_band`); trường hợp thông thường cần 4 lần gọi model, tối đa 2 lần tự sửa. |
@@ -204,7 +204,7 @@ GitHub Actions cấu hình ở `.github/workflows/ci.yml`. Actions của organiz
 - Chỉ xử lý **text**, chưa thu âm hay chấm phát âm.
 - Band chỉ là ước lượng; chưa có benchmark Speaking/Writing có nhãn đã xác nhận.
 - Tra cứu descriptors của UC-03 theo metadata, chưa có embedding/vector store (UC-02 đã có).
-- UC-02: chưa có kho bài mẫu nên chưa phát hiện đạo văn thật; chưa có benchmark Writing có nhãn nên chưa biết độ chính xác band; ngân hàng 20 đề còn `pending_human_review`; ngưỡng lạc đề hiệu chỉnh trên bài tổng hợp, cần đo lại trên bài thật; bộ phát hiện injection bằng regex có bỏ sót (cờ chỉ mang tính thông báo, không ảnh hưởng điểm); mỗi lượt chấm với Gemma qua UIT mất khoảng 40–60 giây.
+- UC-02: chưa có kho bài mẫu nên chưa phát hiện đạo văn thật; chưa có benchmark Writing có nhãn nên chưa biết độ chính xác band; ngưỡng lạc đề hiệu chỉnh trên bài tổng hợp, cần đo lại trên bài thật; bộ phát hiện injection bằng regex có bỏ sót (cờ chỉ mang tính thông báo, không ảnh hưởng điểm); mỗi lượt chấm với Gemma qua UIT mất khoảng 40–60 giây.
 - Chưa có checkpoint LangGraph, bước người duyệt hay nén context.
 - UC-06: chưa tự lấy từ lỗi lexis từ kết quả UC-02/UC-03; chấm nghĩa câu tự đặt phụ thuộc model và chưa được đo trên model thật.
 - Ứng dụng hướng đến chạy local, chưa có xác thực/phân quyền nhiều người dùng.

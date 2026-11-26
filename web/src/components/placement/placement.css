@@ -1,0 +1,205 @@
+/* UC-01 placement test: tokens, reset and shared atoms. Every rule is scoped under .uc01.
+   The element reset uses :where() so it has element-level specificity and never beats a component class
+   such as .uc01-btn-primary (a plain `.uc01 button` reset would win and strip every button fill/border). */
+.uc01 {
+  --exam-accent: #7356b5;
+  --exam-accent-strong: #5c429b;
+  --exam-accent-soft: #f1ebfc;
+  --exam-accent-tint: #f8f5fd;
+  --exam-bg-start: #7964c8;
+  --exam-bg-end: #f8e8db;
+  --exam-surface: #ffffff;
+  --exam-text: #302b3a;
+  --exam-text-soft: #4b4456;
+  --exam-muted: #756b7b;
+  --exam-border: #e5deef;
+  --exam-border-soft: #efeaf5;
+  --exam-disabled: #e4e1e7;
+  --exam-disabled-text: #635f6a;
+  --exam-warning: #a63d37;
+  --exam-warning-bg: #feece9;
+  --exam-ok: #2f6b4f;
+  --exam-ok-bg: #e4f2ea;
+  --exam-ring: 0 0 0 4px rgba(115, 86, 181, 0.22);
+  --exam-shadow-sm: 0 1px 2px rgba(48, 43, 58, 0.05), 0 4px 14px -6px rgba(60, 40, 110, 0.12);
+  --exam-shadow-lg: 0 2px 4px rgba(48, 43, 58, 0.04), 0 24px 48px -18px rgba(60, 40, 110, 0.35);
+  color: var(--exam-text);
+  line-height: 1.6;
+  text-align: left;
+  box-sizing: border-box;
+}
+.uc01 *,
+.uc01 *::before,
+.uc01 *::after {
+  box-sizing: border-box;
+}
+:where(.uc01) :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) {
+  margin: 0;
+  padding: 0;
+}
+:where(.uc01) :where(ul, ol) {
+  list-style: none;
+}
+:where(.uc01) :where(button) {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+:where(.uc01) :where(button:disabled) {
+  cursor: not-allowed;
+}
+.uc01 :focus-visible {
+  outline: 3px solid var(--exam-accent-strong);
+  outline-offset: 2px;
+}
+.uc01 code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.85em;
+  word-break: break-all;
+}
+
+/* shared atoms */
+.uc01-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.uc01-hint {
+  color: var(--exam-muted);
+  font-size: 14px;
+}
+.uc01-spin {
+  animation: uc01-rotate 0.9s linear infinite;
+}
+@keyframes uc01-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* buttons: pill shape, 44px+ touch target */
+.uc01-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.uc01-btn-lg {
+  min-height: 52px;
+  padding: 0 30px;
+  font-size: 16px;
+}
+.uc01-btn-primary {
+  background: var(--exam-accent);
+  color: #fff;
+  box-shadow: 0 8px 18px -8px rgba(92, 66, 155, 0.7);
+}
+.uc01-btn-primary:hover:not(:disabled) {
+  background: var(--exam-accent-strong);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px -10px rgba(92, 66, 155, 0.8);
+}
+.uc01-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+.uc01-btn-primary:disabled {
+  background: var(--exam-disabled);
+  color: var(--exam-disabled-text);
+  box-shadow: none;
+}
+.uc01-btn-ghost {
+  border-color: var(--exam-border);
+  background: var(--exam-surface);
+  color: var(--exam-text);
+}
+.uc01-btn-ghost:hover:not(:disabled) {
+  border-color: var(--exam-accent);
+  background: var(--exam-accent-tint);
+  color: var(--exam-accent-strong);
+}
+.uc01-btn-danger {
+  background: var(--exam-warning);
+  color: #fff;
+}
+.uc01-btn-danger:hover:not(:disabled) {
+  background: #8a2f2a;
+}
+.uc01-btn-text {
+  padding: 0 18px;
+  color: var(--exam-text-soft);
+}
+.uc01-btn-text:hover:not(:disabled) {
+  background: var(--exam-accent-soft);
+  color: var(--exam-accent-strong);
+}
+.uc01-btn:disabled:not(.uc01-btn-primary) {
+  opacity: 0.55;
+}
+.uc01-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--exam-muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--exam-border);
+  text-underline-offset: 4px;
+}
+.uc01-link:hover:not(:disabled) {
+  color: var(--exam-accent-strong);
+  text-decoration-color: currentColor;
+}
+.uc01-link:disabled {
+  opacity: 0.5;
+}
+.uc01-inline-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px 12px 12px 18px;
+  border: 1px solid #f6cfc9;
+  border-radius: 14px;
+  background: var(--exam-warning-bg);
+  color: var(--exam-warning);
+  font-size: 14px;
+  font-weight: 500;
+}
+.uc01-inline-error .uc01-btn {
+  min-height: 40px;
+}
+
+/* Reduced motion: everything decorative stops. Spinners are essential progress (a request is in flight), so they
+   keep turning, slower. They also carry `animate-spin`, which the web-v2 global reduced-motion rule exempts. */
+@media (prefers-reduced-motion: reduce) {
+  .uc01 *:not(.uc01-spin),
+  .uc01 *::before,
+  .uc01 *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .uc01 .uc01-spin {
+    animation: uc01-rotate 1.8s linear infinite !important;
+  }
+}

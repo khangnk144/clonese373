@@ -24,7 +24,8 @@ If code and this file disagree, fix the code (or update this file first, on purp
   breadcrumb row, a hero card with title + small facts, then a grid of cards each with one action button,
   multi-column footer. Generous whitespace, thin warm borders, soft shadows.
 - Keep CozySpeak identity: 🎀 logo, Pippi, rounded shapes, small sparkles (🌸) used sparingly.
-- **Names only** in navigation. No description sentences in tabs or cards (a short badge like "3 phần" is OK).
+- **Names only** in navigation. No description sentences in tabs or cards (a short badge like "3 phần" is OK; nav
+  dropdowns show that same badge as the one-line sub-label under each name).
 - Fonts: `Baloo 2` (has Vietnamese subset) **only via the `font-display` class in the v2 shell** (logo, hero,
   section titles, card names) — never applied globally, because it is too heavy for v1's Title-Case headings.
   Body `Be Vietnam Pro` (designed for Vietnamese diacritics), mono `JetBrains Mono`.
@@ -109,9 +110,14 @@ web-v2/
     theme/legacy-palette-map.ts
     styles/theme.css                @import tailwindcss, @source ../../web/src, @theme tokens, fonts
     styles/legacy-compat.css        §3 global classes
-    navigation/nav-items.ts         one list: id, label, icon (lucide), badge — used by nav, home, footer, breadcrumb
+    navigation/nav-items.ts         one list: id, label, icon (lucide), badge; NAV_GROUPS + SITE_SECTIONS — used by
+                                    nav, dropdowns, mobile menu, home, footer, breadcrumb
+    navigation/tone-styles.ts       per-tone class strings (icon bubble, chip, section marker)
+    navigation/nav-top-item-styles.ts     shared look of desktop top-level links / dropdown triggers
+    navigation/use-nav-dropdown-state.ts  one-open-at-a-time state: hover delays, click pin, outside click, Esc
     components/top-nav-bar.tsx
-    components/sub-tab-strip.tsx    pills for the items of the active group (only if ≥ 2 items)
+    components/nav-dropdown-menu.tsx      desktop dropdown (disclosure pattern) for groups with ≥ 2 items
+    components/mobile-nav-menu.tsx        < lg hamburger → full-width panel with accordion groups
     components/page-context-bar.tsx breadcrumb + Speaking session controls
     components/home-page.tsx
     components/feature-card.tsx
@@ -124,63 +130,103 @@ Dependencies pinned to the same versions as `../web/package.json`.
 
 ## 5. Navigation
 
-Grouped by the learner's journey: **5 top-level items**, two of them groups with sub-tabs (names only).
+Grouped by the learner's journey: **6 top-level entries**. A group with one item is a plain link; a group with
+several items is a **dropdown** (dolenglish.vn-style interaction — pattern only, CozySpeak look).
 
-| Group (top nav) | Group id | Items (id · label · lucide icon · badge for home cards) |
-|---|---|---|
-| Trang chủ | `home` | `home` · Trang chủ · `Home` |
-| Kiểm tra trình độ | `placement` | `uc01-placement` · Kiểm tra trình độ · `Target` · 4 kỹ năng |
-| Luyện tập | `practice` | `uc03-speaking` · Speaking · `Mic` · 3 phần — `uc02-writing` · Writing · `PenTool` · Task 1 & 2 — `uc06-srs` · Từ vựng · `BrainCircuit` · Flashcard |
-| Thi thử | `exam` | `uc09-longtest` · Thi thử 4 kỹ năng · `Clock3` · Tạm dừng được |
-| Đánh giá | `review` | `uc07-panel` · Hội đồng chấm · `Scale` · 2 giám khảo — `uc10-reports` · Báo cáo & duyệt điểm · `BarChart3` · Giáo viên |
+| Top nav | Group id | Kind | Items (id · label · lucide icon · badge) |
+|---|---|---|---|
+| Trang chủ | `home` | link | `home` · Trang chủ · `Home` |
+| Kiểm tra đầu vào | `placement` | link | `uc01-placement` · Kiểm tra đầu vào · `Target` · 4 kỹ năng |
+| Thi thử | `exam` | link | `uc09-longtest` · Thi thử 4 kỹ năng · `Clock3` · Tạm dừng được |
+| Luyện đề | `practice` | dropdown | `uc02-writing` · Writing · `PenTool` · Task 1 & 2 — `uc03-speaking` · Speaking · `Mic` · 3 phần |
+| Ôn tập | `review` | link | `uc06-srs` · Từ vựng · `BrainCircuit` · Flashcard |
+| Giáo viên | `teacher` | dropdown | `uc07-panel` · Hội đồng chấm · `Scale` · 2 giám khảo — `uc10-reports` · Báo cáo & duyệt điểm · `BarChart3` · Tiến độ học tập |
 
-Why this grouping (matches the course spec): learner journey = placement → practice → full mock → results;
-UC-07 (panel + moderator) and UC-10 (teacher approval of escalated scores) form one "grading/review" area.
+Why: learner journey = placement → full mock → skill practice → vocab review. "Giáo viên" (UC-07 panel + moderator,
+UC-10 teacher approval of escalated scores) is a **temporary** public entry until accounts/roles exist.
+Reading/Listening practice is intentionally not in Luyện đề.
 
-`nav-items.ts` exports the groups (with their items) plus helpers to find an item's group. A group with one item
-navigates straight to it. Clicking a multi-item group opens its first item (Luyện tập → Speaking, Đánh giá → Hội đồng chấm).
-All 7 implemented UC screens must stay reachable from the nav (spec §5: the app shows agent progress and results of every submitted UC).
+`nav-items.ts` exports `NAV_GROUPS` (above), `NAV_BY_ID`, `groupOfItem`, and `SITE_SECTIONS` (home sections + footer
+columns, §6). All 7 implemented UC screens must stay reachable from the nav (spec §5: the app shows agent progress
+and results of every submitted UC).
 
-**Top nav** (sticky, white, bottom border `line`, height 64px):
+**Top nav** (sticky, white, bottom border `line`, **one 64px row at every width**):
 - Left: 🎀 badge (blush-100 circle) + "CozySpeak" (Baloo 2) → home.
-- Centre (≥ lg; at md the row is too tight once logo + 5 tabs + CTA/exam controls share 720px): the 5 group tabs, `rounded-full px-4 py-2 text-sm font-semibold`. Inactive `text-ink-soft hover:text-ink hover:bg-cream-100`;
-  active group `bg-blush-50 text-blush-600` + 2px blush-500 underline. `aria-current="page"` on the active group.
-- Right: CTA pill "Luyện Speaking" (`bg-blush-600 text-white hover:bg-blush-700`) → `uc03-speaking`. Hidden < sm.
-- < lg: second row under the logo row with the 5 group tabs, horizontally scrollable if needed (no scrollbar,
-  active tab scrolled into view). No drawer, no hamburger, no hover dropdowns (touch-friendly).
+- Centre (≥ lg; the 6 entries + CTA/exam controls don't fit below 1024px): entries `rounded-full px-3 py-2 xl:px-4
+  text-sm font-semibold`. Inactive `text-ink-soft hover:text-ink hover:bg-cream-100`; active entry (current page is it
+  or inside its dropdown) `bg-blush-50 text-blush-600` + 3px blush-500 underline; an open trigger `bg-cream-100`.
+  `aria-current="page"` on the current link / current dropdown child.
+- Right: CTA pill "Luyện Speaking" (`bg-blush-600 text-white hover:bg-blush-700`) → `uc03-speaking`. Hidden < sm and
+  lg–xl (1024–1279px, where the bar is tight; Speaking stays reachable in Luyện đề). During a Speaking exam the exam
+  controls replace it (below). < lg the hamburger sits at the far right.
+- **Speaking exam mode:** the desktop bar is replaced by the hamburger menu at every width — 6 entries + session
+  controls (code `SP-XXXX`) do not fit the 1104px row with fallback fonts or browser zoom. Verified by a fit matrix
+  (1024/1100/1280/1440 × default/forced Verdana × exam on/off: no document overflow, right group inside the row).
 
-**Sub-tab strip** (only when the active group has ≥ 2 items; sits directly under the nav, on `surface`, like a chip row):
-pills with icon + name, active pill `bg-blush-600 text-white`, inactive `bg-cream-100 text-ink hover:bg-cream-200`.
-Scrollable horizontally on small screens. `aria-current="page"` on the active pill.
+**Dropdown** (desktop, groups with ≥ 2 items) — WAI-ARIA **disclosure navigation** pattern (not `role=menu`):
+- Trigger: `<button aria-expanded aria-controls>` + `ChevronDown` that rotates 180° when open.
+- Panel: 320px white card under the trigger (centred; the last entry's panel is right-aligned to its trigger so it
+  never runs past the viewport; the nub arrow sits in the `<li>`, always centred under the trigger), `rounded-2xl`, border `line`, shadow `0 12px 32px rgba(69,48,63,0.12)`,
+  small nub arrow on top. Each child = tone icon bubble + bold name + badge line; current child `bg-blush-50`,
+  name `text-blush-600`, check icon; others `hover:bg-cream-100`.
+- Hover (mouse/pen only, touch ignored): opens after ~90ms, closes ~180ms after the pointer leaves (no flicker);
+  if a panel is already open, hovering another trigger switches instantly. A transparent `pt-4` strip on top of the
+  panel belongs to the same `<li>` = hover bridge, so moving into the panel never closes it.
+- Click/tap: opens; clicking a hover-opened trigger pins it (stays open after leaving); clicking again closes.
+- Closes on outside pointerdown, Esc (focus back to the trigger if focus was in the bar), route change, busy,
+  Tab/blur out of trigger + panel, and after choosing a child (focus returns to the trigger). One panel open at a time.
+- Keyboard: Enter / Space / ArrowDown open and focus the first child, ArrowUp opens on the last; inside, ArrowUp/Down
+  move (wrapping), Home/End jump.
+- Motion: fade + 4px slide, `motion-safe` only. `visibility` transitions **only on close** — transitioning it on open
+  keeps the panel hidden for the first frame and `focus()` on the first child fails. A closing panel is
+  `pointer-events-none` (while fading it is still visible and would otherwise catch hover and steal the open state).
+- A keyboard-opened panel ignores hover over other triggers while focus is inside it. Blur closes a panel only when
+  focus moves to a known element outside it (`relatedTarget` non-null); outside clicks are the pointerdown handler's job.
+
+**Mobile menu** (< lg / 1024px): 44×44 hamburger (`Menu` ↔ `X`, `aria-expanded`, `aria-controls`, label "Mở menu" /
+"Đóng menu") → full-width panel under the 64px row (`max-h` = viewport − 64px, scrolls), dim `bg-ink/20` backdrop.
+Links are 48px rows; dropdown groups are accordions (button with `aria-expanded` + chevron, children = icon bubble +
+name + badge, ≥ 44px). Opening pre-expands the current page's group. Closes on child select, route change, busy,
+backdrop/outside tap, Esc (focus back to the hamburger), focus leaving the menu. While open, page scroll is locked
+(`body` overflow saved/restored) and the panel is `overscroll-contain`.
+
+**Layering:** dropdown panels and the mobile panel live inside the `z-30` sticky header, so page overlays at z-40+
+(v1 modals z-50, the UC-01 exam overlay z-60) always cover the nav. The UC-01 overlay (v1 `PlacementOverlay`) also
+marks every other `body` child except UC-01 layers `inert` + `aria-hidden` while open, so Tab/Shift+Tab can't reach
+the nav or footer mid-exam.
 
 **Sticky height rule:** only the 64px nav row is sticky (≤ 80px total at ≥ lg) because v1 `ExamSidebar` sticks at
-`lg:top-20` (80px); anything taller hides the exam timer. The sub-tab strip and breadcrumb scroll with the page.
+`lg:top-20` (80px); anything taller hides the exam timer. Nothing else stacks under the sticky row — the breadcrumb
+scrolls with the page. (The old sub-tab strip was removed; the dropdown replaces it.)
 
 **Page context bar** (not on home): breadcrumb `Trang chủ › {group} › {item}` (the group part is skipped for
-single-item groups) on a cream-100 strip.
+single-item groups, e.g. `Trang chủ › Từ vựng`) on a cream-100 strip.
 
 **Speaking exam controls** (only while a Speaking session is in the exam screen): shown in the right slot of the
 sticky nav row instead of the CTA, so they stay reachable while scrolling like v1 `HeaderBar`: session code + copy,
 "Tải lại", "Thoát" (no mode label — the exam room shows it, and it overflowed the row at 1280px) — disabled while busy; refresh errors visible at every width (`role="alert"`).
+Every nav path (top links, dropdown children, mobile menu, footer, home cards) goes through `handleSelectUsecase`, so
+the unsent-draft confirm of the exam room fires for all of them.
 
 ## 6. Home page (dol-inspired)
 
 1. **Hero card** (`bg-cream-100`, `rounded-3xl`, soft blush blobs): chip "🌸 Luyện thi IELTS"; H1 "Chào bạn, mình là **Pippi**!";
    one short line "Cùng luyện IELTS mỗi ngày nhé."; buttons: primary "Thi thử Speaking", secondary (white, border `line`)
-   "Kiểm tra trình độ". Right: `PippiMascot mood="waving" size=200` (the SVG art only fills ~60% of its box) with
+   "Kiểm tra đầu vào" (label read from `nav-items.ts`). Right: `PippiMascot mood="waving" size=200` (the SVG art only fills ~60% of its box) with
    speech bubble "Hi! 🌸". Facts row: "7 chức năng · 4 kỹ năng".
-2. **Feature sections** (order = learner journey): "Bắt đầu" (Kiểm tra trình độ + Thi thử 4 kỹ năng — the two
-   single-item groups side by side), "Luyện tập" (Speaking, Writing, Từ vựng), "Đánh giá" (Hội đồng chấm,
-   Báo cáo & duyệt điểm). Each: small section title, then a grid (1 / 2 / 3 columns by breakpoint) of
+2. **Feature sections** = `SITE_SECTIONS` (order = learner journey): "Kiểm tra & thi thử" (Kiểm tra đầu vào + Thi thử
+   4 kỹ năng — the two single-test groups side by side), "Luyện đề" (Writing, Speaking), "Ôn tập" (Từ vựng),
+   "Giáo viên" (Hội đồng chấm, Báo cáo & duyệt điểm). Each: small section title, then a grid (1 / 2 / 3 columns by breakpoint) of
    `feature-card` = icon in blush-100 circle, name, badge chip, "Vào học →" text button. Whole card clickable,
    hover lifts 2px + border blush-200. No descriptions.
-3. Footer (all pages): cream-100, columns "CozySpeak" (logo + "Nhóm 38 · SE373"), "Luyện tập", "Thi & kiểm tra"
-   (Kiểm tra trình độ, Thi thử 4 kỹ năng), "Đánh giá"; below the columns the §1b disclaimer line. Small text ink-soft.
+3. Footer (all pages): cream-100, columns "CozySpeak" (logo + "Nhóm 38 · SE373") + one column per `SITE_SECTIONS`
+   entry (same titles and items as the home sections; 5 columns at lg); below the columns the §1b disclaimer line. Small text ink-soft.
 
 ### 6b. Girly-cute details (shell only, keep them light)
 
 - **Group tones** — each nav group has a pastel tone used for its icon bubbles, home section title marker and
-  sub-tab accents: Bắt đầu/Kiểm tra trình độ & Thi thử = peach, Luyện tập = strawberry (blush), Đánh giá = lavender.
+  dropdown/mobile-menu icon bubbles: Kiểm tra đầu vào & Thi thử = peach, Luyện đề & Ôn tập = strawberry (blush),
+  Giáo viên = lavender.
   Icon bubble: `bg-{tone}-100 text-{tone}-600/700`. Primary buttons stay strawberry everywhere.
 - **Hero**: soft diagonal gradient `from-blush-50 via-cream-100 to-lavender-50`, a faint polka-dot overlay
   (radial-gradient dots, blush-200, ~8% opacity, 18px grid), two or three tiny ✦ / ♡ sparkles (blush-500 /
@@ -253,7 +299,7 @@ Switching tabs scrolls to top. Unknown states fall back to home.
 ## 8. Accessibility
 
 Contrast ≥ 4.5:1 for body text (tokens above are checked). Visible focus ring `blush-600`. Nav is a `<nav aria-label>`
-with buttons. Respect `prefers-reduced-motion` for hover/bounce animations (spinners keep spinning — they are the
+with buttons; dropdowns follow the WAI-ARIA disclosure navigation pattern (§5), touch targets in the mobile menu ≥ 44px. Respect `prefers-reduced-motion` for hover/bounce animations (spinners keep spinning — they are the
 only busy signal). Works at 360px width without horizontal page scroll.
 Known exception (v1, not fixable without editing `../web`): UC-10 `UC10TeacherReports` overflows ~31px at 360px
 because of its own button row.
@@ -266,5 +312,5 @@ because of its own button row.
   not preceded by `\`; escaped class selectors like `.bg-\[\#FFF5F9\]` legitimately keep the old hex), **and no bare
   `oklab(`/`lab(`/`oklch(` colour values** (they would mean a colour got converted before the remap could see it;
   Tailwind's own optimizer is therefore disabled in `vite.config.ts`).
-- Every nav tab opens its v1 screen at :3001; Speaking session flow works against the backend.
+- Every nav link / dropdown child (desktop and mobile menu) opens its screen at :3001; Speaking session flow works against the backend.
 - Screenshots at 1280px and 390px look like §1 (reviewed by eye).
