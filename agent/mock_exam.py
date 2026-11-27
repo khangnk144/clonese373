@@ -34,9 +34,22 @@ def build_paper(number):
     paper = {}
     for skill, count in (("listening", 4), ("reading", 3)):
         bank_items = bank(skill)
+        if skill == "listening":
+            # These four recordings form the ordered conversation/talk sequence.
+            by_id = {item["item_id"]: item for item in bank_items}
+            sections = (
+                "ls-cooking-class",
+                "ls-river-volunteers",
+                "ls-metro-project",
+                "ls-urban-heat",
+            )
+            if any(section not in by_id for section in sections):
+                raise ValueError("Ngân hàng Listening chưa có đủ bốn phần được phép sử dụng.")
+            items = [by_id[section] for section in sections]
+        else:
+            items = [bank_items[((number - 1) * count + i) % len(bank_items)] for i in range(count)]
         questions = []
-        for i in range(count):
-            item = bank_items[((number - 1) * count + i) % len(bank_items)]
+        for item in items:
             for q in item["questions"]:
                 questions.append(
                     dict(

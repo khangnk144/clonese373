@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Highlighter, X } from "lucide-react";
 import "./mock-exam.css";
 
 type Mark = { target: string; start: number; end: number; note: string };
@@ -56,6 +57,30 @@ function Annotated({
   const root = useRef<HTMLDivElement>(null);
   const [selection, select] = useState<[number, number] | null>(null);
   const [note, setNote] = useState("");
+  const [editing, setEditing] = useState(false);
+  const [top, setTop] = useState(0);
+  function choose(start: number, end: number, y: number) {
+    select([start, end]);
+    setEditing(false);
+    setNote(
+      marks.find(
+        (m) => m.target === target && m.start === start && m.end === end,
+      )?.note || "",
+    );
+    setTop(y);
+  }
+  function commit(value: string) {
+    if (!selection) return;
+    const [start, end] = selection;
+    change([
+      ...marks.filter(
+        (m) => m.target !== target || m.end <= start || m.start >= end,
+      ),
+      { target, start, end, note: value },
+    ]);
+    select(null);
+    window.getSelection()?.removeAllRanges();
+  }
   const local = marks
     .filter((m) => m.target === target)
     .sort((a, b) => a.start - b.start);
@@ -64,7 +89,28 @@ function Annotated({
   for (const m of local) {
     segments.push(
       text.slice(last, m.start),
-      <mark key={m.start} title={m.note}>
+      <mark
+        key={m.start}
+        tabIndex={0}
+        aria-label={m.note ? "Đoạn có ghi chú" : "Đoạn đã tô"}
+        onClick={(e) =>
+          choose(
+            m.start,
+            m.end,
+            e.currentTarget.getBoundingClientRect().bottom -
+              root.current!.getBoundingClientRect().top,
+          )
+        }
+        onKeyDown={(e) => {
+          if (e.key === "Enter")
+            choose(
+              m.start,
+              m.end,
+              e.currentTarget.getBoundingClientRect().bottom -
+                root.current!.getBoundingClientRect().top,
+            );
+        }}
+      >
         {text.slice(m.start, m.end)}
       </mark>,
     );
@@ -80,11 +126,15 @@ function Annotated({
     prefix.selectNodeContents(root.current);
     prefix.setEnd(range.startContainer, range.startOffset);
     const start = prefix.toString().length;
-    select([start, start + range.toString().length]);
-    setNote("");
+    choose(
+      start,
+      start + range.toString().length,
+      range.getBoundingClientRect().bottom -
+        root.current.getBoundingClientRect().top,
+    );
   }
   return (
-    <>
+    <div className="mock-annotated">
       <div
         className="mock-copy"
         ref={root}
@@ -95,44 +145,64 @@ function Annotated({
         {segments}
       </div>
       {selection && (
-        <div className="mock-tools">
-          <input
-            aria-label="Ghi chú đoạn chọn"
-            placeholder="Ghi chú (tuỳ chọn)"
-            maxLength={2000}
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-          />
-          <button
-            onClick={() => {
-              const [start, end] = selection;
-              change([
-                ...marks.filter(
-                  (m) =>
-                    m.target !== target || m.end <= start || m.start >= end,
-                ),
-                { target, start, end, note },
-              ]);
-              select(null);
-            }}
-          >
-            Tô đậm / lưu ghi chú
+        <div
+          className="mock-annotation-tools"
+          style={{ top: top + 4 }}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") select(null);
+          }}
+        >
+          {editing ? (
+            <>
+              <textarea
+                autoFocus
+                placeholder="Nhập ghi chú…"
+                aria-label="Nội dung ghi chú"
+                value={note}
+                maxLength={2000}
+                onChange={(e) => setNote(e.target.value)}
+              />
+              <button onClick={() => commit(note)}>Lưu ghi chú</button>
+            </>
+          ) : (
+            <>
+              <button
+                aria-label="Tô đoạn đã chọn"
+                title="Tô đoạn đã chọn"
+                onClick={() => commit(note)}
+              >
+                <Highlighter size={18} />
+              </button>
+              <button onClick={() => setEditing(true)}>Ghi chú</button>
+              {local.some(
+                (m) => m.start === selection[0] && m.end === selection[1],
+              ) && (
+                <button
+                  onClick={() => {
+                    change(
+                      marks.filter(
+                        (m) =>
+                          !(
+                            m.target === target &&
+                            m.start === selection[0] &&
+                            m.end === selection[1]
+                          ),
+                      ),
+                    );
+                    select(null);
+                  }}
+                >
+                  Xóa
+                </button>
+              )}
+            </>
+          )}
+          <button aria-label="Đóng công cụ" onClick={() => select(null)}>
+            <X size={16} />
           </button>
-          <button onClick={() => select(null)}>Huỷ</button>
         </div>
       )}
-      {local.map((m) => (
-        <div className="mock-note" key={m.start}>
-          {text.slice(m.start, m.end)} {m.note && " · " + m.note}{" "}
-          <button
-            aria-label="Xóa đánh dấu"
-            onClick={() => change(marks.filter((x) => x !== m))}
-          >
-            ×
-          </button>
-        </div>
-      ))}
-    </>
+    </div>
   );
 }
 
@@ -259,6 +329,20 @@ export function UC09LongMockTest() {
     );
   const s = exam,
     q = s.questions[s.cursor];
+  const objective = s.skill === "reading" || s.skill === "listening";
+  const groups = Array.from(new Set(s.questions.map((item) => item.group)));
+  const indices = s.questions
+    .map((_, i) => i)
+    .filter((i) => s.questions[i].group === q?.group);
+  function jump(i: number) {
+    update({ cursor: i });
+    void save().catch(() => {});
+    requestAnimationFrame(() =>
+      document
+        .getElementById("mock-item-" + i)
+        ?.scrollIntoView({ block: "center" }),
+    );
+  }
   async function leave() {
     try {
       await save();
@@ -319,11 +403,38 @@ export function UC09LongMockTest() {
               {String(time % 60).padStart(2, "0")}
             </strong>
           </header>
-          {time <= 300 && <p role="status">{time ? "Còn dưới 5 phút. Hãy kiểm tra câu trả lời trước khi nộp." : "Đã hết giờ. Vui lòng xác nhận nộp phần thi."}</p>}
-          <div className="mock-layout">
+          {time <= 300 && (
+            <p role="status">
+              {time
+                ? "Còn dưới 5 phút. Hãy kiểm tra câu trả lời trước khi nộp."
+                : "Đã hết giờ. Vui lòng xác nhận nộp phần thi."}
+            </p>
+          )}
+          <div className={"mock-layout mock-" + s.skill}>
             <article>
               <h3>{q.topic}</h3>
-              {q.audio && <audio key={q.audio} controls src={q.audio} />}
+              {q.audio && (
+                <audio
+                  key={q.audio}
+                  controls
+                  preload="metadata"
+                  src={q.audio}
+                  aria-label={"Audio phần " + (groups.indexOf(q.group) + 1)}
+                  onLoadedMetadata={(e) => {
+                    const a = e.currentTarget;
+                    const saved = Number(
+                      localStorage.getItem("mock-audio-" + s.id + q.group),
+                    );
+                    if (saved > 0 && saved < a.duration) a.currentTime = saved;
+                  }}
+                  onTimeUpdate={(e) =>
+                    localStorage.setItem(
+                      "mock-audio-" + s.id + q.group,
+                      String(Math.floor(e.currentTarget.currentTime)),
+                    )
+                  }
+                />
+              )}
               {q.material && (
                 <Annotated
                   key={q.group}
@@ -356,93 +467,148 @@ export function UC09LongMockTest() {
               ))}
             </article>
             <article>
-              <h3>
-                Câu {s.cursor + 1} / {s.questions.length}
-              </h3>
-              <Annotated
-                key={s.skill + s.cursor}
-                text={q.question_text}
-                target={"q" + s.cursor}
-                marks={s.marks}
-                change={(marks) => update({ marks })}
-              />
-              <fieldset disabled={!time || busy}>
-                {q.options?.length ? (
-                  q.options.map((o) => (
-                    <label key={o}>
-                      <input
-                        type="radio"
-                        name="choice"
-                        checked={s.answers[s.cursor] === o}
-                        onChange={() => {
-                          update({ answers: { ...s.answers, [s.cursor]: o } });
-                          void save().catch(() => {});
-                        }}
-                      />{" "}
-                      {o}
-                    </label>
-                  ))
-                ) : (
-                  <textarea
-                    aria-label="Câu trả lời"
-                    value={s.answers[s.cursor] || ""}
-                    onChange={(e) =>
-                      update({
-                        answers: { ...s.answers, [s.cursor]: e.target.value },
-                      })
-                    }
-                    onBlur={() => void save().catch(() => {})}
-                  />
-                )}
-              </fieldset>
-              <div className="mock-tools">
-                {[-1, 1].map((step) => (
-                  <button
-                    key={step}
-                    disabled={
-                      busy ||
-                      s.cursor + step < 0 ||
-                      s.cursor + step >= s.questions.length
-                    }
-                    onClick={() => {
-                      update({ cursor: s.cursor + step });
-                      void save().catch(() => {});
-                    }}
-                  >
-                    {step < 0 ? "Câu trước" : "Câu sau"}
-                  </button>
-                ))}
-              </div>
-              {confirm ? (
-                <div role="alert">
-                  <p>
-                    Nộp phần {s.skill}? Sau khi nộp bạn sẽ không thể sửa câu trả
-                    lời.
-                  </p>
-                  <button
-                    disabled={busy}
-                    onClick={async () => {
-                      lock(true);
-                      try {
-                        await save(true);
-                        ask(false);
-                      } catch {
-                      } finally {
-                        lock(false);
-                      }
-                    }}
-                  >
-                    Xác nhận nộp
-                  </button>
-                  <button disabled={busy} onClick={() => ask(false)}>
-                    Làm tiếp
-                  </button>
-                </div>
-              ) : (
-                <button onClick={() => ask(true)}>Nộp phần thi</button>
+              {objective && (
+                <h3>
+                  Phần {groups.indexOf(q.group) + 1} · Câu {indices[0] + 1}–
+                  {indices[indices.length - 1] + 1}
+                </h3>
               )}
+              {(objective ? indices : [s.cursor]).map((i) => {
+                const item = s.questions[i];
+                return (
+                  <div
+                    className="mock-item"
+                    id={"mock-item-" + i}
+                    key={s.skill + i}
+                    onFocus={() => {
+                      if (current.current?.cursor !== i) update({ cursor: i });
+                    }}
+                  >
+                    <strong>Câu {i + 1}</strong>
+                    <Annotated
+                      text={item.question_text}
+                      target={"q" + i}
+                      marks={s.marks}
+                      change={(marks) => update({ marks })}
+                    />
+                    <fieldset disabled={!time || busy}>
+                      {item.options?.length ? (
+                        item.options.map((o) => (
+                          <label key={o}>
+                            <input
+                              type="radio"
+                              name={"question-" + i}
+                              checked={s.answers[i] === o}
+                              onChange={() => {
+                                update({
+                                  cursor: i,
+                                  answers: {
+                                    ...current.current!.answers,
+                                    [i]: o,
+                                  },
+                                });
+                                void save().catch(() => {});
+                              }}
+                            />{" "}
+                            {o}
+                          </label>
+                        ))
+                      ) : objective ? (
+                        <input
+                          aria-label={"Trả lời câu " + (i + 1)}
+                          value={s.answers[i] || ""}
+                          onChange={(e) =>
+                            update({
+                              cursor: i,
+                              answers: {
+                                ...current.current!.answers,
+                                [i]: e.target.value,
+                              },
+                            })
+                          }
+                          onBlur={() => void save().catch(() => {})}
+                        />
+                      ) : (
+                        <textarea
+                          aria-label="Câu trả lời"
+                          value={s.answers[i] || ""}
+                          onChange={(e) =>
+                            update({
+                              answers: {
+                                ...current.current!.answers,
+                                [i]: e.target.value,
+                              },
+                            })
+                          }
+                          onBlur={() => void save().catch(() => {})}
+                        />
+                      )}
+                    </fieldset>
+                  </div>
+                );
+              })}
             </article>
           </div>
+          <nav className="mock-index" aria-label="Danh sách câu hỏi">
+            <div className="mock-parts">
+              {groups.map((g, n) => (
+                <button
+                  key={g}
+                  aria-pressed={g === q.group}
+                  disabled={busy}
+                  onClick={() =>
+                    jump(s.questions.findIndex((x) => x.group === g))
+                  }
+                >
+                  {s.skill === "writing" ? "Task" : "Phần"} {n + 1}
+                </button>
+              ))}
+            </div>
+            <div className="mock-numbers">
+              {indices.map((i) => (
+                <button
+                  key={i}
+                  disabled={busy}
+                  aria-label={"Đến câu " + (i + 1)}
+                  aria-current={i === s.cursor ? "step" : undefined}
+                  data-answered={Boolean(s.answers[i]?.trim())}
+                  onClick={() => jump(i)}
+                >
+                  {i + 1}
+                </button>
+              ))}
+            </div>
+            {confirm ? (
+              <dialog aria-label="Xác nhận nộp phần thi" className="mock-submit-dialog" ref={node=>{if(node && !node.open)node.showModal()}} onCancel={event=>{event.preventDefault();if(!busy)ask(false)}}>
+                <h3>Xác nhận nộp phần thi</h3>
+                <p>Còn {s.questions.filter((_,i)=>!s.answers[i]?.trim()).length} câu chưa trả lời.</p>
+                <p>
+                  Nộp phần {s.skill}? Sau khi nộp bạn sẽ không thể sửa câu trả
+                  lời.
+                </p>
+                <button
+                  disabled={busy}
+                  onClick={async () => {
+                    lock(true);
+                    try {
+                      await save(true);
+                      ask(false);
+                    } catch {
+                    } finally {
+                      lock(false);
+                    }
+                  }}
+                >
+                  Xác nhận nộp
+                </button>
+                <button disabled={busy} onClick={() => ask(false)}>
+                  Làm tiếp
+                </button>
+              </dialog>
+            ) : (
+              <button onClick={() => ask(true)}>Nộp phần thi</button>
+            )}
+          </nav>
           <details>
             <summary>Trợ lý quy chế</summary>
             {s.messages.map(([a, b], i) => (
