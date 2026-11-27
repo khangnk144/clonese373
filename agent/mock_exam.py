@@ -11,8 +11,9 @@ from agent.bank import drafts_enabled
 from agent.config import ROOT
 from agent.placement.scoring import round_half, score_item
 
-SKILLS = ("listening", "reading", "writing", "speaking")
-MINUTES = (30, 60, 60, 14)
+LEGACY_ORDER = ("listening", "reading", "writing", "speaking")
+SKILLS = ("reading", "listening", "writing", "speaking")
+MINUTES = {"reading": 60, "listening": 30, "writing": 60, "speaking": 14}
 SUMMARY_FIELDS = {"goal", "constraints", "completed", "current", "risks_and_next"}
 
 
@@ -130,8 +131,9 @@ class ExamStore:
             id=secrets.token_urlsafe(24),
             number=number,
             paper=build_paper(number),
+            order=SKILLS,
             skill=SKILLS[0],
-            remaining=MINUTES[0] * 60,
+            remaining=MINUTES[SKILLS[0]] * 60,
             tick=self.clock(),
             revision=0,
             cursor=0,
@@ -194,11 +196,12 @@ class ExamStore:
                     s["scores"][skill] = round_half(9 * correct / len(questions))
                 else:
                     s["pending"].append(skill)
-                idx = SKILLS.index(skill) + 1
+                order = s.get("order", LEGACY_ORDER)
+                idx = order.index(skill) + 1
                 s.update(
-                    skill=SKILLS[idx] if idx < 4 else "done",
+                    skill=order[idx] if idx < 4 else "done",
                     cursor=0,
-                    remaining=60 * MINUTES[idx] if idx < 4 else 0,
+                    remaining=60 * MINUTES[order[idx]] if idx < 4 else 0,
                 )
             return public_view(s)
 
@@ -219,13 +222,16 @@ def chat(s, message):
         elif any(word in question for word in ("nghỉ", "đóng", "lưu", "tiếp tục")):
             reply = "Bạn có thể về danh sách đề rồi mở lại phiên trên cùng trình duyệt."
         else:
-            reply = "Thi theo thứ tự Listening, Reading, Writing, Speaking. Hãy kiểm tra bài trước khi xác nhận nộp. Phần đã nộp sẽ khóa."
+            sequence = ", ".join(k.title() for k in s.get("order", LEGACY_ORDER))
+            reply = f"Thi theo thứ tự {sequence}. Hãy kiểm tra bài trước khi xác nhận nộp. Phần đã nộp sẽ khóa."
     s["messages"].append([message, reply])
     if len(s["messages"]) > 6:
         summary = dict(
             goal="Hoàn thành bốn kỹ năng",
             constraints="164 phút; xác nhận trước khi nộp",
-            completed=[x for x in SKILLS if x in s["scores"] or x in s["pending"]],
+            completed=[
+                x for x in s.get("order", LEGACY_ORDER) if x in s["scores"] or x in s["pending"]
+            ],
             current=f"{s['skill']}, câu {s['cursor'] + 1}",
             risks_and_next="Chấm lại: " + ", ".join(s["pending"])
             if s["pending"]

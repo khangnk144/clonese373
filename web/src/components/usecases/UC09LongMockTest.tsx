@@ -246,7 +246,7 @@ export function UC09LongMockTest() {
           {[1, 2, 3].map((n) => (
             <article key={n}>
               <h2>Bài thi thử {n}</h2>
-              <p>Listening · Reading · Writing · Speaking</p>
+              <p>Reading · Listening · Writing · Speaking</p>
               <p>164 phút</p>
               <button disabled={busy} onClick={() => open(n)}>
                 {localStorage.getItem(key(n)) ? "Mở lại phiên" : "Bắt đầu thi"}
@@ -286,7 +286,7 @@ export function UC09LongMockTest() {
             Band ước lượng để luyện tập. Speaking dạng văn bản không đánh giá
             phát âm.
           </p>
-          {["listening", "reading", "writing", "speaking"].map((k) => (
+          {["reading", "listening", "writing", "speaking"].map((k) => (
             <p key={k}>
               {k}: {s.scores[k] ?? "Chờ chấm"}
             </p>

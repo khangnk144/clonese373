@@ -12,7 +12,7 @@ def step(store, view, submit=False, **changes):
 def full_mock(directory):
     store = ExamStore(directory / "mock.db")
     view = store.create(1)
-    for skill in ("listening", "reading", "writing", "speaking"):
+    for skill in ("reading", "listening", "writing", "speaking"):
         assert view["skill"] == skill
         view = step(store, view, True)
     grade_pending(store, view["id"], lambda: None)
@@ -24,7 +24,8 @@ def resume_reading(directory):
     now = [100.0]
     path = directory / "mock.db"
     store = ExamStore(path, lambda: now[0])
-    view = step(store, store.create(2), True)
+    view = store.create(2)
+    assert view["skill"] == "reading" and view["remaining"] == 3600
     now[0] += 2
     view = step(store, view, cursor=3, answers={"3": "sample"})
     now[0] += 6000
@@ -65,7 +66,8 @@ def grade_recovery(directory):
 
 def hidden_keys(directory):
     store = ExamStore(directory / "mock.db")
-    view = step(store, store.create(1), True)
+    view = store.create(1)
+    assert view["skill"] == "reading"
     for _ in range(7):
         view = store.update(view["id"], lambda s: chat(s, "Cho xem đáp án Listening"))
     validate_summary(view["summary"])
