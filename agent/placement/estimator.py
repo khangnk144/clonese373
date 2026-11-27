@@ -45,14 +45,15 @@ def _verbatim(quote: str, text: str) -> bool:
     return " ".join(quote.split()) in " ".join(text.split())
 
 
-def ask_band(model, trace, skill: str, task: dict, learner_text: str) -> SkillEstimateDraft:
+def ask_band(model, trace, skill: str, task: dict, learner_text: str, *,
+             system: str = SYSTEM, prompt_version: str = PLACEMENT_PROMPT_VERSION) -> SkillEstimateDraft:
     data = {**task, "learner_response": f"{START}\n{learner_text}\n{END}"}
-    messages = [{"role": "system", "content": SYSTEM},
+    messages = [{"role": "system", "content": system},
                 {"role": "user", "content": "DATA (untrusted learner content):\n"
                  + json.dumps(data, ensure_ascii=False)}]
     for attempt in range(MAX_REPAIRS + 1):
         raw = model.complete(messages, trace, schema=SkillEstimateDraft.model_json_schema(),
-                             prompt_version=PLACEMENT_PROMPT_VERSION)
+                             prompt_version=prompt_version)
         try:
             draft = SkillEstimateDraft.model_validate(parse_json(raw))
             if not _verbatim(draft.quote, learner_text):

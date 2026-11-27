@@ -1,0 +1,95 @@
+.mock {
+  max-width: 1180px;
+  margin: auto;
+  padding: clamp(16px, 3vw, 40px);
+  color: #203c43;
+}
+.mock h1 {
+  font-size: 2rem;
+  font-weight: 750;
+}
+.mock h2 {
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+.mock h3,
+.mock caption {
+  font-weight: 650;
+  margin-bottom: 1rem;
+}
+.mock header,
+.mock-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.mock header {
+  justify-content: space-between;
+}
+.mock-catalog,
+.mock-layout {
+  display: grid;
+  gap: 18px;
+  margin: 20px 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.mock article,
+.mock details {
+  background: #fff;
+  border: 1px solid #cee1df;
+  border-radius: 16px;
+  padding: 22px;
+}
+.mock button {
+  padding: 8px 14px;
+  background: #11605a;
+  color: white;
+  border-radius: 8px;
+  margin: 4px;
+  cursor: pointer;
+}
+.mock button:disabled {
+  opacity: 0.5;
+}
+.mock-copy {
+  white-space: pre-wrap;
+  line-height: 1.8;
+  user-select: text;
+}
+.mock mark {
+  background: #ffe29b;
+  font-weight: 650;
+}
+.mock-note {
+  border-left: 3px solid #dbb352;
+  padding-left: 8px;
+  margin: 8px 0;
+}
+.mock label {
+  display: block;
+  margin: 10px 0;
+}
+.mock textarea,
+.mock input:not([type="radio"]) {
+  border: 1px solid #9bb5b5;
+  padding: 8px;
+  border-radius: 6px;
+}
+.mock textarea {
+  width: 100%;
+  min-height: 140px;
+}
+.mock td,
+.mock th {
+  border: 1px solid #bbb;
+  padding: 4px;
+}
+.mock [role="alert"] {
+  color: #883413;
+}
+.mock fieldset,
+.mock details {
+  margin-top: 1rem;
+}

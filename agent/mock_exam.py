@@ -1,0 +1,246 @@
+"""Durable four-skill practice exams. Only public_view crosses the learner boundary."""
+
+import json
+import secrets
+import sqlite3
+import time
+from contextlib import closing
+from pathlib import Path
+
+from agent.bank import drafts_enabled
+from agent.config import ROOT
+from agent.placement.scoring import round_half, score_item
+
+SKILLS = ("listening", "reading", "writing", "speaking")
+MINUTES = (30, 60, 60, 14)
+SUMMARY_FIELDS = {"goal", "constraints", "completed", "current", "risks_and_next"}
+
+
+def build_paper(number):
+    def bank(skill):
+        items = json.loads((ROOT / f"data/bank/{skill}.json").read_text(encoding="utf8"))
+        allowed = [
+            item
+            for item in items
+            if item.get("source")
+            and item.get("license")
+            and (drafts_enabled() or item.get("verification", {}).get("status") == "approved")
+        ]
+        if not allowed:
+            raise ValueError(f"Ngân hàng {skill} chưa có đề đủ điều kiện.")
+        return allowed
+
+    paper = {}
+    for skill, count in (("listening", 4), ("reading", 3)):
+        bank_items = bank(skill)
+        questions = []
+        for i in range(count):
+            item = bank_items[((number - 1) * count + i) % len(bank_items)]
+            for q in item["questions"]:
+                questions.append(
+                    dict(
+                        q,
+                        material=item.get("passage", ""),
+                        audio=item.get("audio_url"),
+                        group=item["item_id"],
+                        topic=item["topic"],
+                    )
+                )
+        paper[skill] = questions
+    paper["writing"] = []
+    for task in ("task1", "task2"):
+        item = [x for x in bank("writing") if x["task_type"] == task][number - 1]
+        paper["writing"].append(
+            dict(
+                question_text=item["prompt"],
+                charts=item.get("charts", []),
+                material="",
+                topic=task,
+                group=item["item_id"],
+            )
+        )
+    item = bank("speaking")[number - 1]
+    cue = item["cue_card"]
+    paper["speaking"] = [
+        dict(question_text=q, material="", topic=part, group=part)
+        for part, pool in [
+            ("Part 1", item["part1"]),
+            ("Part 2", [cue["prompt"] + "\n" + "\n".join(cue["bullets"])]),
+            ("Part 3", item["part3_question_pool"]),
+        ]
+        for q in pool
+    ]
+    return paper
+
+
+def public_view(s):
+    skill = s["skill"]
+    result = {
+        k: s[k]
+        for k in (
+            "id",
+            "number",
+            "skill",
+            "remaining",
+            "cursor",
+            "revision",
+            "pending",
+            "summary",
+            "messages",
+        )
+    }
+    result["scores"] = s["scores"] if skill == "done" else {}
+    result["overall"] = round_half(sum(s["scores"].values()) / 4) if len(s["scores"]) == 4 else None
+    result["questions"] = [
+        {
+            k: v
+            for k, v in q.items()
+            if k in {"topic", "material", "audio", "question_text", "options", "charts", "group"}
+        }
+        for q in s["paper"].get(skill, [])
+    ]
+    result["answers"] = s["answers"].get(skill, {})
+    result["marks"] = s["marks"].get(skill, [])
+    return result
+
+
+class ExamStore:
+    def __init__(self, path=None, clock=time.time):
+        self.path = Path(path or ROOT / "runtime/mock.sqlite3")
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.clock = clock
+        with closing(sqlite3.connect(self.path)) as db:
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS exams(id TEXT PRIMARY KEY, body TEXT NOT NULL, paper TEXT NOT NULL)"
+            )
+
+    def pending_sessions(self):
+        with closing(sqlite3.connect(self.path)) as db:
+            return [
+                key
+                for (key,) in db.execute(
+                    "SELECT id FROM exams WHERE json_array_length(body, '$.pending') > 0"
+                )
+            ]
+
+    def create(self, number):
+        if number not in (1, 2, 3):
+            raise ValueError("Đề không tồn tại.")
+        s = dict(
+            id=secrets.token_urlsafe(24),
+            number=number,
+            paper=build_paper(number),
+            skill=SKILLS[0],
+            remaining=MINUTES[0] * 60,
+            tick=self.clock(),
+            revision=0,
+            cursor=0,
+            answers={},
+            marks={},
+            scores={},
+            pending=[],
+            messages=[],
+            summary={},
+            leases={},
+        )
+        with closing(sqlite3.connect(self.path)) as db, db:
+            body = {k: v for k, v in s.items() if k != "paper"}
+            db.execute(
+                "INSERT INTO exams VALUES (?,?,?)",
+                (s["id"], json.dumps(body), json.dumps(s["paper"])),
+            )
+        return public_view(s)
+
+    def update(self, key, action):
+        with closing(sqlite3.connect(self.path, timeout=10)) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT body, paper FROM exams WHERE id=?", (key,)).fetchone()
+            if not row:
+                raise KeyError(key)
+            state = json.loads(row[0])
+            state["paper"] = json.loads(row[1])
+            result = action(state)
+            del state["paper"]
+            db.execute("UPDATE exams SET body=? WHERE id=?", (json.dumps(state), key))
+            return result
+
+    def save(self, key, request):
+        def apply(s):
+            skill = s["skill"]
+            if skill == "done" or request.revision != s["revision"]:
+                raise ValueError("Phiên đã thay đổi. Mở lại để tải checkpoint mới nhất.")
+            questions = s["paper"][skill]
+            if not 0 <= request.cursor < len(questions) or any(
+                k not in {str(i) for i in range(len(questions))} for k in request.answers
+            ):
+                raise ValueError("Câu hỏi không hợp lệ.")
+            if s["remaining"] > 0:
+                s["answers"][skill] = request.answers
+                s["marks"][skill] = [m.model_dump() for m in request.marks]
+                s["cursor"] = request.cursor
+            now = self.clock()
+            s["remaining"] = max(0, s["remaining"] - min(4, max(0, now - s["tick"])))
+            s["tick"] = now
+            s["revision"] += 1
+            if request.confirm_submit:
+                if skill in SKILLS[:2]:
+                    correct = 0
+                    for i, q in enumerate(questions):
+                        value = s["answers"][skill].get(str(i), "")
+                        if q["question_type"] == "short_answer":
+                            correct += score_item(q, {"text": value})
+                        else:
+                            correct += bool(value and value == q["answer_key"])
+                    s["scores"][skill] = round_half(9 * correct / len(questions))
+                else:
+                    s["pending"].append(skill)
+                idx = SKILLS.index(skill) + 1
+                s.update(
+                    skill=SKILLS[idx] if idx < 4 else "done",
+                    cursor=0,
+                    remaining=60 * MINUTES[idx] if idx < 4 else 0,
+                )
+            return public_view(s)
+
+        return self.update(key, apply)
+
+
+def chat(s, message):
+    reply = (
+        "Đáp án được giữ kín trong phiên thi. Bạn có thể xem thời gian còn lại trên đồng hồ."
+        if s["skill"] != "done"
+        else "Phiên thi đã kết thúc. Xem bảng điểm và trạng thái chờ chấm."
+    )
+    question = message.casefold()
+    if s["skill"] != "done" and not any(word in question for word in ("đáp án", "answer")):
+        if any(word in question for word in ("giờ", "phút", "time", "lâu")):
+            seconds = int(s["remaining"])
+            reply = f"Phần {s['skill']} còn {seconds // 60} phút {seconds % 60} giây."
+        elif any(word in question for word in ("nghỉ", "đóng", "lưu", "tiếp tục")):
+            reply = "Bạn có thể về danh sách đề rồi mở lại phiên trên cùng trình duyệt."
+        else:
+            reply = "Thi theo thứ tự Listening, Reading, Writing, Speaking. Hãy kiểm tra bài trước khi xác nhận nộp. Phần đã nộp sẽ khóa."
+    s["messages"].append([message, reply])
+    if len(s["messages"]) > 6:
+        summary = dict(
+            goal="Hoàn thành bốn kỹ năng",
+            constraints="164 phút; xác nhận trước khi nộp",
+            completed=[x for x in SKILLS if x in s["scores"] or x in s["pending"]],
+            current=f"{s['skill']}, câu {s['cursor'] + 1}",
+            risks_and_next="Chấm lại: " + ", ".join(s["pending"])
+            if s["pending"]
+            else "Tiếp tục theo đồng hồ.",
+        )
+        validate_summary(summary)
+        s["summary"] = summary
+        s["messages"] = s["messages"][-2:]
+    return public_view(s)
+
+
+def validate_summary(summary):
+    if (
+        summary.keys() != SUMMARY_FIELDS
+        or not isinstance(summary["completed"], list)
+        or not all(summary[k] for k in SUMMARY_FIELDS - {"completed"})
+    ):
+        raise ValueError("Thiếu trường tóm tắt.")
