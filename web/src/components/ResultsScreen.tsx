@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import type { CriterionName, SessionView } from '../types';
 import { PippiMascot } from './PippiMascot';
+import { LexisIntake } from './LexisIntake';
 import { AgentTracePanel } from './AgentTracePanel';
 import { TTSService } from '../services/ttsService';
 import { downloadResultJson, downloadTranscriptTxt, countWords } from '../services/sessionDownloads';
@@ -89,7 +90,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({ session, onNewPrac
 
           <div className="flex flex-col items-center gap-3 flex-shrink-0">
             <PippiMascot mood="celebrating" size={130} />
-            {assessment && (
+            {assessment && assessment.overall_band !== null && (
               <div className="bg-gradient-to-br from-[#E04A86] to-[#5B2B3F] text-white px-5 py-2.5 rounded-2xl shadow-sm text-center border border-white/20">
                 <span className="text-[10px] uppercase font-bold tracking-wider block opacity-90">
                   Band ước lượng text
@@ -98,6 +99,17 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({ session, onNewPrac
                   {assessment.overall_band.toFixed(1)}
                   <span className="text-xs font-normal opacity-80"> / 9.0</span>
                 </span>
+                {assessment.band_review && (
+                  <span className="text-[10px] block opacity-90">{assessment.band_review.label}</span>
+                )}
+              </div>
+            )}
+            {assessment && assessment.overall_band === null && (
+              <div className="bg-[#FFFDF7] border border-[#FFE499] text-[#A66300] px-5 py-2.5 rounded-2xl text-center max-w-[14rem]">
+                <span className="text-xs font-bold block">
+                  {assessment.band_review?.label ?? 'Đang chờ giáo viên duyệt'}
+                </span>
+                <span className="text-[10px] block">Band sẽ hiện sau khi giáo viên duyệt.</span>
               </div>
             )}
           </div>
@@ -165,7 +177,7 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({ session, onNewPrac
                             : 'bg-gray-100 text-gray-500'
                         }`}
                       >
-                        {assessed ? `Band ${crit.band!.toFixed(1)}` : 'not_assessed'}
+                        {assessed ? `Band ${crit.band!.toFixed(1)}` : crit.status === 'assessed' ? 'Chờ giáo viên duyệt' : 'not_assessed'}
                       </span>
                       {isOpen ? <ChevronUp className="w-4 h-4 text-gray-400" /> : <ChevronDown className="w-4 h-4 text-gray-400" />}
                     </div>
@@ -206,6 +218,8 @@ export const ResultsScreen: React.FC<ResultsScreenProps> = ({ session, onNewPrac
               );
             })}
           </div>
+
+          <LexisIntake kind="speaking" id={session.session_id} />
 
           <div className="stationery-card rounded-2xl p-5 bg-white border border-[#FFE0EC] space-y-3 shadow-xs">
             <h3 className="text-xs sm:text-sm font-bold text-[#5B2B3F] flex items-center gap-2">

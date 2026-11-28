@@ -1,4 +1,4 @@
-import type { TraceEvent } from './index';
+import type { BandReview, TraceEvent } from './index';
 
 // UC-02 (mirrors agent/writing/models.py; the UI never derives bands, flags or offsets)
 export type WritingTaskType = 'task1' | 'task2';
@@ -47,7 +47,7 @@ export interface WritingEvidence {
 
 export interface WritingCriterion {
   criterion: WritingCriterionId;
-  band: number;
+  band: number | null; // null while the score awaits teacher review
   evidence: WritingEvidence[];
   descriptor_refs: string[];
   comment: string;
@@ -65,7 +65,8 @@ export interface WritingAssessment {
   item_id: string;
   word_count: number;
   criteria: WritingCriterion[];
-  overall_band: number;
+  overall_band: number | null; // null while the score awaits teacher review
+  band_review?: BandReview;
   corrections: WritingCorrection[];
   flags: WritingFlag[];
   plagiarism: { score: number; threshold: number; flagged: boolean; corpus_available: boolean };

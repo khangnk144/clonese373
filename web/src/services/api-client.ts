@@ -3,6 +3,7 @@ import type {
   HealthStatus,
   Mode,
   SessionSummary,
+  LexisCandidates,
   SrsAddCardInput,
   SrsAddedCard,
   SrsCard,
@@ -150,5 +151,9 @@ export const api = {
     request<WritingAttemptResult>('/api/writing/attempts', jsonPost({ item_id, essay })),
   writingRetry: (id: string) =>
     request<WritingAttemptResult>(`/api/writing/attempts/${key(id)}/retry`, jsonPost()),
+  writingLexisCandidates: (id: string) =>
+    request<LexisCandidates>(`/api/writing/attempts/${key(id)}/lexis-candidates`),
+  sessionLexisCandidates: (k: string) =>
+    request<LexisCandidates>(`/api/sessions/${key(k)}/lexis-candidates`),
   writingTrace: (id: string) => request<TraceEvent[]>(`/api/writing/attempts/${key(id)}/trace`),
 };

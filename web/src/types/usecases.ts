@@ -17,7 +17,7 @@ export * from './placement';
 
 // UC-02 types live in ./writing (re-exported here so existing imports keep working)
 export * from './writing';
-import type { TraceEvent } from './index';
+import type { BandReview, TraceEvent } from './index';
 import type { WritingAssessment, WritingCriterionId, WritingTaskType } from './writing';
 
 // UC-06
@@ -109,7 +109,7 @@ export interface PanelExaminerResult {
   input_sha256: string;
   user_input_sha256: string;
   run_id: string;
-  overall_band: number;
+  overall_band: number | null; // null while the score awaits teacher review
   criteria_bands: Record<string, number>;
   off_topic_signal: boolean;
   usage: PanelUsage;
@@ -176,6 +176,7 @@ export interface PanelResult {
   final_bands: Record<string, number> | null;
   final_overall: number | null;
   final_source: 'consensus_mean' | 'moderator' | null;
+  band_review?: BandReview;
   escalation: { code: PanelEscalationCode; detail: string } | null;
   provisional: {
     label: string;

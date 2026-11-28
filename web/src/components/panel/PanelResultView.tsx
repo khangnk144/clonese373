@@ -73,7 +73,9 @@ export const PanelResultView: React.FC<{ run: PanelRun; result: PanelResult; eve
             </div>
           ) : (
             <div className="text-center sm:text-right max-w-xs">
-              <span className="text-sm font-extrabold text-amber-900 block">Chuyển giáo viên duyệt</span>
+              <span className="text-sm font-extrabold text-amber-900 block">
+                {result.band_review?.label ?? 'Chuyển giáo viên duyệt'}
+              </span>
               <span className="text-[11px] text-amber-900">Chưa có điểm cuối.</span>
             </div>
           )}
