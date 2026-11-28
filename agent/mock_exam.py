@@ -141,6 +141,7 @@ def public_view(s):
             "messages",
         )
     }
+    result["audio_progress"] = s.get("audio_progress", {})
     result["scores"] = s["scores"] if skill == "done" else {}
     result["overall"] = round_half(sum(s["scores"].values()) / 4) if len(s["scores"]) == 4 else None
     result["questions"] = [
@@ -252,6 +253,13 @@ class ExamStore:
                 k not in {str(i) for i in range(len(questions))} for k in request.answers
             ):
                 raise ValueError("Câu hỏi không hợp lệ.")
+            if skill == "listening":
+                progress = s.setdefault("audio_progress", {})
+                groups = {q["group"] for q in questions}
+                for group, seconds in request.audio_progress.items():
+                    if group not in groups or not 0 <= seconds <= 86400:
+                        raise ValueError("Vị trí audio không hợp lệ.")
+                    progress[group] = max(progress.get(group, 0), seconds)
             if s["remaining"] > 0:
                 s["answers"][skill] = request.answers
                 s["marks"][skill] = [m.model_dump() for m in request.marks]

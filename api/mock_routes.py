@@ -32,6 +32,7 @@ class Checkpoint(BaseModel):
     cursor: int
     answers: dict[str, str]
     marks: list[Mark] = Field(max_length=500)
+    audio_progress: dict[str, float] = Field(default_factory=dict, max_length=4)
     confirm_submit: bool = False
     timer_action: Literal["pause", "resume"] | None = None
 

@@ -6,7 +6,7 @@
 
 Chạy API theo hướng dẫn bên dưới. Giao diện thanh ngang nằm trong `web-v2`:
 chạy `npm ci`, `npm run dev`, mở http://localhost:3001 rồi chọn **Thi thử**.
-Ba đề dùng lại ngân hàng trong repo. Phiên 175 phút gồm Reading 60, Listening 40 (30 phút nghe + 10 phút ghi đáp án),
+Ba đề dùng lại ngân hàng trong repo. Phiên 175 phút gồm Reading 60, Listening 40 (nghe và làm bài trong suốt thời gian còn lại),
 Writing 60 và Speaking dạng text 15 phút. Chọn một đoạn văn hoặc câu hỏi để tô
 đậm và ghi chú. Mở lại đề trên cùng trình duyệt để khôi phục checkpoint SQLite.
 Writing/Speaking cần model đã cấu hình. Bài chờ chấm được thử lại khi API chạy.

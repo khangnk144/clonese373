@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Highlighter, X } from "lucide-react";
+import { ListeningTrack, audioKey } from "./ListeningTrack";
 import "./mock-exam.css";
 
 type Mark = { target: string; start: number; end: number; note: string };
@@ -20,6 +21,7 @@ type Exam = {
   cursor: number;
   remaining: number;
   paused: boolean;
+  audio_progress: Record<string, number>;
   questions: Question[];
   answers: Record<string, string>;
   marks: Mark[];
@@ -249,6 +251,18 @@ export function UC09LongMockTest() {
         marks: s.marks,
         confirm_submit: submit,
         timer_action: timerAction,
+        audio_progress:
+          s.skill === "listening"
+            ? Object.fromEntries(
+                [...new Set(s.questions.map((q) => q.group))].map((group) => [
+                  group,
+                  Math.max(
+                    s.audio_progress[group] || 0,
+                    Number(localStorage.getItem(audioKey(s.id, group))) || 0,
+                  ),
+                ]),
+              )
+            : {},
       });
       if (epoch !== generation.current || !current.current) return;
       const edited = current.current !== s;
@@ -292,7 +306,9 @@ export function UC09LongMockTest() {
     setError("");
     try {
       const id = localStorage.getItem(key(n));
-      let s = id ? await api(id + "/reopen", "POST") : await api("papers/" + n, "POST");
+      let s = id
+        ? await api(id + "/reopen", "POST")
+        : await api("papers/" + n, "POST");
       localStorage.setItem(key(n), s.id);
       const draft = JSON.parse(
         localStorage.getItem("mock-draft-" + s.id) || "null",
@@ -359,9 +375,13 @@ export function UC09LongMockTest() {
   }
   async function togglePause() {
     lock(true);
-    try { await save(false, s.paused ? "resume" : "pause"); }
-    catch { /* save exposes the server error */ }
-    finally { lock(false); }
+    try {
+      await save(false, s.paused ? "resume" : "pause");
+    } catch {
+      /* save exposes the server error */
+    } finally {
+      lock(false);
+    }
   }
   const time = Math.ceil(s.remaining);
   return (
@@ -405,20 +425,28 @@ export function UC09LongMockTest() {
           </button>
         </article>
       ) : s.paused ? (
-        <article><h2>Đã tạm dừng · {s.skill.toUpperCase()}</h2>
-        <p>Đã lưu bài và thời gian còn lại: {Math.floor(time/60)}:{String(time%60).padStart(2,"0")}.</p>
-        <button disabled={busy} onClick={togglePause}>Tiếp tục làm bài</button></article>
+        <article>
+          <h2>Đã tạm dừng · {s.skill.toUpperCase()}</h2>
+          <p>
+            Đã lưu bài và thời gian còn lại: {Math.floor(time / 60)}:
+            {String(time % 60).padStart(2, "0")}.
+          </p>
+          <button disabled={busy} onClick={togglePause}>
+            Tiếp tục làm bài
+          </button>
+        </article>
       ) : (
         <>
           <header>
             <h2>{s.skill.toUpperCase()}</h2>
-            <button disabled={busy} onClick={togglePause}>Tạm dừng</button>
+            <button disabled={busy} onClick={togglePause}>
+              Tạm dừng
+            </button>
             <strong>
               Thời gian còn lại {Math.floor(time / 60)}:
               {String(time % 60).padStart(2, "0")}
             </strong>
           </header>
-          {s.skill === "listening" && <p role="status">{time > 600 ? "30 phút nghe · 10 phút cuối ghi đáp án" : "Thời gian ghi và kiểm tra đáp án"}</p>}
           {time <= 300 && (
             <p role="status">
               {time
@@ -429,26 +457,13 @@ export function UC09LongMockTest() {
           <div className={"mock-layout mock-" + s.skill}>
             <article>
               <h3>{q.topic}</h3>
-              {q.audio && time > 600 && (
-                <audio
-                  key={q.audio}
-                  controls
-                  preload="metadata"
+              {q.audio && time > 0 && (
+                <ListeningTrack
+                  key={s.id + q.group}
                   src={q.audio}
-                  aria-label={"Audio phần " + (groups.indexOf(q.group) + 1)}
-                  onLoadedMetadata={(e) => {
-                    const a = e.currentTarget;
-                    const saved = Number(
-                      localStorage.getItem("mock-audio-" + s.id + q.group),
-                    );
-                    if (saved > 0 && saved < a.duration) a.currentTime = saved;
-                  }}
-                  onTimeUpdate={(e) =>
-                    localStorage.setItem(
-                      "mock-audio-" + s.id + q.group,
-                      String(Math.floor(e.currentTarget.currentTime)),
-                    )
-                  }
+                  storageKey={audioKey(s.id, q.group)}
+                  saved={s.audio_progress[q.group] || 0}
+                  part={groups.indexOf(q.group) + 1}
                 />
               )}
               {q.material && (
@@ -595,9 +610,23 @@ export function UC09LongMockTest() {
               ))}
             </div>
             {confirm ? (
-              <dialog aria-label="Xác nhận nộp phần thi" className="mock-submit-dialog" ref={node=>{if(node && !node.open)node.showModal()}} onCancel={event=>{event.preventDefault();if(!busy)ask(false)}}>
+              <dialog
+                aria-label="Xác nhận nộp phần thi"
+                className="mock-submit-dialog"
+                ref={(node) => {
+                  if (node && !node.open) node.showModal();
+                }}
+                onCancel={(event) => {
+                  event.preventDefault();
+                  if (!busy) ask(false);
+                }}
+              >
                 <h3>Xác nhận nộp phần thi</h3>
-                <p>Còn {s.questions.filter((_,i)=>!s.answers[i]?.trim()).length} câu chưa trả lời.</p>
+                <p>
+                  Còn{" "}
+                  {s.questions.filter((_, i) => !s.answers[i]?.trim()).length}{" "}
+                  câu chưa trả lời.
+                </p>
                 <p>
                   Nộp phần {s.skill}? Sau khi nộp bạn sẽ không thể sửa câu trả
                   lời.
