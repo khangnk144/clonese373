@@ -29,7 +29,7 @@ def resume_reading(directory):
     now[0] += 2
     view = step(store, view, cursor=3, answers={"3": "sample"})
     now[0] += 6000
-    restored = ExamStore(path, lambda: now[0]).update(view["id"], public_view)
+    restored = ExamStore(path, lambda: now[0]).reopen(view["id"])
     assert restored == view
     assert abs(step(store, restored)["remaining"] - view["remaining"]) <= 5
 

@@ -17,6 +17,7 @@ def test_rotated_paper_two_recovers_cursor_answers_and_notes(tmp_path):
             for x in [bank[4], *bank[:3]]
             for q in x["questions"]
         ]
+        body.pop("paused")  # Stored before the 40-minute Listening clock.
         body.update(
             skill="listening",
             cursor=6,
@@ -28,7 +29,7 @@ def test_rotated_paper_two_recovers_cursor_answers_and_notes(tmp_path):
     fixed = store.update(view["id"], public_view)
     assert [q["group"] for q in fixed["questions"][::10]] == list(LISTENING_ORDER)
     assert fixed["answers"] == {"36": "night", "0": "booking"}
-    assert fixed["cursor"] == 36 and fixed["remaining"] == 1698
+    assert fixed["cursor"] == 36 and fixed["remaining"] == 2298
     assert fixed["marks"][0]["target"] == "q36"
     assert store.update(view["id"], public_view) == fixed
     assert store.update(view["id"], lambda s: s["previous_listening"]["answers"]["10"]) == "retired"

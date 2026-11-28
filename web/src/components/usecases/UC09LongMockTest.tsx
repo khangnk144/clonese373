@@ -19,6 +19,7 @@ type Exam = {
   revision: number;
   cursor: number;
   remaining: number;
+  paused: boolean;
   questions: Question[];
   answers: Record<string, string>;
   marks: Mark[];
@@ -235,17 +236,19 @@ export function UC09LongMockTest() {
     );
     show(next);
   }
-  function save(submit = false) {
+  function save(submit = false, timerAction?: "pause" | "resume") {
     const epoch = generation.current;
     const work = queue.current.then(async () => {
       const s = current.current;
       if (!s || epoch !== generation.current || s.skill === "done") return;
+      if (s.paused && timerAction !== "resume") return;
       const result = await api(s.id, "PUT", {
         revision: s.revision,
         cursor: s.cursor,
         answers: s.answers,
         marks: s.marks,
         confirm_submit: submit,
+        timer_action: timerAction,
       });
       if (epoch !== generation.current || !current.current) return;
       const edited = current.current !== s;
@@ -256,6 +259,7 @@ export function UC09LongMockTest() {
               ...current.current,
               revision: result.revision,
               remaining: result.remaining,
+              paused: result.paused,
               pending: result.pending,
             }
           : result,
@@ -280,7 +284,7 @@ export function UC09LongMockTest() {
           })
           .catch((e) => setError(e.message));
       }
-    }, 2000);
+    }, 1000);
     return () => clearInterval(tick);
   }, [exam?.id]);
   async function open(n: number) {
@@ -288,7 +292,7 @@ export function UC09LongMockTest() {
     setError("");
     try {
       const id = localStorage.getItem(key(n));
-      let s = id ? await api(id) : await api("papers/" + n, "POST");
+      let s = id ? await api(id + "/reopen", "POST") : await api("papers/" + n, "POST");
       localStorage.setItem(key(n), s.id);
       const draft = JSON.parse(
         localStorage.getItem("mock-draft-" + s.id) || "null",
@@ -317,7 +321,7 @@ export function UC09LongMockTest() {
             <article key={n}>
               <h2>Bài thi thử {n}</h2>
               <p>Reading · Listening · Writing · Speaking</p>
-              <p>164 phút</p>
+              <p>175 phút</p>
               <button disabled={busy} onClick={() => open(n)}>
                 {localStorage.getItem(key(n)) ? "Mở lại phiên" : "Bắt đầu thi"}
               </button>
@@ -352,6 +356,12 @@ export function UC09LongMockTest() {
     } catch {
       /* keep local edits */
     }
+  }
+  async function togglePause() {
+    lock(true);
+    try { await save(false, s.paused ? "resume" : "pause"); }
+    catch { /* save exposes the server error */ }
+    finally { lock(false); }
   }
   const time = Math.ceil(s.remaining);
   return (
@@ -394,15 +404,21 @@ export function UC09LongMockTest() {
             Kết thúc và về danh sách
           </button>
         </article>
+      ) : s.paused ? (
+        <article><h2>Đã tạm dừng · {s.skill.toUpperCase()}</h2>
+        <p>Đã lưu bài và thời gian còn lại: {Math.floor(time/60)}:{String(time%60).padStart(2,"0")}.</p>
+        <button disabled={busy} onClick={togglePause}>Tiếp tục làm bài</button></article>
       ) : (
         <>
           <header>
             <h2>{s.skill.toUpperCase()}</h2>
+            <button disabled={busy} onClick={togglePause}>Tạm dừng</button>
             <strong>
               Thời gian còn lại {Math.floor(time / 60)}:
               {String(time % 60).padStart(2, "0")}
             </strong>
           </header>
+          {s.skill === "listening" && <p role="status">{time > 600 ? "30 phút nghe · 10 phút cuối ghi đáp án" : "Thời gian ghi và kiểm tra đáp án"}</p>}
           {time <= 300 && (
             <p role="status">
               {time
@@ -413,7 +429,7 @@ export function UC09LongMockTest() {
           <div className={"mock-layout mock-" + s.skill}>
             <article>
               <h3>{q.topic}</h3>
-              {q.audio && (
+              {q.audio && time > 600 && (
                 <audio
                   key={q.audio}
                   controls

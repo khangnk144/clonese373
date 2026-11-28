@@ -2,6 +2,7 @@ import asyncio
 import logging
 import time
 from contextlib import asynccontextmanager, suppress
+from typing import Literal
 
 from fastapi import APIRouter, BackgroundTasks, HTTPException
 from pydantic import BaseModel, Field
@@ -32,6 +33,7 @@ class Checkpoint(BaseModel):
     answers: dict[str, str]
     marks: list[Mark] = Field(max_length=500)
     confirm_submit: bool = False
+    timer_action: Literal["pause", "resume"] | None = None
 
 
 class Message(BaseModel):
@@ -145,6 +147,10 @@ def build_mock_router(model_factory):
     @router.get("/{key}")
     def resume(key: str):
         return call(ExamStore().update, key, public_view)
+
+    @router.post("/{key}/reopen")
+    def reopen(key: str):
+        return call(ExamStore().reopen, key)
 
     @router.put("/{key}")
     def checkpoint(key: str, request: Checkpoint, background: BackgroundTasks):

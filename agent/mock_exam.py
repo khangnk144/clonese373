@@ -13,7 +13,7 @@ from agent.placement.scoring import round_half, score_item
 
 LEGACY_ORDER = ("listening", "reading", "writing", "speaking")
 SKILLS = ("reading", "listening", "writing", "speaking")
-MINUTES = {"reading": 60, "listening": 30, "writing": 60, "speaking": 14}
+MINUTES = {"reading": 60, "listening": 40, "writing": 60, "speaking": 15}
 SUMMARY_FIELDS = {"goal", "constraints", "completed", "current", "risks_and_next"}
 
 
@@ -133,6 +133,7 @@ def public_view(s):
             "number",
             "skill",
             "remaining",
+            "paused",
             "cursor",
             "revision",
             "pending",
@@ -183,6 +184,7 @@ class ExamStore:
             paper=build_paper(number),
             order=SKILLS,
             skill=SKILLS[0],
+            paused=False,
             remaining=MINUTES[SKILLS[0]] * 60,
             tick=self.clock(),
             revision=0,
@@ -211,6 +213,9 @@ class ExamStore:
                 raise KeyError(key)
             state = json.loads(row[0])
             state["paper"] = json.loads(row[1])
+            if "paused" not in state:
+                state["paused"] = False
+                state["remaining"] += {"listening": 600, "speaking": 60}.get(state["skill"], 0)
             if repair_listening(state):
                 db.execute("UPDATE exams SET paper=? WHERE id=?", (json.dumps(state["paper"]), key))
             result = action(state)
@@ -218,11 +223,30 @@ class ExamStore:
             db.execute("UPDATE exams SET body=? WHERE id=?", (json.dumps(state), key))
             return result
 
+    def reopen(self, key):
+        def restore(s):
+            # Resume from the last durable heartbeat after closing the browser.
+            s["tick"] = self.clock()
+            return public_view(s)
+
+        return self.update(key, restore)
+
     def save(self, key, request):
         def apply(s):
             skill = s["skill"]
             if skill == "done" or request.revision != s["revision"]:
                 raise ValueError("Phiên đã thay đổi. Mở lại để tải checkpoint mới nhất.")
+            if request.timer_action and request.confirm_submit:
+                raise ValueError("Hãy nộp và tạm dừng bằng hai thao tác riêng.")
+            if s["paused"]:
+                if request.timer_action != "resume":
+                    raise ValueError("Phiên đang tạm dừng.")
+                s.update(paused=False, tick=self.clock(), revision=s["revision"] + 1)
+                return public_view(s)
+            if request.timer_action == "resume":
+                raise ValueError("Phiên đang chạy.")
+            now = self.clock()
+            s["remaining"] = max(0, s["remaining"] - max(0, now - s["tick"]))
             questions = s["paper"][skill]
             if not 0 <= request.cursor < len(questions) or any(
                 k not in {str(i) for i in range(len(questions))} for k in request.answers
@@ -232,8 +256,7 @@ class ExamStore:
                 s["answers"][skill] = request.answers
                 s["marks"][skill] = [m.model_dump() for m in request.marks]
                 s["cursor"] = request.cursor
-            now = self.clock()
-            s["remaining"] = max(0, s["remaining"] - min(4, max(0, now - s["tick"])))
+            s["paused"] = request.timer_action == "pause"
             s["tick"] = now
             s["revision"] += 1
             if request.confirm_submit:
@@ -272,7 +295,7 @@ def chat(s, message):
             seconds = int(s["remaining"])
             reply = f"Phần {s['skill']} còn {seconds // 60} phút {seconds % 60} giây."
         elif any(word in question for word in ("nghỉ", "đóng", "lưu", "tiếp tục")):
-            reply = "Bạn có thể về danh sách đề rồi mở lại phiên trên cùng trình duyệt."
+            reply = "Bấm Tạm dừng để lưu bài và dừng đồng hồ. Bấm Tiếp tục khi sẵn sàng."
         else:
             sequence = ", ".join(k.title() for k in s.get("order", LEGACY_ORDER))
             reply = f"Thi theo thứ tự {sequence}. Hãy kiểm tra bài trước khi xác nhận nộp. Phần đã nộp sẽ khóa."
@@ -280,7 +303,7 @@ def chat(s, message):
     if len(s["messages"]) > 6:
         summary = dict(
             goal="Hoàn thành bốn kỹ năng",
-            constraints="164 phút; xác nhận trước khi nộp",
+            constraints="175 phút; xác nhận trước khi nộp",
             completed=[
                 x for x in s.get("order", LEGACY_ORDER) if x in s["scores"] or x in s["pending"]
             ],

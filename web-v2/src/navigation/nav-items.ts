@@ -25,7 +25,7 @@ const item = (id: UsecaseId, label: string, icon: LucideIcon, badge?: string): N
 
 const HOME = item('home', 'Trang chủ', Home);
 const PLACEMENT = item('uc01-placement', 'Kiểm tra đầu vào', Target, '4 kỹ năng');
-const LONG_TEST = item('uc09-longtest', 'Thi thử 4 kỹ năng', Clock3, '164 phút');
+const LONG_TEST = item('uc09-longtest', 'Thi thử 4 kỹ năng', Clock3, '175 phút');
 const WRITING = item('uc02-writing', 'Writing', PenTool, 'Task 1 & 2');
 const SPEAKING = item('uc03-speaking', 'Speaking', Mic, '3 phần');
 const VOCAB = item('uc06-srs', 'Từ vựng', BrainCircuit, 'Flashcard');
