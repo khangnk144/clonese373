@@ -1,7 +1,6 @@
 import pytest
 
-from agent.mock_exam import ExamStore
-from api.mock_routes import Checkpoint
+from agent.mock_exam import Checkpoint, ExamStore
 
 
 @pytest.mark.parametrize("number", [1, 2, 3])
@@ -13,7 +12,7 @@ def test_paper_clock_and_durable_pause(tmp_path, number):
 
     def save(**kwargs):
         nonlocal view
-        fields = {k: view[k] for k in ("revision", "cursor", "answers", "marks")}
+        fields = {k: view[k] for k in ("revision", "skill", "cursor", "answers", "marks")}
         view = store.save(view["id"], Checkpoint(**(fields | kwargs)))
 
     for skill, minutes, groups in [

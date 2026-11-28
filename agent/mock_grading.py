@@ -57,14 +57,15 @@ def _default_ask(*args, **kwargs):
     return ask_band(*args, **kwargs)
 
 
-def grade_pending(store, key, model_factory, *, on_scored=None, ask=None, sleep=time.sleep,
-                  backoff=BACKOFF_SECONDS):
+def grade_pending(store, key, model_factory, *, on_scored=None, ask=None, sleep=None, backoff=None):
     """Grade every pending Writing/Speaking section of exam `key` that nobody else is grading.
 
     A failure leaves the section pending with a reason code (retry endpoint and the recovery
     loop try again). `on_scored(exam_id, skill, band)` runs after a score is stored; its errors
     are logged and never undo the grade."""
     ask = ask or _default_ask
+    sleep = sleep or time.sleep
+    backoff = BACKOFF_SECONDS if backoff is None else backoff
     for skill in ("writing", "speaking"):
 
         def claim(s, skill=skill):
