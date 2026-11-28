@@ -7,7 +7,7 @@ from datetime import date
 from pathlib import Path
 from typing import Literal
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator
 
@@ -24,12 +24,13 @@ from agent.srs.store import (
 )
 from agent.srs.tools import ScopeError, SrsTools
 from agent.trace import Trace
+from api.auth import learner_principal, scoped_learner
 from api.lookup import HEX32
 
 # Ký tự rộng bằng 0 qua được str.strip() nhưng không phải chủ đề thật.
 INVISIBLE = "\u200b\u200c\u200d\u2060\ufeff"
 
-LEARNER = Query("local", pattern=r"^[A-Za-z0-9_-]{1,40}$")
+LEARNER = Depends(scoped_learner)  # no-auth: ?learner_id= (default "local"); auth: the caller
 
 
 class AddCardBody(BaseModel):
@@ -61,7 +62,7 @@ class ReviewBody(BaseModel):
 
 
 def build_router(store: SrsStore, model_factory, clock=None, trace_dir: Path | None = None):
-    router = APIRouter(prefix="/api/srs")
+    router = APIRouter(prefix="/api/srs", dependencies=[Depends(learner_principal)])
     clock = clock or time.time
 
     def err(status, detail, **extra):
