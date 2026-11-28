@@ -5,39 +5,45 @@ import { api, ApiError } from '@legacy/services/api-client';
 import { HomeScreen } from '@legacy/components/HomeScreen';
 import { ExamRoom } from '@legacy/components/ExamRoom';
 import { ResultsScreen } from '@legacy/components/ResultsScreen';
+import { AuthGate, useAuth } from '@legacy/components/auth/AuthGate';
 import { VocabStudio } from './components/vocab/vocab-studio';
 import { UC01PlacementTest } from '@legacy/components/usecases/UC01PlacementTest';
 import { UC02WritingGrader } from '@legacy/components/usecases/UC02WritingGrader';
 import { UC07DualExaminerPanel } from '@legacy/components/usecases/UC07DualExaminerPanel';
 import { UC09LongMockTest } from '@legacy/components/usecases/UC09LongMockTest';
 import { UC10TeacherReports } from '@legacy/components/usecases/UC10TeacherReports';
+import { useNav } from './navigation/use-nav';
 import { TopNavBar } from './components/top-nav-bar';
 import { PageContextBar } from './components/page-context-bar';
 import { HomePage } from './components/home-page';
 import { SiteFooter } from './components/site-footer';
 
 type Screen = 'home' | 'exam' | 'results';
-const ACTIVE_KEY = 'speaking.activeSessionId';
 
-// The only thing kept in the browser: which session to reopen after a reload.
-function rememberActive(id: string | null): void {
+// The only thing kept in the browser: which session to reopen after a reload (one slot per account).
+const activeKey = (userId: string) => `speaking.activeSessionId:${userId}`;
+
+function rememberActive(userId: string, id: string | null): void {
   try {
-    if (id) localStorage.setItem(ACTIVE_KEY, id);
-    else localStorage.removeItem(ACTIVE_KEY);
+    if (id) localStorage.setItem(activeKey(userId), id);
+    else localStorage.removeItem(activeKey(userId));
   } catch {
     /* storage unavailable (private mode): reload simply won't reopen the session */
   }
 }
 
-function readActive(): string | null {
+function readActive(userId: string): string | null {
   try {
-    return localStorage.getItem(ACTIVE_KEY);
+    return localStorage.getItem(activeKey(userId));
   } catch {
     return null;
   }
 }
 
-export const App: React.FC = () => {
+const AppShell: React.FC = () => {
+  const { user } = useAuth();
+  const nav = useNav();
+  const userId = user.user_id;
   const [screen, setScreen] = useState<Screen>('home');
   const [session, setSession] = useState<SessionView | null>(null);
   const [busy, setBusy] = useState(false); // an agent step is in flight
@@ -53,9 +59,9 @@ export const App: React.FC = () => {
 
   const show = useCallback((s: SessionView) => {
     setSession(s);
-    rememberActive(s.part === 'completed' ? null : s.session_id);
+    rememberActive(userId, s.part === 'completed' ? null : s.session_id);
     setScreen(s.part === 'completed' ? 'results' : 'exam');
-  }, []);
+  }, [userId]);
 
   // User-initiated open (home, restore): switches the shown session.
   const openSession = useCallback(
@@ -79,7 +85,7 @@ export const App: React.FC = () => {
 
   // Reopen the remembered session after reload (server is the source of truth).
   useEffect(() => {
-    const id = readActive();
+    const id = readActive(userId);
     if (!id) return;
     api
       .getSession(id)
@@ -87,9 +93,9 @@ export const App: React.FC = () => {
         if (activeIdRef.current === null) openSession(s); // user hasn't opened anything meanwhile
       })
       .catch((e) => {
-        if (e instanceof ApiError && e.status === 404) rememberActive(null);
+        if (e instanceof ApiError && e.status === 404) rememberActive(userId, null);
       });
-  }, [openSession]);
+  }, [openSession, userId]);
 
   // "Thoát" in the exam room: back to the Speaking session list.
   const goHome = () => {
@@ -102,7 +108,7 @@ export const App: React.FC = () => {
   };
 
   const handleSelectUsecase = (usecase: UsecaseId) => {
-    if (busy) return;
+    if (busy || !nav.canOpen(usecase)) return; // a role only reaches its own screens
     if (usecase !== currentUsecase && currentUsecase === 'uc03-speaking' && screen === 'exam' && draftDirty) {
       if (!window.confirm('Câu trả lời chưa gửi sẽ mất. Bạn vẫn muốn chuyển trang?')) return;
       setDraftDirty(false);
@@ -113,12 +119,12 @@ export const App: React.FC = () => {
   const handleDeleted = (deletedId: string) => {
     if (session?.session_id === deletedId) {
       setSession(null);
-      rememberActive(null);
+      rememberActive(userId, null);
     }
   };
 
   const handleNewPractice = () => {
-    rememberActive(null);
+    rememberActive(userId, null);
     activeIdRef.current = null;
     setSession(null);
     setScreen('home');
@@ -172,6 +178,7 @@ export const App: React.FC = () => {
         {currentUsecase === 'uc06-srs' && <VocabStudio />}
         {currentUsecase === 'uc07-panel' && <UC07DualExaminerPanel />}
         {currentUsecase === 'uc09-longtest' && <UC09LongMockTest />}
+        {/* Same screen id for both roles (labelled per role in the nav); the UC-10 rewrite takes over the role split. */}
         {currentUsecase === 'uc10-reports' && <UC10TeacherReports />}
       </main>
 
@@ -179,3 +186,10 @@ export const App: React.FC = () => {
     </div>
   );
 };
+
+/** Every screen sits behind the login gate; navigation follows the signed-in role (see nav-items.ts). */
+export const App: React.FC = () => (
+  <AuthGate>
+    <AppShell />
+  </AuthGate>
+);

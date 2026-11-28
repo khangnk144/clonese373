@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import type { UsecaseId } from '@legacy/types/usecases';
-import { NAV_GROUPS, groupOfItem } from '../navigation/nav-items';
+import { useNav } from '../navigation/use-nav';
+import { AccountBadge } from './account-badge';
 import { TONE_STYLES } from '../navigation/tone-styles';
 import { NAV_FOCUS_RING } from '../navigation/nav-top-item-styles';
 
@@ -20,6 +21,7 @@ const rowState = (active: boolean) => (active ? 'bg-blush-50 text-blush-600' : '
 // Below lg (or always, in exam mode): hamburger → full-width panel under the 64px row; multi-item groups are accordions.
 // No wrapper is positioned, so `absolute top-full` anchors the panel to the sticky header (keeps its z-30 layer).
 export const MobileNavMenu: React.FC<MobileNavMenuProps> = ({ currentUsecase, busy, onSelect, allWidths = false }) => {
+  const { groups, groupOfItem } = useNav();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
   const rootRef = useRef<HTMLElement>(null);
@@ -105,7 +107,7 @@ export const MobileNavMenu: React.FC<MobileNavMenuProps> = ({ currentUsecase, bu
         className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-b border-line bg-surface shadow-[0_12px_32px_rgba(69,48,63,0.12)]"
       >
         <ul className="mx-auto max-w-6xl space-y-1 px-3 py-3 sm:px-5">
-          {NAV_GROUPS.map((group) => {
+          {groups.map((group) => {
             const active = group.items.some((i) => i.id === currentUsecase);
             if (group.items.length === 1) {
               const only = group.items[0];
@@ -170,6 +172,7 @@ export const MobileNavMenu: React.FC<MobileNavMenuProps> = ({ currentUsecase, bu
             );
           })}
         </ul>
+        <AccountBadge variant="panel" busy={busy} onBeforeLogout={() => setOpen(false)} />
       </div>
     </nav>
   );

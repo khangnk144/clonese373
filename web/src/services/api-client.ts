@@ -51,6 +51,9 @@ function extractDetail(body: unknown, fallback: string): string {
   return fallback;
 }
 
+/** Window event fired when a non-auth request gets 401 (session expired): AuthGate returns to login. */
+export const AUTH_EXPIRED_EVENT = 'auth:expired';
+
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
@@ -69,6 +72,10 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
     } catch {
       body = null;
     }
+  }
+
+  if (res.status === 401 && !path.startsWith('/api/auth/') && typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(AUTH_EXPIRED_EVENT));
   }
 
   if (!res.ok) {

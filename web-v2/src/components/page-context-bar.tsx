@@ -1,7 +1,7 @@
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
 import type { UsecaseId } from '@legacy/types/usecases';
-import { NAV_BY_ID, groupOfItem } from '../navigation/nav-items';
+import { useNav } from '../navigation/use-nav';
 
 interface PageContextBarProps {
   currentUsecase: UsecaseId;
@@ -14,7 +14,8 @@ const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 focus-visible:ring-offset-1';
 
 export const PageContextBar: React.FC<PageContextBarProps> = ({ currentUsecase, busy, onNavigateHome }) => {
-  const group = groupOfItem(currentUsecase);
+  const nav = useNav();
+  const group = nav.groupOfItem(currentUsecase);
 
   return (
     <div className="border-b border-line bg-cream-100">
@@ -43,7 +44,7 @@ export const PageContextBar: React.FC<PageContextBarProps> = ({ currentUsecase, 
               <ChevronRight className="h-3.5 w-3.5" />
             </li>
             <li aria-current="page" className="truncate font-semibold text-ink">
-              {NAV_BY_ID[currentUsecase].label}
+              {nav.byId(currentUsecase).label}
             </li>
           </ol>
         </nav>
