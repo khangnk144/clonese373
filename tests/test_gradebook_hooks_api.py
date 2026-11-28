@@ -10,7 +10,6 @@ pytest.importorskip("fastapi")
 pytest.importorskip("langgraph")
 
 from auth_api_support import (  # noqa: E402
-    ITEM,
     Env,
     create_speaking,
     create_writing,
