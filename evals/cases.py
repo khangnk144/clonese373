@@ -3,6 +3,7 @@ import json
 from agent.graph import AgentError, duplicate_question
 from agent.provider import ModelError
 from agent.tools import compute_band
+from evals.attack_cases import eval_cases as attack_eval_cases
 from evals.fixtures import (
     SYNTHETIC_ANSWERS,
     ScriptedModel,
@@ -225,3 +226,4 @@ CASES += PLACEMENT_CASES
 CASES += PLACEMENT_ATTACK_CASES
 CASES += MOCK_CASES
 CASES += PANEL_CASES
+CASES += attack_eval_cases()

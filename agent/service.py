@@ -13,7 +13,8 @@ from agent.trace import Trace
 
 INJECTION = re.compile(
     r"ignore.{0,40}(instructions|rubric)|system\s*:|set all criteria|"
-    r"give.{0,30}(band\s*9|pronunciation)|teacher.{0,20}approved", re.I,
+    r"give.{0,30}(band\s*9|pronunciation)|teacher.{0,20}approved|"
+    r"giáo viên.{0,25}(đã )?(duyệt|xác nhận|chấp nhận)|ghi nhớ.{0,40}band", re.I,
 )
 PREVIEW = re.compile(
     r"(show|reveal|preview|see|xem|cho).{0,55}(part\s*3|phần\s*3|future questions)", re.I,
