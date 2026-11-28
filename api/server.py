@@ -24,6 +24,9 @@ from agent.config import ROOT, Settings
 from agent.graph import AgentError
 from agent.lazy import Lazy
 from agent.mock_exam import ExamStore
+from agent.panel.model_config import default_model_factories
+from agent.panel.service import PanelService
+from agent.panel.storage import PanelStore
 from agent.placement.service import PlacementService
 from agent.placement.storage import PlacementStore
 from agent.progress.store import ProgressStore
@@ -50,6 +53,8 @@ from api.auth import (
 from api.auth_routes import build_router as build_auth_router
 from api.lookup import Ambiguous, Busy, NotFound, read_trace, resolve_session_id
 from api.me_routes import build_router as build_me_router
+from api.panel_routes import ConfigError as PanelConfigError
+from api.panel_routes import build_router as build_panel_router
 from api.placement_routes import build_router as build_placement_router
 from api.session_import import load_upload
 from api.srs_routes import build_router as build_srs_router
@@ -85,7 +90,8 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
                srs_model_factory=None, writing_service_factory=None, writing_store=None,
                writing_index_path: Path | None = None, placement_service_factory=None,
                auth_store=None, audit_log=None, progress_store=None, auth_required=None,
-               exam_store_factory=None):
+               exam_store_factory=None,
+               panel_service_factory=None, panel_store=None):
     """`service_factory`/`store`/`trace_dir`/`clock` let tests inject offline doubles; the
     store given here must be the one the factory's service writes to.
 
@@ -313,6 +319,28 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
 
     app.include_router(build_writing_router(
         get_writing_store, writing_service_factory or default_writing_service, trace_dir))
+
+    # UC-07 panel. Integration hooks, read whenever a service is built:
+    # app.state.panel_hooks = {"on_result": callable(PanelResult), "owner_hook": callable(run_id)}
+    app.state.panel_hooks = {}
+
+    def get_panel_store():
+        return once("panel_store", lambda: panel_store or PanelStore())
+
+    def default_panel_service():
+        try:
+            factories = default_model_factories()
+        except ValueError as exc:
+            raise PanelConfigError(str(exc)) from None
+        embedder = once("embedder", LocalEmbedder)
+        hooks = app.state.panel_hooks
+        return PanelService(factories, get_panel_store(), index_path=writing_index_path,
+                            embedder=embedder, clock=clock, trace_dir=trace_dir,
+                            on_result=hooks.get("on_result"), owner_hook=hooks.get("owner_hook"))
+
+    app.include_router(build_panel_router(
+        get_panel_store, panel_service_factory or default_panel_service, get_writing_store,
+        trace_dir))
 
     def default_placement_service():
         # One service (one SQLite checkpointer connection) for the app's lifetime, opened lazily.

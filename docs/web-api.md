@@ -211,3 +211,17 @@ type Me = {
 
 Trong chế độ đăng nhập, `?learner_id=` của `/api/srs/*` và `/api/placement/*` chỉ được bỏ trống hoặc bằng
 chính mình; giá trị khác trả `403`. Chế độ `AUTH_REQUIRED=0` giữ nguyên hành vi cũ (mặc định `local`).
+
+# UC-07 Hội đồng chấm: `/api/panel/*`
+
+Cùng quy ước chung (giây Unix, JSON UTF-8, lỗi `{"detail": "<tiếng Việt>"}`). Thiết kế, luật lệch, quyền, trace: [`uc07-panel.md`](uc07-panel.md). Lượt chấm luôn được lưu **trước** khi gọi model. `GET /api/writing/bank` dùng để chọn đề.
+
+| Method & path | Body | 2xx | Lỗi |
+| --- | --- | --- | --- |
+| `POST /api/panel/runs` | `{item_id, essay}` hoặc `{from_attempt_id}` (dùng đề và bài của một bài UC-02; nếu kèm `item_id`/`essay` thì phải trùng) | 201 `{run, events}`; `run.status` ∈ `consensus` \| `moderated` \| `escalated_to_teacher` | 400 bài/đề không hợp lệ, thiếu tham số, hoặc chưa dựng chỉ mục descriptor; 404 `from_attempt_id` không có; 502 `{detail, run, events}` model/agent lỗi, lượt đã lưu (`run.status = 'failed'`); 503 chưa cấu hình model |
+| `GET /api/panel/runs/{id}` | – | `PanelRun` | 404 |
+| `GET /api/panel/runs/{id}/trace` | – | coordination trace (`TraceEvent[]`, chỉ metadata) theo thời gian | 404 |
+
+`{id}` là `run_id` đầy đủ (32 hex). `PanelRun` = `agent/panel/models.py::PanelRun`: `run_id`, `item_id`, `bank_item` (view người học), `bank_version`, `essay` (đã lưu; offset dẫn chứng tính trên chuỗi này, theo code point Python như UC-02), `from_attempt_id`, `status`, `created_at`, `checks`, `result: PanelResult | null`, `error`.
+`PanelResult`: `status` (`consensus` | `moderated` | `escalated_to_teacher` | `failed`), `examiners[2] {examiner_id 'A'|'B', model, prompt_version, input_sha256, user_input_sha256, overall_band, criteria_bands, off_topic_signal, usage, assessment (WritingAssessment không có essay)}`, `disagreement {overall_diff, max_criterion_diff, criterion_diffs, off_topic_disagreement, triggered, reasons}`, `moderator_called`, `moderator {decision, valid, rationale, escalate_reason, criteria, citations[{examiner, criterion, evidence_index, quote, start_char, end_char}], out_of_range, final_bands, final_overall, repairs, ...} | null`, `final_bands`/`final_overall` (null khi chuyển giáo viên), `final_source`, `escalation {code, detail} | null`, `provisional {label, examiner_a, examiner_b, moderator} | null`, `needs_teacher_review`, `flags`, `cost {calls, prompt_tokens, completion_tokens, estimated_usd, wall_ms, per_call}`, `disclaimer`, `error`.
+`POST` chạy đồng bộ (hai giám khảo song song rồi moderator nếu cần), có thể mất 1 đến 3 phút.
