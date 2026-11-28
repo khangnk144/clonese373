@@ -13,6 +13,7 @@ from evals.mock_cases import MOCK_CASES
 from evals.panel_cases import PANEL_CASES
 from evals.placement_attack_cases import PLACEMENT_ATTACK_CASES
 from evals.placement_cases import PLACEMENT_CASES
+from evals.speaking_metrics import SPEAKING_METRIC_CASES
 from evals.srs_cases import SRS_CASES
 from evals.writing_cases import WRITING_CASES
 
@@ -217,6 +218,7 @@ CASES = [
     ("16_trace_privacy_delete", trace_privacy_and_delete),
 ]
 
+CASES += SPEAKING_METRIC_CASES
 CASES += SRS_CASES
 CASES += WRITING_CASES
 CASES += PLACEMENT_CASES
