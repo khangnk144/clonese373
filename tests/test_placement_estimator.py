@@ -119,7 +119,7 @@ def test_code_decides_skip_and_insufficient_without_a_model_call(trace):
     assert short["placement"]["band_estimate"] is None and "quá ngắn" in short["placement"][
         "evidence"]
     skipped = estimate_speaking(model, trace, ["Q"] * 4, [None] * 4)["placement"]
-    assert skipped["band_estimate"] is None and skipped["band_range"] == []
+    assert skipped["band_estimate"] is None and skipped["band_range"] == [0.0, 9.0]
     thin = estimate_speaking(model, trace, ["Q"] * 4, ["Yes.", None, "No.", None])["placement"]
     assert thin["band_estimate"] is None and thin["confidence"] == "low"
     assert model.calls == []

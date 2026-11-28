@@ -33,7 +33,9 @@ export const SkillEstimateCard: React.FC<{ estimate: PlacementSkillEstimate }> =
           </div>
         </>
       ) : (
-        <p className="uc01-est-range">Chưa đủ dữ liệu ước lượng</p>
+        <p className="uc01-est-range">
+          Chưa đủ dữ liệu — khoảng rộng {fmtBand(lo ?? 0)}–{fmtBand(hi ?? 9)}
+        </p>
       )}
       <p className="uc01-est-evidence">{estimate.evidence}</p>
     </article>

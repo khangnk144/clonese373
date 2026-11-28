@@ -113,9 +113,11 @@ def test_thin_data_is_low_confidence_with_wide_range():
 
 def test_no_usable_cluster_or_all_skipped_gives_no_band():
     thin = rl_estimate("reading", [record("mid", 1, 2, "down", "insufficient_answers", 3)])
-    assert thin["band_estimate"] is None and thin["band_range"] == [] and thin["confidence"] == "low"
+    assert thin["band_estimate"] is None and thin["band_range"] == [0.0, 9.0]
+    assert thin["confidence"] == "low"
     skipped = rl_estimate("reading", [record("mid", 0, 0, "stay", "insufficient_answers", 5)])
     assert skipped["band_estimate"] is None and "bỏ qua phần Reading" in skipped["evidence"]
+    assert skipped["band_range"] == [0.0, 9.0] and skipped["confidence"] == "low"
 
 
 def test_early_submit_caps_confidence_at_low():

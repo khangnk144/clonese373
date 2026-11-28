@@ -77,7 +77,7 @@ def ask_band(model, trace, skill: str, task: dict, learner_text: str, *,
 
 def _placement(skill, band, confidence, evidence) -> dict:
     return {"skill": skill, "band_estimate": band,
-            "band_range": band_range(band, confidence) if band is not None else [],
+            "band_range": band_range(band, confidence),
             "confidence": confidence if band is not None else "low", "evidence": evidence}
 
 

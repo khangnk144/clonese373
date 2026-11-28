@@ -87,7 +87,10 @@ Cụm dùng được: `considered ≥ 3`. Band kỹ năng = trung bình band cá
 cụm dùng được cuối cùng, làm tròn half-up đến 0.5. Confidence: `high` nếu dừng `converged` và
 ≥ 8 câu trả lời trong cụm dùng được; `low` nếu dừng `insufficient_answers`/`learner_submitted`,
 < 8 câu, hoặc không có band; còn lại `medium`. Khoảng = band ± 0.5 (high/medium) hoặc ± 1.0
-(low), kẹp trong [0, 9]. Không có band → `band_range = []`, confidence `low`.
+(low), kẹp trong [0, 9]. Không có band (bỏ qua kỹ năng, quá ít câu/từ) →
+`band_estimate = null`, `band_range = [0.0, 9.0]` (toàn thang IELTS: "chưa biết gì thêm", không bịa
+khoảng hẹp), confidence `low`. Validator `SkillPlacement` chỉ chấp nhận đúng bộ ba này khi thiếu band;
+`overall_estimate` vẫn là `null` nếu thiếu bất kỳ band nào.
 
 Câu `short_answer` được chấm khớp chính xác sau khi chuẩn hoá: NFKC, casefold, gộp khoảng trắng,
 bỏ dấu câu ở hai đầu, và số viết bằng chữ tiếng Anh từ 0 đến 999 đổi thành chữ số

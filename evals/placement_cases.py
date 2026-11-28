@@ -74,7 +74,7 @@ def speaking_skipped(directory):
     envelope, _, _ = _run("P04", directory)
     speaking = envelope["result"]["skills"][3]
     assert (speaking["band_estimate"], speaking["band_range"], speaking["confidence"]) == \
-        (None, [], "low")
+        (None, [0.0, 9.0], "low")
     assert envelope["result"]["overall_estimate"] is None and envelope["status"] == "incomplete"
     assert "speaking" not in envelope["result"]["recommended_focus"]
 
