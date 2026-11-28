@@ -364,10 +364,6 @@ export function UC09LongMockTest() {
     .filter((i) => s.questions[i].group === q?.group);
   const booking = s.skill === "listening" && q?.group === "ls-cooking-class";
   function completion(text: string) {
-    if (s.skill === "reading") {
-      const reading = /^Complete the sentence\. Choose (.+?) from the passage for your answer\. (.+______.*)$/.exec(text);
-      return reading ? { rule: reading[1], stem: reading[2] } : null;
-    }
     const match =
       /^(Complete the (?:notes|form)\. Write (.+?) for the answer\.) (.+)$/.exec(
         text,
@@ -540,7 +536,7 @@ export function UC09LongMockTest() {
                   (i === indices[0] || s.questions[i - 1].task_instruction !== item.task_instruction)
                   ? <p className="mock-group-rule">{item.task_instruction}</p> : null;
                 const note =
-                  objective
+                  s.skill === "listening"
                     ? completion(item.question_text)
                     : null;
                 if (

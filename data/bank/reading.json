@@ -1213,31 +1213,34 @@
         "question_id": "rd-cg8-q11",
         "question_type": "short_answer",
         "difficulty": "low",
-        "question_text": "Complete the sentence. Choose NO MORE THAN TWO WORDS from the passage for your answer. At the end of the war, local people described the landscape as a ______.",
+        "question_text": "At the end of the war, local people described the landscape as a ______.",
         "word_limit": 2,
         "answer_key": "dead zone",
         "evidence_span": "leaving a landscape that local people described as a \"dead zone\"",
-        "explanation": "Paragraph B quotes local people calling it a 'dead zone'."
+        "explanation": "Paragraph B quotes local people calling it a 'dead zone'.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       },
       {
         "question_id": "rd-cg8-q12",
         "question_type": "short_answer",
         "difficulty": "low",
-        "question_text": "Complete the sentence. Choose NO MORE THAN TWO WORDS from the passage for your answer. Mangrove roots help protect the coast by trapping sediment and slowing down ______.",
+        "question_text": "Mangrove roots help protect the coast by trapping sediment and slowing down ______.",
         "word_limit": 2,
         "answer_key": "waves",
         "evidence_span": "Mangrove roots trap sediment and slow down waves",
-        "explanation": "Paragraph F: the roots trap sediment and slow down waves."
+        "explanation": "Paragraph F: the roots trap sediment and slow down waves.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       },
       {
         "question_id": "rd-cg8-q13",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Complete the sentence. Choose NO MORE THAN TWO WORDS from the passage for your answer. Plans for a new urban area on ______ land near the shore have raised concerns about the forest.",
+        "question_text": "Plans for a new urban area on ______ land near the shore have raised concerns about the forest.",
         "word_limit": 2,
         "answer_key": "reclaimed",
         "evidence_span": "plans for a large new urban area on reclaimed land near the shore",
-        "explanation": "Paragraph G mentions a new urban area on reclaimed land."
+        "explanation": "Paragraph G mentions a new urban area on reclaimed land.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       }
     ],
     "difficulty_review": {
@@ -1418,31 +1421,34 @@
         "question_id": "rd-pv9-q11",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Complete the summary. Choose NO MORE THAN TWO WORDS from the passage for your answer. Some planners allow trading in marked zones at certain hours, as long as a clear strip is kept for ______.",
+        "question_text": "Some planners allow trading in marked zones at certain hours, as long as a clear strip is kept for ______.",
         "word_limit": 2,
         "answer_key": "pedestrians",
         "evidence_span": "require a clear strip for pedestrians",
-        "explanation": "Paragraph E: planners require a clear strip for pedestrians."
+        "explanation": "Paragraph E: planners require a clear strip for pedestrians.",
+        "task_instruction": "Complete the summary. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       },
       {
         "question_id": "rd-pv9-q12",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Complete the summary. Choose NO MORE THAN TWO WORDS from the passage for your answer. These experiments treat the pavement as a ______ to be managed rather than a problem to be cleared.",
+        "question_text": "These experiments treat the pavement as a ______ to be managed rather than a problem to be cleared.",
         "word_limit": 2,
         "answer_key": "resource",
         "evidence_span": "They treat the pavement not as a problem to be cleared but as a resource to be managed",
-        "explanation": "Paragraph F: the pavement is treated 'as a resource to be managed'."
+        "explanation": "Paragraph F: the pavement is treated 'as a resource to be managed'.",
+        "task_instruction": "Complete the summary. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       },
       {
         "question_id": "rd-pv9-q13",
         "question_type": "short_answer",
         "difficulty": "high",
-        "question_text": "Complete the summary. Choose NO MORE THAN TWO WORDS from the passage for your answer. According to the writer, occasional ______ have left both pedestrians and vendors uncertain about the rules.",
+        "question_text": "According to the writer, occasional ______ have left both pedestrians and vendors uncertain about the rules.",
         "word_limit": 2,
         "answer_key": "crackdowns",
         "evidence_span": "periodic crackdowns that leave both pedestrians and vendors uncertain about the rules",
-        "explanation": "Paragraph G: 'periodic crackdowns' (paraphrased as 'occasional') leave both groups uncertain. 'periodic' is already replaced by 'occasional' in the sentence, so only 'crackdowns' fits."
+        "explanation": "Paragraph G: 'periodic crackdowns' (paraphrased as 'occasional') leave both groups uncertain. 'periodic' is already replaced by 'occasional' in the sentence, so only 'crackdowns' fits.",
+        "task_instruction": "Complete the summary. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       }
     ],
     "difficulty_review": {
@@ -1608,41 +1614,45 @@
         "question_id": "rd-mk10-q10",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Answer the question. Choose NO MORE THAN TWO WORDS from the passage for your answer. Apart from water-hungry crops, what have farmers turned to that has increased the use of groundwater?",
+        "question_text": "Apart from water-hungry crops, what have farmers turned to that has increased the use of groundwater?",
         "word_limit": 2,
         "answer_key": "shrimp ponds",
         "evidence_span": "farmers have turned to water-hungry crops and shrimp ponds",
-        "explanation": "Paragraph C: farmers have turned to water-hungry crops and shrimp ponds."
+        "explanation": "Paragraph C: farmers have turned to water-hungry crops and shrimp ponds.",
+        "task_instruction": "Answer the questions. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       },
       {
         "question_id": "rd-mk10-q11",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Answer the question. Choose NO MORE THAN TWO WORDS from the passage for your answer. What is much of the sand dredged from riverbeds used for?",
+        "question_text": "What is much of the sand dredged from riverbeds used for?",
         "word_limit": 2,
         "answer_key": "construction",
         "evidence_span": "large volumes of sand are dredged from riverbeds, much of it for construction",
-        "explanation": "Paragraph D: much of the sand is used for construction."
+        "explanation": "Paragraph D: much of the sand is used for construction.",
+        "task_instruction": "Answer the questions. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       },
       {
         "question_id": "rd-mk10-q12",
         "question_type": "short_answer",
         "difficulty": "high",
-        "question_text": "Complete the sentence. Choose NO MORE THAN TWO WORDS from the passage for your answer. In coastal provinces, farmers are being encouraged to grow crops that can survive in ______ conditions.",
+        "question_text": "In coastal provinces, farmers are being encouraged to grow crops that can survive in ______ conditions.",
         "word_limit": 2,
         "answer_key": "brackish",
         "evidence_span": "or to switch to crops that tolerate brackish conditions",
-        "explanation": "Paragraph G: crops that tolerate brackish (slightly salty) conditions."
+        "explanation": "Paragraph G: crops that tolerate brackish (slightly salty) conditions.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       },
       {
         "question_id": "rd-mk10-q13",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Complete the sentence. Choose NO MORE THAN TWO WORDS from the passage for your answer. The authorities are trying to replace private wells with ______ from rivers and reservoirs.",
+        "question_text": "The authorities are trying to replace private wells with ______ from rivers and reservoirs.",
         "word_limit": 2,
         "answer_key": "piped supplies",
         "evidence_span": "authorities attempt to replace private wells with piped supplies from rivers and reservoirs",
-        "explanation": "Paragraph G: authorities attempt to replace private wells with piped supplies."
+        "explanation": "Paragraph G: authorities attempt to replace private wells with piped supplies.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       }
     ],
     "difficulty_review": {
