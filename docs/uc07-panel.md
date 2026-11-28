@@ -115,7 +115,7 @@ JSONL qua `agent.trace.Trace` (`runtime/traces/{run_id}.jsonl`), chỉ metadata,
 
 ## API
 
-Xem [`web-api.md`](web-api.md#uc-07-hội-đồng-chấm-api-panel): `POST /api/panel/runs`, `GET /api/panel/runs/{id}`, `GET /api/panel/runs/{id}/trace`.
+Xem [`web-api.md`](web-api.md) (mục "UC-07 Hội đồng chấm"): `POST /api/panel/runs`, `GET /api/panel/runs/{id}`, `GET /api/panel/runs/{id}/trace`.
 
 ## Eval offline (`uv run python -m evals.run --all`)
 
