@@ -15,6 +15,9 @@ from agent.placement.scoring import round_half, score_item
 LEGACY_ORDER = ("listening", "reading", "writing", "speaking")
 SKILLS = ("reading", "listening", "writing", "speaking")
 MINUTES = {"reading": 60, "listening": 40, "writing": 60, "speaking": 15}
+# Assignment 2.1: each Reading passage has 8-13 questions, so a paper of three passages has 24-39
+# questions; the band is 9 * correct / actual question count (linear, see submit).
+READING_QUESTIONS_MIN, READING_QUESTIONS_MAX = 8, 13
 SUMMARY_FIELDS = {"goal", "constraints", "completed", "current", "risks_and_next"}
 
 
@@ -101,8 +104,11 @@ def build_paper(number):
                         topic=item["topic"],
                     )
                 )
-        if skill == "reading" and len(questions) != 40:
-            raise ValueError("Đề Reading cần đủ 40 câu trong ba bài đọc.")
+        if skill == "reading" and not all(
+            READING_QUESTIONS_MIN <= len(item["questions"]) <= READING_QUESTIONS_MAX
+            for item in items
+        ):
+            raise ValueError("Mỗi bài đọc của đề Reading cần 8–13 câu (ba bài, tổng 24–39 câu).")
         paper[skill] = questions
     paper["writing"] = []
     for task in ("task1", "task2"):
