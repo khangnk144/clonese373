@@ -101,6 +101,8 @@ def build_paper(number):
                         topic=item["topic"],
                     )
                 )
+        if skill == "reading" and len(questions) != 40:
+            raise ValueError("Đề Reading cần đủ 40 câu trong ba bài đọc.")
         paper[skill] = questions
     paper["writing"] = []
     for task in ("task1", "task2"):

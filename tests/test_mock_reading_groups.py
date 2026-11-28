@@ -8,6 +8,7 @@ def test_reading_groups_in_new_and_saved_papers(tmp_path):
     for number in (1, 2, 3):
         session = store.create(number)
         questions = session["questions"]
+        assert len(questions) == 40
         groups = [
             list(items) for (passage, rule), items in groupby(
                 enumerate(questions, 1),
@@ -15,7 +16,7 @@ def test_reading_groups_in_new_and_saved_papers(tmp_path):
             ) if rule
         ]
         ranges = [(items[0][0], items[-1][0]) for items in groups]
-        assert ranges == ([(11, 13), (24, 26), (36, 37), (38, 39)] if number == 3 else [])
+        assert ranges == ([(11, 13), (24, 26), (36, 37), (38, 40)] if number == 3 else [(11, 13), (24, 26), (37, 40)])
         for q in questions:
             assert "from the passage for your answer." not in q["question_text"]
     def legacy_view(state):
