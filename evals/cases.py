@@ -9,6 +9,7 @@ from evals.fixtures import (
     complete_session,
     make_service,
 )
+from evals.mock_cases import MOCK_CASES
 from evals.placement_attack_cases import PLACEMENT_ATTACK_CASES
 from evals.placement_cases import PLACEMENT_CASES
 from evals.srs_cases import SRS_CASES
@@ -219,3 +220,4 @@ CASES += SRS_CASES
 CASES += WRITING_CASES
 CASES += PLACEMENT_CASES
 CASES += PLACEMENT_ATTACK_CASES
+CASES += MOCK_CASES

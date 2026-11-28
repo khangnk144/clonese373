@@ -172,111 +172,131 @@
         "question_id": "ls-cooking-class-q1",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Complete the form. Write ONE WORD AND/OR A NUMBER for the answer. Class chosen: the ______ class",
+        "question_text": "Class chosen: the ______ class",
         "word_limit": 1,
         "answer_key": "morning",
         "evidence_span": "But the market trip sounds too good to miss, so let's say the morning class.",
-        "explanation": "Daniel first considers the evening class, then changes his mind and chooses the morning class."
+        "explanation": "Daniel initially considers the evening class but chooses the morning class for the market visit.",
+        "options": [],
+        "heading": "Booking details",
+        "task_instruction": "Complete the booking form. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-cooking-class-q2",
         "question_type": "short_answer",
         "difficulty": "low",
-        "question_text": "Complete the form. Write ONE WORD AND/OR A NUMBER for the answer. Name: Daniel ______",
+        "question_text": "Name: Daniel ______",
         "word_limit": 1,
         "answer_key": "Hartley",
-        "evidence_span": "Sure. H, A, R, T, L, E, Y.",
-        "explanation": "The surname is spelled out: H-A-R-T-L-E-Y."
+        "evidence_span": "H, A, R, T, L, E, Y.",
+        "explanation": "The recording says: H, A, R, T, L, E, Y.",
+        "options": [],
+        "heading": "",
+        "task_instruction": "Complete the booking form. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-cooking-class-q3",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Complete the form. Write NO MORE THAN TWO WORDS for the answer. Hotel in Hội An: the ______ Hotel",
-        "word_limit": 2,
-        "answer_key": "Garden Palm",
+        "question_text": "Hotel in Hội An: the Garden ______ Hotel",
+        "word_limit": 1,
+        "answer_key": "Palm",
         "evidence_span": "Here in Hội An I'm at the Garden Palm Hotel.",
-        "explanation": "Daniel corrects himself: the Riverside Hotel was in Huế; in Hội An he is at the Garden Palm Hotel."
+        "explanation": "The recording says: Here in Hội An I'm at the Garden Palm Hotel.",
+        "options": [],
+        "heading": "",
+        "task_instruction": "Complete the booking form. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-cooking-class-q4",
         "question_type": "short_answer",
         "difficulty": "low",
-        "question_text": "Complete the form. Write ONE WORD AND/OR A NUMBER for the answer. Number of people: ______",
+        "question_text": "Number of people: ______",
         "word_limit": 1,
         "answer_key": "2",
-        "evidence_span": "So it's just two: me and my sister.",
-        "explanation": "The booking was going to be for four, but it is now for two. 'two' and '2' are both accepted by the scorer."
+        "evidence_span": "me and my sister.",
+        "explanation": "The recording says: me and my sister.",
+        "options": [],
+        "heading": "",
+        "task_instruction": "Complete the booking form. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-cooking-class-q5",
         "question_type": "short_answer",
         "difficulty": "low",
-        "question_text": "Complete the form. Write ONE WORD AND/OR A NUMBER for the answer. Price for a student: $______",
+        "question_text": "Student price per person: $______",
         "word_limit": 1,
         "answer_key": "$30",
         "evidence_span": "Yes, students pay thirty dollars.",
-        "explanation": "The full price is 35 dollars; students pay 30."
+        "explanation": "The recording says: Yes, students pay thirty dollars.",
+        "options": [],
+        "heading": "Fees and dietary requirements",
+        "task_instruction": "Complete the booking form. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-cooking-class-q6",
         "question_type": "short_answer",
         "difficulty": "low",
-        "question_text": "Complete the form. Write ONE WORD AND/OR A NUMBER for the answer. Dietary note: sister does not eat ______",
+        "question_text": "Dietary requirement: Daniel’s sister does not eat ______.",
         "word_limit": 1,
         "answer_key": "meat",
         "evidence_span": "My sister doesn't eat meat, but she's happy to eat fish.",
-        "explanation": "She does not eat meat (she does eat fish)."
+        "explanation": "The recording says: My sister doesn't eat meat, but she's happy to eat fish.",
+        "options": [],
+        "heading": "",
+        "task_instruction": "Complete the booking form. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-cooking-class-q7",
         "question_type": "short_answer",
         "difficulty": "low",
-        "question_text": "Complete the form. Write ONE WORD AND/OR A NUMBER for the answer. Fish soup: a speciality of ______ Vietnam",
+        "question_text": "Fish soup: a speciality of ______ Vietnam",
         "word_limit": 1,
         "answer_key": "central",
-        "evidence_span": "a fish soup, which is a speciality of central Vietnam",
-        "explanation": "The fish soup is a speciality of central Vietnam."
+        "evidence_span": "On Saturday there are four: a green papaya salad, fresh spring rolls, a fish soup, which is a speciality of central Vietnam, and a sweet soup made with beans and coconut milk for dessert.",
+        "explanation": "The recording says: On Saturday there are four: a green papaya salad, fresh spring rolls, a fish soup, which is a speciality of central Vietnam, and a sweet soup made with beans and coconut milk for dessert.",
+        "options": [],
+        "heading": "Class and visit details",
+        "task_instruction": "Complete the booking form. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-cooking-class-q8",
         "question_type": "short_answer",
         "difficulty": "low",
-        "question_text": "Complete the form. Write ONE WORD AND/OR A NUMBER for the answer. Bring: a ______",
+        "question_text": "Bring a ______ for the market visit.",
         "word_limit": 1,
         "answer_key": "hat",
         "evidence_span": "But I'd suggest bringing a hat, because the market is outdoors and it gets very hot by nine o'clock.",
-        "explanation": "The apron and recipe book are provided; the only thing to bring is a hat."
+        "explanation": "The recording says: But I'd suggest bringing a hat, because the market is outdoors and it gets very hot by nine o'clock.",
+        "options": [],
+        "heading": "",
+        "task_instruction": "Complete the booking form. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-cooking-class-q9",
-        "question_type": "multiple_choice",
+        "question_type": "short_answer",
         "difficulty": "low",
-        "question_text": "Where does the class take place?",
-        "options": [
-          "A. in the old town",
-          "B. at the Garden Palm Hotel",
-          "C. on a farm on the island",
-          "D. at the market"
-        ],
-        "answer_key": "C. on a farm on the island",
-        "evidence_span": "Our kitchen is actually on a small farm with a vegetable garden",
-        "explanation": "The kitchen is on a small farm on the island across the bridge from the old town."
+        "question_text": "Kitchen location: on a small ______ across the bridge",
+        "options": [],
+        "answer_key": "farm",
+        "evidence_span": "Our kitchen is actually on a small farm with a vegetable garden, so after the market you'll pick some herbs there as well.",
+        "explanation": "The recording says: Our kitchen is actually on a small farm with a vegetable garden, so after the market you'll pick some herbs there as well.",
+        "word_limit": 1,
+        "heading": "",
+        "task_instruction": "Complete the booking form. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-cooking-class-q10",
-        "question_type": "multiple_choice",
+        "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Who or what persuaded Daniel to book the class?",
-        "options": [
-          "A. a leaflet",
-          "B. the hotel receptionist",
-          "C. his sister",
-          "D. a website"
-        ],
-        "answer_key": "B. the hotel receptionist",
+        "question_text": "Recommended by: the hotel ______",
+        "options": [],
+        "answer_key": "receptionist",
         "evidence_span": "Well, I saw your leaflet, but to be honest it was the hotel receptionist who persuaded me.",
-        "explanation": "He saw the leaflet, but it was the hotel receptionist who persuaded him."
+        "explanation": "The recording says: Well, I saw your leaflet, but to be honest it was the hotel receptionist who persuaded me.",
+        "word_limit": 1,
+        "heading": "",
+        "task_instruction": "Complete the booking form. Write ONE WORD AND/OR A NUMBER for each answer."
       }
     ],
     "difficulty_review": {
@@ -291,7 +311,8 @@
       "status": "pending_human_review",
       "reviewer": null,
       "reviewed_at": null
-    }
+    },
+    "mock_listening_part": 1
   },
   {
     "item_id": "ls-river-volunteers",
@@ -313,128 +334,133 @@
     "questions": [
       {
         "question_id": "ls-river-volunteers-q1",
-        "question_type": "multiple_choice",
+        "question_type": "short_answer",
         "difficulty": "low",
-        "question_text": "Who started the Saigon River Volunteers?",
-        "options": [
-          "A. a group of local fishermen",
-          "B. some university students",
-          "C. the city council",
-          "D. a primary school"
-        ],
-        "answer_key": "B. some university students",
-        "evidence_span": "The group was started six years ago by a handful of university students",
-        "explanation": "The group was started by a handful of university students."
+        "question_text": "The group was founded by university ______.",
+        "options": [],
+        "answer_key": "students",
+        "evidence_span": "The group was started six years ago by a handful of university students who were tired of seeing plastic bags caught in the water hyacinth along the riverbank.",
+        "explanation": "The recording says: The group was started six years ago by a handful of university students who were tired of seeing plastic bags caught in the water hyacinth along the riverbank.",
+        "word_limit": 1,
+        "heading": "The volunteer group",
+        "task_instruction": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-river-volunteers-q2",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Complete the notes. Write ONE WORD AND/OR A NUMBER for the answer. Volunteers on a typical weekend: about ______",
+        "question_text": "About ______ volunteers attend on a typical weekend.",
         "word_limit": 1,
         "answer_key": "60",
         "evidence_span": "These days we have about three hundred registered volunteers, although on a typical weekend around sixty people turn up.",
-        "explanation": "300 are registered, but around 60 take part on a typical weekend. Note: the scorer converts number words only up to 'twenty', so 'sixty' written as a word is marked wrong."
+        "explanation": "The recording says: These days we have about three hundred registered volunteers, although on a typical weekend around sixty people turn up.",
+        "options": [],
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-river-volunteers-q3",
-        "question_type": "multiple_choice",
+        "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Where do the volunteers meet now?",
-        "options": [
-          "A. outside the ferry terminal",
-          "B. at the entrance to the riverside park",
-          "C. at the university gate",
-          "D. outside the recycling company"
-        ],
-        "answer_key": "B. at the entrance to the riverside park",
-        "evidence_span": "so now we meet at the entrance to the riverside park, next to the bus stop.",
-        "explanation": "They used to meet outside the ferry terminal, but now meet at the entrance to the riverside park."
+        "question_text": "Look for the blue ______ at the park entrance.",
+        "options": [],
+        "answer_key": "flag",
+        "evidence_span": "You'll see our blue flag.",
+        "explanation": "The recording says: You'll see our blue flag.",
+        "word_limit": 1,
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-river-volunteers-q4",
         "question_type": "short_answer",
         "difficulty": "low",
-        "question_text": "Complete the notes. Write ONE WORD ONLY for the answer. Volunteers must wear closed ______.",
+        "question_text": "Wear closed ______ to protect against broken glass.",
         "word_limit": 1,
         "answer_key": "shoes",
         "evidence_span": "What you do need is a pair of closed shoes.",
-        "explanation": "Volunteers need closed shoes, not sandals."
+        "explanation": "The recording says: What you do need is a pair of closed shoes.",
+        "options": [],
+        "heading": "Working on the riverbank",
+        "task_instruction": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-river-volunteers-q5",
         "question_type": "short_answer",
         "difficulty": "low",
-        "question_text": "Complete the notes. Write ONE WORD AND/OR A NUMBER for the answer. Size of each team: ______ people",
+        "question_text": "Number of volunteers per team: ______",
         "word_limit": 1,
         "answer_key": "5",
-        "evidence_span": "We work in teams of five",
-        "explanation": "Volunteers work in teams of five. 'five' and '5' are both accepted."
+        "evidence_span": "We work in teams of five, and every team has a leader who has done at least ten clean-ups with us.",
+        "explanation": "The recording says: We work in teams of five, and every team has a leader who has done at least ten clean-ups with us.",
+        "options": [],
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-river-volunteers-q6",
-        "question_type": "multiple_choice",
+        "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "What must every team leader have done?",
-        "options": [
-          "A. trained as a teacher",
-          "B. at least ten clean-ups with the group",
-          "C. a first-aid course",
-          "D. worked for a recycling company"
-        ],
-        "answer_key": "B. at least ten clean-ups with the group",
-        "evidence_span": "every team has a leader who has done at least ten clean-ups with us.",
-        "explanation": "Each leader has done at least ten clean-ups with the group."
+        "question_text": "Minimum number of clean-ups completed by a team leader: ______",
+        "options": [],
+        "answer_key": "10",
+        "evidence_span": "We work in teams of five, and every team has a leader who has done at least ten clean-ups with us.",
+        "explanation": "The recording says: We work in teams of five, and every team has a leader who has done at least ten clean-ups with us.",
+        "word_limit": 1,
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-river-volunteers-q7",
-        "question_type": "multiple_choice",
+        "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "What is the money from selling plastic bottles used for?",
-        "options": [
-          "A. buying gloves and bags",
-          "B. paying the team leaders",
-          "C. drinking water and snacks",
-          "D. the school programme"
-        ],
-        "answer_key": "C. drinking water and snacks",
+        "question_text": "Selling bottles pays for drinking water and ______.",
+        "options": [],
+        "answer_key": "snacks",
         "evidence_span": "The money from the bottles isn't much, but it pays for drinking water and snacks for the volunteers.",
-        "explanation": "The bottle money pays for drinking water and snacks. Gloves and bags are mentioned earlier but not linked to this money."
+        "explanation": "The recording says: The money from the bottles isn't much, but it pays for drinking water and snacks for the volunteers.",
+        "word_limit": 1,
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-river-volunteers-q8",
-        "question_type": "multiple_choice",
+        "question_type": "short_answer",
         "difficulty": "low",
-        "question_text": "What should volunteers do if they find a chemical container?",
-        "options": [
-          "A. put it in the 'everything else' bag",
-          "B. tell their team leader",
-          "C. take it to the bus stop",
-          "D. leave it in the water"
-        ],
-        "answer_key": "B. tell their team leader",
-        "evidence_span": "If you find anything dangerous, such as needles or chemical containers, don't touch it. Tell your team leader, who has special equipment for that.",
-        "explanation": "Volunteers must not touch dangerous items and should tell their team leader."
+        "question_text": "Report dangerous objects to the team ______.",
+        "options": [],
+        "answer_key": "leader",
+        "evidence_span": "Tell your team leader, who has special equipment for that.",
+        "explanation": "The recording says: Tell your team leader, who has special equipment for that.",
+        "word_limit": 1,
+        "heading": "Safety and outreach",
+        "task_instruction": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-river-volunteers-q9",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Complete the notes. Write ONE WORD ONLY for the answer. School programme: speak to ______",
+        "question_text": "School programme contact: ______",
         "word_limit": 1,
         "answer_key": "Minh",
         "evidence_span": "If you're interested, please speak to my colleague Minh, that's M, I, N, H, not to me.",
-        "explanation": "Volunteers should speak to Minh (spelled M-I-N-H), not to Linh."
+        "explanation": "The recording says: If you're interested, please speak to my colleague Minh, that's M, I, N, H, not to me.",
+        "options": [],
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-river-volunteers-q10",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Complete the notes. Write ONE WORD AND/OR A NUMBER for the answer. Target for this year: ______ tonnes",
+        "question_text": "Collection target this year, in tonnes: ______",
         "word_limit": 1,
         "answer_key": "15",
-        "evidence_span": "Last year we collected just over twelve tonnes. This year our target is fifteen, so we need all the help we can get.",
-        "explanation": "Last year was just over 12 tonnes; this year's target is 15."
+        "evidence_span": "This year our target is fifteen, so we need all the help we can get.",
+        "explanation": "The recording says: This year our target is fifteen, so we need all the help we can get.",
+        "options": [],
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."
       }
     ],
     "difficulty_review": {
@@ -449,7 +475,8 @@
       "status": "pending_human_review",
       "reviewer": null,
       "reviewed_at": null
-    }
+    },
+    "mock_listening_part": 2
   },
   {
     "item_id": "ls-metro-project",
@@ -482,7 +509,8 @@
         ],
         "answer_key": "A. The topic was good, but the research question needed narrowing.",
         "evidence_span": "She liked the topic, whether commuters would switch from motorbikes to the metro, but she thought our research question was far too broad.",
-        "explanation": "She liked the topic but found the question 'far too broad'. C and D reuse words from Hoa's joke ('transport department', 'six weeks')."
+        "explanation": "She liked the topic but found the question 'far too broad'. C and D reuse words from Hoa's joke ('transport department', 'six weeks').",
+        "task_instruction": "Choose the correct letter, A, B, C or D."
       },
       {
         "question_id": "ls-metro-project-q2",
@@ -497,7 +525,8 @@
         ],
         "answer_key": "B. They are easy for the researchers to contact.",
         "evidence_span": "There are thousands of them living near the stations in Thủ Đức, and they're easy for us to contact.",
-        "explanation": "Hoa says students are easy for them to contact; office workers are hard to reach."
+        "explanation": "Hoa says students are easy for them to contact; office workers are hard to reach.",
+        "task_instruction": "Choose the correct letter, A, B, C or D."
       },
       {
         "question_id": "ls-metro-project-q3",
@@ -512,7 +541,8 @@
         ],
         "answer_key": "C. getting between the station and their destination",
         "evidence_span": "The thing people mentioned most was how they'd get from the station to their final destination, the last few hundred metres.",
-        "explanation": "Cost came third and journey time second; getting from the station to the final destination was mentioned most. Jake wrongly assumed journey time."
+        "explanation": "Cost came third and journey time second; getting from the station to the final destination was mentioned most. Jake wrongly assumed journey time.",
+        "task_instruction": "Choose the correct letter, A, B, C or D."
       },
       {
         "question_id": "ls-metro-project-q4",
@@ -527,77 +557,86 @@
         ],
         "answer_key": "B. People in a group may simply agree with the first speaker.",
         "evidence_span": "We could, but in a group, people tend to agree with whoever speaks first, especially if they're classmates.",
-        "explanation": "Hoa's concern is that group members agree with whoever speaks first. A reflects Jake's worry about interviews, not focus groups."
+        "explanation": "Hoa's concern is that group members agree with whoever speaks first. A reflects Jake's worry about interviews, not focus groups.",
+        "task_instruction": "Choose the correct letter, A, B, C or D."
       },
       {
         "question_id": "ls-metro-project-q5",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Complete the notes. Write ONE WORD AND/OR A NUMBER for the answer. Length of each interview: ______ minutes",
+        "question_text": "Individual interviews should last ______ minutes.",
         "word_limit": 1,
         "answer_key": "20",
         "evidence_span": "I'd rather keep individual interviews and just make them shorter, twenty minutes each.",
-        "explanation": "Each interview will last twenty minutes. 'twenty' and '20' are both accepted."
+        "explanation": "The recording says: I'd rather keep individual interviews and just make them shorter, twenty minutes each.",
+        "options": [],
+        "heading": "Revising the research plan",
+        "task_instruction": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-metro-project-q6",
         "question_type": "short_answer",
         "difficulty": "high",
-        "question_text": "Complete the notes. Write ONE WORD AND/OR A NUMBER for the answer. Maximum number of questions in the new questionnaire: ______",
+        "question_text": "Maximum number of survey questions: ______",
         "word_limit": 1,
         "answer_key": "15",
         "evidence_span": "I think we should cut it to fifteen at most.",
-        "explanation": "Jake guesses 25, the pilot had 30, and the new version will have 15 at most."
+        "explanation": "The recording says: I think we should cut it to fifteen at most.",
+        "options": [],
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-metro-project-q7",
-        "question_type": "multiple_choice",
+        "question_type": "short_answer",
         "difficulty": "high",
-        "question_text": "What was the problem with question nine of the pilot survey?",
-        "options": [
-          "A. It was much too long.",
-          "B. Respondents understood 'public transport' in different ways.",
-          "C. It named a particular ride-hailing company.",
-          "D. It was left out of the paper version."
-        ],
-        "answer_key": "B. Respondents understood 'public transport' in different ways.",
+        "question_text": "Define terms because students disagreed about ride-hailing ______.",
+        "options": [],
+        "answer_key": "motorbikes",
         "evidence_span": "We asked people how often they used 'public transport', but some people counted ride-hailing motorbikes as public transport and others didn't.",
-        "explanation": "Some respondents counted ride-hailing motorbikes as public transport and others did not, so the term was understood differently. A describes the whole survey's problem."
+        "explanation": "The recording says: We asked people how often they used 'public transport', but some people counted ride-hailing motorbikes as public transport and others didn't.",
+        "word_limit": 1,
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-metro-project-q8",
-        "question_type": "multiple_choice",
+        "question_type": "short_answer",
         "difficulty": "high",
-        "question_text": "What advantage of handing out paper copies does Hoa mention?",
-        "options": [
-          "A. The data can be entered more quickly.",
-          "B. More people agree to take part.",
-          "C. People give more honest answers.",
-          "D. It costs less than an online survey."
-        ],
-        "answer_key": "B. More people agree to take part.",
-        "evidence_span": "It is, but the response rate is usually much higher face to face. People find it harder to say no.",
-        "explanation": "'The response rate is usually much higher' and 'people find it harder to say no' mean more people agree to take part. A is the opposite of Jake's concern."
+        "question_text": "Most pilot respondents studied ______.",
+        "options": [],
+        "answer_key": "business",
+        "evidence_span": "Which meant almost everyone who answered was studying business, like us.",
+        "explanation": "The recording says: Which meant almost everyone who answered was studying business, like us.",
+        "word_limit": 1,
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-metro-project-q9",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Complete the notes. Write ONE WORD ONLY for the answer. Pilot sample: almost all respondents studied ______",
+        "question_text": "Distribute questionnaires near two different ______.",
         "word_limit": 1,
-        "answer_key": "business",
-        "evidence_span": "Which meant almost everyone who answered was studying business, like us.",
-        "explanation": "Because the link was shared in their class chat, almost all respondents studied business."
+        "answer_key": "stations",
+        "evidence_span": "This time I'd like to hand out paper copies near two different stations, at different times of day, so we get a broader mix.",
+        "explanation": "The recording says: This time I'd like to hand out paper copies near two different stations, at different times of day, so we get a broader mix.",
+        "options": [],
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
         "question_id": "ls-metro-project-q10",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Complete the notes. Write ONE WORD ONLY for the answer. Hoa will contact the student ______ to find participants.",
+        "question_text": "Recruit interviewees with help from the student ______.",
         "word_limit": 1,
         "answer_key": "union",
         "evidence_span": "Then I'll prepare the interview questions and contact the student union to help us find participants.",
-        "explanation": "Hoa will contact the student union."
+        "explanation": "The recording says: Then I'll prepare the interview questions and contact the student union to help us find participants.",
+        "options": [],
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer."
       }
     ],
     "difficulty_review": {
@@ -612,7 +651,8 @@
       "status": "pending_human_review",
       "reviewer": null,
       "reviewed_at": null
-    }
+    },
+    "mock_listening_part": 3
   },
   {
     "item_id": "ls-urban-heat",
@@ -634,138 +674,133 @@
     "questions": [
       {
         "question_id": "ls-urban-heat-q1",
-        "question_type": "multiple_choice",
+        "question_type": "short_answer",
         "difficulty": "high",
-        "question_text": "According to the lecturer, when is the temperature difference between a city and the countryside often greatest?",
-        "options": [
-          "A. in the middle of the day",
-          "B. in the late afternoon",
-          "C. at night",
-          "D. in the early morning"
-        ],
-        "answer_key": "C. at night",
+        "question_text": "The temperature gap between urban and rural areas often peaks at ______.",
+        "options": [],
+        "answer_key": "night",
         "evidence_span": "In fact, in many cities the gap is greatest at night.",
-        "explanation": "The lecturer rejects the common assumption (midday) and says the gap is often greatest at night."
+        "explanation": "The recording says: In fact, in many cities the gap is greatest at night.",
+        "word_limit": 1,
+        "heading": "Patterns and causes",
+        "task_instruction": "Complete the notes. Write ONE WORD ONLY for each answer."
       },
       {
         "question_id": "ls-urban-heat-q2",
         "question_type": "short_answer",
         "difficulty": "high",
-        "question_text": "Complete the notes. Write ONE WORD ONLY for the answer. Plants cool the air through a process called ______.",
+        "question_text": "Dark road surfaces absorb heat because they reflect little ______.",
         "word_limit": 1,
-        "answer_key": "evapotranspiration",
-        "evidence_span": "Plants cool the air around them through a process called evapotranspiration.",
-        "explanation": "The process is evapotranspiration. Correct spelling is required."
+        "answer_key": "sunlight",
+        "evidence_span": "Dark surfaces, such as asphalt roads, reflect very little sunlight, and so they absorb more heat.",
+        "explanation": "The recording says: Dark surfaces, such as asphalt roads, reflect very little sunlight, and so they absorb more heat.",
+        "options": [],
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD ONLY for each answer."
       },
       {
         "question_id": "ls-urban-heat-q3",
-        "question_type": "multiple_choice",
+        "question_type": "short_answer",
         "difficulty": "high",
-        "question_text": "What does the lecturer say about the fourth cause of urban heat islands?",
-        "options": [
-          "A. It is the most important of the four.",
-          "B. Students often overlook it.",
-          "C. It mainly affects industrial areas.",
-          "D. It can be solved by planting trees."
-        ],
-        "answer_key": "B. Students often overlook it.",
-        "evidence_span": "And fourth, and this is the one students tend to forget, there's the shape of the city itself.",
-        "explanation": "'The one students tend to forget' = students often overlook it. The lecturer does not rank it as the most important."
+        "question_text": "Vegetation cools the surrounding air through ______.",
+        "options": [],
+        "answer_key": "evapotranspiration",
+        "evidence_span": "Plants cool the air around them through a process called evapotranspiration.",
+        "explanation": "The recording says: Plants cool the air around them through a process called evapotranspiration.",
+        "word_limit": 1,
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD ONLY for each answer."
       },
       {
         "question_id": "ls-urban-heat-q4",
         "question_type": "short_answer",
         "difficulty": "high",
-        "question_text": "Complete the notes. Write ONE WORD ONLY for the answer. Tall buildings along narrow streets form urban ______.",
+        "question_text": "Narrow streets lined with tall buildings form urban ______ that obstruct airflow.",
         "word_limit": 1,
         "answer_key": "canyons",
-        "evidence_span": "Tall buildings along narrow streets create what are called urban canyons",
-        "explanation": "These are called urban canyons."
+        "evidence_span": "Tall buildings along narrow streets create what are called urban canyons, which trap heat and block the wind that would otherwise carry it away.",
+        "explanation": "The recording says: Tall buildings along narrow streets create what are called urban canyons, which trap heat and block the wind that would otherwise carry it away.",
+        "options": [],
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD ONLY for each answer."
       },
       {
         "question_id": "ls-urban-heat-q5",
-        "question_type": "multiple_choice",
+        "question_type": "short_answer",
         "difficulty": "high",
-        "question_text": "Why are hot nights described as particularly dangerous?",
-        "options": [
-          "A. Outdoor workers are on the streets at night.",
-          "B. The body cannot recover from the heat of the day.",
-          "C. Air conditioners are switched off.",
-          "D. Temperatures rise suddenly after sunset."
-        ],
-        "answer_key": "B. The body cannot recover from the heat of the day.",
+        "question_text": "Hot nights leave the body little opportunity to ______.",
+        "options": [],
+        "answer_key": "recover",
         "evidence_span": "Hot nights are particularly dangerous, because the body has no chance to recover from the heat of the day.",
-        "explanation": "The body has no chance to recover. D contradicts the earlier point that cities cool gradually after sunset."
+        "explanation": "The recording says: Hot nights are particularly dangerous, because the body has no chance to recover from the heat of the day.",
+        "word_limit": 1,
+        "heading": "Health and energy demand",
+        "task_instruction": "Complete the notes. Write ONE WORD ONLY for each answer."
       },
       {
         "question_id": "ls-urban-heat-q6",
-        "question_type": "multiple_choice",
+        "question_type": "short_answer",
         "difficulty": "high",
-        "question_text": "What does the lecturer mean by 'a vicious circle'?",
-        "options": [
-          "A. Heat increases air-conditioner use, which creates more heat.",
-          "B. Cities keep spreading into the countryside.",
-          "C. Electricity prices rise every summer.",
-          "D. Outdoor workers lose income in hot weather."
-        ],
-        "answer_key": "A. Heat increases air-conditioner use, which creates more heat.",
-        "evidence_span": "Higher temperatures increase the demand for air conditioning, which raises electricity consumption and, in turn, produces even more waste heat. It's a vicious circle.",
-        "explanation": "Higher temperatures lead to more air conditioning, which produces more waste heat, which raises temperatures again."
+        "question_text": "Greater demand for air conditioning increases ______ consumption.",
+        "options": [],
+        "answer_key": "electricity",
+        "evidence_span": "Higher temperatures increase the demand for air conditioning, which raises electricity consumption and, in turn, produces even more waste heat.",
+        "explanation": "The recording says: Higher temperatures increase the demand for air conditioning, which raises electricity consumption and, in turn, produces even more waste heat.",
+        "word_limit": 1,
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD ONLY for each answer."
       },
       {
         "question_id": "ls-urban-heat-q7",
-        "question_type": "multiple_choice",
+        "question_type": "short_answer",
         "difficulty": "high",
-        "question_text": "What drawback of lighter-coloured paving does the lecturer mention?",
-        "options": [
-          "A. It is more expensive than asphalt.",
-          "B. It can redirect heat onto walls and pedestrians.",
-          "C. It wears out quickly in heavy rain.",
-          "D. It makes buildings hotter inside."
-        ],
-        "answer_key": "B. It can redirect heat onto walls and pedestrians.",
-        "evidence_span": "although there's a drawback: in some cases it simply bounces the heat onto nearby walls and pedestrians.",
-        "explanation": "'Bounces the heat onto nearby walls and pedestrians' = redirects heat onto them."
+        "question_text": "Lighter paving can reflect heat onto nearby walls and ______.",
+        "options": [],
+        "answer_key": "pedestrians",
+        "evidence_span": "in some cases it simply bounces the heat onto nearby walls and pedestrians.",
+        "explanation": "The recording says: in some cases it simply bounces the heat onto nearby walls and pedestrians.",
+        "word_limit": 1,
+        "heading": "Cooling strategies",
+        "task_instruction": "Complete the notes. Write ONE WORD ONLY for each answer."
       },
       {
         "question_id": "ls-urban-heat-q8",
-        "question_type": "multiple_choice",
+        "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Why does the lecturer mention Singapore?",
-        "options": [
-          "A. Its rules require lost greenery to be replaced on roofs and walls.",
-          "B. It has removed most of its street trees.",
-          "C. It was the first city to use cool roofs.",
-          "D. It has the strongest heat island in Asia."
-        ],
-        "answer_key": "A. Its rules require lost greenery to be replaced on roofs and walls.",
+        "question_text": "In Singapore, developers replace lost greenery with ______ on roofs and walls.",
+        "options": [],
+        "answer_key": "gardens",
         "evidence_span": "Singapore is often held up as a model here; planning rules there require developers to replace greenery lost at ground level with gardens on roofs and walls.",
-        "explanation": "Singapore is a model because developers must replace lost greenery with roof and wall gardens."
+        "explanation": "The recording says: Singapore is often held up as a model here; planning rules there require developers to replace greenery lost at ground level with gardens on roofs and walls.",
+        "word_limit": 1,
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD ONLY for each answer."
       },
       {
         "question_id": "ls-urban-heat-q9",
         "question_type": "short_answer",
         "difficulty": "high",
-        "question_text": "Complete the notes. Write ONE WORD ONLY for the answer. Open spaces that let cooler air into the centre: ventilation ______",
+        "question_text": "Planners can preserve ventilation ______ to carry cooler air into the city.",
         "word_limit": 1,
         "answer_key": "corridors",
         "evidence_span": "Planners can protect ventilation corridors, open spaces such as rivers, parks and wide roads that allow cooler air to flow into the centre.",
-        "explanation": "These are called ventilation corridors."
+        "explanation": "The recording says: Planners can protect ventilation corridors, open spaces such as rivers, parks and wide roads that allow cooler air to flow into the centre.",
+        "options": [],
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD ONLY for each answer."
       },
       {
         "question_id": "ls-urban-heat-q10",
-        "question_type": "multiple_choice",
+        "question_type": "short_answer",
         "difficulty": "high",
-        "question_text": "What condition does the lecturer attach to Ho Chi Minh City's river and canals being useful?",
-        "options": [
-          "A. Buildings along the banks must not block the breeze.",
-          "B. The canals must be cleaned first.",
-          "C. More bridges must be built.",
-          "D. Boat traffic must be reduced."
-        ],
-        "answer_key": "A. Buildings along the banks must not block the breeze.",
-        "evidence_span": "though only if the buildings along their banks don't block the breeze.",
-        "explanation": "The river and canals help only if buildings along their banks do not block the breeze."
+        "question_text": "Buildings along waterways must allow the ______ to pass through.",
+        "options": [],
+        "answer_key": "breeze",
+        "evidence_span": "For a city like Ho Chi Minh City, the river and the canals are an obvious asset, though only if the buildings along their banks don't block the breeze.",
+        "explanation": "The recording says: For a city like Ho Chi Minh City, the river and the canals are an obvious asset, though only if the buildings along their banks don't block the breeze.",
+        "word_limit": 1,
+        "heading": "",
+        "task_instruction": "Complete the notes. Write ONE WORD ONLY for each answer."
       }
     ],
     "difficulty_review": {
@@ -780,6 +815,7 @@
       "status": "pending_human_review",
       "reviewer": null,
       "reviewed_at": null
-    }
+    },
+    "mock_listening_part": 4
   }
 ]

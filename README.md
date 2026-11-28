@@ -2,9 +2,20 @@
 
 **Môn SE373 — Đề tài 06: IELTS Learning Agent (Phase 2)**
 
+## UC-09 — Thi thử bốn kỹ năng
+
+Chạy API theo hướng dẫn bên dưới. Giao diện thanh ngang nằm trong `web-v2`:
+chạy `npm ci`, `npm run dev`, mở http://localhost:3001 rồi chọn **Thi thử**.
+Ba đề dùng lại ngân hàng trong repo. Phiên 175 phút gồm Reading 60, Listening 40 (nghe và làm bài trong suốt thời gian còn lại),
+Writing 60 và Speaking dạng text 15 phút. Chọn một đoạn văn hoặc câu hỏi để tô
+đậm và ghi chú. Mở lại đề trên cùng trình duyệt để khôi phục checkpoint SQLite.
+Writing/Speaking cần model đã cấu hình. Bài chờ chấm được thử lại khi API chạy.
+Band Reading/Listening quy đổi tuyến tính trên ngân hàng luyện tập, Writing tính
+Task 2 hệ số hai; điểm tổng là trung bình bốn kỹ năng làm tròn đến nửa band.
+
 ## 1. Giới thiệu
 
-IELTS Learning Agent là hệ thống AI hỗ trợ người học tự luyện IELTS Academic. Phiên bản hiện tại cung cấp ba chức năng chạy được: thi thử Speaking dạng văn bản (UC-03), chấm Writing Task 1/2 theo band descriptors có dẫn chứng (UC-02) và ôn từ vựng theo lịch lặp ngắt quãng (UC-06). Các chức năng kiểm tra đầu vào, hội đồng giám khảo, thi thử dài và báo cáo cho giáo viên đang được phát triển trong Phase 2.
+IELTS Learning Agent là hệ thống AI hỗ trợ người học tự luyện IELTS Academic. Các luồng có backend gồm kiểm tra đầu vào (UC-01), chấm Writing (UC-02), Speaking dạng văn bản (UC-03), ôn từ vựng (UC-06) và thi thử bốn kỹ năng (UC-09). Hội đồng giám khảo và báo cáo cho giáo viên đang được phát triển.
 
 Trọng tâm của dự án là **harness** bao quanh model: tool có phân quyền, skill có contract, validator cho mọi đầu ra của model, trace cho từng lần chạy và bộ evaluation tự động.
 
@@ -19,7 +30,7 @@ Trọng tâm của dự án là **harness** bao quanh model: tool có phân quy�
 | UC-06 | Ôn từ vựng lặp ngắt quãng (SM-2) qua tool | Hoàn thành (chờ nhóm xác nhận nhãn chấm) | Tool SRS, skill `vocab-coach`, API, giao diện, trace, 14 eval case |
 | UC-01 | Kiểm tra đầu vào 4 kỹ năng | Giao diện mẫu | Màn hình với dữ liệu tĩnh |
 | UC-07 | Hội đồng hai giám khảo và moderator | Giao diện mẫu | Màn hình với dữ liệu tĩnh |
-| UC-09 | Thi thử dài, tạm dừng và tiếp tục | Giao diện mẫu | Màn hình với dữ liệu tĩnh |
+| UC-09 | Thi thử dài và khôi phục | Đã triển khai | SQLite, hàng đợi chấm, giao diện 4 kỹ năng, 5 eval offline |
 | UC-10 | Báo cáo tiến bộ, giáo viên duyệt điểm | Giao diện mẫu | Màn hình với dữ liệu tĩnh |
 
 Các use case ở trạng thái *Giao diện mẫu* xuất hiện trong sidebar để định hình trải nghiệm người dùng; chúng chưa kết nối backend và chưa được tính là chức năng hoàn chỉnh.
@@ -200,7 +211,7 @@ GitHub Actions cấu hình ở `.github/workflows/ci.yml`. Actions của organiz
 
 ## 7. Giới hạn hiện tại
 
-- Có 3 use case chạy được (UC-02, UC-03, UC-06); các UC còn lại mới là giao diện mẫu.
+- UC-01, UC-02, UC-03, UC-06 và UC-09 có backend; UC-07 và UC-10 hiện là giao diện mẫu.
 - Chỉ xử lý **text**, chưa thu âm hay chấm phát âm.
 - Band chỉ là ước lượng; chưa có benchmark Speaking/Writing có nhãn đã xác nhận.
 - Tra cứu descriptors của UC-03 theo metadata, chưa có embedding/vector store (UC-02 đã có).

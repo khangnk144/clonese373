@@ -257,6 +257,9 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
         return once("placement", lambda: PlacementService(
             PlacementStore(), default_srs_model, clock=clock, trace_dir=trace_dir))
 
+    from api.mock_routes import build_mock_router
+    app.include_router(build_mock_router(default_srs_model))
+
     app.include_router(build_placement_router(
         placement_service_factory or default_placement_service))
 
