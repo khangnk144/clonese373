@@ -41,9 +41,15 @@ async function api(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
-  if (!response.ok)
-    throw new Error((await response.json()).detail || "Không thể lưu phiên.");
-  return response.json();
+  const payload = await response.json().catch(() => null);
+  if (!response.ok && typeof payload?.detail === "string")
+    throw new Error(payload.detail);
+  if (!response.ok || !payload || typeof payload.id !== "string") {
+    throw new Error(
+      `API thi thử trả về HTTP ${response.status} khi gọi ${method} /api/mock/${path}. Kiểm tra backend tại http://127.0.0.1:8000/docs và thử lại.`,
+    );
+  }
+  return payload;
 }
 
 function Annotated({
