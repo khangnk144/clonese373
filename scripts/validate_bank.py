@@ -2,7 +2,7 @@
 
 Usage:
     python3 scripts/validate_bank.py              # per-item report, exit 1 on violations
-    python3 scripts/validate_bank.py --markdown   # same report as Markdown (docs/bank/validation-report.md)
+    python3 scripts/validate_bank.py --markdown   # Markdown, for docs/bank/validation-report.md
 
 Word-counting rule (documented in docs/data_sources.md):
   * Reading: body words of the passage = whitespace-separated tokens that contain a letter or a
@@ -105,7 +105,7 @@ def check_meta(item: dict, out: list, warn: list) -> None:
             out.append(f"missing metadata field: {key}")
     source = item.get("source")
     if source not in SOURCES:
-        out.append(f"source {str(source)[:40]!r} not in self_written/llm_generated_verified/open_license")
+        out.append(f"source {str(source)[:40]!r} not an allowed provenance value")
     if item.get("license") not in LICENSES:
         out.append(f"license {item.get('license')!r} not in {sorted(LICENSES)}")
     ver = item.get("verification") or {}

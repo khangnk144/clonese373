@@ -8,7 +8,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-_spec = importlib.util.spec_from_file_location("validate_bank", ROOT / "scripts" / "validate_bank.py")
+_spec = importlib.util.spec_from_file_location(
+    "validate_bank", ROOT / "scripts" / "validate_bank.py")
 vb = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(vb)
 

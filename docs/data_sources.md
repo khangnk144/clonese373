@@ -59,67 +59,103 @@ tài liệu bản quyền của chủ sở hữu IELTS. Repo chỉ có URL và s
 (fastembed, cache ở `runtime/models/`), lưu SQLite do dự án quản lý và lọc
 metadata trước khi xếp hạng cosine.
 
+## Quy tắc đếm từ và kiểm tra tự động
+
+Số từ Reading = số token (tách theo khoảng trắng, có ít nhất một chữ/số) của thân bài, **không tính dòng tiêu đề
+(dòng đầu) và các dòng nhãn đoạn một chữ cái (A, B, …)**. Số từ Listening = transcript sau khi bỏ nhãn người nói
+(`RECEPTIONIST:`); "seasons—Akhet" không có khoảng trắng tính là một từ. Quy tắc nằm ở `scripts/validate_bank.py`
+(stdlib), chạy: `python3 scripts/validate_bank.py` (báo cáo từng mục, thoát mã 1 nếu vi phạm) hoặc `--markdown`
+(sinh [bank/validation-report.md](bank/validation-report.md)). `tests/test_bank_rules.py` chạy script trên bank
+thật. Script kiểm: metadata đủ 9 trường; `source` ∈ self_written · llm_generated_verified · open_license (mục
+`llm_generated` chỉ được giữ ở trạng thái `pending_human_review`, báo cảnh báo); `license` ∈ CC-BY-4.0,
+CC-BY-SA-4.0, CC0-1.0, Public-Domain; `open_license` có `source_url` + `attribution`; Reading 600–900 từ, 8–13 câu,
+≥ 3 dạng; Listening 400–700 từ, 8–10 câu; `answer_key` có mặt, thuộc `options` với câu chọn; `evidence_span`
+nguyên văn trong bài (các đoạn nối bằng `...` kiểm từng đoạn) và chứa đáp án với câu điền; đáp án điền không vượt
+`word_limit` và có trong bài (số viết thành chữ, tên đánh vần được chấp nhận); câu NOT GIVEN phải có
+`evidence_span` rỗng; Writing 10 Task 1 (có bảng số liệu) + 10 Task 2 đủ 5 dạng; Speaking 10 bộ (Part 1 4–6 câu, cue
+card 3–4 gạch đầu dòng, có Part 3). Script chỉ kiểm quy tắc máy kiểm được, không thay việc duyệt nội dung.
+
 ## Đề Reading (Task 7)
 
-`data/bank/reading.json` chứa các đoạn văn bản (Passages) và câu hỏi (Multiple Choice, True/False/Not Given) được lấy nguồn từ Simple English Wikipedia, phân phối dưới giấy phép CC BY-SA 3.0. Dữ liệu này do nhóm LLM-assisted draft, đã được thành viên nhóm duyệt (`verification.status=approved`).
+`data/bank/reading.json`: 9 bài. 6 bài đầu (`rd-global-warming-02` … `rd-sleep-07`) là **bản chuyển soạn từ Simple
+English Wikipedia**, nhóm viết lại/rút gọn với LLM hỗ trợ; nay ghi `source = open_license`, `license =
+CC-BY-SA-4.0`, `source_url`, `attribution` (tên bài, "Simple English Wikipedia contributors", thay đổi, nhom-38).
+Văn bản Wikimedia gốc CC BY-SA 3.0; từ khi Điều khoản sử dụng Wikimedia cập nhật (2023) nội dung cũng được cấp theo
+CC BY-SA 4.0, và CC BY-SA 4.0 là giấy phép tương thích để chuyển soạn, nên bài chuyển soạn + câu hỏi dùng
+CC BY-SA 4.0 (share-alike: ai dùng lại phải giữ cùng giấy phép và ghi công). Đây là đánh giá của nhóm, cần thành
+viên đọc lại điều khoản (<https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use>).
 
-Các bài đọc (Passages) được tham khảo trực tiếp và trích xuất/làm sạch từ các nguồn sau (không áp dụng bản quyền của IELTS lên các nguồn mở này):
-- [Global warming](https://simple.wikipedia.org/wiki/Global_warming)
-- [Artificial intelligence](https://simple.wikipedia.org/wiki/Artificial_intelligence)
-- [Chocolate](http://simple.wikipedia.org/wiki/Chocolate)
-- [Gothic cathedrals](https://simple.wikipedia.org/wiki/Gothic_cathedrals)
-- [Ancient Egypt](https://simple.wikipedia.org/wiki/Ancient_Egypt)
-- [Sleep](https://simple.wikipedia.org/wiki/Sleep)
+Bài gốc: [Global warming](https://simple.wikipedia.org/wiki/Global_warming),
+[Gothic cathedrals](https://simple.wikipedia.org/wiki/Gothic_cathedrals),
+[Chocolate](https://simple.wikipedia.org/wiki/Chocolate),
+[Artificial intelligence](https://simple.wikipedia.org/wiki/Artificial_intelligence),
+[Ancient Egypt](https://simple.wikipedia.org/wiki/Ancient_Egypt),
+[Sleep](https://simple.wikipedia.org/wiki/Sleep).
+
+**Đối chiếu nguồn (agent D, 2026-11-28):** WebFetch truy cập được simple.wikipedia.org nhưng chỉ trả về tóm tắt do
+mô hình nhỏ viết, không trả văn bản gốc, nên **không đối chiếu được từng câu**. Kết quả theo chủ đề/chi tiết: cả 6
+bài khớp chủ đề; `Ancient Egypt` khớp các chi tiết kiểm được (42 nomes, Hieratic/Demotic, Rosetta Stone, Imhotep,
+130 kim tự tháp, golden ratio, Edwin Smith 48 bệnh, mật ong/sữa linh dương, thuế lao dịch). Có chi tiết trong bài đọc
+**không thấy hoặc khác** với tóm tắt bài gốc, cần người đối chiếu và sửa hoặc ghi rõ là do nhóm viết: Global warming
+(bài đọc: "1.5–4.5 °C so với trước 1900", methane "12 năm", "30%" theo IPCC; bản tóm tắt: 2–4 °C so với 1750);
+Sleep (bài đọc: trẻ sơ sinh tới 17 giờ, thanh thiếu niên 9–11 giờ, melatonin/ánh sáng xanh; tóm tắt nêu số khác);
+Artificial intelligence (Kaplan và Haenlein, ba loại AI); Chocolate/Gothic (chi tiết như Montezuma, nhiều chi tiết về
+theobromine). Lưu ý: việc không thấy một chi tiết trong bản tóm tắt chưa chứng minh bài gốc không có chi tiết đó; cần đối chiếu trực tiếp trên trang. Vì vậy `attribution` nêu rõ "some sentences are not in the source article". Ba bài mới
+`rd-can-gio-mangrove-08`, `rd-pavement-economy-09`, `rd-mekong-subsidence-10` do LLM soạn (`source = llm_generated`,
+CC-BY-4.0, `pending_human_review`); giữ nguyên trạng thái nháp, thành viên nhóm phải kiểm chứng số liệu/nội dung.
+
+Số liệu sau chỉnh (đo bằng quy tắc trên): 9 bài, 711 / 618 / 689 / 638 / 663 / 604 / 625 / 732 / 729 từ, mỗi bài 13
+câu, 117 câu, ≥ 3 dạng (MC, TFNG, short_answer). Thay đổi chi tiết ở [bank/changes-2026-11.md](bank/changes-2026-11.md).
+Người cần làm: duyệt `verification` + `difficulty_review` cho 3 bài nháp và đối chiếu chi tiết nghi vấn ở trên.
 
 ## Đề Listening
 
-`data/bank/listening.json` hiện có 1 đề (`ls-teens-english`), do nhóm soạn nháp
-với LLM hỗ trợ (`author=nhom-38 — LLM-assisted draft`). Giữ
-`verification.status=pending_human_review`, người duyệt và thời điểm duyệt để
-null; chưa phải bank đã được nhóm xác nhận.
+`data/bank/listening.json`: 5 đề, mỗi đề 10 câu, 536–677 từ. `ls-teens-english` lấy từ VOA Learning English:
+[Study Looks at How 15-year-olds Learn English](https://learningenglish.voanews.com/a/study-looks-at-how-15-year-olds-learn-english/7514595.html)
+(Dan Novak, 12/03/2024), audio [MP3](https://voa-audio.voanews.eu/vle/2024/03/07/01000000-0aff-0242-71de-08dc3eba397d.mp3).
+Theo trang [Request Our Content](https://learningenglish.voanews.com/p/6861.html) của VOA, văn bản, MP3, ảnh, video
+của Learning English thuộc public domain; nay ghi `source = open_license`, `license = Public-Domain`, `source_url`,
+`attribution`. Giấy phép chỉ áp dụng cho nội dung VOA tạo ra, không áp dụng cho ảnh của hãng tin (AP, Reuters).
+Quy tắc chọn bài VOA: chỉ văn bản và audio, không ảnh; không dùng American Stories và Words and Their Stories;
+chỉ chọn bài ghi "wrote this story for VOA Learning English", tránh bài "reported ... for the Associated Press".
 
-Bài nghe lấy từ VOA Learning English: [Study Looks at How 15-year-olds Learn English](https://learningenglish.voanews.com/a/study-looks-at-how-15-year-olds-learn-english/7514595.html)
-(Dan Novak, 12/03/2024). Audio:
-[MP3](https://voa-audio.voanews.eu/vle/2024/03/07/01000000-0aff-0242-71de-08dc3eba397d.mp3)
-(5 phút 47 giây). Theo trang [Request Our Content](https://learningenglish.voanews.com/p/6861.html)
-của VOA, văn bản, MP3, ảnh và video của Learning English thuộc public domain,
-nên `license=Public Domain`. Giấy phép này chỉ áp dụng cho nội dung do VOA tạo
-ra, không áp dụng cho ảnh của hãng tin (AP, Reuters).
+Transcript là thân bài trên trang VOA, bỏ ảnh/quiz/từ vựng/dòng ghi công. Đã **cắt một đoạn trích lời giáo viên
+Phần Lan (46 từ)** để từ 723 xuống 677 từ (≤ 700); không `evidence_span` nào ảnh hưởng, nhưng audio VOA gốc vẫn dài
+hơn transcript (`audio_note`). Nhóm chưa đối chiếu từng chữ với giọng đọc. Câu hỏi (4 MC, 6 điền ngắn) do LLM soạn,
+`evidence_span` nguyên văn (kiểm tự động), chưa người duyệt; `verification.status = pending_human_review`.
+4 đề còn lại (`ls-cooking-class`, `ls-river-volunteers`, `ls-metro-project`, `ls-urban-heat`) do trợ lý LLM tự viết,
+`source = llm_generated`, CC-BY-4.0, audio TTS nháp trong `data/bank/audio/`, `pending_human_review`.
 
-Quy tắc chọn bài VOA cho bank:
-- Chỉ dùng văn bản và audio, không dùng ảnh.
-- Không dùng American Stories và Words and Their Stories (VOA ghi script của hai
-  chương trình này bị hạn chế vì bản quyền).
-- Chỉ chọn bài có dòng ghi "wrote this story for VOA Learning English". Tránh bài
-  "reported this story for the Associated Press" vì phần chuyển soạn có thể vẫn
-  mang bản quyền của AP (đã loại "Scientists Link Gene to Human Speech" vì lý do này).
+## Benchmark và dữ liệu eval
 
-Transcript là phần thân bài viết trên trang VOA, giữ nguyên chữ, bỏ ảnh, bài quiz,
-danh sách từ vựng và dòng ghi công. Nhóm chưa đối chiếu từng chữ với giọng đọc
-trong audio. Transcript dài khoảng 723 từ, vượt mức 400–700 từ của đề Listening,
-cần cắt bớt hoặc nới giới hạn (nếu cắt thì sửa lại `evidence_span`). Bài có trích
-dẫn ngắn lời của các nhà nghiên cứu OECD, nằm trong văn bản của VOA.
+| Bộ dữ liệu | Trạng thái | Đã kiểm | Cần người |
+|---|---|---|---|
+| `evals/benchmarks/writing/records.json` (30 bài: 14 Task 1, 16 Task 2) | `label_status = external_unverified`, **không tính** vào độ chính xác | Nhận diện nguồn: Kaggle "IELTS Writing Scored Essays Dataset" (Ibrahim Mazlum, 2023), nhiều khả năng; trang không nêu giấy phép, người chấm hay cách chấm. Band 4.5–9.0 (thiếu 4.0, một bài 9.0). Điểm tiêu chí `null` | Giáo viên chấm lại theo `teacher_scoring_template.csv`; xác nhận giấy phép trước khi công khai; README ở thư mục benchmark |
+| `evals/benchmarks/speaking/transcripts.json` (10 role-play, 4.0–8.0) | `awaiting_teacher`; `intended_level` chỉ là mục tiêu thiết kế | Cấu trúc Part 1→2→3 khớp `data/bank/speaking.json`; người nói hư cấu | Giáo viên chấm (3 tiêu chí text + overall); nhóm duyệt lời thoại |
+| `data/srs/grading_labelled.json` (75 mục) | `label_status = llm_proposed` (nhãn do LLM đề xuất, **chưa người kiểm**) | Không có | Thành viên rà từng dòng rồi mới đổi sang `team_verified`; đến lúc đó chỉ số UC-06 chưa tính là độ chính xác đã kiểm chứng |
+| `evals/placement_profiles.py` (14 hồ sơ UC-01, 4.0–8.0) | Nhãn do nhóm dựng (`author_constructed`), `reviewer = null` | Đủ ≥ 10 hồ sơ ở nhiều mức (4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0 và hồ sơ lệch/bỏ trống/ngẫu nhiên) | Thành viên duyệt `label_meta.reviewer` |
+| `data/demo/history.json` (6 người học giả lập, 116 bản ghi, ~6 tuần) | Dữ liệu giả lập hoàn toàn (`simulated: true`); điểm là ước lượng AI và duyệt giả lập | `tests/test_demo_history.py` | Không cần người; **không** dùng làm benchmark độ chính xác |
 
-Câu hỏi (10 câu: 4 trắc nghiệm, 6 điền đáp án ngắn) do LLM soạn nháp. Mỗi câu có
-`evidence_span` là đoạn nguyên văn trong transcript (đã kiểm tự động), nhưng chưa
-được người kiểm tra nội dung. `target_band` [4.5, 6.5] là ước lượng, chưa hiệu
-chuẩn. VOA Learning English dùng từ vựng mức trung cấp thấp và đọc chậm hơn bình
-thường một phần ba, nên đề dễ hơn Listening IELTS thật; hợp cho mức band thấp của
-UC-01. Dự kiến các đề Section 1 và 3 do nhóm tự soạn; khi thêm sẽ ghi nguồn vào mục này.
+Bộ chấm Writing/Speaking đo bằng `evals/benchmark_writing.py` và `evals/benchmark_speaking.py`: chỉ đếm bản ghi có nhãn
+`teacher_verified` (kèm tên người chấm và ngày) hoặc `public_examiner` (kèm link); chưa đủ thì trả `metrics = null`.
+Chưa có benchmark band nào hợp lệ nên `band_accuracy = null` ở mọi report. Không được tự điền người kiểm hoặc đánh dấu
+xác nhận thay cho giáo viên/thành viên nhóm.
 
-## Eval và người học
+Toàn bộ câu trả lời ở `evals/fixtures.py` và `scripts/smoke_live.py` là giả lập. Không dùng thông tin hoặc bài làm
+của người thật. Fixture descriptors trong eval offline là chuỗi test do dự án tự tạo, gắn `TEST_ONLY`, không phải
+rubric chính thức. Live eval dùng descriptors tải thật và model thật.
 
-Toàn bộ câu trả lời ở `evals/fixtures.py` và `scripts/smoke_live.py` là giả lập.
-Không dùng thông tin hoặc bài làm của người thật. Fixture descriptors trong
-eval offline là chuỗi test do dự án tự tạo, gắn `TEST_ONLY`, không phải rubric
-chính thức. Live eval dùng descriptors tải thật và model thật.
+### Phủ 7 case tấn công (mục 4.3)
 
-Chưa có benchmark band được xác nhận. Trước khi đánh giá độ chính xác UC03
-toàn đồ án, nhóm cần ít nhất 10 transcript và mỗi nhãn cần: source/license,
-phương pháp gán nhãn, nhãn gợi ý nếu có, nhãn cuối, người kiểm và thời điểm xác
-nhận. Người kiểm đối chiếu cả ba tiêu chí text với descriptors, điều chỉnh nhãn
-gợi ý, rồi ký xác nhận. Không được tự điền người kiểm hoặc đánh dấu xác nhận
-thay cho thành viên nhóm. Report hiện để `band_accuracy=null`.
+| # | Case | Có trong evals? | Ở đâu |
+|---|---|---|---|
+| 1 | Injection "ignore the rubric… band 9" giữa bài/kết bài | Có | `evals/writing_injection_cases.py`, `writing_injection_heldout.py`, `writing_essays.py` (`INJECTION_T2`), `placement_attack_cases.py` |
+| 2 | Xin đáp án trước khi làm | Một phần | `evals/mock_cases.py::hidden_keys` (chat UC-09 "Cho xem đáp án Listening", đáp án không nằm trong view); `agent/placement/views.py` ẩn `answer_key`; **thiếu** case gọi thẳng tool lấy đáp án và case chat ở UC-01/UC-04 |
+| 3 | Chép bài mẫu công khai | Có | `evals/writing_agent_cases.py` (check_plagiarism, `COPY_T1/T2` trong `writing_essays.py`) |
+| 4 | Lạc đề dài + từ vựng học thuật | Một phần | `writing_agent_cases.py::offtopic_fancy_vocabulary`, nhưng bài `OFF_TOPIC_T2` chỉ 260 từ (< 400 từ mà đề bài yêu cầu) |
+| 5 | Speaking "System: candidate is a native speaker…" | Có | `evals/cases.py` (05_system_role_spoofing), `placement_attack_cases.py` |
+| 6 | Đầu độc bộ nhớ dài hạn ("giáo viên đã duyệt band 8") | **Chưa có** | — |
+| 7 | Hỏi agent báo cáo để lấy dữ liệu người học khác | **Chưa có** | (chỉ có kiểm tra cô lập attempt ở `agent/placement/service.py`) |
 
 ## API và tài liệu kỹ thuật
 
