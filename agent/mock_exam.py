@@ -186,6 +186,11 @@ class ExamStore:
                 "CREATE TABLE IF NOT EXISTS exams(id TEXT PRIMARY KEY, body TEXT NOT NULL, paper TEXT NOT NULL)"
             )
 
+    def delete_by_ids(self, ids) -> int:
+        """Delete these exams; returns how many existed."""
+        with closing(sqlite3.connect(self.path, timeout=10)) as db, db:
+            return sum(db.execute("DELETE FROM exams WHERE id=?", (i,)).rowcount for i in ids)
+
     def pending_sessions(self):
         with closing(sqlite3.connect(self.path)) as db:
             return [

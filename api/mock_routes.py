@@ -4,13 +4,15 @@ import time
 from contextlib import asynccontextmanager, suppress
 from typing import Literal
 
-from fastapi import APIRouter, BackgroundTasks, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 
+from agent.auth.models import Principal
 from agent.mock_exam import ExamStore, chat, public_view
 from agent.placement.estimator import ask_band
 from agent.placement.scoring import round_half
 from agent.trace import Trace
+from api.auth import check_owner, learner_principal, register_owner
 
 EXAM_RUBRIC = """Assess an IELTS Academic practice response on bands 0–9 in 0.5 steps.
 Writing: evaluate task achievement/response, coherence and cohesion, lexical resource and grammar.
@@ -110,12 +112,12 @@ def grade_pending(store, key, model_factory):
         store.update(key, finish)
 
 
-def build_mock_router(model_factory):
+def build_mock_router(model_factory, exam_store_factory=ExamStore):
     async def recover():
         while True:
             await asyncio.sleep(60)
             try:
-                store = ExamStore()
+                store = exam_store_factory()
                 for key in await asyncio.to_thread(store.pending_sessions):
                     await asyncio.to_thread(grade_pending, store, key, model_factory)
             except Exception:
@@ -131,7 +133,8 @@ def build_mock_router(model_factory):
             with suppress(asyncio.CancelledError):
                 await task
 
-    router = APIRouter(prefix="/api/mock", lifespan=lifespan)
+    router = APIRouter(prefix="/api/mock", lifespan=lifespan,
+                       dependencies=[Depends(learner_principal)])
 
     def call(fn, *args):
         try:
@@ -141,34 +144,51 @@ def build_mock_router(model_factory):
         except ValueError as exc:
             raise HTTPException(409, str(exc)) from None
 
+    def mine(request, principal, key):
+        """Someone else's exam answers exactly like a missing one (and is audited)."""
+        if not check_owner(request, "mock_exam", key, principal):
+            raise HTTPException(404, "Không tìm thấy phiên.")
+
     @router.post("/papers/{number}")
-    def start(number: int):
-        return call(ExamStore().create, number)
+    def start(number: int, request: Request, principal: Principal = Depends(learner_principal)):
+        view = call(exam_store_factory().create, number)
+        register_owner(request, "mock_exam", view["id"], principal)
+        return view
 
     @router.get("/{key}")
-    def resume(key: str):
-        return call(ExamStore().update, key, public_view)
+    def resume(key: str, request: Request, principal: Principal = Depends(learner_principal)):
+        mine(request, principal, key)
+        return call(exam_store_factory().update, key, public_view)
 
     @router.post("/{key}/reopen")
-    def reopen(key: str):
-        return call(ExamStore().reopen, key)
+    def reopen(key: str, request: Request, principal: Principal = Depends(learner_principal)):
+        mine(request, principal, key)
+        return call(exam_store_factory().reopen, key)
 
     @router.put("/{key}")
-    def checkpoint(key: str, request: Checkpoint, background: BackgroundTasks):
-        view = call(ExamStore().save, key, request)
+    def checkpoint(key: str, request: Checkpoint, background: BackgroundTasks,
+                   http: Request, principal: Principal = Depends(learner_principal)):
+        mine(http, principal, key)
+        store = exam_store_factory()
+        view = call(store.save, key, request)
         if request.confirm_submit and view["pending"]:
-            background.add_task(grade_pending, ExamStore(), key, model_factory)
+            background.add_task(grade_pending, store, key, model_factory)
         return view
 
     @router.post("/{key}/retry")
-    def retry(key: str, background: BackgroundTasks):
-        view = resume(key)
+    def retry(key: str, background: BackgroundTasks, request: Request,
+              principal: Principal = Depends(learner_principal)):
+        mine(request, principal, key)
+        store = exam_store_factory()
+        view = call(store.update, key, public_view)
         if view["pending"]:
-            background.add_task(grade_pending, ExamStore(), key, model_factory)
+            background.add_task(grade_pending, store, key, model_factory)
         return view
 
     @router.post("/{key}/chat")
-    def help_message(key: str, request: Message):
-        return call(ExamStore().update, key, lambda s: chat(s, request.text))
+    def help_message(key: str, message: Message, request: Request,
+                     principal: Principal = Depends(learner_principal)):
+        mine(request, principal, key)
+        return call(exam_store_factory().update, key, lambda s: chat(s, message.text))
 
     return router

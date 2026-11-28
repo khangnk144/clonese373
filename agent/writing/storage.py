@@ -75,3 +75,8 @@ class WritingStore:
     def delete(self, attempt_id: str):
         with self.connect() as db:
             db.execute("DELETE FROM attempts WHERE id=?", (attempt_id,))
+
+    def delete_by_ids(self, ids) -> int:
+        """Delete these attempts; returns how many existed."""
+        with self.connect() as db:
+            return sum(db.execute("DELETE FROM attempts WHERE id=?", (i,)).rowcount for i in ids)

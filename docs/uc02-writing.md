@@ -151,7 +151,7 @@ Xem mục `/api/writing/*` trong [`web-api.md`](web-api.md).
 - Dẫn chứng nguyên văn chứng minh nguồn trích, không chứng minh nhận xét hay band đúng.
 - Nhiều đoạn trùng nhau: offset dùng lần xuất hiện đầu tiên.
 - Offset là vị trí **code point của Python**, còn chuỗi JavaScript là UTF-16: client phải cắt bằng `Array.from(essay)`.
-- Chỉ xử lý text; app local không có xác thực; claim bài chỉ trong một tiến trình.
+- Chỉ xử lý text; truy cập bài viết qua đăng nhập + chủ sở hữu (xem `docs/auth.md`); claim bài chỉ trong một tiến trình.
 - Lần đầu chạy `fastembed` tải model (khoảng 65 MB trên đĩa) về `runtime/models/`; trên Windows Hugging Face cảnh báo về symlink là vô hại.
 
 ## Chưa làm

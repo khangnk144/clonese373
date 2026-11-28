@@ -51,8 +51,8 @@ Toàn bộ kết quả cuối được kiểm tra bằng SpeakingAssessment trư
 
 ## Giới hạn cần biết
 
-- Đây là app local không có tài khoản; mã phiên là khả năng truy cập dữ liệu demo.
-  Không dùng cho người thật/multi-user trước khi bổ sung authentication và scope.
+- Đã có đăng nhập, vai trò learner/teacher và kiểm tra chủ sở hữu bài làm (xem `docs/auth.md`); tài khoản
+  chỉ là demo hư cấu, chưa dùng cho người thật.
 - Kiểm tra quote chứng minh nguồn trích, không tự chứng minh nhận xét/band đúng.
 - Kiểm tra lặp dùng chuẩn hoá, SequenceMatcher, độ trùng token, rồi một model
   invocation riêng so sánh mục đích câu hỏi. Model reviewer có thể sai; không

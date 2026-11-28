@@ -1,5 +1,6 @@
 import { BarChart3, BrainCircuit, Clock3, Home, Mic, PenTool, Scale, Target } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import type { Role } from '@legacy/services/auth-api';
 import type { UsecaseId } from '@legacy/types/usecases';
 
 export interface NavItem {
@@ -8,6 +9,8 @@ export interface NavItem {
   icon: LucideIcon;
   /** Short chip: home cards and the one-line description under the name in nav dropdowns. */
   badge?: string;
+  /** Roles that see this entry. The same screen id may appear twice with a different label per role. */
+  roles: readonly Role[];
 }
 
 /** Pastel family of a group; class strings per tone live in tone-styles.ts. */
@@ -21,45 +24,39 @@ export interface NavGroup {
   items: readonly NavItem[];
 }
 
-const item = (id: UsecaseId, label: string, icon: LucideIcon, badge?: string): NavItem => ({ id, label, icon, badge });
+const LEARNER: readonly Role[] = ['learner'];
+const TEACHER: readonly Role[] = ['teacher'];
+const BOTH: readonly Role[] = ['learner', 'teacher'];
 
-const HOME = item('home', 'Trang chủ', Home);
-const PLACEMENT = item('uc01-placement', 'Kiểm tra đầu vào', Target, '4 kỹ năng');
-const LONG_TEST = item('uc09-longtest', 'Thi thử 4 kỹ năng', Clock3, '175 phút');
-const WRITING = item('uc02-writing', 'Writing', PenTool, 'Task 1 & 2');
-const SPEAKING = item('uc03-speaking', 'Speaking', Mic, '3 phần');
-const VOCAB = item('uc06-srs', 'Từ vựng', BrainCircuit, 'Flashcard');
-const PANEL = item('uc07-panel', 'Hội đồng chấm', Scale, '2 giám khảo');
-const REPORTS = item('uc10-reports', 'Báo cáo & duyệt điểm', BarChart3, 'Tiến độ học tập');
+const item = (
+  id: UsecaseId,
+  label: string,
+  icon: LucideIcon,
+  roles: readonly Role[],
+  badge?: string
+): NavItem => ({ id, label, icon, badge, roles });
+
+const HOME = item('home', 'Trang chủ', Home, BOTH);
+const PLACEMENT = item('uc01-placement', 'Kiểm tra đầu vào', Target, LEARNER, '4 kỹ năng');
+const LONG_TEST = item('uc09-longtest', 'Thi thử 4 kỹ năng', Clock3, LEARNER, '175 phút');
+const WRITING = item('uc02-writing', 'Writing', PenTool, LEARNER, 'Task 1 & 2');
+const SPEAKING = item('uc03-speaking', 'Speaking', Mic, LEARNER, '3 phần');
+const VOCAB = item('uc06-srs', 'Từ vựng', BrainCircuit, LEARNER, 'Flashcard');
+const MY_PROGRESS = item('uc10-reports', 'Tiến bộ của tôi', BarChart3, LEARNER, 'Điểm & mục tiêu tuần');
+const PANEL = item('uc07-panel', 'Hội đồng chấm', Scale, TEACHER, '2 giám khảo');
+const REPORTS = item('uc10-reports', 'Báo cáo & duyệt điểm', BarChart3, TEACHER, 'Tiến độ học tập');
 
 // Single source for top nav (+ dropdowns), mobile menu, home cards, footer and breadcrumb. Order = learner journey.
-// "Giáo viên" is a temporary public entry until accounts/roles exist.
+// Learners practise; teachers review (accounts and roles come from the login, see docs/auth.md).
 export const NAV_GROUPS: readonly NavGroup[] = [
   { id: 'home', label: 'Trang chủ', tone: 'blush', items: [HOME] },
   { id: 'placement', label: 'Kiểm tra đầu vào', tone: 'peach', items: [PLACEMENT] },
   { id: 'exam', label: 'Thi thử', tone: 'peach', items: [LONG_TEST] },
   { id: 'practice', label: 'Luyện đề', tone: 'blush', items: [WRITING, SPEAKING] },
   { id: 'review', label: 'Ôn tập', tone: 'blush', items: [VOCAB] },
+  { id: 'progress', label: 'Tiến bộ của tôi', tone: 'lavender', items: [MY_PROGRESS] },
   { id: 'teacher', label: 'Giáo viên', tone: 'lavender', items: [PANEL, REPORTS] },
 ];
-
-const ALL_ITEMS: readonly NavItem[] = NAV_GROUPS.flatMap((g) => g.items);
-
-/** The learning features (everything except the home entry). */
-export const FEATURE_COUNT = ALL_ITEMS.length - 1;
-
-export const NAV_BY_ID: Readonly<Record<UsecaseId, NavItem>> = Object.fromEntries(
-  ALL_ITEMS.map((i) => [i.id, i])
-) as Record<UsecaseId, NavItem>;
-
-export const groupById = (id: string): NavGroup => {
-  const group = NAV_GROUPS.find((g) => g.id === id);
-  if (!group) throw new Error(`Unknown nav group: ${id}`);
-  return group;
-};
-
-export const groupOfItem = (itemId: UsecaseId): NavGroup =>
-  NAV_GROUPS.find((g) => g.items.some((i) => i.id === itemId)) ?? NAV_GROUPS[0];
 
 export interface SiteSection {
   title: string;
@@ -67,19 +64,47 @@ export interface SiteSection {
   items: readonly NavItem[];
 }
 
-const sectionOf = (groupId: string): SiteSection => {
-  const { label, tone, items } = groupById(groupId);
-  return { title: label, tone, items };
-};
+/** Navigation as one role sees it: only that role's groups and items, empty groups dropped. */
+export interface RoleNav {
+  groups: readonly NavGroup[];
+  /** Home cards and footer columns: every group except home (the two single-test groups share one section). */
+  sections: readonly SiteSection[];
+  byId: (id: UsecaseId) => NavItem;
+  groupOfItem: (id: UsecaseId) => NavGroup;
+  /** The learning features (everything except the home entry). */
+  featureCount: number;
+  canOpen: (id: UsecaseId) => boolean;
+}
 
-// Home card sections and footer columns: every nav group except home; the two single-test groups share one section.
-export const SITE_SECTIONS: readonly SiteSection[] = [
-  {
-    title: 'Kiểm tra & thi thử',
-    tone: groupById('placement').tone,
-    items: [...groupById('placement').items, ...groupById('exam').items],
-  },
-  sectionOf('practice'),
-  sectionOf('review'),
-  sectionOf('teacher'),
-];
+const cache = new Map<Role, RoleNav>();
+
+export function buildNav(role: Role): RoleNav {
+  const hit = cache.get(role);
+  if (hit) return hit;
+  const groups: NavGroup[] = NAV_GROUPS.map((g) => ({
+    ...g,
+    items: g.items.filter((i) => i.roles.includes(role)),
+  })).filter((g) => g.items.length > 0);
+  const items = groups.flatMap((g) => g.items);
+  const byIdMap = new Map(items.map((i) => [i.id, i]));
+  const group = (id: string) => groups.find((g) => g.id === id);
+  const section = (g: NavGroup): SiteSection => ({ title: g.label, tone: g.tone, items: g.items });
+  const sections: SiteSection[] = [];
+  const tests = [group('placement'), group('exam')].filter((g): g is NavGroup => g !== undefined);
+  if (tests.length > 0) {
+    sections.push({ title: 'Kiểm tra & thi thử', tone: tests[0].tone, items: tests.flatMap((g) => g.items) });
+  }
+  for (const g of groups) {
+    if (g.id !== 'home' && g.id !== 'placement' && g.id !== 'exam') sections.push(section(g));
+  }
+  const nav: RoleNav = {
+    groups,
+    sections,
+    byId: (id) => byIdMap.get(id) ?? HOME,
+    groupOfItem: (id) => groups.find((g) => g.items.some((i) => i.id === id)) ?? groups[0],
+    featureCount: items.length - 1,
+    canOpen: (id) => byIdMap.has(id),
+  };
+  cache.set(role, nav);
+  return nav;
+}
