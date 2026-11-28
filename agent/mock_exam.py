@@ -17,6 +17,48 @@ MINUTES = {"reading": 60, "listening": 30, "writing": 60, "speaking": 14}
 SUMMARY_FIELDS = {"goal", "constraints", "completed", "current", "risks_and_next"}
 
 
+LISTENING_ORDER = ("ls-cooking-class", "ls-river-volunteers", "ls-metro-project", "ls-urban-heat")
+
+
+def repair_listening(s):
+    """Upgrade unsubmitted, rotated snapshots; answers and annotations follow question IDs."""
+    if "listening" in s["scores"]:
+        return False
+    old = s["paper"]["listening"]
+    groups = tuple(dict.fromkeys(q["group"] for q in old))
+    if groups == LISTENING_ORDER:
+        return False
+    by_group = {group: [q for q in old if q["group"] == group] for group in groups}
+    for q in build_paper(s["number"])["listening"]:
+        if q["group"] not in groups:
+            by_group.setdefault(q["group"], []).append(q)
+    new = [q for group in LISTENING_ORDER for q in by_group[group]]
+    index = {(q["group"], q["question_id"]): i for i, q in enumerate(new)}
+    remap = {i: index.get((q["group"], q["question_id"])) for i, q in enumerate(old)}
+    answers = s["answers"].get("listening", {})
+    marks = s["marks"].get("listening", [])
+    # Retain original work, including any questions from the retired VOA section.
+    s["previous_listening"] = dict(questions=old, answers=answers, marks=marks, cursor=s["cursor"])
+    s["answers"]["listening"] = {
+        str(remap[int(k)]): value for k, value in answers.items() if remap.get(int(k)) is not None
+    }
+    kept = []
+    for mark in marks:
+        target = mark["target"]
+        if target.startswith("q") and target[1:].isdigit():
+            pos = remap.get(int(target[1:]))
+            if pos is not None:
+                kept.append(dict(mark, target=f"q{pos}"))
+        elif target in LISTENING_ORDER:
+            kept.append(mark)
+    s["marks"]["listening"] = kept
+    if s["skill"] == "listening":
+        s["cursor"] = remap.get(s["cursor"]) or 0
+    s["paper"]["listening"] = new
+    s["revision"] += 1
+    return True
+
+
 def build_paper(number):
     def bank(skill):
         items = json.loads((ROOT / f"data/bank/{skill}.json").read_text(encoding="utf8"))
@@ -37,12 +79,7 @@ def build_paper(number):
         if skill == "listening":
             # These four recordings form the ordered conversation/talk sequence.
             by_id = {item["item_id"]: item for item in bank_items}
-            sections = (
-                "ls-cooking-class",
-                "ls-river-volunteers",
-                "ls-metro-project",
-                "ls-urban-heat",
-            )
+            sections = LISTENING_ORDER
             if any(section not in by_id for section in sections):
                 raise ValueError("Ngân hàng Listening chưa có đủ bốn phần được phép sử dụng.")
             items = [by_id[section] for section in sections]
@@ -174,6 +211,8 @@ class ExamStore:
                 raise KeyError(key)
             state = json.loads(row[0])
             state["paper"] = json.loads(row[1])
+            if repair_listening(state):
+                db.execute("UPDATE exams SET paper=? WHERE id=?", (json.dumps(state["paper"]), key))
             result = action(state)
             del state["paper"]
             db.execute("UPDATE exams SET body=? WHERE id=?", (json.dumps(state), key))
