@@ -20,101 +20,6 @@ SUMMARY_FIELDS = {"goal", "constraints", "completed", "current", "risks_and_next
 LISTENING_ORDER = ("ls-cooking-class", "ls-river-volunteers", "ls-metro-project", "ls-urban-heat")
 
 
-# UC-09 booking form. Prompts follow the order of the recorded conversation.
-BOOKING_FIELDS = {
-    "ls-cooking-class-q1": ("Class chosen: the ______ class", "morning"),
-    "ls-cooking-class-q2": ("Name: Daniel ______", "Hartley"),
-    "ls-cooking-class-q3": ("Hotel in Hội An: the Garden ______ Hotel", "Palm"),
-    "ls-cooking-class-q4": ("Number of people: ______", "2"),
-    "ls-cooking-class-q5": ("Student price per person: $______", "$30"),
-    "ls-cooking-class-q6": ("Dietary requirement: Daniel’s sister does not eat ______.", "meat"),
-    "ls-cooking-class-q7": ("Fish soup: a speciality of ______ Vietnam", "central"),
-    "ls-cooking-class-q8": ("Bring a ______ for the market visit.", "hat"),
-    "ls-cooking-class-q9": ("Kitchen location: on a small ______ across the bridge", "farm"),
-    "ls-cooking-class-q10": ("Recommended by: the hotel ______", "receptionist"),
-}
-
-
-def booking_form(questions, answers):
-    changed = False
-    for i, q in enumerate(questions):
-        if q["question_id"] not in BOOKING_FIELDS:
-            continue
-        prompt, key = BOOKING_FIELDS[q["question_id"]]
-        if q["question_text"] == prompt:
-            continue
-        index = str(i)
-        if index in answers and answers[index].strip().casefold() == q["answer_key"].casefold():
-            answers[index] = key.lstrip("$")
-        q.update(
-            question_text=prompt,
-            answer_key=key,
-            question_type="short_answer",
-            options=[],
-            word_limit=1,
-        )
-        changed = True
-    return changed
-
-
-# Each block follows the recording. Earlier questions in the metro discussion
-# retain their original multiple-choice format.
-LISTENING_NOTES = {
-    "ls-river-volunteers": (1, (
-        ("The group was founded by university ______.", "students", "The volunteer group"),
-        ("About ______ volunteers attend on a typical weekend.", "60", ""),
-        ("Look for the blue ______ at the park entrance.", "flag", ""),
-        ("Wear closed ______ to protect against broken glass.", "shoes", "Working on the riverbank"),
-        ("Number of volunteers per team: ______", "5", ""),
-        ("Minimum number of clean-ups completed by a team leader: ______", "10", ""),
-        ("Selling bottles pays for drinking water and ______.", "snacks", ""),
-        ("Report dangerous objects to the team ______.", "leader", "Safety and outreach"),
-        ("School programme contact: ______", "Minh", ""),
-        ("Collection target this year, in tonnes: ______", "15", ""),
-    )),
-    "ls-metro-project": (5, (
-        ("Individual interviews should last ______ minutes.", "20", "Revising the research plan"),
-        ("Maximum number of survey questions: ______", "15", ""),
-        ("Define terms because students disagreed about ride-hailing ______.", "motorbikes", ""),
-        ("Most pilot respondents studied ______.", "business", ""),
-        ("Distribute questionnaires near two different ______.", "stations", ""),
-        ("Recruit interviewees with help from the student ______.", "union", ""),
-    )),
-    "ls-urban-heat": (1, (
-        ("The temperature gap between urban and rural areas often peaks at ______.", "night", "Patterns and causes"),
-        ("Dark road surfaces absorb heat because they reflect little ______.", "sunlight", ""),
-        ("Vegetation cools the surrounding air through ______.", "evapotranspiration", ""),
-        ("Narrow streets lined with tall buildings form urban ______ that obstruct airflow.", "canyons", ""),
-        ("Hot nights leave the body little opportunity to ______.", "recover", "Health and energy demand"),
-        ("Greater demand for air conditioning increases ______ consumption.", "electricity", ""),
-        ("Lighter paving can reflect heat onto nearby walls and ______.", "pedestrians", "Cooling strategies"),
-        ("In Singapore, developers replace lost greenery with ______ on roofs and walls.", "gardens", ""),
-        ("Planners can preserve ventilation ______ to carry cooler air into the city.", "corridors", ""),
-        ("Buildings along waterways must allow the ______ to pass through.", "breeze", ""),
-    )),
-}
-
-
-def apply_listening_notes(questions):
-    changed = False
-    for q in questions:
-        block = LISTENING_NOTES.get(q["group"])
-        if not block:
-            continue
-        start, fields = block
-        offset = int(q["question_id"].rsplit("-q", 1)[1]) - start
-        if offset < 0:
-            continue
-        stem, answer, heading = fields[offset]
-        rule = "ONE WORD ONLY" if q["group"] == "ls-urban-heat" else "ONE WORD AND/OR A NUMBER"
-        prompt = f"Complete the notes. Write {rule} for the answer. {stem}"
-        if q["question_text"] != prompt:
-            q.update(question_text=prompt, question_type="short_answer", options=[],
-                     answer_key=answer, word_limit=1, heading=heading)
-            changed = True
-    return changed
-
-
 def repair_listening(s):
     """Upgrade unsubmitted, rotated snapshots; answers and annotations follow question IDs."""
     if "listening" in s["scores"]:
@@ -173,11 +78,14 @@ def build_paper(number):
         bank_items = bank(skill)
         if skill == "listening":
             # These four recordings form the ordered conversation/talk sequence.
-            by_id = {item["item_id"]: item for item in bank_items}
-            sections = LISTENING_ORDER
-            if any(section not in by_id for section in sections):
-                raise ValueError("Ngân hàng Listening chưa có đủ bốn phần được phép sử dụng.")
-            items = [by_id[section] for section in sections]
+            items = sorted(
+                (item for item in bank_items if item.get("mock_listening_part")),
+                key=lambda item: item["mock_listening_part"],
+            )
+            if [item["mock_listening_part"] for item in items] != [1, 2, 3, 4] or any(
+                len(item["questions"]) != 10 or not item.get("audio_url") for item in items
+            ):
+                raise ValueError("Listening cần bốn phần theo thứ tự, mỗi phần có audio và 10 câu.")
         else:
             items = [bank_items[((number - 1) * count + i) % len(bank_items)] for i in range(count)]
         questions = []
@@ -192,9 +100,6 @@ def build_paper(number):
                         topic=item["topic"],
                     )
                 )
-        if skill == "listening":
-            booking_form(questions, {})
-            apply_listening_notes(questions)
         paper[skill] = questions
     paper["writing"] = []
     for task in ("task1", "task2"):
@@ -246,7 +151,7 @@ def public_view(s):
         {
             k: v
             for k, v in q.items()
-            if k in {"topic", "material", "audio", "question_text", "options", "charts", "group", "heading"}
+            if k in {"topic", "material", "audio", "question_text", "options", "charts", "group", "heading", "task_instruction"}
         }
         for q in s["paper"].get(skill, [])
     ]
@@ -316,14 +221,7 @@ class ExamStore:
                 state["paused"] = False
                 state["remaining"] += {"listening": 600, "speaking": 60}.get(state["skill"], 0)
             reordered = repair_listening(state)
-            revised = "listening" not in state["scores"] and booking_form(
-                state["paper"]["listening"], state["answers"].get("listening", {})
-            )
-            if state["skill"] == "reading" and "listening" not in state["scores"]:
-                revised = apply_listening_notes(state["paper"]["listening"]) or revised
-            if revised:
-                state["revision"] += 1
-            if reordered or revised:
+            if reordered:
                 db.execute("UPDATE exams SET paper=? WHERE id=?", (json.dumps(state["paper"]), key))
             result = action(state)
             del state["paper"]

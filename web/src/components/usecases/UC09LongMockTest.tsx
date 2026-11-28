@@ -6,6 +6,7 @@ import "./mock-exam.css";
 type Mark = { target: string; start: number; end: number; note: string };
 type Question = {
   heading?: string;
+  task_instruction?: string;
   topic: string;
   group: string;
   material: string;
@@ -519,7 +520,7 @@ export function UC09LongMockTest() {
                   {indices[indices.length - 1] + 1}
                 </h3>
               )}
-              {booking && (
+              {booking && !q.task_instruction && (
                 <div className="mock-instructions">
                   <p>Complete the booking form below.</p>
                   <p>
@@ -531,18 +532,21 @@ export function UC09LongMockTest() {
               )}
               {(objective ? indices : [s.cursor]).map((i) => {
                 const item = s.questions[i];
+                const instruction = item.task_instruction &&
+                  (i === indices[0] || s.questions[i - 1].task_instruction !== item.task_instruction)
+                  ? <p className="mock-group-rule">{item.task_instruction}</p> : null;
                 const note =
                   s.skill === "listening"
                     ? completion(item.question_text)
                     : null;
                 if (
-                  (booking || note) &&
+                  (item.task_instruction || booking || note) &&
                   item.question_text.includes("______")
                 ) {
                   const [before, after] = (
                     note?.stem || item.question_text
                   ).split("______");
-                  const heading = booking
+                  const heading = booking && !item.task_instruction
                     ? (
                         {
                           0: "Booking details",
@@ -570,6 +574,7 @@ export function UC09LongMockTest() {
                       id={"mock-item-" + i}
                       className="mock-form-item"
                     >
+                      {instruction}
                       {showRule && (
                         <p className="mock-group-rule">
                           Complete the notes. Write <strong>{note.rule}</strong>{" "}
@@ -613,6 +618,7 @@ export function UC09LongMockTest() {
                       if (current.current?.cursor !== i) update({ cursor: i });
                     }}
                   >
+                    {instruction}
                     <strong>Câu {i + 1}</strong>
                     <Annotated
                       text={item.question_text}

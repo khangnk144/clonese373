@@ -47,20 +47,18 @@ def test_new_papers_have_four_ordered_recordings(tmp_path):
                 assert q["audio"].endswith(group + ".mp3")
 
 
-def test_booking_form_keys_and_existing_answers(tmp_path):
-    from agent.mock_exam import booking_form
+def test_mock_uses_published_bank_questions():
+    from agent.mock_exam import build_paper
     from agent.placement.scoring import score_item
 
-    item = json.loads((ROOT / "data/bank/listening.json").read_text(encoding="utf8"))[1]
-    answers = {str(i): q["answer_key"] for i, q in enumerate(item["questions"])}
-    assert booking_form(item["questions"], answers)
-    assert not booking_form(item["questions"], answers)
-    store = ExamStore(tmp_path / "mock.db")
+    bank = json.loads((ROOT / "data/bank/listening.json").read_text(encoding="utf8"))
+    expected = [q for item in bank if item.get("mock_listening_part") for q in item["questions"]]
     for number in (1, 2, 3):
-        view = store.create(number)
-        questions = store.update(view["id"], lambda s: s["paper"]["listening"][:10])
-        assert len(questions) == 10
-        for i, q in enumerate(questions):
-            assert q["question_text"].count("______") == 1 and not q["options"]
-            assert q["question_type"] == "short_answer" and q["word_limit"] == 1
-            assert score_item(q, {"text": answers[str(i)]})
+        actual = build_paper(number)["listening"]
+        assert len(actual) == len(expected) == 40
+        for q, original in zip(actual, expected, strict=True):
+            assert all(q[k] == v for k, v in original.items())
+            assert q["task_instruction"]
+            if q["question_type"] == "short_answer":
+                assert q["question_text"].count("______") == 1
+                assert score_item(q, {"text": q["answer_key"]})

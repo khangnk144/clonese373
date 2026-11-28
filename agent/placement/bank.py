@@ -92,7 +92,7 @@ def _audio_problem(url) -> str | None:
 
 def _item(skill: str, stim: dict, q: dict, level: str) -> dict:
     return {"item_id": q["question_id"], "skill": skill, "question_type": q["question_type"],
-            "prompt": q["question_text"], "options": q.get("options"),
+            "prompt": " ".join(filter(None, (q.get("task_instruction"), q["question_text"]))), "options": q.get("options"),
             "word_limit": q.get("word_limit"), "answer_key": q.get("answer_key"),
             "difficulty": level, "stimulus_id": stim["item_id"]}
 
