@@ -14,13 +14,12 @@ from agent.mock_exam import (
     Checkpoint,
     ExamStore,
     build_paper_with_meta,
-    chat,
     is_answer_request,
     public_view,
     summarise_rule_based,
     validate_summary,
 )
-from agent.mock_grading import grade_pending, recover_once, recovery_loop, reason_code
+from agent.mock_grading import grade_pending, recover_once, recovery_loop
 
 
 @pytest.fixture
@@ -248,7 +247,6 @@ def test_rule_based_summary_passes_the_checker(store):
     view = store.create(1)
     state = store.update(view["id"], lambda s: summarise_rule_based(s))
     validate_summary(state)
-    assert chat is not None
 
 
 # ---- grading: reasons, backoff, hooks, recovery ---------------------------------------------

@@ -123,3 +123,14 @@ def test_real_bank_parses_and_refuses_to_start_while_untagged():
             assert len([m for m in error.payload["missing"] if m["difficulty"]]) == 6
         return
     assert tagged, "an untagged bank must never start a placement test"
+
+
+def test_draft_items_flag_follows_the_recorded_approvals():
+    approved = {"status": "approved", "reviewer": "Cô Hà", "reviewed_at": "2026-11-01"}
+    bank = fixture_bank()
+    for skill in ("reading", "listening"):
+        for stim in bank[skill]:
+            stim["verification"], stim["difficulty_review"] = dict(approved), dict(approved)
+    assert build_content(bank, ATTEMPT, allow_drafts=True)["draft_items"] is False
+    bank["reading"][0]["verification"] = {"status": "pending_human_review"}
+    assert build_content(bank, ATTEMPT, allow_drafts=True)["draft_items"] is True

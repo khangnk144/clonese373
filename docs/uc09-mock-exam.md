@@ -1,0 +1,153 @@
+# UC-09 — Thi thử dài bốn kỹ năng (Reading, Listening, Writing, Speaking)
+
+Trạng thái: backend, API, giao diện và eval offline đã làm. Reading/Listening do code chấm; Writing/Speaking do
+LLM đề xuất band, code tính điểm phần và lưu. **Chưa chạy bằng model thật** nên chưa có số độ chính xác chấm.
+Mọi band hiển thị đều kèm nhãn: "Điểm ước lượng do AI chấm, chỉ dùng để luyện tập, không thay thế điểm thi chính thức."
+(`agent/config.py::DISCLAIMER`, trường `disclaimer` của API, UI hiện nguyên văn cạnh điểm từng phần và overall).
+
+## 1. Thành phần
+| Tệp | Việc |
+|---|---|
+| `agent/mock_exam.py` | `ExamStore` (SQLite `runtime/mock.sqlite3`), `Checkpoint`, `public_view`, companion `chat`, tóm tắt và `validate_summary`, trace, retention |
+| `agent/mock_grading.py` | `grade_pending` (chấm Writing/Speaking nền), mã lý do, vòng recovery |
+| `agent/progress/hooks.py` | ghi sổ điểm (`ProgressStore`) và che điểm đang chờ giáo viên duyệt |
+| `api/mock_routes.py` | route mỏng; vòng recovery chạy trong lifespan của `create_app` |
+| `web/src/components/usecases/UC09LongMockTest.tsx` | giao diện |
+
+Quy tắc chung: model chỉ đề xuất band + dẫn chứng; code đếm câu đúng, tính điểm phần, tính overall, khoá phần đã nộp,
+quyết định quyền, ghi DB và kiểm tra tóm tắt.
+
+## 2. Sơ đồ
+```mermaid
+stateDiagram-v2
+    [*] --> reading: POST /papers/{n}
+    reading --> listening: PUT confirm_submit (code chấm)
+    listening --> writing: PUT confirm_submit (code chấm)
+    writing --> speaking: PUT confirm_submit (xếp hàng chấm)
+    speaking --> done: PUT confirm_submit (xếp hàng chấm)
+    reading --> reading: PUT checkpoint / pause / resume
+    done --> done: retry / recovery chấm lại phần pending
+```
+```mermaid
+flowchart LR
+    submit[PUT confirm_submit] --> pend[(pending: writing/speaking)]
+    pend --> bg[BackgroundTask grade_pending]
+    pend --> loop[Recovery loop mỗi 60 s]
+    bg --> grade{chấm 2 lần, backoff}
+    loop --> grade
+    grade -- ok --> score[scores + sổ điểm + trace grade_completed]
+    grade -- lỗi --> reason[pending_reasons: timeout / model_not_configured / model_error]
+    reason --> loop
+```
+
+## 3. Trạng thái của một đề (`exams.body`, JSON)
+`id` (token, khoá API), `run_id` (32 hex, khoá trace), `number` (1–3), `paper` (cột riêng; có `answer_key`, không bao giờ
+ra khỏi server), `draft_items`, `order`, `skill` (`reading|listening|writing|speaking|done`), `paused`, `remaining`
+(giây), `tick`, `revision`, `cursor`, `answers{skill: {chỉ_số: văn bản}}`, `marks`, `audio_progress`, `scores`,
+`pending` (danh sách kỹ năng chờ chấm), `pending_reasons{skill: mã}`, `leases{skill: hạn}` (khoá chấm 600 s),
+`messages`, `summary`, `compaction_count`. Cột `updated_at` (giờ thật) dùng cho retention.
+
+Đề Reading gồm 3 bài đọc, mỗi bài 8–13 câu (tổng 24–39 câu); band Reading = `round_half(9 × đúng / số câu thật)`.
+Listening 4 phần × 10 câu. Writing 2 task (band = `(task1 + 2·task2)/3`, làm tròn 0.5). Speaking gộp mọi câu.
+
+## 4. Checkpoint, khoá phần đã nộp, tạm dừng
+`PUT /api/mock/{key}` nhận `Checkpoint`: `revision`, **`skill`** (bắt buộc), `cursor`, `answers`, `marks`,
+`audio_progress`, `confirm_submit`, `timer_action`.
+- `skill` phải bằng phần đang mở; ngược lại 409 ("Phần thi này đã nộp hoặc không còn mở"), kể cả khi `revision`
+  trùng khớp. `revision` cũ cũng bị 409. Phần đã nộp không đổi được nữa.
+- Chỉ `confirm_submit: true` mới nộp; PUT thường chỉ lưu. Không gộp `confirm_submit` và `timer_action` trong một
+  request, và không nộp khi đang tạm dừng (phải `resume` trước).
+- `pause` lưu bài và dừng đồng hồ; `resume` chạy tiếp. Mở lại bằng `POST /{key}/reopen` (dù đóng trình duyệt hay
+  đổi tiến trình) giữ nguyên thời gian còn lại (sai lệch ≤ 5 s, kiểm bằng eval `uc09_resume_*`) và bản nháp.
+  Hết giờ thì câu trả lời mới không được lưu nhưng vẫn nộp được.
+- Phần Listening giữ vị trí audio theo từng nhóm (chỉ tăng).
+
+## 5. Chấm, xếp hàng, thử lại, recovery
+- Nộp Reading/Listening: code chấm ngay (`score_item` cho câu ngắn, so khớp `answer_key` cho câu chọn).
+- Nộp Writing/Speaking: thêm vào `pending`, `BackgroundTasks` gọi `grade_pending`. Mỗi kỹ năng được "thuê" (lease)
+  600 s để hai worker không chấm trùng. Mỗi lần chấm thử tối đa 2 lần, nghỉ 1 s, 2 s giữa các lần (`BACKOFF_SECONDS`).
+  Câu trả lời trống (< 3 ký tự) tính 0, không gọi model. Model sai định dạng được sửa tối đa 2 lần trong
+  `ask_band` (xác nhận `quote` nguyên văn).
+- Chấm lỗi: kỹ năng vẫn `pending`, `pending_reasons[skill]` là `timeout` | `model_not_configured` | `model_error`
+  (UI hiện câu tiếng Việt tương ứng, không lộ chi tiết lỗi). Học viên không bị chặn: phần tiếp theo vẫn mở.
+- `POST /{key}/retry` chấm lại ngay; vòng recovery trong `create_app` quét `pending_sessions()` mỗi 60 s
+  (`mock_recovery_interval`) và chạy không cần request hay principal. Vòng này nằm ở lifespan của app vì lifespan gắn
+  riêng cho `APIRouter` không được đảm bảo chạy khi `include_router`; test
+  `tests/test_mock_api.py::test_the_recovery_loop_runs_under_create_app` kiểm chứng.
+- Xoá đề giữa lúc chấm thì tiến trình chấm dừng êm, không ghi lại.
+
+## 6. Companion và nén hội thoại
+Trợ lý quy chế trả lời bằng luật, không dùng LLM: không bao giờ tiết lộ đáp án (nhận diện cả không dấu và các cách
+nói "key", "solutions", "câu trả lời đúng", "đáp án câu 5", "cho mình xem đáp án", "lời giải"…), trả lời thời gian còn
+lại, hướng dẫn tạm dừng, nhắc thứ tự phần thi. Khi quá 6 tin nhắn thì nén: giữ 2 tin cuối và lưu `summary` 5 trường
+`goal, constraints, completed, current, risks_and_next`; `compaction_count` tăng một. Bộ tóm tắt cắm được
+(`ExamStore(summariser=...)`, mặc định dựa trên luật); **kết quả của bất kỳ bộ tóm tắt nào cũng qua `validate_summary`**
+(đúng 5 trường, `completed` là danh sách chuỗi, các trường còn lại là chuỗi khác rỗng ≤ 500 ký tự). Tóm tắt thiếu hoặc
+sai bị loại, ghi `compaction_rejected` rồi dùng tóm tắt dựa trên luật. UI hiện tóm tắt trong "Trợ lý quy chế".
+Việc dùng LLM viết tóm tắt (kèm sửa ≤ 2 lần bằng cùng bộ kiểm tra) chưa làm.
+
+## 7. Trace (`runtime/traces/{run_id}.jsonl`, chỉ metadata)
+`run_started` (paper, draft_items) · `checkpoint_saved` (skill, revision, answered) · `paused` · `resumed` ·
+`reopened` · `submit_confirmed` (skill) · `section_scored` (R/L: skill, band) · `grade_attempt` (skill, attempt) ·
+`grade_pending` (skill, attempt, reason, error_type) · `grade_completed` (skill, band, duration_ms) ·
+`compaction_done` (compaction_count, summary_source, dropped_messages) · `compaction_rejected`.
+Lệnh gọi model ghi `model_started`/`model_completed` (model, token, độ trễ, chi phí) vào **cùng** trace vì
+`grade_pending` dùng `run_id` của đề. Không bao giờ ghi bài làm, câu trả lời hay transcript (test kiểm tra).
+`GET /api/mock/{key}/trace` (chủ đề thi) trả các dòng theo thời gian.
+
+## 8. Lưu giữ và xoá
+- Đề không được chạm tới 7 ngày (`RETENTION_SECONDS`, như Writing) bị xoá khi mở `ExamStore`, kèm tệp trace.
+- `DELETE /api/mock/{key}` (chủ đề thi, 204) xoá đề, bài làm và trace, xoá dòng chủ sở hữu, ghi audit `delete_data`.
+- `DELETE /api/me/data` xoá mọi đề của học viên (`ExamStore.delete_by_ids` cũng xoá trace).
+- Điểm đã ghi vào sổ điểm (`ProgressStore`) chỉ chứa band/kỹ năng/mã đề, không có bài làm, và được giữ 365 ngày;
+  `DELETE /api/me/data` xoá chúng.
+- Dữ liệu cũ (chưa có `run_id`, `updated_at`) được nâng cấp khi mở lại.
+
+## 9. Sổ điểm và che điểm chờ duyệt
+Học viên = chủ đề thi (`AuthStore.owner_of("mock_exam", id)`; chế độ không đăng nhập là `local`).
+- Reading/Listening: ghi ngay khi nộp. Writing/Speaking: ghi khi chấm xong (kể cả do recovery).
+  `record_score(uc="uc09", attempt_ref=<id đề>, task="section", ai_band=…)` (idempotent), và một lượt hoạt động
+  `reading_practice|listening_practice|writing_practice|speaking_practice`.
+- Quy tắc duyệt của `ProgressStore` có thể đặt bản ghi W/S ở `pending` (vd. nhảy ≥ 1.0 band so với lần trước): khi đó
+  `scores[skill]` là `null`, `score_status[skill].label` = "Đang chờ giáo viên duyệt" và `overall` là `null` cho tới khi
+  điểm hiển thị được; giáo viên chỉnh thì học viên thấy band đã chỉnh. Điểm thật vẫn nằm trong DB.
+- Lỗi sổ điểm chỉ được ghi log, không làm hỏng request. Nếu một điểm W/S chưa có bản ghi khi xem, hook ghi nó trước
+  khi trả (tránh lộ số của bản ghi đang chờ).
+
+## 10. Đề nháp (P0-5)
+`ALLOW_DRAFT_BANK` mặc định vẫn là `1` (chưa đổi). Khi đề dùng mục có `verification.status != "approved"`, view có
+`draft_items: true` và UI hiện huy hiệu "Đề nháp — chưa được nhóm duyệt". Rủi ro: các bài Reading 08–10 và 4 script
+Listening hiện là `llm_generated` / `pending_human_review`; chỉ khi nhóm duyệt xong và đặt `ALLOW_DRAFT_BANK=0` thì
+mới chắc chắn chỉ phục vụ mục đã duyệt (hiện UC-09 sẽ không khởi động được ở chế độ đó). Chọn đề chưa ưu tiên mục đã duyệt.
+
+## 11. API
+| Method | Path | Ghi chú |
+|---|---|---|
+| POST | `/api/mock/papers/{n}` | Tạo đề (n = 1–3), 200 view; đăng ký chủ sở hữu |
+| GET | `/api/mock/{key}` | View |
+| POST | `/api/mock/{key}/reopen` | Mở lại, đồng hồ chạy tiếp từ checkpoint |
+| PUT | `/api/mock/{key}` | `Checkpoint`; 409 khi phần đã nộp / revision cũ / sai trạng thái tạm dừng |
+| POST | `/api/mock/{key}/retry` | Chấm lại phần pending |
+| POST | `/api/mock/{key}/chat` | `{text}` (≤ 1000 ký tự) |
+| GET | `/api/mock/{key}/trace` | Dòng trace của đề |
+| DELETE | `/api/mock/{key}` | 204; xoá đề + trace |
+
+View: `id, number, skill, remaining, paused, cursor, revision, pending, pending_reasons, summary, compaction_count,
+messages, audio_progress, scores, score_status?, overall, disclaimer, draft_items, run_id, questions, answers, marks`.
+`questions` chỉ có trường hiển thị (không `answer_key`, không giải thích). `scores` chỉ có khi `skill == "done"`.
+Mọi route yêu cầu đăng nhập học viên; đề của người khác trả 404 và được audit.
+
+## 12. Kiểm thử
+- Chạy được không cần FastAPI: `tests/test_mock_core.py` (khoá phần đã nộp, trace, retention, companion, tóm tắt,
+  chấm/lý do/backoff/recovery), `tests/test_gradebook_hooks.py`, `tests/test_mock_clock.py`, `tests/test_progress_*`.
+- Cần FastAPI + LangGraph: `tests/test_mock_api.py` (HTTP, gồm recovery dưới `create_app`), `tests/test_auth_api.py`.
+- Eval offline (`uv run python -m evals.run --all`): `uc09_full_mock` (chấm bằng model kịch bản, so với tính lại bằng
+  code, overall ≠ 0, nhãn, trace không có bài làm), `uc09_resume_reading` / `uc09_resume_writing` (metric
+  `resume_state_match_rate`), `uc09_submitted_section_locked`, `uc09_grade_recovery`, `uc09_hidden_keys`,
+  `uc09_summary_validation`. Model kịch bản chỉ kiểm luồng, không phải độ chính xác chấm.
+
+## 13. Giới hạn
+- Chưa có model thật nên chưa đo độ chính xác Writing/Speaking; Speaking chấm từ văn bản, không có phát âm.
+- Chưa có LLM viết tóm tắt hội thoại. Companion chỉ dựa trên luật.
+- Đề nháp vẫn bật mặc định (xem mục 10); 6 bài Reading CC BY-SA cần thêm URL/ghi nguồn trong `source` (việc của dữ liệu).
+- Recovery chạy theo từng tiến trình: dùng một worker uvicorn.
