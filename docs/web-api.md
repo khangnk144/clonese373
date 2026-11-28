@@ -183,3 +183,31 @@ interface WritingAttempt {    // model_dump của agent/writing/models.py::Writi
 
 `injection_detected` trong `flags` là phát hiện sơ bộ bằng regex, có dương tính giả: UI hiển thị trung tính, không coi là vi phạm.
 
+
+# Đăng nhập và dữ liệu cá nhân: `/api/auth/*`, `/api/me/*`
+
+Chi tiết vai trò, phiên và seed: [auth.md](auth.md). Khi `AUTH_REQUIRED=1` (mặc định), mọi `/api/*` trừ
+`GET /api/health`, `POST /api/auth/login`, `POST /api/auth/logout` và audio nghe của kiểm tra đầu vào
+cần cookie `ielts_session`; thiếu/hết hạn trả `401 {"detail": "Vui lòng đăng nhập."}`. Giáo viên gọi route
+luyện tập nhận `403 {"detail": "Tài khoản giáo viên không làm bài luyện tập."}`. Tài nguyên của người khác
+trả `404` như tài nguyên không tồn tại.
+
+| Method | Path | Mô tả |
+|---|---|---|
+| POST | `/api/auth/login` | Body `{username, password}`. 200: đặt cookie (`HttpOnly`, `SameSite=Strict`, `Path=/`, `Secure` nếu `COOKIE_SECURE=1`) và trả `Me`. 401 sai thông tin (thông báo chung), 429 + `Retry-After` khi bị khóa tạm. |
+| POST | `/api/auth/logout` | Thu hồi phiên, xóa cookie. Luôn 200 `{"ok": true}`. |
+| GET | `/api/auth/me` | `Me` của người đang đăng nhập; 401 nếu chưa. |
+| GET | `/api/me/records` | (Học viên) `{estimate_disclaimer, records[]}`; mỗi bản ghi có `visible_band` (null khi chờ duyệt/bị từ chối), `band_source`, `label`, `estimate_disclaimer`. |
+| DELETE | `/api/me/data` | (Học viên) Body `{"confirm": true}`. Trả `{deleted: {progress, srs_cards, writing_attempts, speaking_sessions, mock_exams, placement_attempts, owner_rows, audit_entries}}`; có thêm `warnings` nếu một kho lỗi. |
+
+```ts
+type Me = {
+  user_id: string; username: string; display_name: string;
+  role: 'learner' | 'teacher'; class_ids: string[];
+  classes: { class_id: string; name: string }[];
+  auth_required: boolean; // false khi chạy AUTH_REQUIRED=0
+};
+```
+
+Trong chế độ đăng nhập, `?learner_id=` của `/api/srs/*` và `/api/placement/*` chỉ được bỏ trống hoặc bằng
+chính mình; giá trị khác trả `403`. Chế độ `AUTH_REQUIRED=0` giữ nguyên hành vi cũ (mặc định `local`).
