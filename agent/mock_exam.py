@@ -57,6 +57,64 @@ def booking_form(questions, answers):
     return changed
 
 
+# Each block follows the recording. Earlier questions in the metro discussion
+# retain their original multiple-choice format.
+LISTENING_NOTES = {
+    "ls-river-volunteers": (1, (
+        ("The group was founded by university ______.", "students", "The volunteer group"),
+        ("About ______ volunteers attend on a typical weekend.", "60", ""),
+        ("Look for the blue ______ at the park entrance.", "flag", ""),
+        ("Wear closed ______ to protect against broken glass.", "shoes", "Working on the riverbank"),
+        ("Number of volunteers per team: ______", "5", ""),
+        ("Minimum number of clean-ups completed by a team leader: ______", "10", ""),
+        ("Selling bottles pays for drinking water and ______.", "snacks", ""),
+        ("Report dangerous objects to the team ______.", "leader", "Safety and outreach"),
+        ("School programme contact: ______", "Minh", ""),
+        ("Collection target this year, in tonnes: ______", "15", ""),
+    )),
+    "ls-metro-project": (5, (
+        ("Individual interviews should last ______ minutes.", "20", "Revising the research plan"),
+        ("Maximum number of survey questions: ______", "15", ""),
+        ("Define terms because students disagreed about ride-hailing ______.", "motorbikes", ""),
+        ("Most pilot respondents studied ______.", "business", ""),
+        ("Distribute questionnaires near two different ______.", "stations", ""),
+        ("Recruit interviewees with help from the student ______.", "union", ""),
+    )),
+    "ls-urban-heat": (1, (
+        ("The temperature gap between urban and rural areas often peaks at ______.", "night", "Patterns and causes"),
+        ("Dark road surfaces absorb heat because they reflect little ______.", "sunlight", ""),
+        ("Vegetation cools the surrounding air through ______.", "evapotranspiration", ""),
+        ("Narrow streets lined with tall buildings form urban ______ that obstruct airflow.", "canyons", ""),
+        ("Hot nights leave the body little opportunity to ______.", "recover", "Health and energy demand"),
+        ("Greater demand for air conditioning increases ______ consumption.", "electricity", ""),
+        ("Lighter paving can reflect heat onto nearby walls and ______.", "pedestrians", "Cooling strategies"),
+        ("In Singapore, developers replace lost greenery with ______ on roofs and walls.", "gardens", ""),
+        ("Planners can preserve ventilation ______ to carry cooler air into the city.", "corridors", ""),
+        ("Buildings along waterways must allow the ______ to pass through.", "breeze", ""),
+    )),
+}
+
+
+def apply_listening_notes(questions):
+    changed = False
+    for q in questions:
+        block = LISTENING_NOTES.get(q["group"])
+        if not block:
+            continue
+        start, fields = block
+        offset = int(q["question_id"].rsplit("-q", 1)[1]) - start
+        if offset < 0:
+            continue
+        stem, answer, heading = fields[offset]
+        rule = "ONE WORD ONLY" if q["group"] == "ls-urban-heat" else "ONE WORD AND/OR A NUMBER"
+        prompt = f"Complete the notes. Write {rule} for the answer. {stem}"
+        if q["question_text"] != prompt:
+            q.update(question_text=prompt, question_type="short_answer", options=[],
+                     answer_key=answer, word_limit=1, heading=heading)
+            changed = True
+    return changed
+
+
 def repair_listening(s):
     """Upgrade unsubmitted, rotated snapshots; answers and annotations follow question IDs."""
     if "listening" in s["scores"]:
@@ -136,6 +194,7 @@ def build_paper(number):
                 )
         if skill == "listening":
             booking_form(questions, {})
+            apply_listening_notes(questions)
         paper[skill] = questions
     paper["writing"] = []
     for task in ("task1", "task2"):
@@ -187,7 +246,7 @@ def public_view(s):
         {
             k: v
             for k, v in q.items()
-            if k in {"topic", "material", "audio", "question_text", "options", "charts", "group"}
+            if k in {"topic", "material", "audio", "question_text", "options", "charts", "group", "heading"}
         }
         for q in s["paper"].get(skill, [])
     ]
@@ -260,6 +319,8 @@ class ExamStore:
             revised = "listening" not in state["scores"] and booking_form(
                 state["paper"]["listening"], state["answers"].get("listening", {})
             )
+            if state["skill"] == "reading" and "listening" not in state["scores"]:
+                revised = apply_listening_notes(state["paper"]["listening"]) or revised
             if revised:
                 state["revision"] += 1
             if reordered or revised:

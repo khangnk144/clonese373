@@ -5,6 +5,7 @@ import "./mock-exam.css";
 
 type Mark = { target: string; start: number; end: number; note: string };
 type Question = {
+  heading?: string;
   topic: string;
   group: string;
   material: string;
@@ -549,7 +550,7 @@ export function UC09LongMockTest() {
                           6: "Class and visit details",
                         } as Record<number, string>
                       )[i]
-                    : undefined;
+                    : item.heading;
                   const showRule =
                     note &&
                     (i === indices[0] ||
@@ -569,13 +570,13 @@ export function UC09LongMockTest() {
                       id={"mock-item-" + i}
                       className="mock-form-item"
                     >
-                      {heading && <h4>{heading}</h4>}
                       {showRule && (
                         <p className="mock-group-rule">
                           Complete the notes. Write <strong>{note.rule}</strong>{" "}
                           for each answer.
                         </p>
                       )}
+                      {heading && <h4>{heading}</h4>}
                       <div className="mock-form-row">
                         {annotate(before, "-before")} <b>{i + 1}</b>
                         <input
