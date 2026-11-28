@@ -1,6 +1,7 @@
 """Durable four-skill practice exams. Only public_view crosses the learner boundary."""
 
 import json
+import re
 import secrets
 import sqlite3
 import time
@@ -100,6 +101,8 @@ def build_paper(number):
                         topic=item["topic"],
                     )
                 )
+        if skill == "reading" and len(questions) != 40:
+            raise ValueError("Đề Reading cần đủ 40 câu trong ba bài đọc.")
         paper[skill] = questions
     paper["writing"] = []
     for task in ("task1", "task2"):
@@ -155,6 +158,19 @@ def public_view(s):
         }
         for q in s["paper"].get(skill, [])
     ]
+    # Sessions snapshot the original prompts. Normalize older Reading snapshots for display.
+    if skill == "reading":
+        for question in result["questions"]:
+            if question.get("task_instruction"):
+                continue
+            match = re.fullmatch(
+                r"([^.!?]+\.) (Choose [^.]+ from the passage for your answer\.) (.+)",
+                question["question_text"],
+            )
+            if match:
+                task, limit, question["question_text"] = match.groups()
+                task = task.replace("the sentence.", "the sentences.").replace("the question.", "the questions.")
+                question["task_instruction"] = task + " " + limit.replace("your answer.", "each answer.")
     result["answers"] = s["answers"].get(skill, {})
     result["marks"] = s["marks"].get(skill, [])
     return result

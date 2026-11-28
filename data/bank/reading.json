@@ -158,6 +158,39 @@
         "answer_key": "True",
         "evidence_span": "Energy conservation is used to burn less fossil fuel; for example, people in cold countries can put insulation on their houses to keep them warm...",
         "explanation": "Paragraph E explicitly uses putting insulation on houses in cold countries as an example of energy conservation."
+      },
+      {
+        "question_id": "rd-gw2-q11",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Coastal communities can be displaced by more destructive ______.",
+        "word_limit": 2,
+        "answer_key": "hurricanes",
+        "evidence_span": "Warmer temperatures over the sea can also bring more destructive hurricanes, causing coastal erosion, damaging infrastructure, and displacing communities.",
+        "explanation": "The passage states: Warmer temperatures over the sea can also bring more destructive hurricanes, causing coastal erosion, damaging infrastructure, and displacing communities.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
+      },
+      {
+        "question_id": "rd-gw2-q12",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "The passage gives ______ as an example of something people in cold countries can add to their houses.",
+        "word_limit": 2,
+        "answer_key": "insulation",
+        "evidence_span": "Energy conservation is used to burn less fossil fuel; for example, people in cold countries can put insulation on their houses to keep them warm so they don't have to burn so much gas.",
+        "explanation": "The passage states: Energy conservation is used to burn less fossil fuel; for example, people in cold countries can put insulation on their houses to keep them warm so they don't have to burn so much gas.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
+      },
+      {
+        "question_id": "rd-gw2-q13",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "In addition to cooling urban environments, parks can absorb ______.",
+        "word_limit": 2,
+        "answer_key": "rainfall",
+        "evidence_span": "Dealing with the impacts of climate change also requires adaptation, such as building walls around cities to keep flood water out or making more parks in cities to cool environments and absorb rainfall.",
+        "explanation": "The passage states: Dealing with the impacts of climate change also requires adaptation, such as building walls around cities to keep flood water out or making more parks in cities to cool environments and absorb rainfall.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       }
     ],
     "difficulty_review": {
@@ -333,6 +366,39 @@
         "answer_key": "True",
         "evidence_span": "The upper section of the nave, known as the clerestory, houses high windows that illuminate the vast interior space...",
         "explanation": "Paragraph E explicitly defines the clerestory as the upper section of the nave housing high windows for illumination."
+      },
+      {
+        "question_id": "rd-gothic3-q11",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Before it became known as Gothic, the style exemplified by Suger’s church was called the ______.",
+        "word_limit": 2,
+        "answer_key": "French Style",
+        "evidence_span": "Initially, it was referred to as \"the French Style\" (Opus Francigenum) because it originated in France.",
+        "explanation": "The passage states: Initially, it was referred to as \"the French Style\" (Opus Francigenum) because it originated in France.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
+      },
+      {
+        "question_id": "rd-gothic3-q12",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Seen from above, most Gothic churches resemble a ______.",
+        "word_limit": 2,
+        "answer_key": "cross",
+        "evidence_span": "When viewed from above, most Gothic churches are shaped like a cross.",
+        "explanation": "The passage states: When viewed from above, most Gothic churches are shaped like a cross.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
+      },
+      {
+        "question_id": "rd-gothic3-q13",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "The arms that intersect the nave are called the ______.",
+        "word_limit": 2,
+        "answer_key": "transept",
+        "evidence_span": "The long central body is called the \"nave,\" which is intersected by arms called the \"transept.\" The upper section of the nave, known as the clerestory, houses high windows that illuminate the vast interior space, perfectly demonstrating the Gothic emphasis on height and divine light.",
+        "explanation": "The passage states: The long central body is called the \"nave,\" which is intersected by arms called the \"transept.\" The upper section of the nave, known as the clerestory, houses high windows that illuminate the vast interior space, perfectly demonstrating the Gothic emphasis on height and divine light.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       }
     ],
     "difficulty_review": {
@@ -508,6 +574,50 @@
         "answer_key": "True",
         "evidence_span": "The concentration of these closely related chemicals varies depending on the tree's genetics and the environmental stresses experienced during the growing season.",
         "explanation": "Paragraph E explicitly states that environmental stresses during growth impact the chemical concentrations in the beans."
+      },
+      {
+        "question_id": "rd-choc-q11",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Natural cocoa retains its ______.",
+        "word_limit": 2,
+        "answer_key": "natural acidity",
+        "evidence_span": "This powder comes in two main forms: natural cocoa, which retains its natural acidity, and Dutch-process cocoa, which is treated with alkali to neutralize acidity, resulting in a milder taste and darker color.",
+        "explanation": "The passage states: This powder comes in two main forms: natural cocoa, which retains its natural acidity, and Dutch-process cocoa, which is treated with alkali to neutralize acidity, resulting in a milder taste and darker color.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
+      },
+      {
+        "question_id": "rd-choc-q12",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "To neutralize acidity, manufacturers treat Dutch-process cocoa with ______.",
+        "word_limit": 2,
+        "answer_key": "alkali",
+        "evidence_span": "This powder comes in two main forms: natural cocoa, which retains its natural acidity, and Dutch-process cocoa, which is treated with alkali to neutralize acidity, resulting in a milder taste and darker color.",
+        "explanation": "The passage states: This powder comes in two main forms: natural cocoa, which retains its natural acidity, and Dutch-process cocoa, which is treated with alkali to neutralize acidity, resulting in a milder taste and darker color.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
+      },
+      {
+        "question_id": "rd-choc-q13",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Besides caffeine, the passage identifies ______ as a prominent compound in chocolate.",
+        "word_limit": 2,
+        "answer_key": "theobromine",
+        "evidence_span": "From a chemical and physiological standpoint, chocolate contains several notable compounds, most prominently theobromine and caffeine.",
+        "explanation": "The passage states: From a chemical and physiological standpoint, chocolate contains several notable compounds, most prominently theobromine and caffeine.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
+      },
+      {
+        "question_id": "rd-choc-q14",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "The sugar content of commercial chocolate is a particular concern for people with ______.",
+        "word_limit": 2,
+        "answer_key": "diabetes",
+        "evidence_span": "For humans, moderation is key, particularly for individuals with conditions like diabetes due to the sugar content in commercial products.",
+        "explanation": "The passage states: For humans, moderation is key, particularly for individuals with conditions like diabetes due to the sugar content in commercial products.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       }
     ],
     "difficulty_review": {
@@ -683,6 +793,39 @@
         "answer_key": "True",
         "evidence_span": "In a historic move in 2024, the European Union passed the world's first comprehensive AI legislation to mitigate risks associated with automated decision-making...",
         "explanation": "Paragraph F directly confirms that the EU passed this comprehensive legislation in 2024 to mitigate automated decision-making risks."
+      },
+      {
+        "question_id": "rd-ai-q11",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Officials used an AI-generated report to justify closing local ______.",
+        "word_limit": 2,
+        "answer_key": "schools",
+        "evidence_span": "A recent controversy in a Norwegian municipality vividly illustrated this risk: officials utilized an AI-generated report containing fabricated academic sources to justify the closure of local schools.",
+        "explanation": "The passage states: A recent controversy in a Norwegian municipality vividly illustrated this risk: officials utilized an AI-generated report containing fabricated academic sources to justify the closure of local schools.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
+      },
+      {
+        "question_id": "rd-ai-q12",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Discovery of the fabrication led to high-profile ______.",
+        "word_limit": 2,
+        "answer_key": "resignations",
+        "evidence_span": "The decision was ultimately halted upon the discovery of the algorithmic fabrication, leading to high-profile resignations.",
+        "explanation": "The passage states: The decision was ultimately halted upon the discovery of the algorithmic fabrication, leading to high-profile resignations.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
+      },
+      {
+        "question_id": "rd-ai-q13",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Researchers hope that future agentic systems will demonstrate independent reasoning and ______.",
+        "word_limit": 2,
+        "answer_key": "creativity",
+        "evidence_span": "Moving forward, the ultimate aspiration of researchers is the realization of Artificial General Intelligence (AGI)—flexible, autonomous \"agentic\" systems capable of independent reasoning and creativity across diverse domains.",
+        "explanation": "The passage states: Moving forward, the ultimate aspiration of researchers is the realization of Artificial General Intelligence (AGI)—flexible, autonomous \"agentic\" systems capable of independent reasoning and creativity across diverse domains.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       }
     ],
     "difficulty_review": {
@@ -858,6 +1001,39 @@
         "answer_key": "True",
         "evidence_span": "While their medical practice occasionally intertwined with religious mysticism—incorporating substances like honey or gazelle's milk to ward off perceived evil spirits...",
         "explanation": "Paragraph E explicitly states that honey and gazelle's milk were used as part of religious mysticism to ward off evil spirits."
+      },
+      {
+        "question_id": "rd-egypt-q11",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "The Great Pyramid of Giza was commissioned by Pharaoh ______.",
+        "word_limit": 2,
+        "answer_key": "Khufu",
+        "evidence_span": "This architectural evolution culminated in the Great Pyramid of Giza, commissioned by Pharaoh Khufu.",
+        "explanation": "The passage states: This architectural evolution culminated in the Great Pyramid of Giza, commissioned by Pharaoh Khufu.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
+      },
+      {
+        "question_id": "rd-egypt-q12",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "One mathematical principle mentioned in connection with the pyramid is the ______.",
+        "word_limit": 2,
+        "answer_key": "golden ratio",
+        "evidence_span": "Reaching an original height of over 140 meters, its construction demanded extraordinary geometric precision, sophisticated surveying techniques, and the application of mathematical principles such as the golden ratio.",
+        "explanation": "The passage states: Reaching an original height of over 140 meters, its construction demanded extraordinary geometric precision, sophisticated surveying techniques, and the application of mathematical principles such as the golden ratio.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
+      },
+      {
+        "question_id": "rd-egypt-q13",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "The Edwin Smith Papyrus describes 48 distinct ______.",
+        "word_limit": 2,
+        "answer_key": "medical conditions",
+        "evidence_span": "The Edwin Smith Papyrus, dating to approximately 1600 BCE, remains the world's oldest surviving surgical treatise, detailing the systematic examination, diagnosis, treatment, and prognosis of 48 distinct medical conditions.",
+        "explanation": "The passage states: The Edwin Smith Papyrus, dating to approximately 1600 BCE, remains the world's oldest surviving surgical treatise, detailing the systematic examination, diagnosis, treatment, and prognosis of 48 distinct medical conditions.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       }
     ],
     "difficulty_review": {
@@ -1033,6 +1209,50 @@
         "answer_key": "Not Given",
         "evidence_span": "Clinical pathologies, such as insomnia... sleep apnea... and narcolepsy... severely diminish quality of life.",
         "explanation": "Paragraph E lists sleep apnea alongside insomnia and narcolepsy, but does not provide any statistical information regarding which disorder is the most frequently diagnosed."
+      },
+      {
+        "question_id": "rd-sleep-q11",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "After a long nap, a person may experience grogginess and sleep ______.",
+        "word_limit": 2,
+        "answer_key": "inertia",
+        "evidence_span": "However, the duration of a nap is critical; while a 15 to 30-minute interval can enhance alertness, extending it beyond 30 minutes often plunges the brain into deeper sleep stages, resulting in severe grogginess and sleep inertia upon waking.",
+        "explanation": "The passage states: However, the duration of a nap is critical; while a 15 to 30-minute interval can enhance alertness, extending it beyond 30 minutes often plunges the brain into deeper sleep stages, resulting in severe grogginess and sleep inertia upon waking.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
+      },
+      {
+        "question_id": "rd-sleep-q12",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "A chronic inability to initiate or maintain sleep is known as ______.",
+        "word_limit": 2,
+        "answer_key": "insomnia",
+        "evidence_span": "Clinical pathologies, such as insomnia (chronic inability to initiate or maintain sleep), sleep apnea (intermittent respiratory cessation causing fragmented rest), and narcolepsy (neurological inability to regulate sleep-wake cycles), severely diminish quality of life.",
+        "explanation": "The passage states: Clinical pathologies, such as insomnia (chronic inability to initiate or maintain sleep), sleep apnea (intermittent respiratory cessation causing fragmented rest), and narcolepsy (neurological inability to regulate sleep-wake cycles), severely diminish quality of life.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
+      },
+      {
+        "question_id": "rd-sleep-q13",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "The passage associates an inability to regulate sleep-wake cycles with ______.",
+        "word_limit": 2,
+        "answer_key": "narcolepsy",
+        "evidence_span": "Clinical pathologies, such as insomnia (chronic inability to initiate or maintain sleep), sleep apnea (intermittent respiratory cessation causing fragmented rest), and narcolepsy (neurological inability to regulate sleep-wake cycles), severely diminish quality of life.",
+        "explanation": "The passage states: Clinical pathologies, such as insomnia (chronic inability to initiate or maintain sleep), sleep apnea (intermittent respiratory cessation causing fragmented rest), and narcolepsy (neurological inability to regulate sleep-wake cycles), severely diminish quality of life.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
+      },
+      {
+        "question_id": "rd-sleep-q14",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "Heavy late-evening meals can overburden the ______.",
+        "word_limit": 2,
+        "answer_key": "digestive system",
+        "evidence_span": "Combined with late-night caffeine consumption, stress, and heavy late-evening meals that overburden the digestive system, modern lifestyles have cultivated an epidemic of chronic exhaustion.",
+        "explanation": "The passage states: Combined with late-night caffeine consumption, stress, and heavy late-evening meals that overburden the digestive system, modern lifestyles have cultivated an epidemic of chronic exhaustion.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       }
     ],
     "difficulty_review": {
@@ -1213,31 +1433,34 @@
         "question_id": "rd-cg8-q11",
         "question_type": "short_answer",
         "difficulty": "low",
-        "question_text": "Complete the sentence. Choose NO MORE THAN TWO WORDS from the passage for your answer. At the end of the war, local people described the landscape as a ______.",
+        "question_text": "At the end of the war, local people described the landscape as a ______.",
         "word_limit": 2,
         "answer_key": "dead zone",
         "evidence_span": "leaving a landscape that local people described as a \"dead zone\"",
-        "explanation": "Paragraph B quotes local people calling it a 'dead zone'."
+        "explanation": "Paragraph B quotes local people calling it a 'dead zone'.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       },
       {
         "question_id": "rd-cg8-q12",
         "question_type": "short_answer",
         "difficulty": "low",
-        "question_text": "Complete the sentence. Choose NO MORE THAN TWO WORDS from the passage for your answer. Mangrove roots help protect the coast by trapping sediment and slowing down ______.",
+        "question_text": "Mangrove roots help protect the coast by trapping sediment and slowing down ______.",
         "word_limit": 2,
         "answer_key": "waves",
         "evidence_span": "Mangrove roots trap sediment and slow down waves",
-        "explanation": "Paragraph F: the roots trap sediment and slow down waves."
+        "explanation": "Paragraph F: the roots trap sediment and slow down waves.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       },
       {
         "question_id": "rd-cg8-q13",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Complete the sentence. Choose NO MORE THAN TWO WORDS from the passage for your answer. Plans for a new urban area on ______ land near the shore have raised concerns about the forest.",
+        "question_text": "Plans for a new urban area on ______ land near the shore have raised concerns about the forest.",
         "word_limit": 2,
         "answer_key": "reclaimed",
         "evidence_span": "plans for a large new urban area on reclaimed land near the shore",
-        "explanation": "Paragraph G mentions a new urban area on reclaimed land."
+        "explanation": "Paragraph G mentions a new urban area on reclaimed land.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       }
     ],
     "difficulty_review": {
@@ -1418,31 +1641,34 @@
         "question_id": "rd-pv9-q11",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Complete the summary. Choose NO MORE THAN TWO WORDS from the passage for your answer. Some planners allow trading in marked zones at certain hours, as long as a clear strip is kept for ______.",
+        "question_text": "Some planners allow trading in marked zones at certain hours, as long as a clear strip is kept for ______.",
         "word_limit": 2,
         "answer_key": "pedestrians",
         "evidence_span": "require a clear strip for pedestrians",
-        "explanation": "Paragraph E: planners require a clear strip for pedestrians."
+        "explanation": "Paragraph E: planners require a clear strip for pedestrians.",
+        "task_instruction": "Complete the summary. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       },
       {
         "question_id": "rd-pv9-q12",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Complete the summary. Choose NO MORE THAN TWO WORDS from the passage for your answer. These experiments treat the pavement as a ______ to be managed rather than a problem to be cleared.",
+        "question_text": "These experiments treat the pavement as a ______ to be managed rather than a problem to be cleared.",
         "word_limit": 2,
         "answer_key": "resource",
         "evidence_span": "They treat the pavement not as a problem to be cleared but as a resource to be managed",
-        "explanation": "Paragraph F: the pavement is treated 'as a resource to be managed'."
+        "explanation": "Paragraph F: the pavement is treated 'as a resource to be managed'.",
+        "task_instruction": "Complete the summary. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       },
       {
         "question_id": "rd-pv9-q13",
         "question_type": "short_answer",
         "difficulty": "high",
-        "question_text": "Complete the summary. Choose NO MORE THAN TWO WORDS from the passage for your answer. According to the writer, occasional ______ have left both pedestrians and vendors uncertain about the rules.",
+        "question_text": "According to the writer, occasional ______ have left both pedestrians and vendors uncertain about the rules.",
         "word_limit": 2,
         "answer_key": "crackdowns",
         "evidence_span": "periodic crackdowns that leave both pedestrians and vendors uncertain about the rules",
-        "explanation": "Paragraph G: 'periodic crackdowns' (paraphrased as 'occasional') leave both groups uncertain. 'periodic' is already replaced by 'occasional' in the sentence, so only 'crackdowns' fits."
+        "explanation": "Paragraph G: 'periodic crackdowns' (paraphrased as 'occasional') leave both groups uncertain. 'periodic' is already replaced by 'occasional' in the sentence, so only 'crackdowns' fits.",
+        "task_instruction": "Complete the summary. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       }
     ],
     "difficulty_review": {
@@ -1608,41 +1834,56 @@
         "question_id": "rd-mk10-q10",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Answer the question. Choose NO MORE THAN TWO WORDS from the passage for your answer. Apart from water-hungry crops, what have farmers turned to that has increased the use of groundwater?",
+        "question_text": "Apart from water-hungry crops, what have farmers turned to that has increased the use of groundwater?",
         "word_limit": 2,
         "answer_key": "shrimp ponds",
         "evidence_span": "farmers have turned to water-hungry crops and shrimp ponds",
-        "explanation": "Paragraph C: farmers have turned to water-hungry crops and shrimp ponds."
+        "explanation": "Paragraph C: farmers have turned to water-hungry crops and shrimp ponds.",
+        "task_instruction": "Answer the questions. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       },
       {
         "question_id": "rd-mk10-q11",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Answer the question. Choose NO MORE THAN TWO WORDS from the passage for your answer. What is much of the sand dredged from riverbeds used for?",
+        "question_text": "What is much of the sand dredged from riverbeds used for?",
         "word_limit": 2,
         "answer_key": "construction",
         "evidence_span": "large volumes of sand are dredged from riverbeds, much of it for construction",
-        "explanation": "Paragraph D: much of the sand is used for construction."
+        "explanation": "Paragraph D: much of the sand is used for construction.",
+        "task_instruction": "Answer the questions. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       },
       {
         "question_id": "rd-mk10-q12",
         "question_type": "short_answer",
         "difficulty": "high",
-        "question_text": "Complete the sentence. Choose NO MORE THAN TWO WORDS from the passage for your answer. In coastal provinces, farmers are being encouraged to grow crops that can survive in ______ conditions.",
+        "question_text": "In coastal provinces, farmers are being encouraged to grow crops that can survive in ______ conditions.",
         "word_limit": 2,
         "answer_key": "brackish",
         "evidence_span": "or to switch to crops that tolerate brackish conditions",
-        "explanation": "Paragraph G: crops that tolerate brackish (slightly salty) conditions."
+        "explanation": "Paragraph G: crops that tolerate brackish (slightly salty) conditions.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       },
       {
         "question_id": "rd-mk10-q13",
         "question_type": "short_answer",
         "difficulty": "mid",
-        "question_text": "Complete the sentence. Choose NO MORE THAN TWO WORDS from the passage for your answer. The authorities are trying to replace private wells with ______ from rivers and reservoirs.",
+        "question_text": "The authorities are trying to replace private wells with ______ from rivers and reservoirs.",
         "word_limit": 2,
         "answer_key": "piped supplies",
         "evidence_span": "authorities attempt to replace private wells with piped supplies from rivers and reservoirs",
-        "explanation": "Paragraph G: authorities attempt to replace private wells with piped supplies."
+        "explanation": "Paragraph G: authorities attempt to replace private wells with piped supplies.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
+      },
+      {
+        "question_id": "rd-mk10-q14",
+        "question_type": "short_answer",
+        "difficulty": "mid",
+        "question_text": "The writer concludes that the future height of the delta depends largely on ______ made locally.",
+        "word_limit": 2,
+        "answer_key": "choices",
+        "evidence_span": "What is clear is that the future height of the delta will be decided, in large part, by choices made on the delta itself.",
+        "explanation": "The passage states: What is clear is that the future height of the delta will be decided, in large part, by choices made on the delta itself.",
+        "task_instruction": "Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer."
       }
     ],
     "difficulty_review": {

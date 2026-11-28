@@ -472,7 +472,16 @@ export function UC09LongMockTest() {
           )}
           <div className={"mock-layout mock-" + s.skill}>
             <article>
-              <h3>{q.topic}</h3>
+              <h3>{s.skill === "writing" ? `Writing Task ${s.cursor + 1}` : q.topic}</h3>
+              {s.skill === "writing" && (
+                <Annotated
+                  key={q.group}
+                  text={q.question_text}
+                  target={"q" + s.cursor}
+                  marks={s.marks}
+                  change={(marks) => update({ marks })}
+                />
+              )}
               {q.audio && time > 0 && (
                 <ListeningTrack
                   key={s.id + q.group}
@@ -577,8 +586,8 @@ export function UC09LongMockTest() {
                       {instruction}
                       {showRule && (
                         <p className="mock-group-rule">
-                          Complete the notes. Write <strong>{note.rule}</strong>{" "}
-                          for each answer.
+                          {s.skill === "reading" ? "Complete the sentences. Choose " : "Complete the notes. Write "}<strong>{note.rule}</strong>{" "}
+                          {s.skill === "reading" ? "from the passage for each answer." : "for each answer."}
                         </p>
                       )}
                       {heading && <h4>{heading}</h4>}
@@ -619,6 +628,7 @@ export function UC09LongMockTest() {
                     }}
                   >
                     {instruction}
+                    {s.skill === "writing" ? <h3>Bài viết của bạn</h3> : <>
                     <strong>Câu {i + 1}</strong>
                     <Annotated
                       text={item.question_text}
@@ -626,6 +636,7 @@ export function UC09LongMockTest() {
                       marks={s.marks}
                       change={(marks) => update({ marks })}
                     />
+                    </>}
                     <fieldset disabled={!time || busy}>
                       {item.options?.length ? (
                         item.options.map((o) => (
