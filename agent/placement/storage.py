@@ -78,6 +78,11 @@ class PlacementStore:
             db.execute(f"UPDATE placement_attempts SET {', '.join(sets)} WHERE id=?",
                        (*values, attempt_id))
 
+    def ids_for(self, learner_id: str) -> list[str]:
+        with self.connect() as db:
+            return [row[0] for row in db.execute(
+                "SELECT id FROM placement_attempts WHERE learner_id=?", (learner_id,))]
+
     def delete(self, attempt_id: str):
         with self.connect() as db:
             db.execute("DELETE FROM placement_attempts WHERE id=?", (attempt_id,))

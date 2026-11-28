@@ -67,3 +67,8 @@ class Store:
     def delete(self, session_id: str):
         with self.connect() as db:
             db.execute("DELETE FROM sessions WHERE id=?", (session_id,))
+
+    def delete_by_ids(self, ids) -> int:
+        """Delete these sessions; returns how many existed."""
+        with self.connect() as db:
+            return sum(db.execute("DELETE FROM sessions WHERE id=?", (i,)).rowcount for i in ids)

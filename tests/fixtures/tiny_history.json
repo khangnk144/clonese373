@@ -1,0 +1,29 @@
+{
+  "simulated": true,
+  "note": "Fixture nhỏ cho test loader (người hư cấu).",
+  "weekly_targets": {"l-a": {"writing": 2, "speaking": 1}},
+  "activities": [
+    {"learner_id": "l-a", "kind": "vocab_review", "count": 12, "day_offset": -3},
+    {"learner_id": "l-a", "kind": "writing_practice", "count": 1, "day_offset": -1}
+  ],
+  "records": [
+    {"record_id": "seed-a-01", "learner_id": "l-a", "skill": "writing", "uc": "uc02",
+     "task": "task2", "day_offset": -40, "ai_band": 5.0,
+     "criteria": {"task_response": 5.0, "coherence_cohesion": 5.0,
+                  "lexical_resource": 5.5, "grammatical_range_accuracy": 4.5},
+     "flags": [], "confidence": "medium", "weaknesses": ["writing.articles"],
+     "review_status": "not_required", "review_reason": null, "teacher_band": null,
+     "reviewed_by": null, "review_day_offset": null, "teacher_note": null},
+    {"record_id": "seed-a-02", "learner_id": "l-a", "skill": "writing", "uc": "uc02",
+     "task": "task2", "day_offset": -5, "ai_band": 6.5, "flags": [], "confidence": "medium",
+     "weaknesses": [], "review_status": "adjusted", "review_reason": "jump_vs_previous",
+     "teacher_band": 6.0, "reviewed_by": "t-ha", "review_day_offset": -4,
+     "teacher_note": "Điều chỉnh"},
+    {"record_id": "seed-a-03", "learner_id": "l-a", "skill": "speaking", "uc": "uc03",
+     "task": "full", "day_offset": -1, "ai_band": 5.5, "flags": ["off_topic"],
+     "confidence": "low", "weaknesses": [], "review_status": "pending",
+     "review_reason": "integrity_flag"},
+    {"record_id": "seed-a-04", "learner_id": "l-a", "skill": "reading", "uc": "uc09",
+     "task": "section", "day_offset": -2, "ai_band": 6.0, "review_status": "not_required"}
+  ]
+}
