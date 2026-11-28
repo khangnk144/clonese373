@@ -73,6 +73,8 @@ export interface PlacementState {
     skipped: number;
   };
   awaiting_submit: boolean;
+  /** True when some items of this test have no recorded approval (UI shows a draft badge). */
+  draft_items?: boolean;
   last_event: PlacementLastEvent;
   transition: PlacementTransition | null;
   started_at: number;
@@ -86,6 +88,9 @@ export interface PlacementSkillEstimate {
   band_range: number[];
   confidence: PlacementConfidence;
   evidence: string;
+  /** Set by the server when the score is hidden (e.g. 'pending_review'). */
+  band_source?: string;
+  band_label?: string;
 }
 
 export interface PlacementClusterRecord {
@@ -132,6 +137,7 @@ export interface PlacementResultEnvelope {
   steps: PlacementEnvelopeStep[];
   error: { code: string; message: string } | null;
   finalized_at: number | null;
+  draft_items?: boolean;
 }
 
 /** 503 placement_bank_insufficient / placement_bank_invalid body. */

@@ -7,6 +7,7 @@ import { SkillEstimateCard } from './SkillEstimateCard';
 import { AdaptivePathPanel } from './AdaptivePathPanel';
 import { ResultJsonPanel } from './ResultJsonPanel';
 import { PlacementDeleteResult } from './PlacementDeleteResult';
+import { DraftBadge } from './DraftBadge';
 
 interface Props {
   envelope: PlacementResultEnvelope;
@@ -21,6 +22,7 @@ export const PlacementResultView: React.FC<Props> = ({ envelope, onNewAttempt, o
   if (!result) return null;
 
   const missing = result.skills.filter((s) => s.band_estimate === null).map((s) => skillLabel(s.skill));
+  const pendingReview = result.skills.filter((s) => s.band_source === 'pending_review').map((s) => skillLabel(s.skill));
   // Neutral wording instead of weakness advice when the server says the bands cannot be compared.
   const noEvidence = result.focus_basis === 'insufficient_evidence' || result.skills.every((s) => s.band_estimate === null);
   const when = envelope.finalized_at ? new Date(envelope.finalized_at * 1000).toLocaleString('vi-VN') : null;
@@ -30,6 +32,7 @@ export const PlacementResultView: React.FC<Props> = ({ envelope, onNewAttempt, o
       <header className="uc01-result-top">
         <div>
           <p className="uc01-eyebrow">Kết quả kiểm tra đầu vào</p>
+          <DraftBadge show={envelope.draft_items} />
           <p className="uc01-hint">
             {when}
             {when ? ' · ' : ''}run_id <code>{envelope.run_id}</code>
@@ -59,6 +62,9 @@ export const PlacementResultView: React.FC<Props> = ({ envelope, onNewAttempt, o
             <p className="uc01-hint">
               Chưa đủ dữ liệu{missing.length > 0 ? `: thiếu ${missing.join(', ')}` : ''}. Hoàn tất đủ 4 kỹ năng để có overall.
             </p>
+          )}
+          {pendingReview.length > 0 && (
+            <p className="uc01-hint">Đang chờ giáo viên duyệt: {pendingReview.join(', ')}. Overall hiện sau khi được duyệt.</p>
           )}
           <p className="uc01-disclaimer">{result.disclaimer}</p>
         </div>
