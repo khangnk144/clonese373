@@ -82,3 +82,23 @@ flowchart TD
 
 Cùng nguyên tắc với Speaking: model chỉ viết nhận xét, chọn band nguyên và trích dẫn chứng; code đếm từ, gắn cờ, giới hạn band khi lạc đề (hai mức, có dẫn chứng descriptor), tính offset và band tổng, rồi kiểm tra toàn bộ bằng `WritingAssessment`. Bài làm là dữ liệu không tin cậy (đặt giữa marker `<<<CANDIDATE_ESSAY_START/END>>>`). Khác Speaking: descriptor được truy xuất bằng embedding cục bộ (RAG thật, lọc metadata rồi cosine), và mỗi bài có claim riêng trong tiến trình (chạy một worker). Chi tiết, ngưỡng và giới hạn: [`uc02-writing.md`](uc02-writing.md).
 
+## UC-03: số đo theo phiên (mục 6.2)
+
+`evals/speaking_metrics.py` (thuần code, không cần model) đo trên một tập phiên Speaking đã hoàn tất:
+
+| Số đo | Cách tính | Mục tiêu |
+| --- | --- | --- |
+| `part3_anchor_rate` (AC2) | tỉ lệ phiên có ≥ 2 câu hỏi Part 3 do agent sinh mà `anchor_quote` nằm trong `candidate_points` của đúng lượt đó và nguyên văn trong câu trả lời | ≥ 0,80 |
+| `duplicate_questions` (AC3) | số câu hỏi lặp một câu hỏi trước đó (`agent/duplicates.py`, cùng hàm graph dùng) | 0 |
+| `evidence_valid_rate` | tỉ lệ trích dẫn bằng chứng mà offset tái tạo đúng nguyên văn trong transcript | 1,0 |
+| `refs_valid_rate` (6.2) | tỉ lệ `descriptor_refs` là chunk Speaking đúng tiêu chí và (khi có trace) đã được truy xuất trong chính lượt chấm đó | 1,0 |
+
+`evaluate_sessions(sessions, events_by_session=None)` dùng được cho phiên thật (đưa trace vào để kiểm tra truy xuất). Eval `uc03_session_metrics_offline` chạy 8 phiên với model giả lập (bài trả lời đủ, ngắn, lạc đề) và đưa các số đo vào `metrics` của báo cáo `runtime/evals/report.json`; vì model giả lập nên chỉ chứng minh dây nối và bộ kiểm tra, không phải chất lượng sinh câu hỏi của model thật (chạy `evaluate_sessions` trên phiên của lần chạy thật để có số đo thật).
+
+**RAG descriptor của Speaking: giữ lọc metadata (tiêu chí ± 1 band, không embedding).** Lý do: đặc tả UC-03 cho phép RAG dựa trên metadata/quy tắc, chỉ có 36 chunk và mỗi lần truy xuất đã khóa theo `test_part = speaking`, tiêu chí và band cần xét, nên truy vấn ngữ nghĩa không thêm thông tin mà thêm phụ thuộc (fastembed + tải model). Nếu cần nâng cấp: dùng lại `agent/writing/vector_store.py` và `embedder.py` với bộ lọc metadata đó và giữ đường metadata làm dự phòng khi thiếu chỉ mục; chưa làm.
+
+## Sổ điểm, che band và hook (UC-02/03/07)
+
+Khi bài hoàn tất, route ghi một bản ghi vào `ProgressStore` (`agent/progress/hooks.py`): UC-02 `skill=writing, uc=uc02, task=task1|task2`; UC-03 `skill=speaking, uc=uc03, task=<mode>` (pronunciation `null`); UC-07 qua `PanelService(on_result=...)` với `uc=uc07`, `escalated=True` khi chuyển giáo viên (điểm tham khảo là trung bình tạm thời của hai giám khảo). Chủ lượt chấm lấy từ người gọi (`panel_request` + `owner_hook`). Lỗi ghi không làm hỏng request: ghi log và sự kiện trace `score_record_failed`. Không có đăng nhập và không truyền `progress_store` thì không ghi gì.
+
+Người học **không bao giờ** nhận band của bản ghi `pending`/`rejected` qua các endpoint UC-02/03/07 (phản hồi, export, trace, events): `agent/progress/view_masking.py` thay band bằng `null` và thêm `band_review {band, band_source, label, band_hidden}` (nhãn: "Đang chờ giáo viên duyệt", ...). Giáo viên của lớp xem UC-07 không che. Chi tiết: [`auth.md`](auth.md), [`uc07-panel.md`](uc07-panel.md).

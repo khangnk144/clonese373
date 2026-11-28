@@ -111,7 +111,8 @@ JSONL qua `agent.trace.Trace` (`runtime/traces/{run_id}.jsonl`), chỉ metadata,
 - `PanelService(model_factories, store=None, index_path=None, corpus_path=None, embedder=None, clock=None, trace_dir=None, on_result=None, owner_hook=None, ...)`.
 - `on_result(result: PanelResult)` gọi một lần cho mỗi lượt kết thúc không phải `failed` (kể cả chuyển giáo viên: `result.needs_teacher_review`, `result.escalation.code`). Lỗi trong callback không làm mất kết quả (ghi sự kiện `on_result_failed`).
 - `owner_hook(run_id: str)` gọi ngay sau khi tạo lượt chấm, trước khi gọi model.
-- Trong `create_app`: `app.state.panel_hooks = {"on_result": ..., "owner_hook": ...}` được đọc mỗi lần dựng service; hoặc truyền `panel_service_factory`.
+- Trong `create_app`: `app.state.panel_hooks = {"on_result": ..., "owner_hook": ...}` được đọc mỗi lần dựng service; hoặc truyền `panel_service_factory`. Hai hook này do `api/progress_hooks.py::make_panel_hooks` dựng, biết người gọi qua `panel_request` (ContextVar đặt quanh `service.run`) vì `PanelService` không có learner id: `owner_hook` ghi `resource_owners(panel_run)`, `on_result` ghi bản ghi sổ điểm (`uc07`, `escalated=True` khi chuyển giáo viên, điểm tham khảo = trung bình tạm thời của hai giám khảo). Route còn tự ghi chủ và điểm sau khi chạy (idempotent) để service tiêm từ ngoài (test) cũng được ghi.
+- Quyền: `POST /runs` chỉ vai trò học viên (giáo viên 403); `from_attempt_id` phải là bài UC-02 của chính người gọi (khác → 404 + audit). `GET /runs/{id}` và `/trace`: chủ lượt chấm, hoặc giáo viên của lớp của chủ (chỉ đọc, ghi audit `view_attempt`, không che band); người khác 404 + audit `access_denied`. Bản học viên nhận band `null` + nhãn "Đang chờ giáo viên duyệt" khi bản ghi `pending`/`rejected` (lượt `escalated_to_teacher` luôn `pending`).
 
 ## API
 
