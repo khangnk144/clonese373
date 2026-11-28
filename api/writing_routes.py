@@ -11,12 +11,16 @@ from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field
 
 from agent.auth.models import Principal
+from agent.progress.hooks import record_writing_attempt
+from agent.progress.view_masking import HIDDEN_RECORD, mask_attempt_view, mask_trace_rows
+from agent.srs.intake import writing_lexis_candidates
 from agent.writing.bank import load_writing_bank
 from agent.writing.models import MAX_ESSAY_CHARS
 from agent.writing.service import AttemptBusy
 from agent.writing.storage import AttemptDeleted, AttemptNotFound
 from api.auth import check_owner, forget_owner, learner_principal, register_owner
 from api.lookup import HEX32, read_trace
+from api.progress_hooks import find_record, record_safely
 from api.views import verification_status
 
 log = logging.getLogger("uvicorn.error")
@@ -64,9 +68,10 @@ def build_router(store_factory, service_factory, trace_dir: Path | None = None):
             return err(400, str(exc))  # the message carries the bootstrap command
         return None
 
-    def run_step(run, attempt_id=None, status=201, own=None):
+    def run_step(run, attempt_id=None, status=201, own=None, done=None):
         """Run one assessment step; `events` holds only this request's trace events.
-        `own(attempt_id)` registers the owner as soon as an attempt exists (also when it failed)."""
+        `own(attempt_id)` registers the owner as soon as an attempt exists (also when it failed).
+        `done(attempt)` returns the learner view of a finished attempt (records its score)."""
         events = []
         try:
             service = service_factory()
@@ -84,7 +89,10 @@ def build_router(store_factory, service_factory, trace_dir: Path | None = None):
             return failure(exc, events, attempt_id, own)
         if own:
             own(attempt.attempt_id)
-        return JSONResponse({"attempt": attempt_view(attempt), "events": events}, status_code=status)
+        view = done(attempt) if done else attempt_view(attempt)
+        if ((view.get("assessment") or {}).get("band_review") or {}).get("band_hidden"):
+            events = mask_trace_rows(events, HIDDEN_RECORD)
+        return JSONResponse({"attempt": view, "events": events}, status_code=status)
 
     def failure(exc, events, attempt_id, own=None):
         if isinstance(exc, AttemptNotFound):  # deleted between the route's load and the service
@@ -123,6 +131,20 @@ def build_router(store_factory, service_factory, trace_dir: Path | None = None):
             return None
         return attempt
 
+    def finished_view(request, principal):
+        """Record the score of a completed attempt (gradebook), then mask the band the learner
+        may not see yet (pending teacher review)."""
+        def done(attempt):
+            view = attempt_view(attempt)
+            if attempt.status == "completed" and attempt.assessment:
+                record_safely(request, trace_dir, attempt.run_ids[-1] if attempt.run_ids else None,
+                              record_writing_attempt, principal.user_id, attempt.assessment,
+                              attempt.attempt_id)
+                view = mask_attempt_view(view, find_record(request, "uc02", attempt.attempt_id))
+            return view
+
+        return done
+
     @router.get("/bank")
     def bank():
         try:
@@ -136,26 +158,45 @@ def build_router(store_factory, service_factory, trace_dir: Path | None = None):
         def own(attempt_id):
             register_owner(request, "writing_attempt", attempt_id, principal)
 
-        return run_step(lambda svc, cb: svc.assess(body.item_id, body.essay, cb), own=own)
+        return run_step(lambda svc, cb: svc.assess(body.item_id, body.essay, cb), own=own,
+                        done=finished_view(request, principal))
 
     @router.get("/attempts/{attempt_id}")
     def get_attempt(attempt_id: str, request: Request,
                     principal: Principal = Depends(learner_principal)):
         attempt = load(attempt_id, request, principal)
-        return attempt_view(attempt) if attempt else err(404, NOT_FOUND)
+        if not attempt:
+            return err(404, NOT_FOUND)
+        return mask_attempt_view(attempt_view(attempt), find_record(request, "uc02", attempt_id))
+
+    @router.get("/attempts/{attempt_id}/lexis-candidates")
+    def lexis_candidates(attempt_id: str, request: Request,
+                         principal: Principal = Depends(learner_principal)):
+        """UC-06 intake: lexis corrections of the learner's own attempt. Text goes in the
+        response only (never in a trace)."""
+        attempt = load(attempt_id, request, principal)
+        if not attempt:
+            return err(404, NOT_FOUND)
+        corrections = (attempt.assessment or {}).get("corrections")
+        return {"attempt_id": attempt_id,
+                "candidates": writing_lexis_candidates(corrections, attempt.essay)}
 
     @router.post("/attempts/{attempt_id}/retry")
     def retry_attempt(attempt_id: str, request: Request,
                       principal: Principal = Depends(learner_principal)):
         if not load(attempt_id, request, principal):
             return err(404, NOT_FOUND)
-        return run_step(lambda svc, cb: svc.retry(attempt_id, cb), attempt_id, 200)
+        return run_step(lambda svc, cb: svc.retry(attempt_id, cb), attempt_id, 200,
+                        done=finished_view(request, principal))
 
     @router.get("/attempts/{attempt_id}/trace")
     def attempt_trace(attempt_id: str, request: Request,
                       principal: Principal = Depends(learner_principal)):
         attempt = load(attempt_id, request, principal)
-        return read_trace(attempt, trace_dir) if attempt else err(404, NOT_FOUND)
+        if not attempt:
+            return err(404, NOT_FOUND)
+        return mask_trace_rows(read_trace(attempt, trace_dir),
+                               find_record(request, "uc02", attempt_id))
 
     @router.delete("/attempts/{attempt_id}", status_code=204)
     def delete_attempt(attempt_id: str, request: Request,

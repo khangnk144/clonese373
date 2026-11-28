@@ -169,6 +169,19 @@ class ProgressStore:
             raise RecordNotFound(record_id)
         return self._record(row)
 
+    def find(self, uc, attempt_ref, skill=None, task=None) -> ScoreRecord | None:
+        """The record stored for one attempt, or None. `skill`/`task` narrow the match."""
+        sql, args = "SELECT * FROM score_records WHERE uc=? AND attempt_ref=?", [uc, attempt_ref]
+        if skill is not None:
+            sql += " AND skill=?"
+            args.append(skill)
+        if task is not None:
+            sql += " AND task_key=?"
+            args.append(task)
+        with self.connect() as db:
+            row = db.execute(sql + " ORDER BY created_at, rowid LIMIT 1", args).fetchone()
+        return self._record(row) if row else None
+
     def list_records(self, learner_id, *, since=None, until=None, skill=None) -> list[ScoreRecord]:
         """Oldest first. `since`/`until`: epoch seconds, datetime or date (inclusive)."""
         sql, args = "SELECT * FROM score_records WHERE learner_id=?", [learner_id]

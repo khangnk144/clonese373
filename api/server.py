@@ -1,5 +1,6 @@
 """HTTP layer over SpeakingService. Contract: docs/web-api.md. No exam logic lives here."""
 
+import json
 import logging
 import os
 import threading
@@ -29,9 +30,12 @@ from agent.panel.service import PanelService
 from agent.panel.storage import PanelStore
 from agent.placement.service import PlacementService
 from agent.placement.storage import PlacementStore
+from agent.progress.hooks import record_speaking_session
 from agent.progress.store import ProgressStore
+from agent.progress.view_masking import mask_session_view, mask_trace_rows
 from agent.provider import ModelError, UITModel
 from agent.service import SpeakingService
+from agent.srs.intake import speaking_lexis_candidates
 from agent.srs.store import SrsStore
 from agent.storage import Store
 from agent.writing.embedder import LocalEmbedder
@@ -56,6 +60,7 @@ from api.me_routes import build_router as build_me_router
 from api.panel_routes import ConfigError as PanelConfigError
 from api.panel_routes import build_router as build_panel_router
 from api.placement_routes import build_router as build_placement_router
+from api.progress_hooks import find_record, make_panel_hooks, record_safely
 from api.session_import import load_upload
 from api.srs_routes import build_router as build_srs_router
 from api.views import bank_view, session_code, session_summary, session_view
@@ -106,6 +111,8 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
     app.state.auth = auth_store or Lazy(AuthStore)
     app.state.audit = audit_log or Lazy(AuditLog)
     app.state.progress = progress_store or Lazy(ProgressStore)
+    # Scores are recorded when auth is on or a store was injected (never silently in no-auth runs).
+    app.state.progress_explicit = progress_store is not None
     make_exam_store = exam_store_factory or ExamStore
     # Local single-user server: refusing foreign Host headers blocks DNS-rebinding from web pages.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(allowed_hosts))
@@ -135,7 +142,17 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
     def view(session_id):
         return session_view(store.get(session_id), store.updated_at(session_id), clock())
 
-    def step(session_id, run):
+    def shown(request, session_id):
+        """Learner view: the band stays hidden while the score awaits teacher review."""
+        return mask_session_view(view(session_id), find_record(request, "uc03", session_id))
+
+    def record_session(request, principal, session_id):
+        session = store.get(session_id)
+        if session.part == "completed" and session.assessment:
+            record_safely(request, trace_dir, session.run_ids[-1] if session.run_ids else None,
+                          record_speaking_session, principal.user_id, session)
+
+    def step(request, principal, session_id, run):
         """Run one agent step under the session lock; collects only this request's events."""
         events = []
         try:
@@ -149,14 +166,16 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
             if any(e["event"] == "run_failed" for e in events):
                 known = isinstance(exc, (ModelError, AgentError))
                 detail = str(exc) if known else "Bước agent thất bại; bài đã lưu, hãy thử lại."
-                return error(502, detail, session=view(session_id))
+                return error(502, detail, session=shown(request, session_id))
             if isinstance(exc, ModelError | AgentError):
-                return error(502, str(exc), session=view(session_id))
+                return error(502, str(exc), session=shown(request, session_id))
             if isinstance(exc, ValueError):
                 return error(400, str(exc))
             log.exception("unexpected failure in agent step")
             return error(500, "Lỗi nội bộ của máy chủ.")
-        return {"session": view(session_id), "events": events}
+        record_session(request, principal, session_id)
+        return {"session": shown(request, session_id),
+                "events": mask_trace_rows(events, find_record(request, "uc03", session_id))}
 
     @app.exception_handler(NotFound)
     def not_found(_, exc):
@@ -235,12 +254,22 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
             return error(409, "Phiên này đã tồn tại; không ghi đè.")
         register_owner(request, "speaking_session", session.session_id, principal)
         store.save_attempt(session)
-        return view(session.session_id)
+        return shown(request, session.session_id)
 
     @app.get("/api/sessions/{key}")
     def get_session(key: str, request: Request,
                     principal: Principal = Depends(learner_principal)):
-        return view(session_key(request, principal, key))
+        return shown(request, session_key(request, principal, key))
+
+    @app.get("/api/sessions/{key}/lexis-candidates")
+    def lexis_candidates(key: str, request: Request,
+                         principal: Principal = Depends(learner_principal)):
+        """UC-06 intake: Lexical Resource quotes of the learner's own finished session
+        (response only, never traced). The learner confirms which word becomes a card."""
+        session = store.get(session_key(request, principal, key))
+        return {"session_id": session.session_id,
+                "candidates": speaking_lexis_candidates(session.assessment, session.answers),
+                "improvements": list((session.assessment or {}).get("improvements") or [])}
 
     @app.delete("/api/sessions/{key}", status_code=204)
     def delete_session(key: str, request: Request,
@@ -256,12 +285,13 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
     def answer(key: str, body: AnswerBody, request: Request,
                principal: Principal = Depends(learner_principal)):
         session_id = session_key(request, principal, key)
-        return step(session_id, lambda svc, cb: svc.answer(session_id, body.text, cb))
+        return step(request, principal, session_id,
+                    lambda svc, cb: svc.answer(session_id, body.text, cb))
 
     @app.post("/api/sessions/{key}/retry")
     def retry(key: str, request: Request, principal: Principal = Depends(learner_principal)):
         session_id = session_key(request, principal, key)
-        return step(session_id, lambda svc, cb: svc.retry(session_id, cb))
+        return step(request, principal, session_id, lambda svc, cb: svc.retry(session_id, cb))
 
     @app.post("/api/sessions/{key}/begin-part2")
     def begin_part2(key: str, request: Request,
@@ -274,21 +304,25 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
             return error(503, str(exc))
         except ValueError as exc:
             return error(400, str(exc))
-        return view(session_id)
+        return shown(request, session_id)
 
     @app.get("/api/sessions/{key}/export")
     def export_session(key: str, request: Request,
                        principal: Principal = Depends(learner_principal)):
         session = store.get(session_key(request, principal, key))
+        data = mask_session_view(session.model_dump(mode="json"),
+                                 find_record(request, "uc03", session.session_id))
         return Response(
-            session.model_dump_json(indent=2), media_type="application/json",
+            json.dumps(data, ensure_ascii=False, indent=2), media_type="application/json",
             headers={"Content-Disposition":
                      f'attachment; filename="{session_code(session.session_id).lower()}.json"'},
         )
 
     @app.get("/api/sessions/{key}/trace")
     def trace(key: str, request: Request, principal: Principal = Depends(learner_principal)):
-        return read_trace(store.get(session_key(request, principal, key)), trace_dir)
+        session = store.get(session_key(request, principal, key))
+        return mask_trace_rows(read_trace(session, trace_dir),
+                               find_record(request, "uc03", session.session_id))
 
     def default_srs_model():
         return UITModel(Settings.load())
@@ -322,7 +356,7 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
 
     # UC-07 panel. Integration hooks, read whenever a service is built:
     # app.state.panel_hooks = {"on_result": callable(PanelResult), "owner_hook": callable(run_id)}
-    app.state.panel_hooks = {}
+    app.state.panel_hooks = make_panel_hooks(trace_dir)
 
     def get_panel_store():
         return once("panel_store", lambda: panel_store or PanelStore())
