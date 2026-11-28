@@ -257,3 +257,38 @@
   background: #c73c78;
   border-radius: 6px;
 }
+.mock-instructions {
+  margin-bottom: 18px;
+}
+.mock-instructions h3 {
+  margin: 20px 0 0;
+  color: var(--color-ink, #45303f);
+  font-size: 1.2rem;
+}
+.mock-form-item {
+  scroll-margin: 13rem;
+}
+.mock-form-item h4 {
+  font-weight: 700;
+  margin: 18px 0 6px;
+}
+.mock-form-row {
+  line-height: 2.3;
+  padding: 0.25rem 0;
+}
+.mock-form-row .mock-annotated,
+.mock-form-row .mock-copy {
+  display: inline;
+}
+.mock-form-row b {
+  color: var(--color-blush-700, #a8305f);
+  margin: 0 4px;
+}
+.mock .mock-form-row input {
+  width: clamp(6rem, 18vw, 10rem);
+  padding: 2px 8px;
+  background: var(--color-blush-50, #fff5f8);
+}
+.mock-group-rule {
+  margin: 16px 0 6px;
+}

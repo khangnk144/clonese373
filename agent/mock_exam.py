@@ -20,6 +20,43 @@ SUMMARY_FIELDS = {"goal", "constraints", "completed", "current", "risks_and_next
 LISTENING_ORDER = ("ls-cooking-class", "ls-river-volunteers", "ls-metro-project", "ls-urban-heat")
 
 
+# UC-09 booking form. Prompts follow the order of the recorded conversation.
+BOOKING_FIELDS = {
+    "ls-cooking-class-q1": ("Class chosen: the ______ class", "morning"),
+    "ls-cooking-class-q2": ("Name: Daniel ______", "Hartley"),
+    "ls-cooking-class-q3": ("Hotel in Hội An: the Garden ______ Hotel", "Palm"),
+    "ls-cooking-class-q4": ("Number of people: ______", "2"),
+    "ls-cooking-class-q5": ("Student price per person: $______", "$30"),
+    "ls-cooking-class-q6": ("Dietary requirement: Daniel’s sister does not eat ______.", "meat"),
+    "ls-cooking-class-q7": ("Fish soup: a speciality of ______ Vietnam", "central"),
+    "ls-cooking-class-q8": ("Bring a ______ for the market visit.", "hat"),
+    "ls-cooking-class-q9": ("Kitchen location: on a small ______ across the bridge", "farm"),
+    "ls-cooking-class-q10": ("Recommended by: the hotel ______", "receptionist"),
+}
+
+
+def booking_form(questions, answers):
+    changed = False
+    for i, q in enumerate(questions):
+        if q["question_id"] not in BOOKING_FIELDS:
+            continue
+        prompt, key = BOOKING_FIELDS[q["question_id"]]
+        if q["question_text"] == prompt:
+            continue
+        index = str(i)
+        if index in answers and answers[index].strip().casefold() == q["answer_key"].casefold():
+            answers[index] = key.lstrip("$")
+        q.update(
+            question_text=prompt,
+            answer_key=key,
+            question_type="short_answer",
+            options=[],
+            word_limit=1,
+        )
+        changed = True
+    return changed
+
+
 def repair_listening(s):
     """Upgrade unsubmitted, rotated snapshots; answers and annotations follow question IDs."""
     if "listening" in s["scores"]:
@@ -97,6 +134,8 @@ def build_paper(number):
                         topic=item["topic"],
                     )
                 )
+        if skill == "listening":
+            booking_form(questions, {})
         paper[skill] = questions
     paper["writing"] = []
     for task in ("task1", "task2"):
@@ -217,7 +256,13 @@ class ExamStore:
             if "paused" not in state:
                 state["paused"] = False
                 state["remaining"] += {"listening": 600, "speaking": 60}.get(state["skill"], 0)
-            if repair_listening(state):
+            reordered = repair_listening(state)
+            revised = "listening" not in state["scores"] and booking_form(
+                state["paper"]["listening"], state["answers"].get("listening", {})
+            )
+            if revised:
+                state["revision"] += 1
+            if reordered or revised:
                 db.execute("UPDATE exams SET paper=? WHERE id=?", (json.dumps(state["paper"]), key))
             result = action(state)
             del state["paper"]

@@ -354,6 +354,14 @@ export function UC09LongMockTest() {
   const indices = s.questions
     .map((_, i) => i)
     .filter((i) => s.questions[i].group === q?.group);
+  const booking = s.skill === "listening" && q?.group === "ls-cooking-class";
+  function completion(text: string) {
+    const match =
+      /^(Complete the (?:notes|form)\. Write (.+?) for the answer\.) (.+)$/.exec(
+        text,
+      );
+    return match ? { rule: match[2], stem: match[3] } : null;
+  }
   function jump(i: number) {
     update({ cursor: i });
     void save().catch(() => {});
@@ -504,8 +512,91 @@ export function UC09LongMockTest() {
                   {indices[indices.length - 1] + 1}
                 </h3>
               )}
+              {booking && (
+                <div className="mock-instructions">
+                  <p>Complete the booking form below.</p>
+                  <p>
+                    Write <strong>ONE WORD AND/OR A NUMBER</strong> for each
+                    answer.
+                  </p>
+                  <h3>Lantern Kitchen Cooking School · Booking form</h3>
+                </div>
+              )}
               {(objective ? indices : [s.cursor]).map((i) => {
                 const item = s.questions[i];
+                const note =
+                  s.skill === "listening"
+                    ? completion(item.question_text)
+                    : null;
+                if (
+                  (booking || note) &&
+                  item.question_text.includes("______")
+                ) {
+                  const [before, after] = (
+                    note?.stem || item.question_text
+                  ).split("______");
+                  const heading = booking
+                    ? (
+                        {
+                          0: "Booking details",
+                          4: "Fees and dietary requirements",
+                          6: "Class and visit details",
+                        } as Record<number, string>
+                      )[i]
+                    : undefined;
+                  const showRule =
+                    note &&
+                    (i === indices[0] ||
+                      completion(s.questions[i - 1].question_text)?.rule !==
+                        note.rule);
+                  const annotate = (text: string, side: string) => (
+                    <Annotated
+                      text={text}
+                      target={"q" + i + side}
+                      marks={s.marks}
+                      change={(marks) => update({ marks })}
+                    />
+                  );
+                  return (
+                    <div
+                      key={s.skill + i}
+                      id={"mock-item-" + i}
+                      className="mock-form-item"
+                    >
+                      {heading && <h4>{heading}</h4>}
+                      {showRule && (
+                        <p className="mock-group-rule">
+                          Complete the notes. Write <strong>{note.rule}</strong>{" "}
+                          for each answer.
+                        </p>
+                      )}
+                      <div className="mock-form-row">
+                        {annotate(before, "-before")} <b>{i + 1}</b>
+                        <input
+                          aria-label={"Trả lời câu " + (i + 1)}
+                          disabled={!time || busy}
+                          autoComplete="off"
+                          value={s.answers[i] || ""}
+                          onFocus={() => {
+                            if (current.current?.cursor !== i)
+                              update({ cursor: i });
+                          }}
+                          onChange={(e) =>
+                            update({
+                              cursor: i,
+                              answers: {
+                                ...current.current!.answers,
+                                [i]: e.target.value,
+                              },
+                            })
+                          }
+                          onBlur={() => void save().catch(() => {})}
+                        />{" "}
+                        {after && annotate(after, "-after")}
+                      </div>
+                    </div>
+                  );
+                }
                 return (
                   <div
                     className="mock-item"

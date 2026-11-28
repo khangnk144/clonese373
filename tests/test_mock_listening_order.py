@@ -45,3 +45,22 @@ def test_new_papers_have_four_ordered_recordings(tmp_path):
             for q in questions[i * 10 : (i + 1) * 10]:
                 assert q["group"] == group and q["topic"].startswith(f"Section {i + 1} ")
                 assert q["audio"].endswith(group + ".mp3")
+
+
+def test_booking_form_keys_and_existing_answers(tmp_path):
+    from agent.mock_exam import booking_form
+    from agent.placement.scoring import score_item
+
+    item = json.loads((ROOT / "data/bank/listening.json").read_text(encoding="utf8"))[1]
+    answers = {str(i): q["answer_key"] for i, q in enumerate(item["questions"])}
+    assert booking_form(item["questions"], answers)
+    assert not booking_form(item["questions"], answers)
+    store = ExamStore(tmp_path / "mock.db")
+    for number in (1, 2, 3):
+        view = store.create(number)
+        questions = store.update(view["id"], lambda s: s["paper"]["listening"][:10])
+        assert len(questions) == 10
+        for i, q in enumerate(questions):
+            assert q["question_text"].count("______") == 1 and not q["options"]
+            assert q["question_type"] == "short_answer" and q["word_limit"] == 1
+            assert score_item(q, {"text": answers[str(i)]})
