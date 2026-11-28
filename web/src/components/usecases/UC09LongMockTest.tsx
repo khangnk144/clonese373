@@ -32,7 +32,8 @@ type Exam = {
   overall: number | null;
   messages: string[][];
 };
-const key = (n: number) => "mock-exam-" + n;
+const previousKey = (n: number) => "mock-exam-" + n;
+const key = (n: number) => "mock-exam-bank-v2-" + n;
 async function api(
   path: string,
   method = "GET",
@@ -309,15 +310,16 @@ export function UC09LongMockTest() {
     }, 1000);
     return () => clearInterval(tick);
   }, [exam?.id]);
-  async function open(n: number) {
+  async function open(n: number, previous = false) {
     lock(true);
     setError("");
     try {
-      const id = localStorage.getItem(key(n));
+      const slot = previous ? previousKey(n) : key(n);
+      const id = localStorage.getItem(slot);
       let s = id
         ? await api(id + "/reopen", "POST")
         : await api("papers/" + n, "POST");
-      localStorage.setItem(key(n), s.id);
+      localStorage.setItem(slot, s.id);
       const draft = JSON.parse(
         localStorage.getItem("mock-draft-" + s.id) || "null",
       );
@@ -349,6 +351,11 @@ export function UC09LongMockTest() {
               <button disabled={busy} onClick={() => open(n)}>
                 {localStorage.getItem(key(n)) ? "Mở lại phiên" : "Bắt đầu thi"}
               </button>
+              {localStorage.getItem(previousKey(n)) && (
+                <button disabled={busy} onClick={() => open(n, true)}>
+                  Mở phiên trước cập nhật
+                </button>
+              )}
             </article>
           ))}
         </div>
@@ -433,7 +440,9 @@ export function UC09LongMockTest() {
           )}
           <button
             onClick={() => {
-              localStorage.removeItem(key(s.number));
+              for (const slot of [key(s.number), previousKey(s.number)]) {
+                if (localStorage.getItem(slot) === s.id) localStorage.removeItem(slot);
+              }
               show(null);
             }}
           >
