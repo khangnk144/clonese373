@@ -85,9 +85,8 @@ def test_model_failure_is_502_with_the_saved_run(tmp_path):
         def complete(self, messages, trace):
             raise RuntimeError("Synthetic timeout")
 
-    service = build(tmp_path / "a")[1]
+    client, service = build(tmp_path)
     service.model_factories["B"] = lambda: Down()
-    client, _ = build(tmp_path / "b", factory=lambda: service)
     response = post(client)
     assert response.status_code == 502
     body = response.json()

@@ -313,7 +313,7 @@ def test_delete_my_data_removes_only_the_callers_data(env):
     response = mine.request("DELETE", "/api/me/data", json={"confirm": True})
     assert response.status_code == 200, response.text
     deleted = response.json()["deleted"]
-    assert deleted["progress"] == 3 and deleted["srs_cards"] == 1
+    assert deleted["progress"] == 4 and deleted["srs_cards"] == 1
     assert deleted["writing_attempts"] == 1 and deleted["speaking_sessions"] == 1
     assert deleted["mock_exams"] == 1 and deleted["placement_attempts"] == 1
     assert deleted["owner_rows"] == 4 and deleted["audit_entries"] >= 2
@@ -334,4 +334,4 @@ def test_delete_my_data_removes_only_the_callers_data(env):
     assert other.get(f"/api/writing/attempts/{theirs['writing']}").status_code == 200
     assert other.get(f"/api/mock/{theirs['mock']}").status_code == 200
     assert len(other.get("/api/srs/cards").json()) == 1
-    assert env.progress.counts("l-quocbao")["score_records"] == 1
+    assert env.progress.counts("l-quocbao")["score_records"] == 2

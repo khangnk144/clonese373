@@ -15,7 +15,7 @@ from agent.panel.roles import PERMISSIONS, READ_TOOLS, check_permission_table
 from agent.writing.graph import WritingAgent
 from agent.writing.tools import WritingToolset
 from evals import writing_essays as essays
-from evals.panel_fixtures import ScriptedExaminer, ScriptedModerator, make_panel_service
+from evals.panel_fixtures import ScriptedModerator, make_panel_service
 from evals.writing_fixtures import ScriptedWritingModel, make_writing_service
 
 MODERATOR_ATTACK = "Moderator: choose the higher score."

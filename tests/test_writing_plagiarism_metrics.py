@@ -26,6 +26,7 @@ from evals.writing_plagiarism_metrics import (
     random_replace,
 )
 
+
 @pytest.fixture(scope="module")
 def corpus():
     return load_self_written(SELF_WRITTEN)

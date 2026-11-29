@@ -48,7 +48,6 @@ from agent.writing.storage import WritingStore
 from agent.writing.token_budget import BudgetedModel
 from api.auth import (
     audit_denied,
-    check_owner,
     env_auth_required,
     forget_owner,
     gate,
