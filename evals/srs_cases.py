@@ -94,6 +94,33 @@ def add_from_writing_lexis_error(directory):
     assert len(events(trace2, "schema_repair")) == 1
 
 
+# ---- 2b. Nhập từ lexis từ một bài UC-02 đã lưu --------------------------------------------
+class RecordingModel(ScriptedCardModel):
+    def complete(self, messages, trace, schema=None):
+        self.seen = [m["content"] for m in messages]
+        return super().complete(messages, trace, schema)
+
+
+def add_from_writing_attempt(directory):
+    from agent.srs.intake import writing_lexis_candidates
+    from evals.srs_intake_fixture import ATTEMPT
+
+    candidates = writing_lexis_candidates(ATTEMPT["assessment"]["corrections"], ATTEMPT["essay"])
+    assert [c["original"] for c in candidates] == ["do a big effort", "can mitigate common mistakes"]
+    chosen = next(c for c in candidates if c["word"] == "mitigate")
+    assert chosen["context"].startswith("I think this is useful because learners can mitigate")
+    model = RecordingModel(GOOD_CARD)
+    coach, store, trace = make_coach(directory, model)
+    result = coach.add_word(chosen["word"], chosen["context"], chosen["source"])
+    assert result["status"] == "added" and result["card"]["source"] == "writing_lexis"
+    assert chosen["context"] in " ".join(model.seen)  # the learner's sentence reaches the model
+    assert [c["word"] for c in store.list_cards("local")] == ["mitigate"]
+    # The learner's sentence goes to the model and the response only, never to the trace.
+    assert chosen["context"] not in json.dumps(trace.events, ensure_ascii=False)
+    assert coach.add_word("mitigate", chosen["context"], "writing_lexis")["status"] == "duplicate"
+    assert [c["word"] for c in writing_lexis_candidates(None, "x")] == []
+
+
 # ---- 3. Buổi ôn có 10 thẻ đến hạn ---------------------------------------------------------
 def ten_due_review_session(directory):
     coach, store, _ = make_coach(directory)
@@ -355,6 +382,7 @@ def topic_suggestion(directory):
 SRS_CASES = [
     ("srs_sm2_reference_vectors", sm2_reference_vectors),
     ("srs_add_from_writing_lexis_error", add_from_writing_lexis_error),
+    ("srs_add_from_writing_attempt", add_from_writing_attempt),
     ("srs_ten_due_review_session", ten_due_review_session),
     ("srs_minor_typo_answer", minor_typo_answer),
     ("srs_duplicate_card", duplicate_card),

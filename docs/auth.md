@@ -22,6 +22,7 @@ Cách code thực thi (không nhờ model):
   tạo (`resource_owners`). Học viên đọc/sửa/thử lại/xóa/xuất/xem trace bài **không phải của mình** nhận
   `404` giống hệt bài không tồn tại (không lộ việc bài có tồn tại) và một dòng audit `access_denied`.
   Danh sách chỉ trả bài của chính mình. Nhập (import) phiên Speaking thì người nhập là chủ sở hữu.
+- Lượt chấm hội đồng (UC-07, `panel_run`) có chủ như bài Writing; giáo viên của lớp của chủ được **đọc** (không sửa, không tạo). Kết quả UC-02/03/07 chưa được giáo viên duyệt (`pending`, `rejected`) bị che band với học viên, xem `architecture.md`.
 - SRS và kiểm tra đầu vào dùng `learner_id` = tài khoản đang đăng nhập. Nếu request gửi
   `?learner_id=` khác chính mình: `403` + audit `access_denied`.
 - `policy.can_view_learner` / `require_view_learner` (`agent/auth/policy.py`): học viên chỉ xem chính mình;

@@ -211,3 +211,12 @@ def test_store_opens_with_plain_sqlite_schema(store):
     with sqlite3.connect(store.path) as db:
         names = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     assert {"score_records", "weekly_targets", "activities"} <= names
+
+
+def test_find_returns_record_of_attempt(store):
+    r = score(store, "a1")
+    assert store.find_one("uc02", "a1") == r
+    assert store.find_one("uc02", "a1", skill="writing", task="task2") == r
+    assert store.find_one("uc02", "a1", skill="speaking") is None
+    assert store.find_one("uc02", "a1", task="task1") is None
+    assert store.find_one("uc07", "a1") is None

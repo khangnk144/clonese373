@@ -19,7 +19,16 @@ export const WritingResult: React.FC<{ assessment: WritingAssessment }> = ({ ass
         </div>
         <div className="text-center sm:text-right p-4 rounded-2xl bg-gradient-to-br from-[#FFF0F6] to-[#FFEBF3] border border-[#FFCCD9] max-w-xs">
           <span className="text-xs font-bold text-[#8B6275] uppercase tracking-wider block">Overall band (ước lượng)</span>
-          <span className="text-4xl font-extrabold font-mono text-[#E04A86]">{assessment.overall_band.toFixed(1)}</span>
+          {assessment.overall_band !== null ? (
+            <span className="text-4xl font-extrabold font-mono text-[#E04A86]">{assessment.overall_band.toFixed(1)}</span>
+          ) : (
+            <span className="text-sm font-extrabold text-amber-900 block">
+              {assessment.band_review?.label ?? 'Đang chờ giáo viên duyệt'}
+            </span>
+          )}
+          {assessment.band_review && assessment.overall_band !== null && (
+            <span className="text-[11px] font-bold text-[#8B6275] block">{assessment.band_review.label}</span>
+          )}
           <span className="text-[10px] text-[#8B6275] mt-1 flex items-start gap-1 text-left">
             <AlertTriangle className="w-3 h-3 text-amber-500 shrink-0 mt-0.5" /> {assessment.disclaimer}
           </span>

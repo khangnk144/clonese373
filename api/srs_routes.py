@@ -1,13 +1,14 @@
 """Endpoint UC-06 (ôn từ vựng SRS). Không có logic lịch ôn ở đây: chỉ gọi VocabCoach/SrsTools."""
 
 import json
+import logging
 import string
 import time
 from datetime import date
 from pathlib import Path
 from typing import Literal
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator
 
@@ -26,6 +27,9 @@ from agent.srs.tools import ScopeError, SrsTools
 from agent.trace import Trace
 from api.auth import learner_principal, scoped_learner
 from api.lookup import HEX32
+from api.progress_hooks import progress_of
+
+log = logging.getLogger("uvicorn.error")
 
 # Ký tự rộng bằng 0 qua được str.strip() nhưng không phải chủ đề thật.
 INVISIBLE = "\u200b\u200c\u200d\u2060\ufeff"
@@ -107,6 +111,16 @@ def build_router(store: SrsStore, model_factory, clock=None, trace_dir: Path | N
         except (ModelError, CardGenerationError) as exc:
             return fail(502, str(exc))
 
+    def note_review(request: Request, learner_id: str) -> None:
+        """Count the review in the gradebook (weekly vocab target); never fails the review."""
+        progress = progress_of(request)
+        if progress is None:
+            return
+        try:
+            progress.record_activity(learner_id, "vocab_review")
+        except Exception:  # noqa: BLE001
+            log.exception("recording the vocab review activity failed")
+
     @router.get("/trace/{run_id}")
     def run_trace(run_id: str):
         # run_id đi thẳng vào tên tệp: chỉ nhận đúng 32 ký tự hex để chặn path traversal.
@@ -183,7 +197,8 @@ def build_router(store: SrsStore, model_factory, clock=None, trace_dir: Path | N
         return guarded(lambda: coach(learner_id).next_question(parse_day(on)))
 
     @router.post("/review")
-    def review(body: ReviewBody, learner_id: str = LEARNER, on: str | None = None):
+    def review(body: ReviewBody, request: Request, learner_id: str = LEARNER,
+               on: str | None = None):
         trace = Trace(trace_dir)
 
         def run():
@@ -195,6 +210,7 @@ def build_router(store: SrsStore, model_factory, clock=None, trace_dir: Path | N
                     model = None
             result = coach(learner_id, model, trace).submit_answer(
                 body.card_id, body.kind, body.answer, parse_day(on))
+            note_review(request, learner_id)
             return {**result, "run_id": trace.run_id}
 
         return guarded(run, trace)

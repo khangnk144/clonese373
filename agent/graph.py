@@ -1,12 +1,12 @@
 import json
 import re
-from difflib import SequenceMatcher
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 from pydantic import TypeAdapter
 
 from agent.adaptive import question_plan
+from agent.duplicates import duplicate_question  # noqa: F401 - re-exported for evals
 from agent.models import AssessmentDraft, FinalAction, QuestionDraft, QuestionReview, ToolAction
 from agent.tools import Toolset
 
@@ -26,21 +26,6 @@ def parse_action(content: str):
     elif text.startswith("```") and text.endswith("```"):
         text = text[3:-3].strip()
     return ACTION.validate_json(text)
-
-
-def duplicate_question(question: str, asked: list[str]) -> bool:
-    def normalize(text):
-        return " ".join(re.findall(r"[a-z0-9]+", text.lower()))
-
-    query = normalize(question)
-    for previous in asked:
-        old = normalize(previous)
-        if query == old or SequenceMatcher(None, query, old).ratio() >= 0.83:
-            return True
-        left, right = set(query.split()), set(old.split())
-        if left and right and len(left & right) / len(left | right) >= 0.75:
-            return True
-    return False
 
 
 def validate_question(draft: QuestionDraft, session):

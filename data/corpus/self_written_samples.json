@@ -1,0 +1,145 @@
+{
+  "_note": "Bài mẫu do nhóm 38 viết cho kho phát hiện đạo văn (UC-02). Đây là bài mẫu tham khảo, KHÔNG phải bài benchmark, không có nhãn band. Giấy phép CC-BY-4.0. Dùng với scripts/bootstrap_writing_corpus.py.",
+  "documents": [
+    {
+      "doc_id": "self-t1-can-tho-clothing-repairs",
+      "task_type": "task1",
+      "source_url": "urn:nhom-38:self-written",
+      "license": "CC-BY-4.0",
+      "author": "nhom-38 — LLM-assisted draft",
+      "bank_item_id": "wt1-can-tho-clothing-repairs",
+      "kind": "model_answer_for_plagiarism_corpus",
+      "text": "The line graph compares how many garments a repair centre in Can Tho mended each month in three categories between 2022 and 2026.\n\nOverall, trousers showed the strongest growth and became the most frequently repaired item by the end of the period, while shirts moved in the opposite direction. Jackets stayed the least stable category, although they finished slightly higher than they began.\n\nTrousers started at 80 garments per month, well below shirts at 120, but they climbed in every year and reached 150 in 2026. Shirts, by contrast, declined gradually, losing about twenty garments over the five years to end at 100. The two lines crossed in 2024, when both categories stood at roughly 110.\n\nJackets followed a different pattern. Repairs rose a little from 70 to 75 in 2023, then fell to a low of 60 in 2024 before recovering to 75 and finally 85. Even so, jackets remained the smallest category in the last three years."
+    },
+    {
+      "doc_id": "self-t1-hue-exercise-classes",
+      "task_type": "task1",
+      "source_url": "urn:nhom-38:self-written",
+      "license": "CC-BY-4.0",
+      "author": "nhom-38 — LLM-assisted draft",
+      "bank_item_id": "wt1-hue-exercise-classes",
+      "kind": "model_answer_for_plagiarism_corpus",
+      "text": "The bar chart shows the average number of people attending three exercise classes each week at a community centre in Hue from 2023 to 2026.\n\nIn general, yoga and dance became more popular over the four years, whereas the gentle exercise class lost participants at the end. Dance attracted the largest audience in every year.\n\nDance began at 140 attendances per week and rose steadily to 190, an increase of fifty. Yoga started lower, at 110, but grew at a faster pace in proportion, reaching 170 in 2026, so the gap between these two classes narrowed from 30 to only 20.\n\nThe gentle exercise class had the smallest attendance throughout. It rose from 90 to 100 in 2024 and stayed at that level in 2025, but then dropped sharply to 80, the lowest figure shown for any class in the final year. As a result, by 2026 the gentle class drew less than half the number of people who went to dance."
+    },
+    {
+      "doc_id": "self-t1-hanoi-device-helpdesk",
+      "task_type": "task1",
+      "source_url": "urn:nhom-38:self-written",
+      "license": "CC-BY-4.0",
+      "author": "nhom-38 — LLM-assisted draft",
+      "bank_item_id": "wt1-hanoi-device-helpdesk",
+      "kind": "model_answer_for_plagiarism_corpus",
+      "text": "The bar chart presents the yearly number of enquiries that a digital helpdesk in Hanoi received about three topics between 2023 and 2026.\n\nOverall, requests about account access and file backup grew considerably, while questions about device setup became less frequent. By the final year, account access had replaced device setup as the main reason for contacting the helpdesk.\n\nIn 2023 device setup was the most common topic, with 240 enquiries, followed by account access at 180 and file backup at only 80. Device setup then fell in each following year, finishing at 180. Account access moved in the opposite direction: it increased from 180 to 300, which was the highest single figure on the chart.\n\nFile backup remained the smallest topic but showed a clear upward trend, almost doubling from 80 to 150 enquiries. The three topics were therefore much closer in size in 2026 than they had been at the start of the period."
+    },
+    {
+      "doc_id": "self-t1-da-nang-family-activities",
+      "task_type": "task1",
+      "source_url": "urn:nhom-38:self-written",
+      "license": "CC-BY-4.0",
+      "author": "nhom-38 — LLM-assisted draft",
+      "bank_item_id": "wt1-da-nang-family-activities",
+      "kind": "model_answer_for_plagiarism_corpus",
+      "text": "The three pie charts show what share of their shared time a sample of households in Da Nang gave to four activities in 2022, 2024 and 2026.\n\nOverall, cooking together became the dominant activity, whereas watching screens together lost most of its importance. The other two activities changed far less.\n\nCooking took 30 per cent of the time in 2022 and gained five points every two years, so that it accounted for 40 per cent in 2026. Watching screens together went the other way. It began at 25 per cent, dropped to 20 per cent in 2024, and was only 10 per cent at the end, the smallest share of all in the final chart.\n\nBoard games rose from a quarter to 30 per cent in 2024 and then stayed unchanged. Gardening was the only activity to fall and then recover: it declined from 20 to 15 per cent before returning to its original level of 20 per cent in 2026."
+    },
+    {
+      "doc_id": "self-t1-alderwick-bicycle-hire",
+      "task_type": "task1",
+      "source_url": "urn:nhom-38:self-written",
+      "license": "CC-BY-4.0",
+      "author": "nhom-38 — LLM-assisted draft",
+      "bank_item_id": "wt1-alderwick-bicycle-hire",
+      "kind": "model_answer_for_plagiarism_corpus",
+      "text": "The table gives the average length, in minutes, of journeys made on three types of hired bicycle in the fictional town of Alderwick from 2023 to 2026.\n\nIt is clear that journeys on standard and electric bicycles became longer each year, while family bicycle journeys became shorter. Family bicycles still had the longest trips overall, but the difference from the other types shrank considerably.\n\nStandard bicycles were used for 45 minutes on average in 2023, and this figure rose by two or three minutes annually to reach 52. Electric bicycles had the shortest journeys at 32 minutes, yet they showed the largest increase, of nine minutes, ending at 41.\n\nIn contrast, family bicycles fell from 65 minutes to 55. As a result, the gap between family and standard bicycles narrowed from twenty minutes in 2023 to just three in 2026, which suggests that the three types were being used in an increasingly similar way."
+    },
+    {
+      "doc_id": "self-t1-hoi-an-craft-materials",
+      "task_type": "task1",
+      "source_url": "urn:nhom-38:self-written",
+      "license": "CC-BY-4.0",
+      "author": "nhom-38 — LLM-assisted draft",
+      "bank_item_id": "wt1-hoi-an-craft-materials",
+      "kind": "model_answer_for_plagiarism_corpus",
+      "text": "The pie charts illustrate how a craft studio in Hoi An divided its spending on materials among four categories in three different years.\n\nOverall, the studio moved money away from its two largest categories towards one that started small. The biggest change was the growth of wood, which overtook the others by the final chart.\n\nAt the start, clay accounted for 40 per cent of the budget and fabric for 30 per cent, while wood received only 20 per cent and recycled paper 10 per cent. By the middle year, clay had slipped to 35 per cent, fabric to 28 per cent and wood had risen to 25 per cent.\n\nIn the last chart the picture was quite different. Timber took the largest share, at 35 per cent, followed by clay at 30 per cent. Fabric dropped to a quarter of the total and recycled paper remained the smallest category, showing little variation across the whole period."
+    },
+    {
+      "doc_id": "self-t2-grocery-substitution-delivery-fees",
+      "task_type": "task2",
+      "source_url": "urn:nhom-38:self-written",
+      "license": "CC-BY-4.0",
+      "author": "nhom-38 — LLM-assisted draft",
+      "bank_item_id": "wt2-grocery-substitution-delivery-fees",
+      "kind": "model_answer_for_plagiarism_corpus",
+      "text": "When an online grocery shop cannot supply an item and sends a replacement, some people believe the customer should be allowed to refuse it without paying anything extra. I strongly agree with this view, although I accept that shops also face real costs.\n\nThe main reason for my opinion is that the customer did not choose the replacement. A shopper who orders a particular brand of rice has made a specific decision based on price, taste or dietary needs. If the store substitutes something else, the shopper is effectively being asked to accept a different product. It seems unfair to charge a fee for sending that product back, because the problem began with the shop's own stock management, not with any change of mind by the buyer.\n\nA second reason is trust. Online retail depends on people feeling confident that the goods they receive match the goods they paid for. Customers who are punished for rejecting an unwanted substitute will probably stop using the service, and the company will lose more in the long run than it saves in delivery charges. Clear and free rejection also encourages shops to improve their inventory systems, so that fewer substitutions are needed in the first place.\n\nOn the other hand, businesses have a point when they say that extra trips cost money. Returned items, especially fresh food, may have to be thrown away. A reasonable compromise would be to let customers refuse substitutes at the door at no charge, while asking them to choose in advance which replacements they will accept. This would reduce waste without placing the cost on the customer.\n\nIn conclusion, shoppers should be able to reject unwanted replacements free of charge, and companies should solve the problem through better planning and clearer options at the time of ordering."
+    },
+    {
+      "doc_id": "self-t2-walking-tour-photo-stops",
+      "task_type": "task2",
+      "source_url": "urn:nhom-38:self-written",
+      "license": "CC-BY-4.0",
+      "author": "nhom-38 — LLM-assisted draft",
+      "bank_item_id": "wt2-walking-tour-photo-stops",
+      "kind": "model_answer_for_plagiarism_corpus",
+      "text": "Some people think that tour guides should decide when visitors may stop to take photographs, while others feel that visitors ought to be free to stop whenever they wish. In my view, a middle path works best, although the final say should usually rest with the guide.\n\nGuides have good reasons to control the timing of stops. A walking tour normally has a fixed schedule and a limited number of places to see. If every participant halts whenever a nice view appears, the group is quickly stretched out along the street, and the guide must wait or repeat explanations for people at the back. In busy city centres this can also be dangerous, since tourists who stop suddenly may block pavements or step into traffic. A guide who knows the route can choose safe and attractive places for photographs and keep everyone together.\n\nHowever, completely banning spontaneous pictures would make the experience frustrating. Many travellers join a tour precisely because they want memories of the places they visit. A person who notices an interesting doorway or a colourful market stall may feel that the trip has been wasted if they are hurried past it. Photography is also a way for visitors to engage with what they see, and forcing them to wait for official stops can reduce their enjoyment.\n\nThe most sensible solution is for guides to announce a number of photo stops in advance and to allow short, safe pauses elsewhere when the group is not on a narrow road. Visitors would then feel respected, and the tour would keep its rhythm.\n\nTo sum up, guides should lead on timing for reasons of safety and organisation, but they ought to leave enough flexibility for visitors to record what matters to them."
+    },
+    {
+      "doc_id": "self-t2-neighbourhood-news-follow-ups",
+      "task_type": "task2",
+      "source_url": "urn:nhom-38:self-written",
+      "license": "CC-BY-4.0",
+      "author": "nhom-38 — LLM-assisted draft",
+      "bank_item_id": "wt2-neighbourhood-news-follow-ups",
+      "kind": "model_answer_for_plagiarism_corpus",
+      "text": "Local news organisations have to choose between announcing new community projects and returning to older ones to report what happened next. Although new projects attract readers, I believe that following up on existing projects should receive at least equal attention.\n\nThere are clear arguments for focusing on new developments. Announcements of a new park, library or bus route are interesting because they are fresh, and residents want to know what is going to change in their area. Such stories are also easy to find, since councils and companies usually publish press releases when a project begins. A paper that ignores them might seem out of touch.\n\nNevertheless, the story does not end on opening day. Many projects run late, exceed their budgets or fail to deliver the promised benefits, and the public can only learn about this if journalists keep asking questions. Follow-up reporting holds officials accountable for money that often comes from local taxpayers. It also helps people to judge whether future promises are realistic. If a newspaper never mentions a playground again after it is announced, readers cannot tell whether it was built, delayed or quietly abandoned.\n\nTime and staff are limited in small newsrooms, so editors must set priorities. I would suggest that every major new project should be reported twice: once when it is launched and again after six months or a year, with a short assessment of progress. This approach keeps readers informed without ignoring the excitement of new plans.\n\nIn conclusion, a healthy local newspaper should balance announcements with careful follow-up, because accountability is one of the most valuable services that community journalism offers."
+    },
+    {
+      "doc_id": "self-t2-unused-shared-desk-bookings",
+      "task_type": "task2",
+      "source_url": "urn:nhom-38:self-written",
+      "license": "CC-BY-4.0",
+      "author": "nhom-38 — LLM-assisted draft",
+      "bank_item_id": "wt2-unused-shared-desk-bookings",
+      "kind": "model_answer_for_plagiarism_corpus",
+      "text": "In offices where desks are shared, some employees reserve a desk for the whole day but only sit at it for a couple of hours, which leaves colleagues without a place to work. This is a problem that organisations can and should solve, and I think the best answer is a combination of technology and clear rules.\n\nThe most direct measure is automatic release. A booking system could ask users to confirm their arrival within, for example, thirty minutes of the start time. If nobody checks in, the desk would become available to others. Sensors or simple badge scanners can support this, and they do not require staff to police the room. Such a system treats everybody in the same way and removes the awkwardness of asking a colleague to give up a space.\n\nEducation is the second part of the solution. Many people book desks early to be safe, without realising how much this affects others. If companies explain the issue and share data on how many desks sit empty each week, most employees will adjust their behaviour. Managers can also set a simple rule that bookings should reflect real plans, with repeated misuse leading to a reminder from the team leader.\n\nSome people argue that employees need flexibility because meetings often change at short notice. I accept that point, which is why bookings should be easy to shorten or cancel from a phone. Flexibility and fairness are compatible as long as the system makes it simple to release a desk.\n\nIn summary, unused bookings can be reduced through automatic release, awareness and convenient cancellation, and firms that adopt these measures will use their office space far more efficiently."
+    },
+    {
+      "doc_id": "self-t2-canteen-meal-take-up",
+      "task_type": "task2",
+      "source_url": "urn:nhom-38:self-written",
+      "license": "CC-BY-4.0",
+      "author": "nhom-38 — LLM-assisted draft",
+      "bank_item_id": "wt2-canteen-meal-take-up",
+      "kind": "model_answer_for_plagiarism_corpus",
+      "text": "Some employees choose to buy lunch from outside restaurants even though their workplace canteen offers healthy meals. Several factors explain this behaviour, and I think employers can respond with practical improvements rather than pressure.\n\nOne obvious reason is variety. A canteen usually repeats a small menu, and after a few weeks even nutritious dishes become boring. Nearby shops and food stalls offer a wider range of flavours and change their specials often, which is attractive to people who spend the whole day at work. Another reason is the social aspect of lunch. Workers like to leave the building, walk for a few minutes and talk to friends, and eating outside gives them a short mental break from their desks.\n\nCost and speed also matter. If canteen queues are long, employees with a one-hour break may feel they would rather go elsewhere, and a meal that seems slightly more expensive than street food will be ignored regardless of its quality. Finally, some staff simply do not trust that canteen food tastes good, because they have heard negative comments from colleagues.\n\nTo change this, companies should ask employees what they want and adjust the menu regularly. Offering tasting days, pre-ordering by app to avoid queues and setting fair prices would help. Comfortable seating and a pleasant atmosphere could make the canteen feel like a place to relax rather than a rule-bound space.\n\nIn conclusion, people eat outside for variety, social contact and convenience, and employers are more likely to succeed by improving the canteen than by discouraging outside meals."
+    },
+    {
+      "doc_id": "self-t2-returnable-plant-pots",
+      "task_type": "task2",
+      "source_url": "urn:nhom-38:self-written",
+      "license": "CC-BY-4.0",
+      "author": "nhom-38 — LLM-assisted draft",
+      "bank_item_id": "wt2-returnable-plant-pots",
+      "kind": "model_answer_for_plagiarism_corpus",
+      "text": "Some plant shops ask customers to pay a small deposit for reusable pots, which is returned when the pots are brought back. In my opinion this is a useful way to reduce plastic waste, provided that shops make the process easy.\n\nThe main advantage is environmental. Plastic pots are used for a short time and then thrown away, but they last for hundreds of years in landfill. A deposit gives customers a financial reason to keep the pot and return it, so the same container can serve many plants. Studies of similar schemes for drink bottles show that return rates rise sharply when people expect to get their money back, which suggests that the same effect would apply to pots.\n\nA second benefit is that the scheme changes attitudes. When a shop explains why it charges a deposit, customers begin to think about the life of the products they buy. Gardeners are often already interested in nature, so they are likely to support an initiative that protects it. Shops also save money in the long term, because reusing pots costs less than buying new ones.\n\nThere are some drawbacks. People may forget to return pots, or consider the deposit an extra fee that makes plants more expensive. To avoid this, the amount should be small and a drop-off point should be placed near the entrance. Shops could also give a discount on a future purchase when pots are returned, which would encourage regular visits.\n\nOverall, I believe deposit schemes are a simple and effective response to plastic waste, as long as they are explained clearly and kept convenient for shoppers."
+    },
+    {
+      "doc_id": "self-t2-family-shared-digital-calendar",
+      "task_type": "task2",
+      "source_url": "urn:nhom-38:self-written",
+      "license": "CC-BY-4.0",
+      "author": "nhom-38 — LLM-assisted draft",
+      "bank_item_id": "wt2-family-shared-digital-calendar",
+      "kind": "model_answer_for_plagiarism_corpus",
+      "text": "Some families use a shared digital calendar to organise chores and personal plans so that everyone can see what the others are doing. I think this practice is mostly beneficial, but it needs some limits to protect individual privacy.\n\nThe most obvious advantage is better coordination. Parents who work, children with after-school activities and grandparents who help with childcare all have different timetables, and conflicts easily arise. When each person adds events to one calendar, the family can quickly find a day for a meal together or decide who will collect a child from football practice. Fewer messages are needed and fewer appointments are forgotten.\n\nShared calendars can also make household duties fairer. If tasks such as cleaning or shopping are written down with a name beside them, nobody can claim they did not know it was their turn, and the workload becomes visible. Children learn responsibility by checking their own tasks and marking them as finished.\n\nOn the other hand, constant visibility may feel like surveillance. A teenager might not want parents to read every detail of their social life, and an adult may prefer to keep some appointments confidential. Families can solve this by agreeing in advance which events are shared and which are marked simply as busy. It is also wise to remember that screens cannot replace conversation, so important decisions should still be discussed face to face.\n\nIn conclusion, a shared calendar improves organisation and fairness, and with clear privacy rules it can strengthen family life rather than create tension."
+    },
+    {
+      "doc_id": "self-t2-makers-audio-exhibitions",
+      "task_type": "task2",
+      "source_url": "urn:nhom-38:self-written",
+      "license": "CC-BY-4.0",
+      "author": "nhom-38 — LLM-assisted draft",
+      "bank_item_id": "wt2-makers-audio-exhibitions",
+      "kind": "model_answer_for_plagiarism_corpus",
+      "text": "Some exhibitions let visitors listen to recordings of the people who made the objects on display. This approach has several benefits, though it also raises a few challenges that organisers must consider.\n\nThe first reason why such recordings are valuable is that they give objects a human context. A bowl or a piece of furniture in a glass case can seem distant, but hearing the craftsperson explain how they chose the materials and what problems they solved makes the object feel alive. Visitors remember stories far better than labels, so they are likely to leave the museum with a deeper understanding of the skills involved.\n\nSecond, audio recordings preserve knowledge that might otherwise disappear. Many traditional techniques are passed down by speaking and demonstration, and when the makers grow old their experience is lost. A recording captures the tone of voice, the local words and small details that a written caption could never include. This is particularly important for communities whose crafts are at risk.\n\nPossible difficulties include cost and accessibility. Producing good-quality recordings requires equipment and time, and visitors with hearing difficulties need transcripts or subtitles. Noise is another matter, because several speakers in a small room can be distracting; headphones or directional speakers would help.\n\nDespite these problems, I think the advantages outweigh them. If exhibitions keep recordings short, provide written alternatives and design the space carefully, makers' voices can turn a quiet display into an engaging and educational experience."
+    }
+  ]
+}

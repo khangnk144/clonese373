@@ -183,6 +183,11 @@ class ProgressStore:
             rows = db.execute(sql + " ORDER BY created_at, rowid", args).fetchall()
         return [self._record(row) for row in rows]
 
+    def find_one(self, uc, attempt_ref, skill=None, task=None) -> ScoreRecord | None:
+        """The first (oldest) record of one attempt, or None. Same filters as `find`."""
+        records = self.find(uc, attempt_ref, skill=skill, task=task)
+        return records[0] if records else None
+
     def list_records(self, learner_id, *, since=None, until=None, skill=None) -> list[ScoreRecord]:
         """Oldest first. `since`/`until`: epoch seconds, datetime or date (inclusive)."""
         sql, args = "SELECT * FROM score_records WHERE learner_id=?", [learner_id]

@@ -36,8 +36,14 @@ export const PanelExaminerCard: React.FC<Props> = ({ examiner, essay, disclaimer
           </p>
         </div>
         <div className="text-right shrink-0">
-          <span className="block text-3xl font-mono font-extrabold text-[#E04A86]">{examiner.overall_band.toFixed(1)}</span>
-          <span className="block text-[10px] text-[#8B6275]">Overall (ước lượng)</span>
+          {examiner.overall_band !== null ? (
+            <>
+              <span className="block text-3xl font-mono font-extrabold text-[#E04A86]">{examiner.overall_band.toFixed(1)}</span>
+              <span className="block text-[10px] text-[#8B6275]">Overall (ước lượng)</span>
+            </>
+          ) : (
+            <span className="block text-xs text-amber-900">Chờ giáo viên duyệt</span>
+          )}
         </div>
       </div>
 
@@ -62,7 +68,7 @@ export const PanelExaminerCard: React.FC<Props> = ({ examiner, essay, disclaimer
                       lệch {diff.toFixed(1)}
                     </span>
                   )}
-                  <span className="font-mono font-extrabold text-[#E04A86]">Band {c.band}</span>
+                  <span className="font-mono font-extrabold text-[#E04A86]">{c.band !== null ? `Band ${c.band}` : '—'}</span>
                 </span>
               </button>
             </li>

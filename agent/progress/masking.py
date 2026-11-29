@@ -1,16 +1,20 @@
-"""Learner-facing masking of a gradebook band. Pure code (no I/O)."""
+"""What a learner may see of a stored score: the band, where it came from, and a label.
+
+A pending or rejected record never exposes its band to a learner; teacher views skip masking."""
 
 from agent.progress.models import ScoreRecord
-from agent.progress.review_rules import band_label, band_source, visible_band
+from agent.progress.review_rules import band_source, visible_band
+
+MASK_LABELS = {
+    "ai_estimate": "AI ước lượng",
+    "teacher_approved": "Giáo viên đã duyệt",
+    "teacher_adjusted": "Giáo viên đã sửa điểm",
+    "pending_review": "Đang chờ giáo viên duyệt",
+    "rejected": "Giáo viên đã từ chối điểm AI",
+}
 
 
 def mask_band(record: ScoreRecord) -> dict:
-    """What a learner may see for one record.
-
-    Returns {"band": float | None, "band_source": str, "label": str}. A pending or rejected
-    record has band None (no number); the label says why."""
-    return {
-        "band": visible_band(record),
-        "band_source": band_source(record),
-        "label": band_label(record),
-    }
+    """{"band": float | None, "band_source": str, "label": str} for a learner-facing view."""
+    source = band_source(record)
+    return {"band": visible_band(record), "band_source": source, "label": MASK_LABELS[source]}

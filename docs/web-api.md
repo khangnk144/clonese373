@@ -92,6 +92,7 @@ interface TraceEvent { event: string; timestamp: number; [key: string]: unknown 
 | `GET /api/sessions/{key}/export` | – | raw Python `Session` JSON (download) | 404; 409 ambiguous |
 | `POST /api/sessions/import` | raw Python `Session` JSON, `Content-Type: application/json` | 201 `SessionView` | 400 invalid file; 409 session already exists |
 | `GET /api/sessions/{key}/trace` | – | `TraceEvent[]` for all run_ids, chronological | 404; 409 ambiguous |
+| `GET /api/sessions/{key}/lexis-candidates` | – | `{session_id, candidates: [{quote, turn_id, word, context, source}], improvements}` (Lexical Resource evidence for UC-06; owner only) | 404; 409 ambiguous |
 
 `{key}` is either the full `session_id` or a code such as `SP-26EB` / `26eb`
 (case-insensitive prefix match on `session_id`, at least 4 characters after `SP-`;
@@ -176,6 +177,9 @@ interface WritingAttempt {    // model_dump của agent/writing/models.py::Writi
 | `POST /api/writing/attempts/{id}/retry` | – | 200 `{attempt, events}` | 400 bài đã chấm xong / chỉ mục; 404; 409 đang được chấm hoặc bị xóa giữa chừng; 502; 503 |
 | `GET /api/writing/attempts/{id}/trace` | – | `TraceEvent[]` của mọi `run_ids`, theo thời gian | 404 |
 | `DELETE /api/writing/attempts/{id}` | – | 204 | 404 |
+| `GET /api/writing/attempts/{id}/lexis-candidates` | – | `{attempt_id, candidates: [{original, suggestion, reason, word, context, source}]}` (chỉ chủ bài; nguồn thẻ từ vựng UC-06) | 404 |
+
+Khi bản ghi sổ điểm của bài đang `pending`/`rejected`, `assessment.overall_band` và `criteria[].band` là `null` kèm `assessment.band_review {band, band_source, label, band_hidden}` (cũng áp dụng cho `events`, trace, và UC-03/UC-07).
 
 `{id}` phải là `attempt_id` đầy đủ (32 ký tự hex); mọi giá trị khác là 404. `events` là sự kiện trace (chỉ metadata) của đúng request này; nhãn hiển thị của UC-02 nằm ở `web/src/services/writingEventLabels.ts` (rơi về bảng "Event labels" ở trên cho sự kiện chung), nên nhãn của UC-03 không đổi. `POST` và `retry` chạy đồng bộ, có thể mất vài chục giây.
 
@@ -219,7 +223,7 @@ Cùng quy ước chung (giây Unix, JSON UTF-8, lỗi `{"detail": "<tiếng Vi�
 | Method & path | Body | 2xx | Lỗi |
 | --- | --- | --- | --- |
 | `POST /api/panel/runs` | `{item_id, essay}` hoặc `{from_attempt_id}` (dùng đề và bài của một bài UC-02; nếu kèm `item_id`/`essay` thì phải trùng) | 201 `{run, events}`; `run.status` ∈ `consensus` \| `moderated` \| `escalated_to_teacher` | 400 bài/đề không hợp lệ, thiếu tham số, hoặc chưa dựng chỉ mục descriptor; 404 `from_attempt_id` không có; 502 `{detail, run, events}` model/agent lỗi, lượt đã lưu (`run.status = 'failed'`); 503 chưa cấu hình model |
-| `GET /api/panel/runs/{id}` | – | `PanelRun` | 404 |
+| `GET /api/panel/runs/{id}` | – | `PanelRun` (chủ lượt chấm; giáo viên của lớp được đọc không che band) | 404 (cả khi không phải chủ) |
 | `GET /api/panel/runs/{id}/trace` | – | coordination trace (`TraceEvent[]`, chỉ metadata) theo thời gian | 404 |
 
 `{id}` là `run_id` đầy đủ (32 hex). `PanelRun` = `agent/panel/models.py::PanelRun`: `run_id`, `item_id`, `bank_item` (view người học), `bank_version`, `essay` (đã lưu; offset dẫn chứng tính trên chuỗi này, theo code point Python như UC-02), `from_attempt_id`, `status`, `created_at`, `checks`, `result: PanelResult | null`, `error`.
