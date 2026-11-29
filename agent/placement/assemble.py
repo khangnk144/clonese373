@@ -51,7 +51,8 @@ def _shell(state: PlacementState, status: str) -> dict:
     meta = state["meta"]
     return {"attempt_id": meta["attempt_id"], "run_id": meta["run_id"], "status": status,
             "result": None, "adaptive_trace": [], "steps": [], "error": None,
-            "finalized_at": None}
+            "finalized_at": None,
+            "draft_items": bool(state["content"].get("draft_items", False))}
 
 
 def processing_envelope(state: PlacementState) -> dict:

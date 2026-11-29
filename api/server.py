@@ -4,7 +4,7 @@ import logging
 import os
 import threading
 import time
-from contextlib import contextmanager
+from contextlib import asynccontextmanager, contextmanager
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -29,6 +29,7 @@ from agent.panel.service import PanelService
 from agent.panel.storage import PanelStore
 from agent.placement.service import PlacementService
 from agent.placement.storage import PlacementStore
+from agent.progress.hooks import exam_gradebook_for
 from agent.progress.store import ProgressStore
 from agent.provider import ModelError, UITModel
 from agent.service import SpeakingService
@@ -91,7 +92,7 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
                writing_index_path: Path | None = None, placement_service_factory=None,
                auth_store=None, audit_log=None, progress_store=None, auth_required=None,
                exam_store_factory=None,
-               panel_service_factory=None, panel_store=None):
+               panel_service_factory=None, panel_store=None, mock_recovery_interval=60.0):
     """`service_factory`/`store`/`trace_dir`/`clock` let tests inject offline doubles; the
     store given here must be the one the factory's service writes to.
 
@@ -106,7 +107,14 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
     app.state.auth = auth_store or Lazy(AuthStore)
     app.state.audit = audit_log or Lazy(AuditLog)
     app.state.progress = progress_store or Lazy(ProgressStore)
-    make_exam_store = exam_store_factory or ExamStore
+    exam_stores = {}
+
+    def default_exam_store():
+        if "store" not in exam_stores:  # one store (and one retention purge) per app
+            exam_stores["store"] = ExamStore(trace_dir=trace_dir)
+        return exam_stores["store"]
+
+    make_exam_store = exam_store_factory or default_exam_store
     # Local single-user server: refusing foreign Host headers blocks DNS-rebinding from web pages.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(allowed_hosts))
     locks, guard = {}, threading.Lock()
@@ -347,8 +355,23 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
         return once("placement", lambda: PlacementService(
             PlacementStore(), default_srs_model, clock=clock, trace_dir=trace_dir))
 
-    from api.mock_routes import build_mock_router
-    app.include_router(build_mock_router(default_srs_model, make_exam_store))
+    from api.mock_routes import build_mock_router, mock_recovery
+    mock_model = srs_model_factory or default_srs_model
+    exam_gradebook = exam_gradebook_for(app.state)
+    app.include_router(build_mock_router(mock_model, make_exam_store, gradebook=exam_gradebook))
+
+    # The grading recovery loop must run under the app itself: a router-level lifespan is not
+    # guaranteed to be honoured by include_router. No request or principal is involved.
+    outer_lifespan = app.router.lifespan_context
+
+    @asynccontextmanager
+    async def lifespan_with_mock_recovery(application):
+        async with outer_lifespan(application):
+            async with mock_recovery(mock_model, make_exam_store, exam_gradebook,
+                                     mock_recovery_interval):
+                yield
+
+    app.router.lifespan_context = lifespan_with_mock_recovery
 
     placement_factory = placement_service_factory or default_placement_service
     app.include_router(build_placement_router(placement_factory))

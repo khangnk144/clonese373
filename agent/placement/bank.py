@@ -176,7 +176,15 @@ def build_content(raw: dict, attempt_id: str, *, allow_drafts: bool | None = Non
         raise BankUnavailable("placement_bank_insufficient", {"detail": INSUFFICIENT, **report})
     pick = int(attempt_id[:8], 16)
     w_item, s_set = writing[pick % len(writing)], raw["speaking"][pick % len(raw["speaking"])]
+    served = {s["item_id"] for skill in ("reading", "listening") for s in raw[skill]
+              if s.get("item_id") in stimuli}
+    draft = any(not (approved(s.get("verification")) and approved(s.get("difficulty_review")))
+                for skill in ("reading", "listening") for s in raw[skill]
+                if s.get("item_id") in served)
     return {"pool": pool, "stimuli": stimuli,
+            # True when the pool holds a Reading/Listening stimulus without a recorded approval
+            # (only possible with ALLOW_DRAFT_BANK=1): the UI shows a "draft" badge.
+            "draft_items": draft,
             "writing": {"item_id": w_item["item_id"], "prompt": w_item["prompt"]},
             "speaking": {"set_id": s_set["item_id"], "questions": list(s_set["part1"])},
             "report": {"untagged": report["untagged"], "excluded": len(report["excluded"]),

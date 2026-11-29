@@ -39,7 +39,14 @@ def round_half(value: float) -> float:
     return float(halves / 2)
 
 
-def band_range(band: float, confidence: str) -> list[float]:
+# A skill without an estimate carries the whole IELTS scale as its range: "we know nothing", never
+# a made-up narrow interval. band_estimate stays null and confidence stays low.
+NO_ESTIMATE_RANGE = [0.0, 9.0]
+
+
+def band_range(band: float | None, confidence: str) -> list[float]:
+    if band is None:
+        return list(NO_ESTIMATE_RANGE)
     width = 1.0 if confidence == "low" else 0.5
     return [max(0.0, band - width), min(9.0, band + width)]
 
@@ -78,7 +85,8 @@ def rl_estimate(skill: str, records: list[dict]) -> dict:
     """SkillPlacement fields for one objective skill from its cluster records."""
     answered = sum(r["considered"] for r in records)
     if not answered:
-        return {"skill": skill, "band_estimate": None, "band_range": [], "confidence": "low",
+        return {"skill": skill, "band_estimate": None, "band_range": list(NO_ESTIMATE_RANGE),
+                "confidence": "low",
                 "evidence": f"Người học bỏ qua phần {SKILL_LABEL[skill]}; "
                             "chưa đủ dữ liệu ước lượng."}
     usable = [r for r in records if r["considered"] >= USABLE_MIN]
@@ -105,5 +113,5 @@ def rl_estimate(skill: str, records: list[dict]) -> dict:
     if band is None:
         evidence += " Chưa đủ câu trả lời trong một cụm để ước lượng."
     return {"skill": skill, "band_estimate": band,
-            "band_range": band_range(band, confidence) if band is not None else [],
+            "band_range": band_range(band, confidence),
             "confidence": confidence, "evidence": evidence}

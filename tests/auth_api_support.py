@@ -69,7 +69,7 @@ class Env:
         self.placement = FakePlacement()
         self.speaking, _ = make_service(tmp_path / "speaking")
         self.writing, _ = make_writing_service(tmp_path / "writing")
-        self.exams = ExamStore(tmp_path / "mock.sqlite3")
+        self.exams = ExamStore(tmp_path / "mock.sqlite3", trace_dir=tmp_path / "traces")
         self.app = create_app(
             lambda: self.speaking, self.speaking.store, tmp_path / "traces",
             allowed_hosts=["testserver"], srs_store=self.srs,

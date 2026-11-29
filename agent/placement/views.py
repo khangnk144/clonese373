@@ -95,6 +95,7 @@ def state_view(state: PlacementState, now: float, last_event: str | None = None,
             "learner_id": meta["learner_id"], "phase": phase,
             "sections": {skill: state["sections"][skill] for skill in SKILLS},
             "current_item": item, "step": _step(state), "counts": _counts(state),
+            "draft_items": bool(state["content"].get("draft_items", False)),
             "awaiting_submit": awaiting, "last_event": last_event, "transition": transition,
             "started_at": meta["started_at"], "server_time": now,
             "suggested_duration_seconds": SUGGESTED_DURATION_SECONDS}

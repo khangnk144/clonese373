@@ -225,3 +225,40 @@ Cùng quy ước chung (giây Unix, JSON UTF-8, lỗi `{"detail": "<tiếng Vi�
 `{id}` là `run_id` đầy đủ (32 hex). `PanelRun` = `agent/panel/models.py::PanelRun`: `run_id`, `item_id`, `bank_item` (view người học), `bank_version`, `essay` (đã lưu; offset dẫn chứng tính trên chuỗi này, theo code point Python như UC-02), `from_attempt_id`, `status`, `created_at`, `checks`, `result: PanelResult | null`, `error`.
 `PanelResult`: `status` (`consensus` | `moderated` | `escalated_to_teacher` | `failed`), `examiners[2] {examiner_id 'A'|'B', model, prompt_version, input_sha256, user_input_sha256, overall_band, criteria_bands, off_topic_signal, usage, assessment (WritingAssessment không có essay)}`, `disagreement {overall_diff, max_criterion_diff, criterion_diffs, off_topic_disagreement, triggered, reasons}`, `moderator_called`, `moderator {decision, valid, rationale, escalate_reason, criteria, citations[{examiner, criterion, evidence_index, quote, start_char, end_char}], out_of_range, final_bands, final_overall, repairs, ...} | null`, `final_bands`/`final_overall` (null khi chuyển giáo viên), `final_source`, `escalation {code, detail} | null`, `provisional {label, examiner_a, examiner_b, moderator} | null`, `needs_teacher_review`, `flags`, `cost {calls, prompt_tokens, completion_tokens, estimated_usd, wall_ms, per_call}`, `disclaimer`, `error`.
 `POST` chạy đồng bộ (hai giám khảo song song rồi moderator nếu cần), có thể mất 1 đến 3 phút.
+
+# UC-09 Thi thử bốn kỹ năng: `/api/mock/*`
+
+Thiết kế, sơ đồ, trace, retention: [`uc09-mock-exam.md`](uc09-mock-exam.md). Tất cả cần đăng nhập học viên; đề của người khác trả 404.
+
+| Method & path | Body | 2xx | Lỗi |
+| --- | --- | --- | --- |
+| `POST /api/mock/papers/{n}` | – | 200 `MockExam` (n = 1–3) | 404/409 đề không tồn tại hoặc ngân hàng chưa đủ |
+| `GET /api/mock/{key}` | – | `MockExam` | 404 |
+| `POST /api/mock/{key}/reopen` | – | `MockExam` (đồng hồ chạy tiếp từ checkpoint) | 404 |
+| `PUT /api/mock/{key}` | `Checkpoint` | `MockExam`; `confirm_submit: true` nộp phần hiện tại | 400 thiếu `skill`/sai kiểu; 409 phần đã nộp (`skill` không khớp), `revision` cũ, đang tạm dừng, hoặc gộp `confirm_submit` với `timer_action`; 404 |
+| `POST /api/mock/{key}/retry` | – | `MockExam`; chấm lại phần `pending` ở nền | 404 |
+| `POST /api/mock/{key}/chat` | `{text}` ≤ 1000 ký tự | `MockExam` (trợ lý quy chế, không lộ đáp án) | 404 |
+| `GET /api/mock/{key}/trace` | – | dòng trace (metadata) theo thời gian | 404 |
+| `DELETE /api/mock/{key}` | – | 204; xoá đề, bài làm, trace | 404 |
+
+```ts
+type Checkpoint = { revision: number; skill: 'reading'|'listening'|'writing'|'speaking'; cursor: number;
+  answers: Record<string, string>; marks: Mark[]; audio_progress?: Record<string, number>;
+  confirm_submit?: boolean; timer_action?: 'pause' | 'resume' | null };
+type MockExam = { id: string; run_id: string; number: number; skill: Skill | 'done'; revision: number;
+  cursor: number; remaining: number; paused: boolean; questions: Question[]; answers: Record<string,string>;
+  marks: Mark[]; audio_progress: Record<string, number>; pending: string[];
+  pending_reasons: Record<string, 'timeout' | 'model_not_configured' | 'model_error'>;
+  scores: Record<string, number | null>;      // chỉ khi skill == 'done'; null = đang chờ giáo viên duyệt
+  score_status?: Record<string, { band_source: string; label: string }>;
+  overall: number | null; disclaimer: string;  // hiện nguyên văn cạnh điểm
+  draft_items: boolean;                        // true: UI hiện "Đề nháp — chưa được nhóm duyệt"
+  summary: Record<string, unknown>; compaction_count: number; messages: string[][] };
+```
+
+# UC-01 Kiểm tra đầu vào: bổ sung
+
+Hợp đồng đầy đủ: [`uc01-placement.md`](uc01-placement.md). Thay đổi gần đây (additive):
+- `SkillPlacement` thiếu band: `band_estimate: null`, `band_range: [0.0, 9.0]`, `confidence: "low"` (trước đây `[]`).
+- State và envelope có `draft_items: boolean` (pool có bài chưa duyệt; UI hiện huy hiệu nháp).
+- `POST /attempts/{id}/finalize` và `GET /attempts/{id}/result` ghi điểm vào sổ điểm (`uc01`, một bản ghi mỗi kỹ năng có band). Writing/Speaking đang chờ giáo viên duyệt được che: `band_estimate: null`, `band_source: "pending_review"`, `band_label: "Đang chờ giáo viên duyệt"` và `overall_estimate: null`.

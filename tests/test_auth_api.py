@@ -213,10 +213,26 @@ def test_mock_exam_is_private_to_its_owner(env):
         assert other.request(method.upper(), path).status_code == 404, path
     chat = other.post(f"/api/mock/{exam_id}/chat", json={"text": "hi"})
     assert chat.status_code == 404
-    checkpoint = {"revision": 0, "cursor": 0, "answers": {}, "marks": []}
+    checkpoint = {"revision": 0, "skill": "reading", "cursor": 0, "answers": {}, "marks": []}
     assert other.put(f"/api/mock/{exam_id}", json=checkpoint).status_code == 404
     assert owner.put(f"/api/mock/{exam_id}", json=checkpoint).status_code == 200
     assert "access_denied" in env.actions(actor_id="l-quocbao")
+
+
+def test_mock_trace_and_delete_are_owner_only_and_remove_the_trace(env):
+    owner, other = env.client("minhanh"), env.client("quocbao")
+    exam_id = create_mock(owner)
+    trace = owner.get(f"/api/mock/{exam_id}/trace")
+    assert trace.status_code == 200 and trace.json()[0]["event"] == "run_started"
+    assert other.get(f"/api/mock/{exam_id}/trace").status_code == 404
+    assert other.delete(f"/api/mock/{exam_id}").status_code == 404
+    run_id = trace.json()[0]["run_id"]
+    assert (env.tmp_path / "traces" / f"{run_id}.jsonl").exists()
+    assert owner.delete(f"/api/mock/{exam_id}").status_code == 204
+    assert not (env.tmp_path / "traces" / f"{run_id}.jsonl").exists()
+    assert owner.get(f"/api/mock/{exam_id}").status_code == 404
+    assert env.auth.owner_of("mock_exam", exam_id) is None
+    assert "delete_data" in env.actions(actor_id="l-minhanh")
 
 
 def test_placement_attempt_is_private_and_registered(env):

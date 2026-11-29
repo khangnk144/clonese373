@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field, StrictBool, StrictInt
 from agent.auth.models import Principal
 from agent.placement.bank import AUDIO_ROUTE, BankUnavailable, audio_file
 from agent.placement.request_checks import MESSAGES, PlacementError
+from agent.progress.hooks import mask_placement, record_placement
 from api.auth import audit, auth_on, learner_principal, register_owner
 from api.lookup import HEX32, read_trace
 from api.srs_routes import LEARNER
@@ -81,6 +82,19 @@ def build_router(service_factory):
             log.exception("placement request failed")
             return JSONResponse({"detail": "Lỗi nội bộ của máy chủ."}, status_code=500)
 
+    def graded(request, principal, attempt_id, out):
+        """Gradebook: one record per skill with a band (idempotent, best effort). Writing/Speaking
+        estimates still waiting for a teacher are shown without a number."""
+        if isinstance(out, JSONResponse) or not isinstance(out, dict):
+            return out
+        try:
+            progress = request.app.state.progress
+            record_placement(progress, principal.user_id, attempt_id, out)
+            return mask_placement(progress, attempt_id, out)
+        except Exception:  # noqa: BLE001 - never fail the learner's request over the gradebook
+            log.exception("placement gradebook hook failed")
+            return out
+
     def respond(result):
         status, body = result
         return JSONResponse(body, status_code=status)
@@ -128,14 +142,16 @@ def build_router(service_factory):
     @router.post("/attempts/{attempt_id}/finalize")
     def finalize(attempt_id: str, request: Request, learner_id: str = LEARNER,
                  principal: Principal = Depends(learner_principal)):
-        return call(lambda svc: svc.finalize(learner_id, attempt_id), attempt_id, request,
-                    principal)
+        out = call(lambda svc: svc.finalize(learner_id, attempt_id), attempt_id, request,
+                   principal)
+        return graded(request, principal, attempt_id, out)
 
     @router.get("/attempts/{attempt_id}/result")
     def result(attempt_id: str, request: Request, learner_id: str = LEARNER,
                principal: Principal = Depends(learner_principal)):
-        return call(lambda svc: svc.result(learner_id, attempt_id), attempt_id, request,
-                    principal)
+        out = call(lambda svc: svc.result(learner_id, attempt_id), attempt_id, request,
+                   principal)
+        return graded(request, principal, attempt_id, out)
 
     @router.post("/attempts/{attempt_id}/cancel")
     def cancel(attempt_id: str, body: CancelBody, request: Request, learner_id: str = LEARNER,
