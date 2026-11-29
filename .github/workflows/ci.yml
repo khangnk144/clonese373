@@ -17,9 +17,23 @@ jobs:
           version: "0.11.8"
           enable-cache: true
       - run: uv sync --frozen --python 3.13
-      - run: uv run ruff check .
-      - run: uv run pytest -q
-      - run: uv run python -m evals.run --all
+      - run: uv run ruff check --output-format=github .
+      - name: pytest (failures become annotations)
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          uv run pytest -q --tb=line -rfE 2>&1 | tee pytest.log || {
+            grep -E "^(FAILED|ERROR) |^/.*:[0-9]+: " pytest.log | head -40 | sed 's/^/::error title=pytest::/'
+            exit 1
+          }
+      - name: evals (failures become annotations)
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          uv run python -m evals.run --all 2>&1 | tee evals.log || {
+            uv run python -c "import json; r = json.load(open('runtime/evals/report.json')); [print('::error title=eval::' + c['case'] + ': ' + c.get('error', '')[:400].replace(chr(10), ' ')) for c in r['cases'] if not c['passed']]" || tail -40 evals.log | sed 's/^/::error title=evals::/'
+            exit 1
+          }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
