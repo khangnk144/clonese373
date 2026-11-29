@@ -31,7 +31,7 @@ Trọng tâm của dự án là **harness** bao quanh model: tool có phân quy�
 | UC-01 | Kiểm tra đầu vào 4 kỹ năng | Giao diện mẫu | Màn hình với dữ liệu tĩnh |
 | UC-07 | Hội đồng hai giám khảo và moderator | Giao diện mẫu | Màn hình với dữ liệu tĩnh |
 | UC-09 | Thi thử dài và khôi phục | Đã triển khai | SQLite, hàng đợi chấm, giao diện 4 kỹ năng, 5 eval offline |
-| UC-10 | Báo cáo tiến bộ, giáo viên duyệt điểm | Giao diện mẫu | Màn hình với dữ liệu tĩnh |
+| UC-10 | Báo cáo tiến bộ, giáo viên duyệt điểm | Backend + giao diện | Workflow LangGraph có hai cổng chờ giáo viên, validator, audit; xem [`docs/uc10-reports.md`](docs/uc10-reports.md) |
 
 Các use case ở trạng thái *Giao diện mẫu* xuất hiện trong sidebar để định hình trải nghiệm người dùng; chúng chưa kết nối backend và chưa được tính là chức năng hoàn chỉnh.
 

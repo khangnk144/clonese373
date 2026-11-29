@@ -64,6 +64,8 @@ def build_router(*, speaking_store, writing_store_factory, srs_store, placement_
 
         deleted = {
             "progress": attempt("progress", lambda: state.progress.delete_learner(learner)),
+            "reports": attempt("reports", lambda: getattr(
+                state, "report_cleanup", lambda _learner: 0)(learner)),
             "srs_cards": attempt("srs_cards", lambda: srs_store.delete_learner(learner)),
             "writing_attempts": attempt("writing_attempts", lambda: _delete_ids(
                 writing_store_factory, owned("writing_attempt"))),

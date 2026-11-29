@@ -34,6 +34,8 @@ from agent.progress.hooks import exam_gradebook_for, record_speaking_session
 from agent.progress.store import ProgressStore
 from agent.progress.view_masking import mask_session_view, mask_trace_rows
 from agent.provider import ModelError, UITModel
+from agent.reports.service import ReportService
+from agent.reports.store import ReportStore
 from agent.service import SpeakingService
 from agent.srs.intake import speaking_lexis_candidates
 from agent.srs.store import SrsStore
@@ -61,6 +63,7 @@ from api.panel_routes import ConfigError as PanelConfigError
 from api.panel_routes import build_router as build_panel_router
 from api.placement_routes import build_router as build_placement_router
 from api.progress_hooks import find_record, make_panel_hooks, record_safely
+from api.report_routes import build_router as build_report_router
 from api.session_import import load_upload
 from api.srs_routes import build_router as build_srs_router
 from api.views import bank_view, session_code, session_summary, session_view
@@ -96,7 +99,8 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
                writing_index_path: Path | None = None, placement_service_factory=None,
                auth_store=None, audit_log=None, progress_store=None, auth_required=None,
                exam_store_factory=None,
-               panel_service_factory=None, panel_store=None, mock_recovery_interval=60.0):
+               panel_service_factory=None, panel_store=None, mock_recovery_interval=60.0,
+               report_store=None, report_service_factory=None, report_model_factory=None):
     """`service_factory`/`store`/`trace_dir`/`clock` let tests inject offline doubles; the
     store given here must be the one the factory's service writes to.
 
@@ -382,6 +386,26 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
     app.include_router(build_panel_router(
         get_panel_store, panel_service_factory or default_panel_service, get_writing_store,
         trace_dir))
+
+    # UC-10 weekly reports, teacher review, report assistant.
+    def get_report_store():
+        return once("report_store", lambda: report_store or ReportStore())
+
+    def default_report_service():
+        return once("report_service", lambda: ReportService(
+            get_report_store(), app.state.progress, app.state.auth,
+            model_factory=report_model_factory or default_srs_model, clock=clock,
+            trace_dir=trace_dir))
+
+    def report_cleanup(learner_id):
+        if report_store is None and not (ROOT / "runtime" / "reports.sqlite3").exists():
+            return 0  # nothing was ever stored: do not create a database just to delete from it
+        return get_report_store().delete_learner(learner_id)
+
+    app.state.report_cleanup = report_cleanup
+    app.include_router(build_report_router(
+        get_report_store, report_service_factory or default_report_service,
+        report_model_factory or default_srs_model, clock, trace_dir))
 
     def default_placement_service():
         # One service (one SQLite checkpointer connection) for the app's lifetime, opened lazily.

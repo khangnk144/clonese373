@@ -266,3 +266,23 @@ Hợp đồng đầy đủ: [`uc01-placement.md`](uc01-placement.md). Thay đổ
 - `SkillPlacement` thiếu band: `band_estimate: null`, `band_range: [0.0, 9.0]`, `confidence: "low"` (trước đây `[]`).
 - State và envelope có `draft_items: boolean` (pool có bài chưa duyệt; UI hiện huy hiệu nháp).
 - `POST /attempts/{id}/finalize` và `GET /attempts/{id}/result` ghi điểm vào sổ điểm (`uc01`, một bản ghi mỗi kỹ năng có band). Writing/Speaking đang chờ giáo viên duyệt được che: `band_estimate: null`, `band_source: "pending_review"`, `band_label: "Đang chờ giáo viên duyệt"` và `overall_estimate: null`.
+
+# UC-10 Báo cáo tiến bộ và duyệt điểm: `/api/teacher/*`, `/api/me/reports`, `/api/me/assistant`
+
+Cùng quy ước chung. Thiết kế, workflow, validator, audit, eval: [`uc10-reports.md`](uc10-reports.md). Quy tắc lỗi: học viên/bản ghi/báo cáo **của lớp khác** trả `404 {"detail": "Không tìm thấy."}` giống hệt bản ghi không tồn tại (và ghi audit `access_denied`); vai trò sai trả `403`; thiếu đăng nhập `401`.
+
+| Method & path | Vai trò | 2xx | Lỗi |
+| --- | --- | --- | --- |
+| `GET /api/teacher/classes` | giáo viên | `{classes[{class_id, name, pending_count, learners[{learner_id, display_name, pending_count, latest_report}]}]}` (chỉ lớp mình dạy) | 401, 403 |
+| `GET /api/teacher/reviews` | giáo viên | `{count, reviews[]}` hàng đợi duyệt: bản ghi, học viên, lý do, band AI, band lần trước, mã bài | 401, 403 |
+| `POST /api/teacher/reviews/{record_id}` `{decision: approve\|adjust\|reject, teacher_band?, note?}` | giáo viên | 200 `{record, old, new, reports_resumed[]}`; `adjust` cần `teacher_band` (bội 0.5, 0–9) và `note`; `reject` cần `note` | 400 thiếu/sai dữ liệu; 404 bản ghi không có hoặc của lớp khác; 409 không còn ở trạng thái chờ duyệt |
+| `GET /api/teacher/learners/{learner_id}/reports?week=YYYY-MM-DD` | giáo viên | `{learner, week_start, report \| null, records[], reports[]}` (`week` là ngày bất kỳ trong tuần; mặc định tuần hiện tại) | 400 `week` sai; 404 học viên lớp khác/không có |
+| `POST /api/teacher/learners/{learner_id}/reports` `{week?}` | giáo viên | 201 `{created: true, report}` (chạy workflow); 200 `{created: false, report}` nếu đã có (báo cáo đang chờ duyệt sẽ được tiếp tục) | 400 tuần sai/chưa tới; 404; 409 đang xử lý |
+| `POST /api/teacher/reports/{report_id}/publish` | giáo viên | 200 `{report, already_published}` | 404; 409 `{code: pending_review \| not_ready \| stale_report}` khi còn điểm chờ duyệt hoặc báo cáo chưa sẵn sàng |
+| `GET /api/teacher/audit?limit=` | giáo viên | `{entries[]}` của học viên trong lớp mình và hành động của chính giáo viên | – |
+| `POST /api/teacher/assistant` `{question}` | giáo viên | 200 `AssistantAnswer {answer, refused, code, reason, tool_calls[], model_calls, error}`; câu hỏi vượt quyền trả 200 với `refused: true` và được audit | 503 chưa cấu hình model |
+| `GET /api/me/reports` | học viên | `{reports[]}` chỉ báo cáo **đã xuất bản** của chính mình | 403 nếu là giáo viên |
+| `GET /api/me/reports/{report_id}` | học viên | báo cáo đã xuất bản của mình | 404 báo cáo của người khác hoặc chưa xuất bản |
+| `POST /api/me/assistant` `{question}` | học viên | như trên, chỉ dữ liệu của chính mình | 503 |
+
+`DELETE /api/me/data` xoá thêm các báo cáo của người gọi (khoá `reports` trong kết quả). Trong báo cáo gửi học viên không có trường `ai_band`/`teacher_band`: chỉ có `visible_band` kèm `band_source` và `label`.
