@@ -31,7 +31,7 @@ Trọng tâm của dự án là **harness** bao quanh model: tool có phân quy�
 | UC-01 | Kiểm tra đầu vào 4 kỹ năng | Giao diện mẫu | Màn hình với dữ liệu tĩnh |
 | UC-07 | Hội đồng hai giám khảo và moderator | Giao diện mẫu | Màn hình với dữ liệu tĩnh |
 | UC-09 | Thi thử dài và khôi phục | Đã triển khai | SQLite, hàng đợi chấm, giao diện 4 kỹ năng, 5 eval offline |
-| UC-10 | Báo cáo tiến bộ, giáo viên duyệt điểm | Giao diện mẫu | Màn hình với dữ liệu tĩnh |
+| UC-10 | Báo cáo tiến bộ, giáo viên duyệt điểm | Backend + giao diện | Workflow LangGraph có hai cổng chờ giáo viên, validator, audit; xem [`docs/uc10-reports.md`](docs/uc10-reports.md) |
 
 Các use case ở trạng thái *Giao diện mẫu* xuất hiện trong sidebar để định hình trải nghiệm người dùng; chúng chưa kết nối backend và chưa được tính là chức năng hoàn chỉnh.
 
@@ -182,7 +182,7 @@ cd web
 npm run dev
 ```
 
-Mở `http://localhost:3000`. Hoặc build một lần (`cd web && npm run build`) rồi mở thẳng `http://127.0.0.1:8000/` vì API tự phục vụ bản build. Chỉ bind API vào `127.0.0.1`: ứng dụng chưa có xác thực. **Chạy đúng một worker uvicorn** (không dùng `--workers`): khóa chống chấm trùng một bài Writing nằm trong tiến trình.
+Mở `http://localhost:3000`. Hoặc build một lần (`cd web && npm run build`) rồi mở thẳng `http://127.0.0.1:8000/` vì API tự phục vụ bản build. Chỉ bind API vào `127.0.0.1`. Ứng dụng yêu cầu đăng nhập (học viên/giáo viên): chạy `uv run python scripts/seed_demo_accounts.py` để tạo tài khoản demo, xem [docs/auth.md](docs/auth.md). **Chạy đúng một worker uvicorn** (không dùng `--workers`): khóa chống chấm trùng một bài Writing nằm trong tiến trình.
 
 ## 6. Evaluation và kiểm thử
 
@@ -218,7 +218,7 @@ GitHub Actions cấu hình ở `.github/workflows/ci.yml`. Actions của organiz
 - UC-02: chưa có kho bài mẫu nên chưa phát hiện đạo văn thật; chưa có benchmark Writing có nhãn nên chưa biết độ chính xác band; ngưỡng lạc đề hiệu chỉnh trên bài tổng hợp, cần đo lại trên bài thật; bộ phát hiện injection bằng regex có bỏ sót (cờ chỉ mang tính thông báo, không ảnh hưởng điểm); mỗi lượt chấm với Gemma qua UIT mất khoảng 40–60 giây.
 - Chưa có checkpoint LangGraph, bước người duyệt hay nén context.
 - UC-06: chưa tự lấy từ lỗi lexis từ kết quả UC-02/UC-03; chấm nghĩa câu tự đặt phụ thuộc model và chưa được đo trên model thật.
-- Ứng dụng hướng đến chạy local, chưa có xác thực/phân quyền nhiều người dùng.
+- Ứng dụng hướng đến chạy local; có đăng nhập và phân quyền học viên/giáo viên cho tài khoản demo hư cấu (xem [docs/auth.md](docs/auth.md)), chưa dùng cho người thật.
 - UIT LLM API giới hạn 40 request đồng thời cho mỗi API key (HTTP 429). Khi key dùng chung bị quá tải, thao tác cần model trả lỗi 502 kèm chi tiết 429; chưa có cơ chế tự thử lại.
 
 ## 8. Tài liệu liên quan

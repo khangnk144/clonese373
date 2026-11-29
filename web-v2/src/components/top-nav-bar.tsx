@@ -1,10 +1,12 @@
 import React, { useRef } from 'react';
 import { Mic } from 'lucide-react';
 import type { UsecaseId } from '@legacy/types/usecases';
-import { NAV_GROUPS } from '../navigation/nav-items';
+import { useAuth } from '@legacy/components/auth/AuthGate';
+import { useNav } from '../navigation/use-nav';
 import type { SessionView } from '@legacy/types';
 import { NAV_FOCUS_RING as FOCUS_RING, navTopItemClass } from '../navigation/nav-top-item-styles';
 import { useNavDropdownState } from '../navigation/use-nav-dropdown-state';
+import { AccountBadge } from './account-badge';
 import { ExamSessionControls } from './exam-session-controls';
 import { MobileNavMenu } from './mobile-nav-menu';
 import { NavDropdownMenu } from './nav-dropdown-menu';
@@ -28,6 +30,8 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
   onExit,
   onRefresh,
 }) => {
+  const { role } = useAuth();
+  const { groups } = useNav();
   const desktopNavRef = useRef<HTMLElement>(null);
   const dropdown = useNavDropdownState(desktopNavRef, currentUsecase, busy);
 
@@ -60,7 +64,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
 
         <nav ref={desktopNavRef} aria-label="Điều hướng chính" className={compact ? 'hidden' : 'hidden lg:block'}>
           <ul className="flex items-center gap-0.5 xl:gap-1">
-            {NAV_GROUPS.map((group, index) => {
+            {groups.map((group, index) => {
               if (group.items.length > 1) {
                 return (
                   <NavDropdownMenu
@@ -70,7 +74,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
                     busy={busy}
                     dropdown={dropdown}
                     onSelect={onSelect}
-                    alignEnd={index === NAV_GROUPS.length - 1}
+                    alignEnd={index === groups.length - 1}
                   />
                 );
               }
@@ -100,16 +104,19 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
           {examSession ? (
             <ExamSessionControls session={examSession} busy={busy} onExit={onExit} onRefresh={onRefresh} />
           ) : (
-            <button
-              type="button"
-              onClick={() => onSelect('uc03-speaking')}
-              disabled={busy}
-              className={`hidden shrink-0 items-center gap-2 rounded-full bg-blush-600 px-5 py-2.5 text-sm font-bold text-white shadow-[0_4px_14px_rgba(199,60,120,0.25)] transition-colors hover:bg-blush-700 disabled:cursor-not-allowed disabled:opacity-60 sm:inline-flex lg:hidden xl:inline-flex ${FOCUS_RING}`}
-            >
-              <Mic className="h-4 w-4" aria-hidden="true" />
-              Luyện Speaking
-            </button>
+            role === 'learner' && (
+              <button
+                type="button"
+                onClick={() => onSelect('uc03-speaking')}
+                disabled={busy}
+                className={`hidden shrink-0 items-center gap-2 rounded-full bg-blush-600 px-5 py-2.5 text-sm font-bold text-white shadow-[0_4px_14px_rgba(199,60,120,0.25)] transition-colors hover:bg-blush-700 disabled:cursor-not-allowed disabled:opacity-60 sm:inline-flex lg:hidden 2xl:inline-flex ${FOCUS_RING}`}
+              >
+                <Mic className="h-4 w-4" aria-hidden="true" />
+                Luyện Speaking
+              </button>
+            )
           )}
+          {!compact && <AccountBadge variant="bar" busy={busy} />}
           <MobileNavMenu currentUsecase={currentUsecase} busy={busy} onSelect={onSelect} allWidths={compact} />
         </div>
       </div>

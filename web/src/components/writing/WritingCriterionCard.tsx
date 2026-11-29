@@ -28,8 +28,14 @@ export const WritingCriterionCard: React.FC<Props> = ({ criterion: c, disclaimer
         {CRITERION_NAMES[c.criterion]}
       </button>
       <span className="text-right shrink-0">
-        <span className="block text-lg font-mono font-extrabold text-[#E04A86]">Band {c.band}</span>
-        <span className="block text-[10px] text-[#8B6275]">Ước lượng</span>
+        {c.band !== null ? (
+          <>
+            <span className="block text-lg font-mono font-extrabold text-[#E04A86]">Band {c.band}</span>
+            <span className="block text-[10px] text-[#8B6275]">Ước lượng</span>
+          </>
+        ) : (
+          <span className="block text-[10px] text-amber-900">Chờ giáo viên duyệt</span>
+        )}
       </span>
     </div>
     <p className="text-xs text-[#5B2B3F] leading-relaxed">{c.comment}</p>

@@ -7,6 +7,7 @@ import { WritingItemPicker, type PickerFilters } from '../writing/WritingItemPic
 import { WritingPromptCard } from '../writing/WritingPromptCard';
 import { WritingEditor } from '../writing/WritingEditor';
 import { WritingResult } from '../writing/WritingResult';
+import { LexisIntake } from '../LexisIntake';
 import { WritingTracePanel } from '../writing/WritingTracePanel';
 
 const errorText = (e: unknown): string =>
@@ -189,6 +190,7 @@ export const UC02WritingGrader: React.FC = () => {
       )}
 
       {assessment && <WritingResult key={attempt?.attempt_id} assessment={assessment} />}
+      {assessment && attempt && <LexisIntake kind="writing" id={attempt.attempt_id} />}
       {events.length > 0 && <WritingTracePanel events={events} />}
     </div>
   );

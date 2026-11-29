@@ -132,5 +132,6 @@ def test_speaking_left_empty_gives_an_incomplete_result(api):
     envelope = client.post(f"{BASE}/{aid}/finalize").json()
     speaking = envelope["result"]["skills"][3]
     assert envelope["status"] == "incomplete" and envelope["result"]["overall_estimate"] is None
-    assert speaking == {**speaking, "band_estimate": None, "band_range": [], "confidence": "low"}
+    assert speaking == {**speaking, "band_estimate": None,
+                        "band_range": [0.0, 9.0], "confidence": "low"}
     assert "speaking" not in envelope["result"]["recommended_focus"]

@@ -1,0 +1,622 @@
+[
+  {
+    "transcript_id": "spk-rp-01",
+    "bank_item_id": "sp-learning",
+    "intended_level": 4.0,
+    "intended_level_note": "Mục tiêu thiết kế khi soạn lời thoại (Rất ngắn, nhiều lỗi, gần như chỉ trả lời một vài từ); KHÔNG phải điểm tham chiếu.",
+    "turns": [
+      {
+        "part": "part1",
+        "question": "Is there something you have enjoyed learning recently?",
+        "answer": "Yes. I learn cooking."
+      },
+      {
+        "part": "part1",
+        "question": "Do you prefer learning alone or with other people?",
+        "answer": "With other people. It is more fun."
+      },
+      {
+        "part": "part1",
+        "question": "Who do you usually ask when you need practical advice?",
+        "answer": "My mother. Sometimes my friend."
+      },
+      {
+        "part": "part1",
+        "question": "Are you comfortable asking for help with something new?",
+        "answer": "No. I am shy. A little."
+      },
+      {
+        "part": "part2",
+        "question": "Describe someone who showed you how to do something useful. Say who this person was. Explain what they taught you. Describe how they explained or demonstrated it. Say how learning from them affected you.",
+        "answer": "Er... my uncle. He teach me ride the motorbike. Last year. He is very patient. He show me, I look and I do. First I fall down, but then okay. Now I can go to school with motorbike. It is useful."
+      },
+      {
+        "part": "part3",
+        "question": "What qualities make someone good at teaching a practical skill?",
+        "answer": "Patient. And he speak slowly."
+      },
+      {
+        "part": "part3",
+        "question": "Why might people prefer learning directly from someone rather than following online instructions?",
+        "answer": "Because, er, they can ask question. Online no."
+      },
+      {
+        "part": "part3",
+        "question": "How should schools balance practical skills with academic subjects?",
+        "answer": "I think both. Math and also cooking."
+      },
+      {
+        "part": "part3",
+        "question": "In what ways can younger and older people learn from one another?",
+        "answer": "Old people tell story. Young people teach phone."
+      }
+    ],
+    "teacher_scores": null,
+    "label_status": "awaiting_teacher",
+    "rater": null,
+    "rated_at": null,
+    "source": "self_written_roleplay",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — LLM-assisted draft, pending team review",
+    "created_at": "2026-11-28",
+    "speaker_note": "Người nói hoàn toàn hư cấu, không có dữ liệu cá nhân."
+  },
+  {
+    "transcript_id": "spk-rp-02",
+    "bank_item_id": "sp-food",
+    "intended_level": 4.5,
+    "intended_level_note": "Mục tiêu thiết kế khi soạn lời thoại (Câu ngắn, từ vựng cơ bản, nhiều lỗi ngữ pháp, ít mở rộng ý); KHÔNG phải điểm tham chiếu.",
+    "turns": [
+      {
+        "part": "part1",
+        "question": "What is a meal you look forward to during the week?",
+        "answer": "I look forward Sunday dinner. All family eat together."
+      },
+      {
+        "part": "part1",
+        "question": "Do you usually eat at regular times?",
+        "answer": "No, not always. When I am busy I eat late."
+      },
+      {
+        "part": "part1",
+        "question": "Do you enjoy helping to prepare food?",
+        "answer": "Yes, a little. I wash the vegetables."
+      },
+      {
+        "part": "part1",
+        "question": "Is there a food you disliked as a child but enjoy now?",
+        "answer": "Yes, fish. When I was child I do not like it, now I like."
+      },
+      {
+        "part": "part2",
+        "question": "Describe a meal you shared with other people that you remember clearly. Say when and where the meal took place. Describe who was there. Explain what you ate. Say what made this meal memorable.",
+        "answer": "I want to talk about a lunch with my family. It was last Tet, at my grandmother house in the countryside. My parents, my uncle and my cousins was there, maybe ten people. We ate banh chung and boiled chicken and many other food. It was memorable because I did not see my cousins for long time, and everybody was happy and talk a lot."
+      },
+      {
+        "part": "part3",
+        "question": "Why do shared meals play an important role in some families or communities?",
+        "answer": "Because family can talk together. In the city people is busy."
+      },
+      {
+        "part": "part3",
+        "question": "How has the availability of ready-made food changed the way people eat?",
+        "answer": "Now people buy food from shop, it is fast. But not so healthy, I think."
+      },
+      {
+        "part": "part3",
+        "question": "Should schools teach children basic cooking skills?",
+        "answer": "Yes, I think yes. Children should know cook a little for their life."
+      },
+      {
+        "part": "part3",
+        "question": "What could households and restaurants do to waste less food?",
+        "answer": "Restaurant can give small portion. And at home we keep the food in refrigerator."
+      }
+    ],
+    "teacher_scores": null,
+    "label_status": "awaiting_teacher",
+    "rater": null,
+    "rated_at": null,
+    "source": "self_written_roleplay",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — LLM-assisted draft, pending team review",
+    "created_at": "2026-11-28",
+    "speaker_note": "Người nói hoàn toàn hư cấu, không có dữ liệu cá nhân."
+  },
+  {
+    "transcript_id": "spk-rp-03",
+    "bank_item_id": "sp-riverside",
+    "intended_level": 5.0,
+    "intended_level_note": "Mục tiêu thiết kế khi soạn lời thoại (Trả lời được ý chính nhưng từ vựng lặp, lỗi ngữ pháp thường xuyên, ý triển khai ngắn); KHÔNG phải điểm tham chiếu.",
+    "turns": [
+      {
+        "part": "part1",
+        "question": "Where do you usually go when you want some time to yourself?",
+        "answer": "I usually go to the park near my house. It is quiet there and I can relax."
+      },
+      {
+        "part": "part1",
+        "question": "Do you prefer quiet places or lively places?",
+        "answer": "I prefer quiet places, but sometimes I like lively places with my friends."
+      },
+      {
+        "part": "part1",
+        "question": "How often do you spend time outdoors?",
+        "answer": "Maybe three or four times a week. I like walk in the evening."
+      },
+      {
+        "part": "part1",
+        "question": "Has the area where you live changed much in recent years?",
+        "answer": "Yes, it changed a lot. There are many new buildings and more shops now."
+      },
+      {
+        "part": "part2",
+        "question": "Describe a place you can visit when you want some peace and quiet. Say where this place is. Explain how you first found out about it. Describe what it is like when you are there. Explain why you choose to go there.",
+        "answer": "I would like to talk about a small cafe near the river. It is in my city, not far from my university. I find it from my friend, she tell me about it last year. When I am there, it is very quiet and the air is fresh, and I can see the river. I like to drink tea and read a book there. I choose this place because it is calm and the price is not expensive. Sometimes I go there before exam because I can concentrate."
+      },
+      {
+        "part": "part3",
+        "question": "Why are quiet public spaces difficult to find in some communities?",
+        "answer": "I think because the cities have too many people and buildings, so they have no space for park."
+      },
+      {
+        "part": "part3",
+        "question": "How do the needs of children and older adults differ when it comes to public spaces?",
+        "answer": "Children need place to play and run, but old people want to sit and rest. They need different things."
+      },
+      {
+        "part": "part3",
+        "question": "Should local authorities give priority to green areas when space is limited?",
+        "answer": "Yes, I think they should, because green area is good for health. But maybe they need also hospital and school."
+      },
+      {
+        "part": "part3",
+        "question": "How might public spaces change as more people work or study from home?",
+        "answer": "Maybe people will use the public space less, because they stay at home. But some people will go out more to meet others."
+      }
+    ],
+    "teacher_scores": null,
+    "label_status": "awaiting_teacher",
+    "rater": null,
+    "rated_at": null,
+    "source": "self_written_roleplay",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — LLM-assisted draft, pending team review",
+    "created_at": "2026-11-28",
+    "speaker_note": "Người nói hoàn toàn hư cấu, không có dữ liệu cá nhân."
+  },
+  {
+    "transcript_id": "spk-rp-04",
+    "bank_item_id": "sp-transport",
+    "intended_level": 5.5,
+    "intended_level_note": "Mục tiêu thiết kế khi soạn lời thoại (Thông tin đủ, từ vựng vừa phải, cố dùng câu phức nhưng còn lỗi, có ngập ngừng); KHÔNG phải điểm tham chiếu.",
+    "turns": [
+      {
+        "part": "part1",
+        "question": "What is usually the busiest part of your day?",
+        "answer": "Usually the morning, because I have to go to work and the traffic is very heavy."
+      },
+      {
+        "part": "part1",
+        "question": "How do you manage when you are running late?",
+        "answer": "I try to call my colleague and tell them I will be late, and then I go a faster way if I can."
+      },
+      {
+        "part": "part1",
+        "question": "Do you check the weather before going out?",
+        "answer": "Yes, I always check it on my phone, because in my city it rains suddenly in the afternoon."
+      },
+      {
+        "part": "part1",
+        "question": "Has bad weather ever made you change your plans?",
+        "answer": "Yes, once there was a big storm, so I stayed at home and I worked online instead."
+      },
+      {
+        "part": "part2",
+        "question": "Describe a journey you took that did not go as you expected. Say where you were planning to go. Explain how you intended to travel. Describe what happened unexpectedly. Explain how you dealt with the situation.",
+        "answer": "I want to tell you about a trip to Hue that did not go as I expected. I planned to go by train with my two friends for the weekend. The train was supposed to leave at seven in the morning, but when we arrived at the station, they said it was cancelled because of a problem with the railway. We were quite worried, and honestly a little bit angry. In the end we decided to take a coach, which was more expensive and took longer, so we arrived in the afternoon instead of morning. We lost half a day, but we still had a good time and I learned that I should always have a second plan."
+      },
+      {
+        "part": "part3",
+        "question": "What makes a journey stressful for some travellers but enjoyable for others?",
+        "answer": "I think it depends on the person. If you are in a hurry or the transport is late, you feel stressed, but if you have time you can enjoy the view."
+      },
+      {
+        "part": "part3",
+        "question": "How do people prepare differently for a short local trip and a long journey?",
+        "answer": "For a short trip people usually don't prepare much, but for a long trip they need to buy tickets, pack bags and check the route."
+      },
+      {
+        "part": "part3",
+        "question": "What problems can unreliable transport cause for people in smaller communities?",
+        "answer": "It can be difficult for them to go to work or to the hospital, and I think young people may move to bigger cities because of this."
+      },
+      {
+        "part": "part3",
+        "question": "Which improvements should local authorities prioritise to make everyday travel more dependable?",
+        "answer": "I think they should improve the bus system first, because it is cheaper, and make the timetable more accurate."
+      }
+    ],
+    "teacher_scores": null,
+    "label_status": "awaiting_teacher",
+    "rater": null,
+    "rated_at": null,
+    "source": "self_written_roleplay",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — LLM-assisted draft, pending team review",
+    "created_at": "2026-11-28",
+    "speaker_note": "Người nói hoàn toàn hư cấu, không có dữ liệu cá nhân."
+  },
+  {
+    "transcript_id": "spk-rp-05",
+    "bank_item_id": "sp-community",
+    "intended_level": 6.0,
+    "intended_level_note": "Mục tiêu thiết kế khi soạn lời thoại (Trôi chảy vừa phải, từ vựng khá đa dạng, câu phức có lỗi nhỏ, diễn đạt rõ ràng); KHÔNG phải điểm tham chiếu.",
+    "turns": [
+      {
+        "part": "part1",
+        "question": "Do you often chat with people who live near you?",
+        "answer": "Not very often, to be honest. We just say hello in the stairs, but I know the old lady next door quite well."
+      },
+      {
+        "part": "part1",
+        "question": "What kinds of things bring neighbours together?",
+        "answer": "I think festivals, like Mid-Autumn, and also small problems like a power cut, which make people talk to each other."
+      },
+      {
+        "part": "part1",
+        "question": "Do you usually offer help when a friend has a problem?",
+        "answer": "Yes, usually. If a friend has a problem I try to offer some help straight away, even if it is only listening."
+      },
+      {
+        "part": "part1",
+        "question": "Who do you turn to when you need a little help?",
+        "answer": "My older sister, mostly. She is very practical and she never judges me."
+      },
+      {
+        "part": "part2",
+        "question": "Describe a small act of kindness you witnessed or experienced. Say where it happened. Describe who was involved. Explain what the person did. Say what effect the act had on others.",
+        "answer": "I'd like to describe something that happened last rainy season near my apartment. It was on a street near the market, which is always flooded after heavy rain. I saw a young man, probably a student, who stopped his motorbike to help an elderly woman carry her shopping bags through the water. He didn't know her at all, but he walked with her until she reached her house. What impressed me was that he did it quietly, without expecting anything back. Several other people who were watching then started to help push a stuck bike, so I think his action encouraged them to do the same."
+      },
+      {
+        "part": "part3",
+        "question": "Why are some people willing to help strangers while others hesitate?",
+        "answer": "Maybe it depends on how they were brought up. Some people trust others more easily, while others worry about being cheated or put in danger."
+      },
+      {
+        "part": "part3",
+        "question": "How can small acts of kindness influence trust within a community?",
+        "answer": "I think small acts make people feel safer, so they are more willing to rely on their neighbours when they need something."
+      },
+      {
+        "part": "part3",
+        "question": "What are the benefits and drawbacks of organising neighbourhood help through online groups?",
+        "answer": "Online groups are quick and convenient, so help arrives faster. On the other hand, you can't always be sure who you are dealing with, and some people may be left out if they don't use social media."
+      },
+      {
+        "part": "part3",
+        "question": "What role should local organisations play when residents need support?",
+        "answer": "They could organise volunteers, or provide a place where people can ask for help, especially older residents who live alone."
+      }
+    ],
+    "teacher_scores": null,
+    "label_status": "awaiting_teacher",
+    "rater": null,
+    "rated_at": null,
+    "source": "self_written_roleplay",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — LLM-assisted draft, pending team review",
+    "created_at": "2026-11-28",
+    "speaker_note": "Người nói hoàn toàn hư cấu, không có dữ liệu cá nhân."
+  },
+  {
+    "transcript_id": "spk-rp-06",
+    "bank_item_id": "sp-technology",
+    "intended_level": 6.0,
+    "intended_level_note": "Mục tiêu thiết kế khi soạn lời thoại (Trả lời mạch lạc, từ vựng đủ dùng, đôi khi lặp từ, một số lỗi mạo từ và thì); KHÔNG phải điểm tham chiếu.",
+    "turns": [
+      {
+        "part": "part1",
+        "question": "Which small tasks do you find easiest to forget?",
+        "answer": "Probably small things like turning off the gas or taking my keys. I forget them when I am in a hurry."
+      },
+      {
+        "part": "part1",
+        "question": "How do you remind yourself to do them?",
+        "answer": "I put notes on my phone and I also set alarms, but sometimes I ignore the alarm!"
+      },
+      {
+        "part": "part1",
+        "question": "Do you tend to keep things for a long time?",
+        "answer": "Yes, I do. I still have a bag that my father gave me ten years ago, and it works perfectly."
+      },
+      {
+        "part": "part1",
+        "question": "Have you ever repaired something instead of replacing it?",
+        "answer": "Yes, I fixed a broken zip on my jacket last winter. It was cheaper than buying a new one and it only took ten minutes."
+      },
+      {
+        "part": "part2",
+        "question": "Describe an everyday object that makes a task easier for you. Say what the object is like. Explain how you started using it. Describe how you use it in an ordinary day. Explain what would be harder without it.",
+        "answer": "The object I want to talk about is my electric kettle. It's quite small and white, and it's nothing special, but I use it every day. I started using it when I moved into a rented room because I didn't have a kitchen, only a socket. In an ordinary day I boil water in the morning for coffee, and then again in the evening for instant noodles or tea. Without it, life would be much harder, because I'd have to buy drinks outside all the time, which would be expensive and not very convenient."
+      },
+      {
+        "part": "part3",
+        "question": "What can make a simple product more useful than one with many features?",
+        "answer": "I think a simple product is easier to use and less likely to break. When there are too many features, people often don't use most of them."
+      },
+      {
+        "part": "part3",
+        "question": "How does the price of everyday equipment influence what people choose?",
+        "answer": "Price is very important for students and families who don't have much money, so they usually choose the cheapest one, even if the quality is not so good."
+      },
+      {
+        "part": "part3",
+        "question": "Why do some people replace broken items instead of repairing them?",
+        "answer": "Sometimes repairing costs almost the same as a new one, and it takes time to find a repair shop, so many people just throw it away."
+      },
+      {
+        "part": "part3",
+        "question": "Should manufacturers be required to make their products easier to repair?",
+        "answer": "I think yes, because it would reduce waste. But it might make the products more expensive, so the government should think about that."
+      }
+    ],
+    "teacher_scores": null,
+    "label_status": "awaiting_teacher",
+    "rater": null,
+    "rated_at": null,
+    "source": "self_written_roleplay",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — LLM-assisted draft, pending team review",
+    "created_at": "2026-11-28",
+    "speaker_note": "Người nói hoàn toàn hư cấu, không có dữ liệu cá nhân."
+  },
+  {
+    "transcript_id": "spk-rp-07",
+    "bank_item_id": "sp-exercise",
+    "intended_level": 6.5,
+    "intended_level_note": "Mục tiêu thiết kế khi soạn lời thoại (Trôi chảy, từ vựng tương đối linh hoạt, câu phức đúng phần lớn, ví dụ cụ thể); KHÔNG phải điểm tham chiếu.",
+    "turns": [
+      {
+        "part": "part1",
+        "question": "What do you like doing during a short break?",
+        "answer": "Usually I just stretch or walk around the office for a few minutes. It really helps me clear my head."
+      },
+      {
+        "part": "part1",
+        "question": "Have your hobbies changed much over time?",
+        "answer": "Quite a lot, actually. As a teenager I was into football, but now I prefer swimming and cycling because they are easier on my knees."
+      },
+      {
+        "part": "part1",
+        "question": "At what time of day do you usually feel most energetic?",
+        "answer": "Definitely in the early morning. By the afternoon I tend to run out of steam."
+      },
+      {
+        "part": "part1",
+        "question": "Is there a physical activity you would like to try?",
+        "answer": "Yes, I've always wanted to try rock climbing. It looks challenging, but also a great way to build confidence."
+      },
+      {
+        "part": "part2",
+        "question": "Describe a physical activity you tried for the first time. Say what the activity was. Explain what encouraged you to try it. Describe what happened during your first attempt. Say how you felt about trying it again.",
+        "answer": "I'd like to talk about the first time I tried yoga, which was about two years ago. I'd been feeling stressed because of work, and a colleague of mine suggested I joined her class on Saturday mornings. To be honest, I was a bit sceptical at first, because I'd always assumed yoga was only about stretching. During my first attempt I could barely touch my toes, and I kept losing my balance in the standing poses, which was rather embarrassing. However, the teacher was very encouraging, and by the end of the session I felt surprisingly relaxed. I've been going almost every week since then, so I'd say it was one of the best decisions I've made."
+      },
+      {
+        "part": "part3",
+        "question": "What prevents people from being physically active even when they want to be?",
+        "answer": "I think the main barrier is lack of time, especially for people with long working hours. Others simply don't feel motivated unless there's someone to push them."
+      },
+      {
+        "part": "part3",
+        "question": "How do the benefits of exercising alone differ from those of exercising in a group?",
+        "answer": "Exercising alone gives you flexibility and you can go at your own pace, whereas in a group you tend to stay motivated and it becomes a social activity as well."
+      },
+      {
+        "part": "part3",
+        "question": "How much responsibility should schools have for helping children enjoy physical activity?",
+        "answer": "Schools have a great deal of responsibility, in my opinion, because habits are formed early. They should make sports lessons enjoyable rather than just competitive."
+      },
+      {
+        "part": "part3",
+        "question": "What changes to public spaces could make exercise more affordable and accessible?",
+        "answer": "More free outdoor gyms and cycle lanes would make a big difference, and cities could open school facilities to the public in the evenings."
+      }
+    ],
+    "teacher_scores": null,
+    "label_status": "awaiting_teacher",
+    "rater": null,
+    "rated_at": null,
+    "source": "self_written_roleplay",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — LLM-assisted draft, pending team review",
+    "created_at": "2026-11-28",
+    "speaker_note": "Người nói hoàn toàn hư cấu, không có dữ liệu cá nhân."
+  },
+  {
+    "transcript_id": "spk-rp-08",
+    "bank_item_id": "sp-books",
+    "intended_level": 7.0,
+    "intended_level_note": "Mục tiêu thiết kế khi soạn lời thoại (Trôi chảy, từ vựng phong phú, dùng thành ngữ tự nhiên, lập luận có chiều sâu, lỗi hiếm); KHÔNG phải điểm tham chiếu.",
+    "turns": [
+      {
+        "part": "part1",
+        "question": "Did you enjoy listening to stories when you were younger?",
+        "answer": "I did, very much. My grandmother used to tell me folk tales at bedtime, and I'd always beg for one more."
+      },
+      {
+        "part": "part1",
+        "question": "What sorts of stories interest you now?",
+        "answer": "These days I'm drawn to historical dramas and memoirs, mainly because they give me a glimpse into lives very different from mine."
+      },
+      {
+        "part": "part1",
+        "question": "Where do you normally hear about new films or books?",
+        "answer": "Mostly through recommendations from friends, and occasionally from online reviews, although I try not to read too many in case they spoil the plot."
+      },
+      {
+        "part": "part1",
+        "question": "Do you prefer watching something with other people or on your own?",
+        "answer": "It depends on the genre. I'd rather watch a comedy with others, since laughter is contagious, but I prefer to watch serious films on my own so I can concentrate."
+      },
+      {
+        "part": "part2",
+        "question": "Describe a story that stayed in your mind after you heard, read or watched it. Say how you came across the story. Explain what the story was about. Describe a character or moment that caught your attention. Say what you thought about the story afterwards.",
+        "answer": "The story that has stayed with me is a novel I read a couple of years ago about a family separated during a war. I came across it by chance, in a small second-hand bookshop, when the owner pressed it into my hands and said I wouldn't regret it. It follows a young girl who must look after her younger brother while travelling across the country to find their parents. What really caught my attention was a scene in which she gives away her only coat to a stranger, without a second thought. Afterwards I couldn't stop thinking about it; it made me reflect on how much courage ordinary people can show in extreme circumstances, and I ended up recommending it to almost everyone I know."
+      },
+      {
+        "part": "part3",
+        "question": "Why do people sometimes remember stories more easily than facts?",
+        "answer": "I suppose stories engage our emotions, and we tend to remember what we feel far more vividly than isolated numbers or dates. A narrative also gives information a clear shape."
+      },
+      {
+        "part": "part3",
+        "question": "How can storytelling help a community preserve its traditions?",
+        "answer": "Storytelling is a living archive, really. When elders pass down legends and customs, younger generations absorb values that might otherwise be lost, especially in a rapidly modernising society."
+      },
+      {
+        "part": "part3",
+        "question": "How is the way children discover stories different from in the past?",
+        "answer": "Nowadays children stumble upon stories through screens, whereas in the past they relied on parents or libraries. That makes access easier, but perhaps less personal."
+      },
+      {
+        "part": "part3",
+        "question": "Should schools introduce children to stories from both their own culture and other cultures?",
+        "answer": "Absolutely. Reading widely fosters empathy and curiosity, and it would be a pity if children grew up knowing only their own heritage, though I'd say local stories deserve a strong place too."
+      }
+    ],
+    "teacher_scores": null,
+    "label_status": "awaiting_teacher",
+    "rater": null,
+    "rated_at": null,
+    "source": "self_written_roleplay",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — LLM-assisted draft, pending team review",
+    "created_at": "2026-11-28",
+    "speaker_note": "Người nói hoàn toàn hư cấu, không có dữ liệu cá nhân."
+  },
+  {
+    "transcript_id": "spk-rp-09",
+    "bank_item_id": "sp-environment",
+    "intended_level": 7.5,
+    "intended_level_note": "Mục tiêu thiết kế khi soạn lời thoại (Rất trôi chảy, từ vựng chính xác và tự nhiên, cấu trúc đa dạng, phát triển ý chặt chẽ, rất ít lỗi); KHÔNG phải điểm tham chiếu.",
+    "turns": [
+      {
+        "part": "part1",
+        "question": "Do you usually make a list before going shopping?",
+        "answer": "Almost always, yes. Otherwise I tend to buy things on impulse, and half of them end up forgotten at the back of the fridge."
+      },
+      {
+        "part": "part1",
+        "question": "Have your shopping habits changed recently?",
+        "answer": "Quite considerably, in fact. I now take my own bags and containers, and I've started buying from the local market rather than the supermarket."
+      },
+      {
+        "part": "part1",
+        "question": "Do you pay attention to how much water you use?",
+        "answer": "I do, particularly since last summer's drought, when our neighbourhood had to ration water. It made me realise how much I had taken for granted."
+      },
+      {
+        "part": "part1",
+        "question": "Is it easy to avoid wasting food at home?",
+        "answer": "It's easier than it used to be, mainly because I plan my meals ahead and freeze leftovers, but it still takes a conscious effort, especially when I'm busy."
+      },
+      {
+        "part": "part2",
+        "question": "Describe a small habit you changed, or tried to change, to avoid wasting something. Explain what you used to do. Say what made you consider a change. Describe the steps you took. Explain what happened after you tried.",
+        "answer": "One habit I've been trying to change is throwing away leftover food. I used to cook far too much, partly because I come from a family where an empty plate was considered a sign of poor hospitality. What prompted me to reconsider was a documentary that showed how much edible food ends up in landfill, which honestly shocked me. So I took a few practical steps: I started to measure rice in cups instead of guessing, kept a list of what was in the fridge, and turned leftovers into fried rice or soup the next day. The results were better than I'd anticipated. Not only has my food bill dropped noticeably, but I also feel a bit less guilty every time I clear the table."
+      },
+      {
+        "part": "part3",
+        "question": "Why do people continue wasteful habits even when they know the consequences?",
+        "answer": "I think it's largely a matter of convenience and habit. The consequences feel distant and abstract, whereas the inconvenience of changing is immediate, so people put it off."
+      },
+      {
+        "part": "part3",
+        "question": "Which can reduce waste more effectively: changes by households or changes by businesses?",
+        "answer": "Realistically, businesses have a far greater impact because of their scale, but households can set the tone through consumer pressure. So ideally both would move together."
+      },
+      {
+        "part": "part3",
+        "question": "How could schools help young people understand the value of everyday resources?",
+        "answer": "Schools could integrate it into everyday activities, such as running a compost corner or measuring the school's water use, so that pupils see the value of resources first-hand rather than just reading about it."
+      },
+      {
+        "part": "part3",
+        "question": "What should local authorities do to make reusing and recycling easier?",
+        "answer": "They could start by providing clearly labelled bins and regular collection, and perhaps offer incentives such as discounts for residents who bring reusable containers to refill stations."
+      }
+    ],
+    "teacher_scores": null,
+    "label_status": "awaiting_teacher",
+    "rater": null,
+    "rated_at": null,
+    "source": "self_written_roleplay",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — LLM-assisted draft, pending team review",
+    "created_at": "2026-11-28",
+    "speaker_note": "Người nói hoàn toàn hư cấu, không có dữ liệu cá nhân."
+  },
+  {
+    "transcript_id": "spk-rp-10",
+    "bank_item_id": "sp-travel",
+    "intended_level": 8.0,
+    "intended_level_note": "Mục tiêu thiết kế khi soạn lời thoại (Rất trôi chảy và tự nhiên, từ vựng tinh tế, lập luận cân bằng và cụ thể, kiểm soát ngữ pháp tốt); KHÔNG phải điểm tham chiếu.",
+    "turns": [
+      {
+        "part": "part1",
+        "question": "Do you like making plans for your days off?",
+        "answer": "I do, though I try not to over-schedule them. A rough outline with room for spontaneity usually works best for me."
+      },
+      {
+        "part": "part1",
+        "question": "What do you do when a plan changes at the last minute?",
+        "answer": "I take it in my stride, to be honest. Some of my most enjoyable afternoons have come out of a cancelled plan, so I tend to treat it as an opportunity."
+      },
+      {
+        "part": "part1",
+        "question": "What sorts of places do you enjoy visiting in your local area?",
+        "answer": "Mostly quieter spots such as small galleries, old tea houses and riverside paths. I find crowded attractions rather draining."
+      },
+      {
+        "part": "part1",
+        "question": "How do you usually find out about places you might visit?",
+        "answer": "Usually by word of mouth, or by simply wandering. I've stumbled across a few hidden gems just by following a side street that looked intriguing."
+      },
+      {
+        "part": "part2",
+        "question": "Describe a decision you made about where to go during a free afternoon. Say what options you considered. Explain what mattered most in making the choice. Describe where you went and what you did there. Say how you felt about your decision afterwards.",
+        "answer": "I'd like to describe a rather indecisive Saturday afternoon last spring. I had three options in mind: a new exhibition across town, a trip to the beach, or simply staying close to home. The beach was tempting, but the forecast was uncertain and the journey would have eaten up most of the afternoon, so I discounted it fairly quickly. What mattered most to me was being able to relax without watching the clock, which ruled out the exhibition as well. In the end I walked to a lakeside park a few streets away that I'd always cycled past but never actually entered. I spent a couple of hours reading under a tree and watching families rowing small boats. Looking back, I was delighted with my choice, because it reminded me that a good afternoon doesn't have to be elaborate."
+      },
+      {
+        "part": "part3",
+        "question": "What influences the places people choose to visit in their free time?",
+        "answer": "Quite a mixture, I'd say: cost, convenience, the weather and, increasingly, what people see on social media. A place that looks striking online can suddenly become a must-visit destination."
+      },
+      {
+        "part": "part3",
+        "question": "How might leisure options differ between small towns and large cities?",
+        "answer": "Small towns tend to offer simpler, more outdoor options, and people often rely on community events, whereas large cities offer a dazzling variety but at a higher price and with more crowds."
+      },
+      {
+        "part": "part3",
+        "question": "What can happen when a previously quiet local attraction becomes very popular?",
+        "answer": "It's a double-edged sword. The local economy benefits from the extra visitors, yet the very qualities that made the place appealing, like its tranquillity, can be eroded, and residents may be priced out."
+      },
+      {
+        "part": "part3",
+        "question": "Should public money be used to create more free places for recreation?",
+        "answer": "I'd argue yes, within reason. Free parks and public squares improve everyone's well-being, and they matter most for families who couldn't otherwise afford recreation, though maintenance must be properly funded."
+      }
+    ],
+    "teacher_scores": null,
+    "label_status": "awaiting_teacher",
+    "rater": null,
+    "rated_at": null,
+    "source": "self_written_roleplay",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — LLM-assisted draft, pending team review",
+    "created_at": "2026-11-28",
+    "speaker_note": "Người nói hoàn toàn hư cấu, không có dữ liệu cá nhân."
+  }
+]

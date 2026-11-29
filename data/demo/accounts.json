@@ -1,0 +1,84 @@
+{
+  "simulated": true,
+  "note": "Tài khoản giả lập cho demo (người hư cấu, không phải người thật). Mật khẩu chung lấy từ biến môi trường DEMO_PASSWORD (mặc định Demo@2026); chỉ dùng cho demo.",
+  "classes": [
+    {
+      "class_id": "dn-ielts-a",
+      "name": "IELTS 6.5 – Lớp A (Đà Nẵng)",
+      "teacher_id": "t-ha"
+    },
+    {
+      "class_id": "dn-ielts-b",
+      "name": "IELTS 6.5 – Lớp B (Đà Nẵng)",
+      "teacher_id": "t-lan"
+    }
+  ],
+  "users": [
+    {
+      "user_id": "t-ha",
+      "username": "co.ha",
+      "display_name": "Cô Trần Thu Hà",
+      "role": "teacher"
+    },
+    {
+      "user_id": "t-lan",
+      "username": "co.lan",
+      "display_name": "Cô Nguyễn Thị Lan",
+      "role": "teacher"
+    },
+    {
+      "user_id": "l-minhanh",
+      "username": "minhanh",
+      "display_name": "Nguyễn Minh Anh",
+      "role": "learner",
+      "class_id": "dn-ielts-a",
+      "consent_code": "SIM-2026-001",
+      "allow_teacher_audio": false
+    },
+    {
+      "user_id": "l-quocbao",
+      "username": "quocbao",
+      "display_name": "Trần Quốc Bảo",
+      "role": "learner",
+      "class_id": "dn-ielts-a",
+      "consent_code": "SIM-2026-002",
+      "allow_teacher_audio": false
+    },
+    {
+      "user_id": "l-thuytien",
+      "username": "thuytien",
+      "display_name": "Lê Thủy Tiên",
+      "role": "learner",
+      "class_id": "dn-ielts-a",
+      "consent_code": "SIM-2026-003",
+      "allow_teacher_audio": false
+    },
+    {
+      "user_id": "l-ducthinh",
+      "username": "ducthinh",
+      "display_name": "Phạm Đức Thịnh",
+      "role": "learner",
+      "class_id": "dn-ielts-b",
+      "consent_code": "SIM-2026-004",
+      "allow_teacher_audio": false
+    },
+    {
+      "user_id": "l-khanhlinh",
+      "username": "khanhlinh",
+      "display_name": "Võ Khánh Linh",
+      "role": "learner",
+      "class_id": "dn-ielts-b",
+      "consent_code": "SIM-2026-005",
+      "allow_teacher_audio": false
+    },
+    {
+      "user_id": "l-hoangnam",
+      "username": "hoangnam",
+      "display_name": "Đặng Hoàng Nam",
+      "role": "learner",
+      "class_id": "dn-ielts-b",
+      "consent_code": "SIM-2026-006",
+      "allow_teacher_audio": false
+    }
+  ]
+}

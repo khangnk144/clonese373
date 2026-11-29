@@ -28,10 +28,28 @@ type Exam = {
   answers: Record<string, string>;
   marks: Mark[];
   pending: string[];
-  scores: Record<string, number>;
+  /** Why a section is still pending: timeout | model_not_configured | model_error. */
+  pending_reasons?: Record<string, string>;
+  /** A null score is hidden until a teacher reviews it. */
+  scores: Record<string, number | null>;
+  score_status?: Record<string, { band_source: string; label: string }>;
   overall: number | null;
+  disclaimer?: string;
+  /** True when some items of this paper have no recorded approval. */
+  draft_items?: boolean;
   messages: string[][];
+  summary?: Record<string, unknown>;
+  compaction_count?: number;
 };
+const DISCLAIMER_TEXT =
+  "Điểm ước lượng do AI chấm, chỉ dùng để luyện tập, không thay thế điểm thi chính thức.";
+const DRAFT_BADGE = "Đề nháp — chưa được nhóm duyệt";
+const REASON_TEXT: Record<string, string> = {
+  timeout: "Máy chấm phản hồi quá lâu; hệ thống sẽ tự thử lại.",
+  model_not_configured: "Máy chấm chưa được cấu hình; liên hệ người quản trị.",
+  model_error: "Máy chấm gặp lỗi; hệ thống sẽ tự thử lại.",
+};
+const PENDING_REVIEW = "Đang chờ giáo viên duyệt";
 const key = (n: number) => "mock-exam-bank-v2-" + n;
 async function api(
   path: string,
@@ -254,6 +272,7 @@ export function UC09LongMockTest() {
       if (s.paused && timerAction !== "resume") return;
       const result = await api(s.id, "PUT", {
         revision: s.revision,
+        skill: s.skill,
         cursor: s.cursor,
         answers: s.answers,
         marks: s.marks,
@@ -283,6 +302,7 @@ export function UC09LongMockTest() {
               remaining: result.remaining,
               paused: result.paused,
               pending: result.pending,
+              pending_reasons: result.pending_reasons,
             }
           : result,
       );
@@ -407,21 +427,48 @@ export function UC09LongMockTest() {
           ← Danh sách đề
         </button>
         <h1>Bài thi thử {s.number}</h1>
+        {s.draft_items && (
+          <span
+            className="mock-draft-badge"
+            role="note"
+            title="Một số câu hỏi chưa được người duyệt xác nhận; điểm chỉ để tham khảo."
+          >
+            {DRAFT_BADGE}
+          </span>
+        )}
       </header>
       {warn}
       {s.skill === "done" ? (
         <article>
           <h2>Kết quả bốn kỹ năng</h2>
-          <p>
-            Band ước lượng để luyện tập. Speaking dạng văn bản không đánh giá
-            phát âm.
-          </p>
+          <p className="mock-disclaimer">{s.disclaimer ?? DISCLAIMER_TEXT}</p>
+          <p>Speaking dạng văn bản không đánh giá phát âm.</p>
           {["reading", "listening", "writing", "speaking"].map((k) => (
             <p key={k}>
-              {k}: {s.scores[k] ?? "Chờ chấm"}
+              {k}:{" "}
+              {s.scores[k] ??
+                (s.score_status?.[k]
+                  ? s.score_status[k].label
+                  : s.pending.includes(k)
+                    ? "Chờ chấm" +
+                      (s.pending_reasons?.[k]
+                        ? " — " +
+                          (REASON_TEXT[s.pending_reasons[k]] ??
+                            s.pending_reasons[k])
+                        : "")
+                    : PENDING_REVIEW)}
             </p>
           ))}
-          <strong>Overall: {s.overall ?? "Chờ đủ bốn điểm"}</strong>
+          <strong>
+            Overall:{" "}
+            {s.overall ??
+              (["writing", "speaking"].some(
+                (k) => s.score_status?.[k]?.band_source === "pending_review",
+              )
+                ? PENDING_REVIEW
+                : "Chờ đủ bốn điểm")}
+          </strong>
+          <p className="mock-disclaimer">{s.disclaimer ?? DISCLAIMER_TEXT}</p>
           {!!s.pending.length && (
             <button
               onClick={() =>
@@ -771,6 +818,23 @@ export function UC09LongMockTest() {
           </nav>
           <details>
             <summary>Trợ lý quy chế</summary>
+            {!!s.compaction_count && !!s.summary && (
+              <aside aria-label="Tóm tắt hội thoại">
+                <strong>Tóm tắt phiên (lần {s.compaction_count})</strong>
+                <ul>
+                  <li>Mục tiêu: {String(s.summary.goal ?? "")}</li>
+                  <li>Ràng buộc: {String(s.summary.constraints ?? "")}</li>
+                  <li>
+                    Đã xong:{" "}
+                    {Array.isArray(s.summary.completed)
+                      ? s.summary.completed.join(", ") || "chưa có"
+                      : ""}
+                  </li>
+                  <li>Hiện tại: {String(s.summary.current ?? "")}</li>
+                  <li>Lưu ý tiếp theo: {String(s.summary.risks_and_next ?? "")}</li>
+                </ul>
+              </aside>
+            )}
             {s.messages.map(([a, b], i) => (
               <p key={i}>
                 {a}
@@ -786,7 +850,12 @@ export function UC09LongMockTest() {
                     text: message,
                   });
                   if (current.current)
-                    show({ ...current.current, messages: r.messages });
+                    show({
+                      ...current.current,
+                      messages: r.messages,
+                      summary: r.summary,
+                      compaction_count: r.compaction_count,
+                    });
                   setMessage("");
                 } catch (e) {
                   setError(String(e));

@@ -17,7 +17,7 @@ from agent.placement.result_models import (
 
 def skill(name, band=6.0, span=(5.5, 6.5), confidence="medium"):
     return {"skill": name, "band_estimate": band, "band_range": list(span) if band is not None
-            else [], "confidence": confidence if band is not None else "low", "evidence": "x"}
+            else [0.0, 9.0], "confidence": confidence if band is not None else "low", "evidence": "x"}
 
 
 def result(**changes):
@@ -38,7 +38,8 @@ def test_contract_example_shapes_round_trip():
 
 @pytest.mark.parametrize("bad", [
     {"band_estimate": None, "band_range": [5.0, 6.0], "confidence": "low"},
-    {"band_estimate": None, "band_range": [], "confidence": "medium"},
+    {"band_estimate": None, "band_range": [], "confidence": "low"},
+    {"band_estimate": None, "band_range": [0.0, 9.0], "confidence": "medium"},
     {"band_estimate": 6.0, "band_range": [], "confidence": "low"},
     {"band_estimate": 6.0, "band_range": [6.5, 7.0], "confidence": "low"},
     {"band_estimate": 6.2, "band_range": [6.0, 7.0], "confidence": "low"},

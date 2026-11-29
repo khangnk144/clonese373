@@ -5,6 +5,7 @@ import { useMonotonicProgress } from './placementProgress';
 import { PENDING_LABEL, countWords, skillLabel } from './placementLabels';
 import { ConfirmDialog, type DialogAction } from './ConfirmDialog';
 import { PlacementExamShell } from './PlacementExamShell';
+import { DraftBadge } from './DraftBadge';
 import { PlacementFooter } from './PlacementFooter';
 import { ObjectiveQuestion, type ObjectiveDraft } from './ObjectiveQuestion';
 import { ShortWritingEditor } from './ShortWritingEditor';
@@ -150,6 +151,7 @@ export const PlacementRoom: React.FC<{ session: PlacementSession; state: Placeme
         split={!transition && phase === 'reading' && item?.stimulus?.kind === 'passage' && !!item.stimulus.text}
         status={
           <div className="uc01-status" role="status" aria-live="polite">
+            <DraftBadge show={state.draft_items} />
             {pending && (
               <span className="uc01-status-pill">
                 <Loader2 size={16} className="uc01-spin animate-spin" aria-hidden="true" /> {PENDING_LABEL[pending]}

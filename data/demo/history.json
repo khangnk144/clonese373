@@ -1,0 +1,3090 @@
+{
+  "simulated": true,
+  "note": "Lịch sử giả lập cho 6 người học hư cấu; không phải dữ liệu người thật. Điểm là điểm ước lượng do AI chấm (kèm duyệt giả lập của giáo viên), chỉ dùng để trình diễn báo cáo tiến bộ.",
+  "weakness_catalog": {
+    "writing.articles": "Thiếu hoặc dùng sai mạo từ a/an/the",
+    "writing.tenses": "Dùng sai hoặc không nhất quán thì của động từ",
+    "writing.plural_s": "Quên hoặc dùng sai số nhiều (-s/-es) và danh từ không đếm được",
+    "writing.collocation": "Kết hợp từ không tự nhiên (sai collocation)",
+    "writing.grammar": "Lỗi ngữ pháp chung (cấu trúc câu, hòa hợp chủ vị, mệnh đề)",
+    "writing.lexis": "Vốn từ hạn chế, lặp từ hoặc dùng từ không chính xác",
+    "writing.cohesion": "Liên kết ý yếu: thiếu từ nối, phân đoạn chưa rõ",
+    "writing.task": "Chưa trả lời đủ yêu cầu đề (thiếu ý, thiếu overview ở Task 1, chưa nêu quan điểm rõ)",
+    "reading.tfng_not_given": "Nhầm giữa False và Not Given ở dạng True/False/Not Given",
+    "reading.multiple_choice": "Chọn sai ở câu trắc nghiệm do bị phương án nhiễu đánh lạc hướng",
+    "reading.true_false_not_given": "Sai ở dạng True/False/Not Given",
+    "reading.short_answer": "Sai ở dạng điền từ/đáp án ngắn (quá giới hạn từ hoặc không đúng nguyên văn)",
+    "listening.spelling": "Sai chính tả khi điền đáp án nghe được (tên riêng, số)",
+    "listening.multiple_choice": "Chọn sai ở câu trắc nghiệm nghe do thông tin bị sửa giữa chừng",
+    "listening.short_answer": "Sai ở dạng điền đáp án ngắn khi nghe",
+    "speaking.short_part1": "Câu trả lời Part 1 quá ngắn, ít mở rộng ý",
+    "speaking.fluency": "Ngập ngừng, tự sửa nhiều, ý nối chưa mạch lạc",
+    "speaking.lexis": "Từ vựng lặp lại, ít diễn đạt linh hoạt khi nói",
+    "speaking.grammar": "Lỗi ngữ pháp khi nói (thì, mạo từ, hòa hợp chủ vị)"
+  },
+  "weekly_targets": {
+    "l-minhanh": {
+      "writing": 2,
+      "speaking": 1,
+      "reading": 2,
+      "listening": 2,
+      "vocab_reviews": 30
+    },
+    "l-quocbao": {
+      "writing": 2,
+      "speaking": 1,
+      "reading": 2,
+      "listening": 2,
+      "vocab_reviews": 25
+    },
+    "l-thuytien": {
+      "writing": 3,
+      "speaking": 2,
+      "reading": 1,
+      "listening": 2,
+      "vocab_reviews": 30
+    },
+    "l-ducthinh": {
+      "writing": 2,
+      "speaking": 2,
+      "reading": 2,
+      "listening": 3,
+      "vocab_reviews": 40
+    },
+    "l-khanhlinh": {
+      "writing": 2,
+      "speaking": 2,
+      "reading": 1,
+      "listening": 1,
+      "vocab_reviews": 20
+    },
+    "l-hoangnam": {
+      "writing": 2,
+      "speaking": 1,
+      "reading": 2,
+      "listening": 2,
+      "vocab_reviews": 30
+    }
+  },
+  "activities": [
+    {
+      "learner_id": "l-minhanh",
+      "kind": "vocab_review",
+      "count": 18,
+      "day_offset": -40
+    },
+    {
+      "learner_id": "l-minhanh",
+      "kind": "writing_practice",
+      "count": 1,
+      "day_offset": -36
+    },
+    {
+      "learner_id": "l-minhanh",
+      "kind": "vocab_review",
+      "count": 25,
+      "day_offset": -30
+    },
+    {
+      "learner_id": "l-minhanh",
+      "kind": "reading_practice",
+      "count": 1,
+      "day_offset": -22
+    },
+    {
+      "learner_id": "l-minhanh",
+      "kind": "vocab_review",
+      "count": 30,
+      "day_offset": -20
+    },
+    {
+      "learner_id": "l-minhanh",
+      "kind": "speaking_practice",
+      "count": 1,
+      "day_offset": -14
+    },
+    {
+      "learner_id": "l-minhanh",
+      "kind": "listening_practice",
+      "count": 2,
+      "day_offset": -9
+    },
+    {
+      "learner_id": "l-minhanh",
+      "kind": "vocab_review",
+      "count": 28,
+      "day_offset": -5
+    },
+    {
+      "learner_id": "l-minhanh",
+      "kind": "writing_practice",
+      "count": 1,
+      "day_offset": -4
+    },
+    {
+      "learner_id": "l-minhanh",
+      "kind": "vocab_review",
+      "count": 12,
+      "day_offset": -3
+    },
+    {
+      "learner_id": "l-minhanh",
+      "kind": "reading_practice",
+      "count": 1,
+      "day_offset": -1
+    },
+    {
+      "learner_id": "l-quocbao",
+      "kind": "vocab_review",
+      "count": 20,
+      "day_offset": -39
+    },
+    {
+      "learner_id": "l-quocbao",
+      "kind": "listening_practice",
+      "count": 1,
+      "day_offset": -31
+    },
+    {
+      "learner_id": "l-quocbao",
+      "kind": "vocab_review",
+      "count": 22,
+      "day_offset": -27
+    },
+    {
+      "learner_id": "l-quocbao",
+      "kind": "writing_practice",
+      "count": 1,
+      "day_offset": -19
+    },
+    {
+      "learner_id": "l-quocbao",
+      "kind": "vocab_review",
+      "count": 24,
+      "day_offset": -13
+    },
+    {
+      "learner_id": "l-quocbao",
+      "kind": "reading_practice",
+      "count": 2,
+      "day_offset": -9
+    },
+    {
+      "learner_id": "l-quocbao",
+      "kind": "vocab_review",
+      "count": 20,
+      "day_offset": -6
+    },
+    {
+      "learner_id": "l-quocbao",
+      "kind": "speaking_practice",
+      "count": 1,
+      "day_offset": -4
+    },
+    {
+      "learner_id": "l-quocbao",
+      "kind": "vocab_review",
+      "count": 15,
+      "day_offset": -2
+    },
+    {
+      "learner_id": "l-thuytien",
+      "kind": "vocab_review",
+      "count": 14,
+      "day_offset": -39
+    },
+    {
+      "learner_id": "l-thuytien",
+      "kind": "speaking_practice",
+      "count": 1,
+      "day_offset": -33
+    },
+    {
+      "learner_id": "l-thuytien",
+      "kind": "vocab_review",
+      "count": 20,
+      "day_offset": -28
+    },
+    {
+      "learner_id": "l-thuytien",
+      "kind": "writing_practice",
+      "count": 2,
+      "day_offset": -18
+    },
+    {
+      "learner_id": "l-thuytien",
+      "kind": "vocab_review",
+      "count": 26,
+      "day_offset": -14
+    },
+    {
+      "learner_id": "l-thuytien",
+      "kind": "speaking_practice",
+      "count": 1,
+      "day_offset": -7
+    },
+    {
+      "learner_id": "l-thuytien",
+      "kind": "vocab_review",
+      "count": 22,
+      "day_offset": -5
+    },
+    {
+      "learner_id": "l-thuytien",
+      "kind": "writing_practice",
+      "count": 1,
+      "day_offset": -3
+    },
+    {
+      "learner_id": "l-thuytien",
+      "kind": "listening_practice",
+      "count": 1,
+      "day_offset": -2
+    },
+    {
+      "learner_id": "l-ducthinh",
+      "kind": "vocab_review",
+      "count": 35,
+      "day_offset": -40
+    },
+    {
+      "learner_id": "l-ducthinh",
+      "kind": "vocab_review",
+      "count": 40,
+      "day_offset": -34
+    },
+    {
+      "learner_id": "l-ducthinh",
+      "kind": "listening_practice",
+      "count": 1,
+      "day_offset": -27
+    },
+    {
+      "learner_id": "l-ducthinh",
+      "kind": "vocab_review",
+      "count": 38,
+      "day_offset": -20
+    },
+    {
+      "learner_id": "l-ducthinh",
+      "kind": "writing_practice",
+      "count": 1,
+      "day_offset": -15
+    },
+    {
+      "learner_id": "l-ducthinh",
+      "kind": "vocab_review",
+      "count": 41,
+      "day_offset": -10
+    },
+    {
+      "learner_id": "l-ducthinh",
+      "kind": "reading_practice",
+      "count": 1,
+      "day_offset": -6
+    },
+    {
+      "learner_id": "l-ducthinh",
+      "kind": "vocab_review",
+      "count": 36,
+      "day_offset": -4
+    },
+    {
+      "learner_id": "l-ducthinh",
+      "kind": "speaking_practice",
+      "count": 1,
+      "day_offset": -2
+    },
+    {
+      "learner_id": "l-khanhlinh",
+      "kind": "vocab_review",
+      "count": 10,
+      "day_offset": -38
+    },
+    {
+      "learner_id": "l-khanhlinh",
+      "kind": "reading_practice",
+      "count": 1,
+      "day_offset": -28
+    },
+    {
+      "learner_id": "l-khanhlinh",
+      "kind": "vocab_review",
+      "count": 12,
+      "day_offset": -21
+    },
+    {
+      "learner_id": "l-khanhlinh",
+      "kind": "speaking_practice",
+      "count": 1,
+      "day_offset": -15
+    },
+    {
+      "learner_id": "l-khanhlinh",
+      "kind": "vocab_review",
+      "count": 15,
+      "day_offset": -8
+    },
+    {
+      "learner_id": "l-khanhlinh",
+      "kind": "writing_practice",
+      "count": 1,
+      "day_offset": -5
+    },
+    {
+      "learner_id": "l-khanhlinh",
+      "kind": "vocab_review",
+      "count": 10,
+      "day_offset": -3
+    },
+    {
+      "learner_id": "l-khanhlinh",
+      "kind": "listening_practice",
+      "count": 1,
+      "day_offset": -1
+    },
+    {
+      "learner_id": "l-hoangnam",
+      "kind": "vocab_review",
+      "count": 24,
+      "day_offset": -40
+    },
+    {
+      "learner_id": "l-hoangnam",
+      "kind": "reading_practice",
+      "count": 1,
+      "day_offset": -33
+    },
+    {
+      "learner_id": "l-hoangnam",
+      "kind": "vocab_review",
+      "count": 28,
+      "day_offset": -26
+    },
+    {
+      "learner_id": "l-hoangnam",
+      "kind": "writing_practice",
+      "count": 1,
+      "day_offset": -21
+    },
+    {
+      "learner_id": "l-hoangnam",
+      "kind": "vocab_review",
+      "count": 20,
+      "day_offset": -19
+    },
+    {
+      "learner_id": "l-hoangnam",
+      "kind": "speaking_practice",
+      "count": 1,
+      "day_offset": -14
+    },
+    {
+      "learner_id": "l-hoangnam",
+      "kind": "vocab_review",
+      "count": 18,
+      "day_offset": -12
+    },
+    {
+      "learner_id": "l-hoangnam",
+      "kind": "listening_practice",
+      "count": 1,
+      "day_offset": -10
+    }
+  ],
+  "records": [
+    {
+      "record_id": "seed-ducthinh-01",
+      "learner_id": "l-ducthinh",
+      "skill": "listening",
+      "uc": "uc01",
+      "task": null,
+      "day_offset": -41,
+      "ai_band": 4.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "listening.spelling"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-ducthinh-02",
+      "learner_id": "l-ducthinh",
+      "skill": "reading",
+      "uc": "uc01",
+      "task": null,
+      "day_offset": -41,
+      "ai_band": 4.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "reading.tfng_not_given"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-ducthinh-03",
+      "learner_id": "l-ducthinh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -40,
+      "ai_band": 4.5,
+      "criteria": {
+        "task_response": 4.5,
+        "coherence_cohesion": 4.0,
+        "lexical_resource": 4.5,
+        "grammatical_range_accuracy": 4.5
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.grammar",
+        "writing.articles",
+        "writing.task"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-ducthinh-04",
+      "learner_id": "l-ducthinh",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part1",
+      "day_offset": -37,
+      "ai_band": 4.5,
+      "criteria": {
+        "fluency_coherence": 4.5,
+        "lexical_resource": 4.5,
+        "grammatical_range_accuracy": 4.0,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "speaking.short_part1",
+        "speaking.grammar"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-ducthinh-05",
+      "learner_id": "l-ducthinh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task1",
+      "day_offset": -33,
+      "ai_band": 4.5,
+      "criteria": {
+        "task_achievement": 4.5,
+        "coherence_cohesion": 4.5,
+        "lexical_resource": 4.5,
+        "grammatical_range_accuracy": 4.0
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.grammar",
+        "writing.task"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-ducthinh-06",
+      "learner_id": "l-ducthinh",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -29,
+      "ai_band": 5.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-ducthinh-07",
+      "learner_id": "l-ducthinh",
+      "skill": "listening",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -28,
+      "ai_band": 4.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "listening.spelling"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-ducthinh-08",
+      "learner_id": "l-ducthinh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -26,
+      "ai_band": 4.5,
+      "criteria": {
+        "task_response": 4.5,
+        "coherence_cohesion": 4.5,
+        "lexical_resource": 5.0,
+        "grammatical_range_accuracy": 4.5
+      },
+      "flags": [],
+      "confidence": "low",
+      "weaknesses": [
+        "writing.grammar",
+        "writing.plural_s"
+      ],
+      "review_status": "approved",
+      "review_reason": "low_confidence",
+      "teacher_band": null,
+      "reviewed_by": "t-lan",
+      "review_day_offset": -25,
+      "teacher_note": "Bài ngắn nên độ tin cậy thấp; đồng ý với band ước lượng."
+    },
+    {
+      "record_id": "seed-ducthinh-09",
+      "learner_id": "l-ducthinh",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part2",
+      "day_offset": -25,
+      "ai_band": 4.5,
+      "criteria": {
+        "fluency_coherence": 4.5,
+        "lexical_resource": 4.5,
+        "grammatical_range_accuracy": 4.5,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "speaking.fluency"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-ducthinh-10",
+      "learner_id": "l-ducthinh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -18,
+      "ai_band": 4.5,
+      "criteria": {
+        "task_response": 4.5,
+        "coherence_cohesion": 4.0,
+        "lexical_resource": 4.5,
+        "grammatical_range_accuracy": 4.5
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.cohesion",
+        "writing.grammar"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-ducthinh-11",
+      "learner_id": "l-ducthinh",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -17,
+      "ai_band": 4.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "reading.multiple_choice"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-ducthinh-12",
+      "learner_id": "l-ducthinh",
+      "skill": "listening",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -14,
+      "ai_band": 4.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-ducthinh-13",
+      "learner_id": "l-ducthinh",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part3",
+      "day_offset": -13,
+      "ai_band": 4.5,
+      "criteria": {
+        "fluency_coherence": 4.5,
+        "lexical_resource": 4.0,
+        "grammatical_range_accuracy": 4.5,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "speaking.lexis"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-ducthinh-14",
+      "learner_id": "l-ducthinh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task1",
+      "day_offset": -11,
+      "ai_band": 4.5,
+      "criteria": {
+        "task_achievement": 5.0,
+        "coherence_cohesion": 4.5,
+        "lexical_resource": 4.5,
+        "grammatical_range_accuracy": 4.5
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.task"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-ducthinh-15",
+      "learner_id": "l-ducthinh",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -8,
+      "ai_band": 4.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "reading.tfng_not_given"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-ducthinh-16",
+      "learner_id": "l-ducthinh",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part1",
+      "day_offset": -6,
+      "ai_band": 4.5,
+      "criteria": {
+        "fluency_coherence": 5.0,
+        "lexical_resource": 4.5,
+        "grammatical_range_accuracy": 4.5,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "speaking.short_part1"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-ducthinh-17",
+      "learner_id": "l-ducthinh",
+      "skill": "listening",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -5,
+      "ai_band": 4.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "listening.short_answer"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-ducthinh-18",
+      "learner_id": "l-ducthinh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -4,
+      "ai_band": 4.5,
+      "criteria": {
+        "task_response": 4.5,
+        "coherence_cohesion": 4.5,
+        "lexical_resource": 4.5,
+        "grammatical_range_accuracy": 5.0
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.grammar",
+        "writing.tenses"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-ducthinh-19",
+      "learner_id": "l-ducthinh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -1,
+      "ai_band": 4.5,
+      "criteria": {
+        "task_response": 4.0,
+        "coherence_cohesion": 4.5,
+        "lexical_resource": 4.5,
+        "grammatical_range_accuracy": 4.5
+      },
+      "flags": [],
+      "confidence": "low",
+      "weaknesses": [
+        "writing.grammar"
+      ],
+      "review_status": "pending",
+      "review_reason": "low_confidence",
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-hoangnam-01",
+      "learner_id": "l-hoangnam",
+      "skill": "reading",
+      "uc": "uc01",
+      "task": null,
+      "day_offset": -41,
+      "ai_band": 6.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-hoangnam-02",
+      "learner_id": "l-hoangnam",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -41,
+      "ai_band": 5.5,
+      "criteria": {
+        "task_response": 5.5,
+        "coherence_cohesion": 5.5,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.5
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.grammar"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-hoangnam-03",
+      "learner_id": "l-hoangnam",
+      "skill": "listening",
+      "uc": "uc01",
+      "task": null,
+      "day_offset": -40,
+      "ai_band": 5.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "listening.spelling"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-hoangnam-04",
+      "learner_id": "l-hoangnam",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part1",
+      "day_offset": -38,
+      "ai_band": 5.5,
+      "criteria": {
+        "fluency_coherence": 5.5,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.5,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "speaking.short_part1"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-hoangnam-05",
+      "learner_id": "l-hoangnam",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task1",
+      "day_offset": -34,
+      "ai_band": 5.5,
+      "criteria": {
+        "task_achievement": 5.5,
+        "coherence_cohesion": 5.5,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.0
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.task"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-hoangnam-06",
+      "learner_id": "l-hoangnam",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -31,
+      "ai_band": 5.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "reading.short_answer"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-hoangnam-07",
+      "learner_id": "l-hoangnam",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part2",
+      "day_offset": -29,
+      "ai_band": 5.5,
+      "criteria": {
+        "fluency_coherence": 5.5,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.0,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "speaking.fluency"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-hoangnam-08",
+      "learner_id": "l-hoangnam",
+      "skill": "listening",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -28,
+      "ai_band": 6.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-hoangnam-09",
+      "learner_id": "l-hoangnam",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -27,
+      "ai_band": 5.5,
+      "criteria": {
+        "task_response": 5.5,
+        "coherence_cohesion": 6.0,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.5
+      },
+      "flags": [
+        "off_topic"
+      ],
+      "confidence": "medium",
+      "weaknesses": [],
+      "review_status": "rejected",
+      "review_reason": "integrity_flag",
+      "teacher_band": null,
+      "reviewed_by": "t-lan",
+      "review_day_offset": -26,
+      "teacher_note": "Bài lạc đề so với yêu cầu đề; không ghi nhận điểm, yêu cầu viết lại đúng đề."
+    },
+    {
+      "record_id": "seed-hoangnam-10",
+      "learner_id": "l-hoangnam",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -22,
+      "ai_band": 6.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-hoangnam-11",
+      "learner_id": "l-hoangnam",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -20,
+      "ai_band": 5.5,
+      "criteria": {
+        "task_response": 6.0,
+        "coherence_cohesion": 5.5,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.5
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.task",
+        "writing.tenses"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-hoangnam-12",
+      "learner_id": "l-hoangnam",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part3",
+      "day_offset": -18,
+      "ai_band": 5.5,
+      "criteria": {
+        "fluency_coherence": 6.0,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.5,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-hoangnam-13",
+      "learner_id": "l-hoangnam",
+      "skill": "listening",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -17,
+      "ai_band": 5.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "listening.spelling"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-hoangnam-14",
+      "learner_id": "l-hoangnam",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task1",
+      "day_offset": -13,
+      "ai_band": 6.0,
+      "criteria": {
+        "task_achievement": 6.0,
+        "coherence_cohesion": 5.5,
+        "lexical_resource": 6.0,
+        "grammatical_range_accuracy": 5.5
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.task"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-hoangnam-15",
+      "learner_id": "l-hoangnam",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -12,
+      "ai_band": 6.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-hoangnam-16",
+      "learner_id": "l-hoangnam",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part1",
+      "day_offset": -11,
+      "ai_band": 5.5,
+      "criteria": {
+        "fluency_coherence": 6.0,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.5,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "speaking.short_part1"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-hoangnam-17",
+      "learner_id": "l-hoangnam",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -10,
+      "ai_band": 6.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "reading.tfng_not_given"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-hoangnam-18",
+      "learner_id": "l-hoangnam",
+      "skill": "listening",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -9,
+      "ai_band": 6.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-hoangnam-19",
+      "learner_id": "l-hoangnam",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -9,
+      "ai_band": 6.0,
+      "criteria": {
+        "task_response": 6.0,
+        "coherence_cohesion": 6.0,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.5
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.tenses"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-01",
+      "learner_id": "l-khanhlinh",
+      "skill": "listening",
+      "uc": "uc01",
+      "task": null,
+      "day_offset": -41,
+      "ai_band": 7.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-02",
+      "learner_id": "l-khanhlinh",
+      "skill": "reading",
+      "uc": "uc01",
+      "task": null,
+      "day_offset": -41,
+      "ai_band": 7.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-03",
+      "learner_id": "l-khanhlinh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -40,
+      "ai_band": 7.0,
+      "criteria": {
+        "task_response": 7.0,
+        "coherence_cohesion": 7.0,
+        "lexical_resource": 7.0,
+        "grammatical_range_accuracy": 6.5
+      },
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-04",
+      "learner_id": "l-khanhlinh",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part1",
+      "day_offset": -36,
+      "ai_band": 7.0,
+      "criteria": {
+        "fluency_coherence": 7.0,
+        "lexical_resource": 7.0,
+        "grammatical_range_accuracy": 6.5,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-05",
+      "learner_id": "l-khanhlinh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task1",
+      "day_offset": -32,
+      "ai_band": 7.0,
+      "criteria": {
+        "task_achievement": 7.0,
+        "coherence_cohesion": 7.0,
+        "lexical_resource": 7.5,
+        "grammatical_range_accuracy": 7.0
+      },
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "writing.task"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-06",
+      "learner_id": "l-khanhlinh",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -30,
+      "ai_band": 7.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-07",
+      "learner_id": "l-khanhlinh",
+      "skill": "listening",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -27,
+      "ai_band": 7.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-08",
+      "learner_id": "l-khanhlinh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -24,
+      "ai_band": 7.0,
+      "criteria": {
+        "task_response": 7.0,
+        "coherence_cohesion": 7.0,
+        "lexical_resource": 7.0,
+        "grammatical_range_accuracy": 7.0
+      },
+      "flags": [],
+      "confidence": "low",
+      "weaknesses": [
+        "writing.collocation"
+      ],
+      "review_status": "adjusted",
+      "review_reason": "low_confidence",
+      "teacher_band": 6.5,
+      "reviewed_by": "t-lan",
+      "review_day_offset": -22,
+      "teacher_note": "Hạ nửa band: nhiều lỗi collocation và một đoạn lan man so với mô hình đánh giá."
+    },
+    {
+      "record_id": "seed-khanhlinh-09",
+      "learner_id": "l-khanhlinh",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part2",
+      "day_offset": -22,
+      "ai_band": 7.0,
+      "criteria": {
+        "fluency_coherence": 7.0,
+        "lexical_resource": 7.0,
+        "grammatical_range_accuracy": 7.0,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-10",
+      "learner_id": "l-khanhlinh",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -19,
+      "ai_band": 7.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-11",
+      "learner_id": "l-khanhlinh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -16,
+      "ai_band": 7.0,
+      "criteria": {
+        "task_response": 7.5,
+        "coherence_cohesion": 7.0,
+        "lexical_resource": 7.0,
+        "grammatical_range_accuracy": 7.0
+      },
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-12",
+      "learner_id": "l-khanhlinh",
+      "skill": "listening",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -13,
+      "ai_band": 7.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "listening.multiple_choice"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-13",
+      "learner_id": "l-khanhlinh",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part3",
+      "day_offset": -11,
+      "ai_band": 7.0,
+      "criteria": {
+        "fluency_coherence": 7.5,
+        "lexical_resource": 7.0,
+        "grammatical_range_accuracy": 7.0,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-14",
+      "learner_id": "l-khanhlinh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task1",
+      "day_offset": -9,
+      "ai_band": 7.0,
+      "criteria": {
+        "task_achievement": 7.0,
+        "coherence_cohesion": 7.5,
+        "lexical_resource": 7.0,
+        "grammatical_range_accuracy": 7.0
+      },
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "writing.task"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-15",
+      "learner_id": "l-khanhlinh",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -6,
+      "ai_band": 7.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-16",
+      "learner_id": "l-khanhlinh",
+      "skill": "listening",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -4,
+      "ai_band": 7.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-17",
+      "learner_id": "l-khanhlinh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -3,
+      "ai_band": 7.0,
+      "criteria": {
+        "task_response": 7.0,
+        "coherence_cohesion": 7.0,
+        "lexical_resource": 7.5,
+        "grammatical_range_accuracy": 6.5
+      },
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "writing.collocation"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-18",
+      "learner_id": "l-khanhlinh",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "full",
+      "day_offset": -2,
+      "ai_band": 7.0,
+      "criteria": {
+        "fluency_coherence": 7.0,
+        "lexical_resource": 7.5,
+        "grammatical_range_accuracy": 7.0,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-19",
+      "learner_id": "l-khanhlinh",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -1,
+      "ai_band": 7.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-khanhlinh-20",
+      "learner_id": "l-khanhlinh",
+      "skill": "writing",
+      "uc": "uc07",
+      "task": "task2",
+      "day_offset": -1,
+      "ai_band": 7.5,
+      "criteria": {
+        "task_response": 7.5,
+        "coherence_cohesion": 7.0,
+        "lexical_resource": 7.5,
+        "grammatical_range_accuracy": 7.0
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [],
+      "review_status": "pending",
+      "review_reason": "moderator_escalated",
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-minhanh-01",
+      "learner_id": "l-minhanh",
+      "skill": "listening",
+      "uc": "uc01",
+      "task": null,
+      "day_offset": -41,
+      "ai_band": 5.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "listening.spelling"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-minhanh-02",
+      "learner_id": "l-minhanh",
+      "skill": "reading",
+      "uc": "uc01",
+      "task": null,
+      "day_offset": -41,
+      "ai_band": 5.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "reading.tfng_not_given"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-minhanh-03",
+      "learner_id": "l-minhanh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -40,
+      "ai_band": 5.0,
+      "criteria": {
+        "task_response": 5.0,
+        "coherence_cohesion": 5.0,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 4.5
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.articles",
+        "writing.plural_s",
+        "writing.task"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-minhanh-04",
+      "learner_id": "l-minhanh",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part1",
+      "day_offset": -37,
+      "ai_band": 5.0,
+      "criteria": {
+        "fluency_coherence": 5.0,
+        "lexical_resource": 5.0,
+        "grammatical_range_accuracy": 5.0,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "speaking.short_part1",
+        "speaking.grammar"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-minhanh-05",
+      "learner_id": "l-minhanh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task1",
+      "day_offset": -33,
+      "ai_band": 5.0,
+      "criteria": {
+        "task_achievement": 5.0,
+        "coherence_cohesion": 5.0,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.0
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.articles",
+        "writing.task"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-minhanh-06",
+      "learner_id": "l-minhanh",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -28,
+      "ai_band": 6.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-minhanh-07",
+      "learner_id": "l-minhanh",
+      "skill": "listening",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -27,
+      "ai_band": 5.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "listening.spelling"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-minhanh-08",
+      "learner_id": "l-minhanh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -26,
+      "ai_band": 5.5,
+      "criteria": {
+        "task_response": 5.5,
+        "coherence_cohesion": 5.0,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.0
+      },
+      "flags": [],
+      "confidence": "low",
+      "weaknesses": [
+        "writing.articles",
+        "writing.collocation"
+      ],
+      "review_status": "approved",
+      "review_reason": "low_confidence",
+      "teacher_band": null,
+      "reviewed_by": "t-ha",
+      "review_day_offset": -24,
+      "teacher_note": "Đồng ý với điểm ước lượng; lỗi mạo từ lặp lại ở nhiều đoạn."
+    },
+    {
+      "record_id": "seed-minhanh-09",
+      "learner_id": "l-minhanh",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part2",
+      "day_offset": -24,
+      "ai_band": 5.0,
+      "criteria": {
+        "fluency_coherence": 5.5,
+        "lexical_resource": 5.0,
+        "grammatical_range_accuracy": 5.0,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "speaking.grammar",
+        "speaking.fluency"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-minhanh-10",
+      "learner_id": "l-minhanh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -19,
+      "ai_band": 5.5,
+      "criteria": {
+        "task_response": 5.5,
+        "coherence_cohesion": 5.5,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.0
+      },
+      "flags": [],
+      "confidence": "low",
+      "weaknesses": [
+        "writing.articles",
+        "writing.cohesion"
+      ],
+      "review_status": "adjusted",
+      "review_reason": "low_confidence",
+      "teacher_band": 5.0,
+      "reviewed_by": "t-ha",
+      "review_day_offset": -17,
+      "teacher_note": "Hạ nửa band: phần ví dụ chưa phát triển, mạo từ còn sai nhiều."
+    },
+    {
+      "record_id": "seed-minhanh-11",
+      "learner_id": "l-minhanh",
+      "skill": "listening",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -15,
+      "ai_band": 6.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-minhanh-12",
+      "learner_id": "l-minhanh",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -14,
+      "ai_band": 5.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "reading.tfng_not_given"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-minhanh-13",
+      "learner_id": "l-minhanh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -12,
+      "ai_band": 5.5,
+      "criteria": {
+        "task_response": 5.5,
+        "coherence_cohesion": 5.5,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.0
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.articles",
+        "writing.plural_s"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-minhanh-14",
+      "learner_id": "l-minhanh",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part3",
+      "day_offset": -10,
+      "ai_band": 5.5,
+      "criteria": {
+        "fluency_coherence": 5.5,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.0,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "speaking.grammar"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-minhanh-15",
+      "learner_id": "l-minhanh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task1",
+      "day_offset": -6,
+      "ai_band": 6.0,
+      "criteria": {
+        "task_achievement": 6.0,
+        "coherence_cohesion": 6.0,
+        "lexical_resource": 6.0,
+        "grammatical_range_accuracy": 5.5
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.articles"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-minhanh-16",
+      "learner_id": "l-minhanh",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -4,
+      "ai_band": 6.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-minhanh-17",
+      "learner_id": "l-minhanh",
+      "skill": "listening",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -3,
+      "ai_band": 6.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-minhanh-18",
+      "learner_id": "l-minhanh",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part1",
+      "day_offset": -2,
+      "ai_band": 5.5,
+      "criteria": {
+        "fluency_coherence": 5.5,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.5,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "speaking.short_part1"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-minhanh-19",
+      "learner_id": "l-minhanh",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -1,
+      "ai_band": 6.0,
+      "criteria": {
+        "task_response": 6.0,
+        "coherence_cohesion": 6.0,
+        "lexical_resource": 6.5,
+        "grammatical_range_accuracy": 5.5
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.articles",
+        "writing.collocation"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-quocbao-01",
+      "learner_id": "l-quocbao",
+      "skill": "listening",
+      "uc": "uc01",
+      "task": null,
+      "day_offset": -41,
+      "ai_band": 6.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "listening.spelling"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-quocbao-02",
+      "learner_id": "l-quocbao",
+      "skill": "reading",
+      "uc": "uc01",
+      "task": null,
+      "day_offset": -41,
+      "ai_band": 6.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-quocbao-03",
+      "learner_id": "l-quocbao",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -40,
+      "ai_band": 6.0,
+      "criteria": {
+        "task_response": 6.0,
+        "coherence_cohesion": 6.0,
+        "lexical_resource": 6.5,
+        "grammatical_range_accuracy": 6.0
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.tenses"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-quocbao-04",
+      "learner_id": "l-quocbao",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part1",
+      "day_offset": -38,
+      "ai_band": 6.0,
+      "criteria": {
+        "fluency_coherence": 6.0,
+        "lexical_resource": 6.0,
+        "grammatical_range_accuracy": 6.0,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-quocbao-05",
+      "learner_id": "l-quocbao",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task1",
+      "day_offset": -34,
+      "ai_band": 6.0,
+      "criteria": {
+        "task_achievement": 6.0,
+        "coherence_cohesion": 6.0,
+        "lexical_resource": 6.0,
+        "grammatical_range_accuracy": 6.5
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.task"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-quocbao-06",
+      "learner_id": "l-quocbao",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -30,
+      "ai_band": 6.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "reading.short_answer"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-quocbao-07",
+      "learner_id": "l-quocbao",
+      "skill": "listening",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -29,
+      "ai_band": 6.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-quocbao-08",
+      "learner_id": "l-quocbao",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -28,
+      "ai_band": 6.5,
+      "criteria": {
+        "task_response": 6.5,
+        "coherence_cohesion": 6.0,
+        "lexical_resource": 6.5,
+        "grammatical_range_accuracy": 6.0
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.collocation"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-quocbao-09",
+      "learner_id": "l-quocbao",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part2",
+      "day_offset": -25,
+      "ai_band": 6.0,
+      "criteria": {
+        "fluency_coherence": 6.0,
+        "lexical_resource": 6.5,
+        "grammatical_range_accuracy": 6.0,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "speaking.fluency"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-quocbao-10",
+      "learner_id": "l-quocbao",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -22,
+      "ai_band": 7.0,
+      "criteria": {
+        "task_response": 7.0,
+        "coherence_cohesion": 7.0,
+        "lexical_resource": 7.0,
+        "grammatical_range_accuracy": 7.0
+      },
+      "flags": [
+        "possible_plagiarism"
+      ],
+      "confidence": "medium",
+      "weaknesses": [],
+      "review_status": "rejected",
+      "review_reason": "integrity_flag",
+      "teacher_band": null,
+      "reviewed_by": "t-ha",
+      "review_day_offset": -21,
+      "teacher_note": "Bài trùng gần nguyên văn một bài mẫu công khai; không ghi nhận điểm, yêu cầu viết lại."
+    },
+    {
+      "record_id": "seed-quocbao-11",
+      "learner_id": "l-quocbao",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -18,
+      "ai_band": 6.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-quocbao-12",
+      "learner_id": "l-quocbao",
+      "skill": "listening",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -16,
+      "ai_band": 6.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "listening.multiple_choice"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-quocbao-13",
+      "learner_id": "l-quocbao",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task1",
+      "day_offset": -15,
+      "ai_band": 6.0,
+      "criteria": {
+        "task_achievement": 6.0,
+        "coherence_cohesion": 6.5,
+        "lexical_resource": 6.0,
+        "grammatical_range_accuracy": 6.0
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.task"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-quocbao-14",
+      "learner_id": "l-quocbao",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part3",
+      "day_offset": -12,
+      "ai_band": 6.5,
+      "criteria": {
+        "fluency_coherence": 6.5,
+        "lexical_resource": 6.5,
+        "grammatical_range_accuracy": 6.0,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-quocbao-15",
+      "learner_id": "l-quocbao",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -8,
+      "ai_band": 6.5,
+      "criteria": {
+        "task_response": 6.5,
+        "coherence_cohesion": 6.5,
+        "lexical_resource": 6.5,
+        "grammatical_range_accuracy": 6.0
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.tenses"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-quocbao-16",
+      "learner_id": "l-quocbao",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -7,
+      "ai_band": 6.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-quocbao-17",
+      "learner_id": "l-quocbao",
+      "skill": "listening",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -5,
+      "ai_band": 6.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-quocbao-18",
+      "learner_id": "l-quocbao",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "full",
+      "day_offset": -3,
+      "ai_band": 6.0,
+      "criteria": {
+        "fluency_coherence": 6.5,
+        "lexical_resource": 6.0,
+        "grammatical_range_accuracy": 6.0,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "speaking.grammar"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-quocbao-19",
+      "learner_id": "l-quocbao",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -2,
+      "ai_band": 6.5,
+      "criteria": {
+        "task_response": 6.5,
+        "coherence_cohesion": 6.0,
+        "lexical_resource": 6.5,
+        "grammatical_range_accuracy": 6.5
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.collocation"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-01",
+      "learner_id": "l-thuytien",
+      "skill": "reading",
+      "uc": "uc01",
+      "task": null,
+      "day_offset": -41,
+      "ai_band": 7.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "reading.tfng_not_given"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-02",
+      "learner_id": "l-thuytien",
+      "skill": "listening",
+      "uc": "uc01",
+      "task": null,
+      "day_offset": -40,
+      "ai_band": 6.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "listening.spelling"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-03",
+      "learner_id": "l-thuytien",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -38,
+      "ai_band": 5.0,
+      "criteria": {
+        "task_response": 5.0,
+        "coherence_cohesion": 5.0,
+        "lexical_resource": 5.0,
+        "grammatical_range_accuracy": 5.0
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.task",
+        "writing.lexis"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-04",
+      "learner_id": "l-thuytien",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part1",
+      "day_offset": -36,
+      "ai_band": 5.5,
+      "criteria": {
+        "fluency_coherence": 5.5,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.0,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "speaking.short_part1"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-05",
+      "learner_id": "l-thuytien",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -32,
+      "ai_band": 7.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-06",
+      "learner_id": "l-thuytien",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task1",
+      "day_offset": -30,
+      "ai_band": 5.0,
+      "criteria": {
+        "task_achievement": 5.0,
+        "coherence_cohesion": 5.0,
+        "lexical_resource": 5.0,
+        "grammatical_range_accuracy": 4.5
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.task"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-07",
+      "learner_id": "l-thuytien",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part2",
+      "day_offset": -26,
+      "ai_band": 5.5,
+      "criteria": {
+        "fluency_coherence": 5.5,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.5,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "speaking.fluency"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-08",
+      "learner_id": "l-thuytien",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -23,
+      "ai_band": 7.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-09",
+      "learner_id": "l-thuytien",
+      "skill": "listening",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -22,
+      "ai_band": 6.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-10",
+      "learner_id": "l-thuytien",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -21,
+      "ai_band": 5.0,
+      "criteria": {
+        "task_response": 5.0,
+        "coherence_cohesion": 5.5,
+        "lexical_resource": 5.0,
+        "grammatical_range_accuracy": 5.0
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.lexis",
+        "writing.cohesion"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-11",
+      "learner_id": "l-thuytien",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part3",
+      "day_offset": -17,
+      "ai_band": 5.5,
+      "criteria": {
+        "fluency_coherence": 5.5,
+        "lexical_resource": 5.0,
+        "grammatical_range_accuracy": 5.5,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "speaking.lexis"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-12",
+      "learner_id": "l-thuytien",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -15,
+      "ai_band": 7.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "reading.tfng_not_given"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-13",
+      "learner_id": "l-thuytien",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task2",
+      "day_offset": -13,
+      "ai_band": 5.0,
+      "criteria": {
+        "task_response": 5.0,
+        "coherence_cohesion": 5.0,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.0
+      },
+      "flags": [],
+      "confidence": "low",
+      "weaknesses": [
+        "writing.lexis"
+      ],
+      "review_status": "adjusted",
+      "review_reason": "low_confidence",
+      "teacher_band": 5.5,
+      "reviewed_by": "t-ha",
+      "review_day_offset": -12,
+      "teacher_note": "Nâng nửa band: lập luận rõ hơn mô hình đánh giá, từ vựng chủ đề khá tốt."
+    },
+    {
+      "record_id": "seed-thuytien-14",
+      "learner_id": "l-thuytien",
+      "skill": "listening",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -10,
+      "ai_band": 6.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [
+        "listening.spelling"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-15",
+      "learner_id": "l-thuytien",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -9,
+      "ai_band": 7.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-16",
+      "learner_id": "l-thuytien",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "part1",
+      "day_offset": -8,
+      "ai_band": 5.5,
+      "criteria": {
+        "fluency_coherence": 5.5,
+        "lexical_resource": 5.5,
+        "grammatical_range_accuracy": 5.0,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "speaking.short_part1"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-17",
+      "learner_id": "l-thuytien",
+      "skill": "writing",
+      "uc": "uc02",
+      "task": "task1",
+      "day_offset": -5,
+      "ai_band": 5.0,
+      "criteria": {
+        "task_achievement": 5.0,
+        "coherence_cohesion": 5.0,
+        "lexical_resource": 5.0,
+        "grammatical_range_accuracy": 5.0
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [
+        "writing.task"
+      ],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-18",
+      "learner_id": "l-thuytien",
+      "skill": "listening",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -4,
+      "ai_band": 6.5,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-19",
+      "learner_id": "l-thuytien",
+      "skill": "reading",
+      "uc": "uc09",
+      "task": "section",
+      "day_offset": -3,
+      "ai_band": 7.0,
+      "criteria": null,
+      "flags": [],
+      "confidence": "high",
+      "weaknesses": [],
+      "review_status": "not_required",
+      "review_reason": null,
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    },
+    {
+      "record_id": "seed-thuytien-20",
+      "learner_id": "l-thuytien",
+      "skill": "speaking",
+      "uc": "uc03",
+      "task": "full",
+      "day_offset": -1,
+      "ai_band": 7.0,
+      "criteria": {
+        "fluency_coherence": 7.0,
+        "lexical_resource": 7.0,
+        "grammatical_range_accuracy": 7.0,
+        "pronunciation": null
+      },
+      "flags": [],
+      "confidence": "medium",
+      "weaknesses": [],
+      "review_status": "pending",
+      "review_reason": "jump_vs_previous",
+      "teacher_band": null,
+      "reviewed_by": null,
+      "review_day_offset": null,
+      "teacher_note": null
+    }
+  ]
+}

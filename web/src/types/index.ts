@@ -52,10 +52,19 @@ export interface CriterionResult {
   comment: string;
 }
 
+/** Where a shown band comes from; `band_hidden` while the score awaits teacher review. */
+export interface BandReview {
+  band: number | null;
+  band_source: 'ai_estimate' | 'teacher_approved' | 'teacher_adjusted' | 'pending_review' | 'rejected';
+  label: string;
+  band_hidden: boolean;
+}
+
 export interface SpeakingAssessment {
   criteria: CriterionResult[];
   improvements: string[];
-  overall_band: number;
+  overall_band: number | null;
+  band_review?: BandReview;
   mode: 'text';
   disclaimer: string;
   limitations: string;
@@ -188,6 +197,24 @@ export interface SrsTopicResult {
   topic: string;
   suggestions: SrsSuggestion[];
   run_id: string;
+}
+
+/** UC-06 intake: a word the learner may turn into a card (text only in this response). */
+export interface LexisCandidate {
+  word: string | null;
+  context: string | null;
+  source: 'writing_lexis' | 'speaking_lexis';
+  /** UC-02 lexis correction */
+  original?: string;
+  suggestion?: string;
+  reason?: string;
+  /** UC-03 Lexical Resource evidence quote */
+  quote?: string;
+}
+
+export interface LexisCandidates {
+  candidates: LexisCandidate[];
+  improvements?: string[];
 }
 
 export interface SrsAddCardInput {

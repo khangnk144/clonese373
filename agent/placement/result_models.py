@@ -6,6 +6,7 @@ from pydantic import Field, StrictInt, model_validator
 
 from agent.config import DISCLAIMER
 from agent.models import StrictModel
+from agent.placement.scoring import NO_ESTIMATE_RANGE
 from agent.writing.checks import compute_writing_band
 
 Skill = Literal["reading", "listening", "writing", "speaking"]
@@ -28,8 +29,9 @@ class SkillPlacement(StrictModel):
     def consistent(self):
         band, span = self.band_estimate, self.band_range
         if band is None:
-            if span or self.confidence != "low":
-                raise ValueError("A skill without an estimate needs band_range [] and low confidence.")
+            if span != NO_ESTIMATE_RANGE or self.confidence != "low":
+                raise ValueError("A skill without an estimate needs the wide band_range "
+                                 "[0.0, 9.0], band_estimate null and low confidence.")
             return self
         if len(span) != 2 or not all(is_half_step(v) for v in (band, *span)):
             raise ValueError("band_estimate and band_range must be 0.5 steps within 0-9.")

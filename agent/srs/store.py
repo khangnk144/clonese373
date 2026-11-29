@@ -221,6 +221,15 @@ class SrsStore:
 
         self._run(work)
 
+    def delete_learner(self, learner_id: str) -> int:
+        """Remove all cards and review history of the learner; returns the number of cards."""
+        def work(db):
+            cards = db.execute("DELETE FROM srs_cards WHERE learner_id=?", (learner_id,)).rowcount
+            db.execute("DELETE FROM srs_reviews WHERE learner_id=?", (learner_id,))
+            return cards
+
+        return self._run(work)
+
     def stats(self, learner_id: str, on: date) -> dict:
         def work(db):
             one = lambda sql, *args: db.execute(sql, args).fetchone()[0]  # noqa: E731

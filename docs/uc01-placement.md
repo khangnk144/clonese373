@@ -87,7 +87,10 @@ Cụm dùng được: `considered ≥ 3`. Band kỹ năng = trung bình band cá
 cụm dùng được cuối cùng, làm tròn half-up đến 0.5. Confidence: `high` nếu dừng `converged` và
 ≥ 8 câu trả lời trong cụm dùng được; `low` nếu dừng `insufficient_answers`/`learner_submitted`,
 < 8 câu, hoặc không có band; còn lại `medium`. Khoảng = band ± 0.5 (high/medium) hoặc ± 1.0
-(low), kẹp trong [0, 9]. Không có band → `band_range = []`, confidence `low`.
+(low), kẹp trong [0, 9]. Không có band (bỏ qua kỹ năng, quá ít câu/từ) →
+`band_estimate = null`, `band_range = [0.0, 9.0]` (toàn thang IELTS: "chưa biết gì thêm", không bịa
+khoảng hẹp), confidence `low`. Validator `SkillPlacement` chỉ chấp nhận đúng bộ ba này khi thiếu band;
+`overall_estimate` vẫn là `null` nếu thiếu bất kỳ band nào.
 
 Câu `short_answer` được chấm khớp chính xác sau khi chuẩn hoá: NFKC, casefold, gộp khoảng trắng,
 bỏ dấu câu ở hai đầu, và số viết bằng chữ tiếng Anh từ 0 đến 999 đổi thành chữ số
@@ -129,6 +132,17 @@ frontend hiện lời trung tính thay cho danh sách. Validator ép đúng quy 
 mọi kỹ năng trong `recommended_focus` phải có band. Envelope: `processing` (chưa finalize; **không có khoá `adaptive_trace`**, vì đó là
 khoá bị cấm khi bài còn mở) / `ready` (đủ 4 band) / `incomplete` / `error`. Kiểm tra bởi
 `agent/placement/result_models.py`.
+
+**Khoảng khi thiếu band.** Kỹ năng bị bỏ qua hoặc quá ít dữ liệu có `band_estimate: null`,
+`band_range: [0.0, 9.0]` (toàn thang, nghĩa là "chưa biết gì thêm"; không phải ước lượng) và
+`confidence: low`; giao diện ghi "Chưa đủ dữ liệu — khoảng rộng 0.0–9.0". `overall_estimate` vẫn `null`.
+
+**Sổ điểm và che điểm chờ duyệt.** Khi `finalize`/`result` trả kết quả `ready` hoặc `incomplete`, API ghi mỗi kỹ năng
+có band vào `ProgressStore` (`uc="uc01"`, `attempt_ref=<attempt_id>`, confidence của kỹ năng; band `null` bị bỏ qua;
+idempotent; lỗi ghi sổ chỉ ghi log). Nếu bản ghi Writing/Speaking đang `pending` duyệt (quy tắc của sổ điểm, vd. nhảy
+≥ 1.0 band), response cho học viên che số: `band_estimate: null`, `band_range: [0.0, 9.0]`, `band_source:
+"pending_review"`, `band_label: "Đang chờ giáo viên duyệt"` và `overall_estimate: null`; giáo viên điều chỉnh thì học viên
+thấy band đã chỉnh. Số thật vẫn nằm trong sổ điểm. Code: `agent/progress/hooks.py`.
 
 ## 7. API (`/api/placement`, chi tiết đầy đủ: hợp đồng HTTP đã chốt với frontend)
 | Thao tác | Route | OK |
@@ -190,6 +204,10 @@ không đặt**, `.env.example` cũng ghi `1`).
 - Chỉ dùng mục đã duyệt: `ALLOW_DRAFT_BANK=0`. Hôm nay start trả 503 `placement_bank_insufficient`:
   thiếu cả 6 ô kỹ năng × mức, `excluded` liệt kê 8 mục `pending_human_review` và 6 bài Reading
   `difficulty_pending_review`.
+- Huy hiệu nháp: khi pool Reading/Listening có bài chưa được duyệt đầy đủ (`verification` hoặc
+  `difficulty_review` chưa `approved`), state và envelope có `draft_items: true` và giao diện hiện "Đề nháp — chưa được
+  nhóm duyệt". `ALLOW_DRAFT_BANK` mặc định vẫn là `1`: rủi ro là người học thật có thể nhận câu chưa người duyệt; đặt `0`
+  khi đã duyệt xong ngân hàng (hôm nay start sẽ trả 503).
 - Cờ được kiểm tra ở mỗi lần start (khi `PlacementService` không đặt `allow_drafts`), nhưng sửa
   `.env` thì phải khởi động lại uvicorn vì `load_dotenv` không ghi đè biến đã nạp. Bài đang làm giữ
   nguyên bản chụp ngân hàng đề lúc bắt đầu.

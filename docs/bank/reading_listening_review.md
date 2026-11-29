@@ -33,13 +33,21 @@ kỹ năng dùng tối đa 10 câu `low`, 15 câu `mid`, 10 câu `high` (đúng 
 
 | Kỹ năng | Trước (low/mid/high) | Sau (low/mid/high) | Đủ điều kiện khi chạy thật hôm nay |
 |---|---|---|---|
-| Reading | 0/0/0 (60 câu chưa gắn) | **42 / 40 / 17** (99 câu) | 42 / 40 / 17 — đủ |
-| Listening | 0/0/0 (10 câu chưa gắn) | **17 / 18 / 15** (50 câu) | 17 / 18 / 15 — đủ (4 script mới đã có `audio_url`) |
+| Reading | 0/0/0 (câu chưa gắn) | **41 / 59 / 17** (117 câu) | 41 / 59 / 17 — đủ (tối thiểu 5/10/5) |
+| Listening | 0/0/0 (câu chưa gắn) | **17 / 18 / 15** (50 câu) | 17 / 18 / 15 — đủ (4 script mới đã có `audio_url`) |
 
 Cột cuối là khi bật bản nháp (`ALLOW_DRAFT_BANK=1`). Khi tắt (`=0`) hôm nay mọi ô đều 0 vì chưa mục nào được
 duyệt, nên start trả 503 `placement_bank_insufficient`.
 
-Dạng câu hỏi: Reading 44 MC, 45 TFNG, 10 short_answer (3 dạng); Listening 24 MC, 26 short_answer.
+Dạng câu hỏi: Reading 44 MC, 44 TFNG, 29 short_answer (3 dạng); Listening 8 MC, 42 short_answer.
+
+**Cập nhật 2026-11-28 (agent D, kiểm kê bằng `scripts/validate_bank.py`):** số liệu trong bảng trên là số đo lại
+sau khi bỏ 3 câu (mỗi bài Reading tối đa 13 câu theo đề bài): `rd-choc-q12` (mid), `rd-sleep-q9` (low),
+`rd-mk10-q14` (mid) — nội dung nguyên văn ở `docs/bank/changes-2026-11.md`. Các số "60/99 câu" ở phần đầu tài
+liệu là số tại thời điểm soạn ban đầu và đã lỗi thời. Mức tối thiểu 5/10/5 (`MIN_PER_LEVEL`) vẫn thỏa: Reading
+dư 36/49/12, Listening dư 12/8/10. Số từ đo lại theo quy tắc ở `docs/data_sources.md`: `rd-egypt-06` 553 → 663
+(thêm đoạn F), `ls-teens-english` 723 → 677 (cắt 1 đoạn); các bài khác không đổi. Hai bài vẫn sát ngưỡng
+dưới: `rd-sleep-07` 604 từ, `rd-gothic-evo-03` 618 từ.
 
 ## 3. Tiêu chí gắn mức (áp dụng cho từng câu)
 
@@ -101,7 +109,7 @@ website thương mại.
 ## 7. Vấn đề có sẵn ở item cũ (chỉ báo cáo, không sửa)
 
 - 6 bài Reading cũ chỉ có 2 dạng câu hỏi (MC, TFNG), không đạt yêu cầu "ít nhất 3 dạng" của đề bài (§2.1).
-- `rd-egypt-06` chỉ có 564 từ (< 600). `ls-teens-english` có 723 từ (> 700).
+- `rd-egypt-06` chỉ có 564 từ (< 600). `ls-teens-english` có 723 từ (> 700). *(Đã xử lý 2026-11-28: 663 và 677 từ.)*
 - 30 `evidence_span` cũ không nguyên văn (có `...`, `[chèn]` hoặc ghép câu); 3 câu NOT GIVEN để trống
   (`rd-gothic3-q7`, `rd-ai-q8`, `rd-egypt-q9`).
 - Nguồn của bài cũ ghi `Provided Text` / `Provided Text / Simple English Wikipedia Adaptation` với
@@ -241,7 +249,7 @@ MC = multiple_choice, TFNG = true_false_not_given, SA = short_answer. Mọi dòn
 | `rd-sleep-q6` | TFNG | False | `mid` | Phải hiểu ngôn ngữ rào đón 'remain a subject of scientific inquiry' mâu thuẫn 'definitively proven'. | chưa duyệt |
 | `rd-sleep-q7` | TFNG | True | `low` | Nguyên văn. | chưa duyệt |
 | `rd-sleep-q8` | TFNG | True | `low` | Paraphrase quen thuộc (alcohol intoxication). | chưa duyệt |
-| `rd-sleep-q9` | TFNG | False | `low` | So sánh hai khoảng số rõ ràng. | chưa duyệt |
+| `rd-sleep-q9` | TFNG | False | `low` | So sánh hai khoảng số rõ ràng. | chưa duyệt | **(đã bỏ 2026-11-28, xem changes-2026-11.md)**
 | `rd-sleep-q10` | TFNG | Not Given | `mid` | NOT GIVEN hấp dẫn vừa phải: sleep apnea có trong danh sách nhưng không có thông tin 'most frequently diagnosed'. | chưa duyệt |
 
 #### `rd-can-gio-mangrove-08` — Restoring the Cần Giờ mangrove forest (mới)
