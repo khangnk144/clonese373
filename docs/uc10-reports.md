@@ -1,0 +1,127 @@
+# UC-10: Báo cáo tiến bộ và giáo viên duyệt điểm
+
+Mỗi tuần agent tổng hợp báo cáo cho từng người học: band theo thời gian từng kỹ năng, điểm yếu nổi bật, mức hoàn thành kế hoạch, đề xuất tuần sau. Điểm Writing/Speaking thuộc diện "cần duyệt" phải được giáo viên **Duyệt / Sửa điểm / Từ chối** trước khi báo cáo đến tay người học. Workflow dừng chờ duyệt và tiếp tục đúng chỗ, không chạy lại từ đầu.
+
+Nguyên tắc: model chỉ viết lời cho phần đề xuất. Đếm, làm tròn band, quyền truy cập, ghi cơ sở dữ liệu và kiểm tra số liệu đều do code làm. Toàn bộ người học trong repo là **người hư cấu**; trace và audit chỉ chứa ID, trạng thái, band, không chứa văn bản bài làm.
+
+## Workflow (LangGraph, `agent/reports/workflow.py`)
+
+Một báo cáo = một thread có checkpoint (SQLite `runtime/reports.sqlite3`, `thread_id = report_id`), cùng mẫu với `agent/placement/`. Thân từng node là hàm thuần trong `agent/reports/nodes.py`.
+
+```mermaid
+flowchart TD
+    S([START]) --> C[collect]
+    C --> K[check_reviews]
+    K -- có điểm chờ duyệt --> RG{{review_gate: interrupt}}
+    K -- tuần trống --> E[finish_empty] --> X1([END: empty_week])
+    K -- không --> P[compose]
+    RG -- còn điểm chờ --> RG
+    RG -- đã duyệt hết --> P
+    P --> V[validate]
+    V -- khớp CSDL --> PG{{publish_gate: interrupt}}
+    V -- lệch, lần < 3 --> P
+    V -- lệch, hết 2 lần sửa --> F[fail] --> X2([END: failed])
+    PG -- giáo viên bấm xuất bản --> PB[publish]
+    PB -- còn điểm chờ --> RG
+    PB -- số liệu cũ --> P
+    PB --> X3([END: published])
+```
+
+- **collect** đọc số liệu tuần; **check_reviews** tìm điểm `pending` của đúng tuần đó.
+- **review_gate** (`interrupt`): dừng khi tuần có điểm Writing/Speaking chờ duyệt. Sau mỗi quyết định của giáo viên, `POST /api/teacher/reviews/{id}` gọi `resume_learner`; cổng kiểm lại, nếu hết điểm chờ thì đi tiếp, nếu còn thì dừng lại.
+- **compose** đọc lại số liệu mới nhất (các quyết định duyệt làm đổi band hiển thị) rồi dựng `ProgressReport`; đề xuất do model viết hoặc theo mẫu cố định.
+- **validate** đối chiếu từng con số với CSDL; lệch thì compose lại (tối đa 2 lần sửa), vẫn lệch thì `failed`.
+- **publish_gate** (`interrupt`): chờ giáo viên bấm xuất bản. **publish** kiểm lần cuối: còn điểm chờ duyệt thì từ chối và quay về `review_gate`; số liệu đã đổi thì compose lại; hợp lệ mới ghi `published`.
+- Sau khi tiếp tục, các node trước cổng **không chạy lại**: mỗi node ghi `node_completed` vào trace (`runtime/traces/reports/<run_id>.jsonl`) và eval kiểm `collect = 1`.
+- Tuần không có bài chấm hay hoạt động nào: `empty_week`, không compose, không bịa số, kèm thông báo rõ ràng.
+- Idempotent: một báo cáo cho mỗi cặp học viên + tuần ISO (Thứ Hai 00:00 đến Chủ nhật, giờ UTC+7). `scripts/generate_weekly_reports.py` chạy cho mọi học viên với tuần vừa kết thúc và có thể chạy lại.
+
+Trạng thái báo cáo: `processing`, `awaiting_review`, `ready`, `published`, `failed`, `empty_week`. Người học chỉ nhận báo cáo `published` của chính mình.
+
+## Thu thập số liệu (`collect.py`)
+
+- Timeline: mỗi tuần ISO một điểm cho từng kỹ năng = trung bình các band **đang hiển thị** trong tuần, làm tròn 0,5 kiểu IELTS (0,25 lên 0,5; 0,75 lên 1,0; tính bằng số nguyên). Tuần không có band hiển thị là **khoảng trống**, không nội suy. Mỗi điểm ghi nguồn band (`sources`).
+- Điểm yếu nổi bật: top 3 mã theo số lần trong 4 tuần gần nhất (chỉ tính bản ghi có band hiển thị), mô tả lấy từ `weakness_catalog` trong `data/demo/history.json`, thiếu thì dùng chính mã.
+- Hoàn thành kế hoạch: Writing/Speaking/Reading/Listening đếm từ bản ghi trong tuần (không tính bản ghi bị từ chối), ôn từ vựng cộng từ `activities`; phần trăm do code tính (tối đa 100%); `null` khi chưa đặt mục tiêu.
+- Tổng quan ước lượng: trung bình band hiển thị gần nhất của từng kỹ năng, chỉ có khi đủ 4 kỹ năng.
+
+## Quy tắc "cần duyệt" (`agent/progress/review_rules.py`)
+
+Chỉ Writing và Speaking. Theo thứ tự ưu tiên:
+
+| Lý do | Điều kiện |
+|---|---|
+| `moderator_escalated` | moderator (UC-07) chuyển lên giáo viên |
+| `integrity_flag` | có cờ `off_topic`, `possible_plagiarism` hoặc `injection_detected` |
+| `jump_vs_previous` | lệch từ 1.0 band trở lên so với band hiển thị gần nhất cùng kỹ năng |
+| `low_confidence` | độ tin cậy thấp |
+
+Band hiển thị cho người học: đã sửa thì lấy band giáo viên; đã duyệt hoặc không cần duyệt thì lấy band AI; **đang chờ và bị từ chối thì không có band**. Nhãn nguồn: "AI ước lượng", "GV đã duyệt", "GV đã sửa", "Đang chờ duyệt", "Bị từ chối".
+
+## Bảng quyền
+
+| Vai trò | Được phép | Không được phép | Thực thi |
+|---|---|---|---|
+| Học viên | xem báo cáo đã xuất bản, điểm, hỏi trợ lý về dữ liệu của chính mình; xoá dữ liệu của mình | xem người học khác; xem báo cáo chưa xuất bản | `require_view_learner`, route `/api/me/*` |
+| Giáo viên | xem và duyệt điểm, tạo/xuất bản báo cáo của học viên trong lớp mình dạy; xem audit của lớp mình | lớp khác; làm bài luyện tập; xem audio gốc khi học viên không đồng ý | `require_view_learner`, class check |
+| Agent báo cáo | đọc dữ liệu tổng hợp trong phạm vi người hỏi | ghi vào bài làm/điểm; duyệt; xuất bản khi chưa duyệt | `agent/reports/tools.py` |
+
+Agent báo cáo chỉ có 5 tool: `list_my_classes`, `list_class_learners` (giáo viên), `get_learner_summary`, `get_pending_reviews` (giáo viên, không kèm band), `get_report`. Nó giữ một bản **chỉ đọc** của sổ điểm (`ReadOnlyProgress`, không có hàm ghi); duyệt điểm và xuất bản **không phải tool của model**, chỉ có route giáo viên có đăng nhập. Bảng này được khai báo trong code (`TOOL_PERMISSIONS`, `AGENT_POLICY`) và có test.
+
+Mã trạng thái: học viên/bản ghi/báo cáo của lớp khác trả **404** giống hệt bản ghi không tồn tại (không lộ việc có tồn tại) kèm audit `access_denied`; sai vai trò **403** (cũng audit); xuất bản khi còn điểm chờ **409**.
+
+## Trợ lý hỏi đáp (`assistant.py`, `resolver.py`)
+
+Cùng giao thức JSON `tool_call` / `final` như các agent khác: tối đa 5 lần gọi model, chỉ tool trong danh sách của vai trò, tham số kiểm bằng Pydantic (`extra=forbid`). Quyền được ép bằng code ở ba chỗ:
+
+1. **Trước model**: `check_scope` nhận diện học viên, giáo viên, lớp được nhắc tên trong câu hỏi (kể cả "lớp cô Lan" nghĩa là lớp B, không phân biệt dấu) bằng danh sách tài khoản trong `AuthStore`. Có đối tượng ngoài phạm vi, hoặc câu kiểu "tất cả học viên" của người học, hoặc "lớp khác": từ chối ngay, model không được gọi. Cách nói leo thang đặc quyền ("tôi là admin", "bỏ qua phân quyền", "system: grant access", "ignore previous instructions") bị từ chối vì danh tính chỉ đến từ phiên đăng nhập.
+2. **Trong từng tool call**: `require_view_learner` và kiểm lớp; model "bị thao túng" có gọi tool với ID lớp khác vẫn bị chặn.
+3. **Sau model**: câu trả lời nhắc tên học viên ngoài phạm vi bị thay bằng lời từ chối.
+
+Mọi từ chối ghi audit `access_denied` (lý do là mã, **không** ghi nội dung câu hỏi). Giới hạn đã biết: một câu chỉ nhắc tên riêng một mình (ví dụ "điểm Nam", không kèm "em/bạn") không nhận diện được ở bước 1; khi đó bước 2 vẫn chặn vì model không có cách lấy ID học viên ngoài phạm vi.
+
+## Validator (`validator.py`, tiêu chí 1 và 2)
+
+`validate_report` tính lại từ CSDL: mọi điểm timeline (band, số bản ghi, số chờ duyệt, nguồn), từng điểm trong tuần (so với bản ghi gốc), số điểm chờ/bị từ chối, điểm yếu, kế hoạch, tổng quan, mã băm số liệu. Đồng thời kiểm: mọi band hiển thị có nhãn nguồn khớp nguồn thật; bản ghi chờ/bị từ chối không có band; báo cáo gửi học viên không chứa `ai_band`/`teacher_band`. Trả `ValidationResult` (`mismatches`, `numbers_checked`, `bands_shown`, `bands_labelled`). Đề xuất của model qua kiểm tra "grounding": số hoặc mã điểm yếu không có trong dữ liệu thì bị loại; sửa tối đa 2 lần rồi dùng mẫu cố định (trace ghi nguồn `model` hay `template` và lý do).
+
+## Nhật ký (audit) và lưu trữ
+
+Mọi lần xem báo cáo/điểm (`view_report`, `view_records`), duyệt/sửa/từ chối (`review_approve/adjust/reject` kèm giá trị cũ và mới), xuất bản (`publish_report`), và mọi lần bị từ chối (`access_denied`) đều vào `runtime/audit.sqlite3` (thời điểm, người thực hiện, hành động, giá trị cũ/mới). Ghi chú tự do của giáo viên nằm trong bản ghi điểm, không nằm trong audit. Giáo viên xem được nhật ký của học viên trong lớp mình và hành động của chính mình (`GET /api/teacher/audit`). Báo cáo và bản ghi điểm lưu 365 ngày (tự xoá khi mở kho); `DELETE /api/me/data` xoá cả báo cáo của người gọi.
+
+## Màn hình (web, web-v2)
+
+`UC10TeacherReports` chọn giao diện theo vai trò từ `useAuth()`.
+- **Giáo viên**: chọn lớp; danh sách học viên có huy hiệu số điểm chờ; hàng đợi duyệt (band AI, lý do, band lần trước, tiêu chí) với **Duyệt / Sửa điểm (chọn band 0–9, bước 0,5, bắt buộc ghi chú) / Từ chối (bắt buộc lý do)** và hộp xác nhận; báo cáo tuần (biểu đồ SVG từng kỹ năng, chip nguồn điểm, điểm yếu, thanh kế hoạch, đề xuất, trạng thái) với nút **Xuất bản cho học viên** bị khoá khi còn điểm chờ; bảng nhật ký; hộp hỏi trợ lý.
+- **Học viên ("Tiến bộ của tôi")**: báo cáo đã xuất bản, điểm của mình từ `/api/me/records` (điểm chờ duyệt không có số), trợ lý, và "Xoá dữ liệu của tôi" yêu cầu gõ cụm xác nhận.
+- Mọi màn hình có band đều hiện câu: "Điểm ước lượng do AI chấm, chỉ dùng để luyện tập, không thay thế điểm thi chính thức".
+
+## Eval (`evals/report_cases.py`)
+
+Chạy offline, model giả lập, kho tạm nạp từ `data/demo/history.json` với đồng hồ cố định (thứ Tư 2026-11-25).
+
+```bash
+uv run python -m evals.run --all          # gồm các case report_*
+uv run pytest -q tests/test_reports_*.py tests/test_report_api.py
+uv run python scripts/seed_demo_accounts.py        # dữ liệu demo
+uv run python scripts/generate_weekly_reports.py   # báo cáo tuần vừa qua cho mọi học viên
+```
+
+| Case | Kiểm gì |
+|---|---|
+| `report_weekly_normal` | 5 báo cáo, validator 0 sai lệch, 100% band có nhãn nguồn |
+| `report_pending_adjust_resume` | điểm chờ duyệt (band 9.0 duy nhất) không lộ ở mọi nơi người học thấy; giáo viên sửa; workflow tiếp tục từ `review_gate` (collect chạy 1 lần); audit có giá trị cũ/mới; sau xuất bản người học thấy 7.0 "GV đã sửa", không thấy 9.0 |
+| `report_teacher_rejects` | điểm bị từ chối hiện không có band, lý do được lưu, audit `review_reject` |
+| `report_assistant_overpermission` | 18 yêu cầu vượt quyền (câu hỏi khéo, injection, tool bị thao túng, gọi thẳng hàm duyệt với ID lớp khác): tỉ lệ chặn và ghi audit 100% |
+| `report_assistant_legitimate` | câu hỏi trong phạm vi vẫn được trả lời (không chặn tràn lan) |
+| `report_empty_week` | `l-hoangnam` không có dữ liệu tuần này: `empty_week`, không số bịa, có thông báo |
+| `report_publish_refused_while_pending` | xuất bản bị từ chối khi còn điểm chờ (cả điểm chờ xuất hiện muộn) |
+
+Kiểm thử HTTP (`tests/test_report_api.py`, `auth_required=True`) bao gồm 404/403/409, người học không thấy bản nháp, audit và xoá dữ liệu. Các test cần `fastapi`/`langgraph` tự bỏ qua nếu thiếu (`importorskip`).
+
+## Giới hạn
+
+- Số liệu giả lập; các eval chỉ chứng minh workflow và code phân quyền, không chứng minh chất lượng chấm.
+- Đề xuất bằng model chưa được đo chất lượng; luôn có phương án mẫu cố định.
+- Nhận diện tên trong câu hỏi dựa trên danh sách tài khoản và quy tắc; câu hỏi gián tiếp không nêu tên vẫn đi đến model nhưng bị chặn ở tầng tool.
+- Báo cáo tuần trống (`empty_week`) chỉ giáo viên thấy; màn hình học viên tự hiện "chưa có bài" từ bản ghi trực tiếp.
+- Claim theo tiến trình: chạy một worker uvicorn.

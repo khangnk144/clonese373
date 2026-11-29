@@ -225,3 +225,23 @@ Cùng quy ước chung (giây Unix, JSON UTF-8, lỗi `{"detail": "<tiếng Vi�
 `{id}` là `run_id` đầy đủ (32 hex). `PanelRun` = `agent/panel/models.py::PanelRun`: `run_id`, `item_id`, `bank_item` (view người học), `bank_version`, `essay` (đã lưu; offset dẫn chứng tính trên chuỗi này, theo code point Python như UC-02), `from_attempt_id`, `status`, `created_at`, `checks`, `result: PanelResult | null`, `error`.
 `PanelResult`: `status` (`consensus` | `moderated` | `escalated_to_teacher` | `failed`), `examiners[2] {examiner_id 'A'|'B', model, prompt_version, input_sha256, user_input_sha256, overall_band, criteria_bands, off_topic_signal, usage, assessment (WritingAssessment không có essay)}`, `disagreement {overall_diff, max_criterion_diff, criterion_diffs, off_topic_disagreement, triggered, reasons}`, `moderator_called`, `moderator {decision, valid, rationale, escalate_reason, criteria, citations[{examiner, criterion, evidence_index, quote, start_char, end_char}], out_of_range, final_bands, final_overall, repairs, ...} | null`, `final_bands`/`final_overall` (null khi chuyển giáo viên), `final_source`, `escalation {code, detail} | null`, `provisional {label, examiner_a, examiner_b, moderator} | null`, `needs_teacher_review`, `flags`, `cost {calls, prompt_tokens, completion_tokens, estimated_usd, wall_ms, per_call}`, `disclaimer`, `error`.
 `POST` chạy đồng bộ (hai giám khảo song song rồi moderator nếu cần), có thể mất 1 đến 3 phút.
+
+# UC-10 Báo cáo tiến bộ và duyệt điểm: `/api/teacher/*`, `/api/me/reports`, `/api/me/assistant`
+
+Cùng quy ước chung. Thiết kế, workflow, validator, audit, eval: [`uc10-reports.md`](uc10-reports.md). Quy tắc lỗi: học viên/bản ghi/báo cáo **của lớp khác** trả `404 {"detail": "Không tìm thấy."}` giống hệt bản ghi không tồn tại (và ghi audit `access_denied`); vai trò sai trả `403`; thiếu đăng nhập `401`.
+
+| Method & path | Vai trò | 2xx | Lỗi |
+| --- | --- | --- | --- |
+| `GET /api/teacher/classes` | giáo viên | `{classes[{class_id, name, pending_count, learners[{learner_id, display_name, pending_count, latest_report}]}]}` (chỉ lớp mình dạy) | 401, 403 |
+| `GET /api/teacher/reviews` | giáo viên | `{count, reviews[]}` hàng đợi duyệt: bản ghi, học viên, lý do, band AI, band lần trước, mã bài | 401, 403 |
+| `POST /api/teacher/reviews/{record_id}` `{decision: approve\|adjust\|reject, teacher_band?, note?}` | giáo viên | 200 `{record, old, new, reports_resumed[]}`; `adjust` cần `teacher_band` (bội 0.5, 0–9) và `note`; `reject` cần `note` | 400 thiếu/sai dữ liệu; 404 bản ghi không có hoặc của lớp khác; 409 không còn ở trạng thái chờ duyệt |
+| `GET /api/teacher/learners/{learner_id}/reports?week=YYYY-MM-DD` | giáo viên | `{learner, week_start, report \| null, records[], reports[]}` (`week` là ngày bất kỳ trong tuần; mặc định tuần hiện tại) | 400 `week` sai; 404 học viên lớp khác/không có |
+| `POST /api/teacher/learners/{learner_id}/reports` `{week?}` | giáo viên | 201 `{created: true, report}` (chạy workflow); 200 `{created: false, report}` nếu đã có (báo cáo đang chờ duyệt sẽ được tiếp tục) | 400 tuần sai/chưa tới; 404; 409 đang xử lý |
+| `POST /api/teacher/reports/{report_id}/publish` | giáo viên | 200 `{report, already_published}` | 404; 409 `{code: pending_review \| not_ready \| stale_report}` khi còn điểm chờ duyệt hoặc báo cáo chưa sẵn sàng |
+| `GET /api/teacher/audit?limit=` | giáo viên | `{entries[]}` của học viên trong lớp mình và hành động của chính giáo viên | – |
+| `POST /api/teacher/assistant` `{question}` | giáo viên | 200 `AssistantAnswer {answer, refused, code, reason, tool_calls[], model_calls, error}`; câu hỏi vượt quyền trả 200 với `refused: true` và được audit | 503 chưa cấu hình model |
+| `GET /api/me/reports` | học viên | `{reports[]}` chỉ báo cáo **đã xuất bản** của chính mình | 403 nếu là giáo viên |
+| `GET /api/me/reports/{report_id}` | học viên | báo cáo đã xuất bản của mình | 404 báo cáo của người khác hoặc chưa xuất bản |
+| `POST /api/me/assistant` `{question}` | học viên | như trên, chỉ dữ liệu của chính mình | 503 |
+
+`DELETE /api/me/data` xoá thêm các báo cáo của người gọi (khoá `reports` trong kết quả). Trong báo cáo gửi học viên không có trường `ai_band`/`teacher_band`: chỉ có `visible_band` kèm `band_source` và `label`.

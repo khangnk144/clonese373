@@ -178,7 +178,7 @@ const AppShell: React.FC = () => {
         {currentUsecase === 'uc06-srs' && <VocabStudio />}
         {currentUsecase === 'uc07-panel' && <UC07DualExaminerPanel />}
         {currentUsecase === 'uc09-longtest' && <UC09LongMockTest />}
-        {/* Same screen id for both roles (labelled per role in the nav); the UC-10 rewrite takes over the role split. */}
+        {/* Same screen id for both roles (labelled per role in the nav); UC10TeacherReports picks the teacher or learner view from useAuth(). */}
         {currentUsecase === 'uc10-reports' && <UC10TeacherReports />}
       </main>
 

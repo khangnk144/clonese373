@@ -173,6 +173,17 @@ class AuthStore:
         return [self._user(row) for row in rows
                 if needle == row["username"].lower() or needle in row["display_name"].lower()]
 
+    def list_users(self) -> list[User]:
+        """Every account (used by the report assistant to recognise names in a question)."""
+        with self.connect() as db:
+            rows = db.execute("SELECT * FROM users ORDER BY display_name").fetchall()
+        return [self._user(row) for row in rows]
+
+    def list_classes(self) -> list[ClassInfo]:
+        with self.connect() as db:
+            rows = db.execute("SELECT * FROM classes ORDER BY class_id").fetchall()
+        return [ClassInfo(**dict(row)) for row in rows]
+
     def principal_for(self, user: User) -> Principal:
         return Principal(user_id=user.user_id, role=user.role, display_name=user.display_name,
                          class_ids=[c.class_id for c in self.classes_of(user)])
