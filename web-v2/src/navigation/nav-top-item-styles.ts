@@ -2,12 +2,9 @@
 export const NAV_FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 focus-visible:ring-offset-2';
 
-/** `active` = current page is (inside) this entry; `open` = its dropdown is showing. */
+/** `active` = current page is (inside) this entry; `open` = its dropdown is showing.
+ *  The current page is marked once (accent text + underline drawn by the caller), never with a filled pill too. */
 export const navTopItemClass = (active: boolean, open = false): string =>
-  `relative whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 xl:px-4 ${NAV_FOCUS_RING} ${
-    active
-      ? 'bg-blush-50 text-blush-600'
-      : open
-        ? 'bg-cream-100 text-ink'
-        : 'text-ink-soft hover:bg-cream-100 hover:text-ink'
+  `relative whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${NAV_FOCUS_RING} ${
+    active ? 'text-blush-700' : open ? 'text-ink' : 'text-ink-soft hover:text-ink'
   }`;

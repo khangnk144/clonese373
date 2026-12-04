@@ -27,9 +27,12 @@ export const VocabStudio: React.FC = () => {
   useEffect(refreshStats, [refreshStats]);
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-5">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-5">
       <header className="space-y-4">
-        <h1 className="font-display text-2xl font-bold text-ink">Từ vựng</h1>
+        <div>
+          <h1 className="font-display text-2xl font-bold text-ink">Từ vựng</h1>
+          <p className="mt-1 text-sm text-ink-soft">Ôn thẻ từ của bạn, làm bài tập và thêm từ mới.</p>
+        </div>
         <VocabStatsRow stats={stats} />
         {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">{error}</p>}
         <div className="flex flex-wrap gap-2" role="group" aria-label="Phần từ vựng">
@@ -40,8 +43,8 @@ export const VocabStudio: React.FC = () => {
               disabled={locked && id !== tab}
               aria-current={tab === id ? 'page' : undefined}
               onClick={() => setTab(id)}
-              className={`rounded-full px-5 py-2 text-sm font-semibold transition disabled:opacity-50 ${
-                tab === id ? 'bg-blush-600 text-white' : 'bg-cream-100 text-ink hover:bg-cream-200'
+              className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors disabled:opacity-50 ${
+                tab === id ? 'bg-blush-600 text-white' : 'border border-line bg-surface text-ink hover:bg-blush-50'
               }`}
             >
               {label}

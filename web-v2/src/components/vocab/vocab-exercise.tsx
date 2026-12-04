@@ -2,8 +2,9 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { api, ApiError } from '@legacy/services/api-client';
 import type { SrsNext, SrsReviewResult } from '@legacy/types';
 import { SrsTracePanel } from '@legacy/components/SrsTracePanel';
+import { PippiMascot } from '@legacy/components/PippiMascot';
 import { VerdictChip } from './verdict-chip';
-import { ANSWER_MAX_LENGTH, vocabCard, vocabInput, vocabMessage, vocabPrimaryBtn } from './vocab-shared';
+import { ANSWER_MAX_LENGTH, formatDueDate, vocabCard, vocabInput, vocabMessage, vocabPrimaryBtn } from './vocab-shared';
 
 interface Props {
   onChanged: () => void;
@@ -53,7 +54,7 @@ export const VocabExercise: React.FC<Props> = ({ onChanged, onGoToFlashcards, on
   if (step.done && !result)
     return (
       <div className={`${vocabCard} p-8 text-center space-y-2`}>
-        <div className="text-4xl" aria-hidden="true">🎉</div>
+        <PippiMascot size={64} className="mx-auto" />
         <p className="font-display text-lg font-bold text-ink">Hôm nay bạn đã ôn xong!</p>
         <p className="text-sm text-ink-soft">
           Xem lại ở <button type="button" className={linkBtn} onClick={onGoToFlashcards}>Flashcards</button> hoặc{' '}
@@ -76,9 +77,9 @@ export const VocabExercise: React.FC<Props> = ({ onChanged, onGoToFlashcards, on
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="font-display text-xl font-bold text-ink">Bài tập ôn từ</h2>
         {/* After grading, the server's fresh count wins over the one fetched with the question. */}
-        <span className="text-sm text-ink-soft">Còn {result?.remaining ?? step.remaining} câu đến hạn</span>
+        <span className="text-sm text-ink-soft tabular-nums">Còn {result?.remaining ?? step.remaining} câu đến hạn</span>
       </div>
-      <p className="rounded-2xl bg-butter px-4 py-2 text-sm text-ink">
+      <p className="text-sm text-ink-soft">
         Agent chấm câu trả lời, lịch ôn do SM-2 tính trên máy chủ.
       </p>
       <div className={`${vocabCard} p-6 space-y-4`}>
@@ -110,7 +111,7 @@ export const VocabExercise: React.FC<Props> = ({ onChanged, onGoToFlashcards, on
             <p className="text-ink">{result.feedback}</p>
             <p className="text-sm text-ink-soft">Ví dụ: <em>{result.example}</em></p>
             <p className="text-sm text-ink-soft">
-              Ôn lại «{result.word}» vào <b>{result.card.due_date}</b> (sau {result.card.interval} ngày).
+              Ôn lại «{result.word}» vào <b className="tabular-nums">{formatDueDate(result.card.due_date)}</b> (sau {result.card.interval} ngày).
             </p>
             <button type="button" className={vocabPrimaryBtn} onClick={load} autoFocus>
               {result.remaining > 0 ? `Câu tiếp theo (${result.remaining})` : 'Hoàn thành'}

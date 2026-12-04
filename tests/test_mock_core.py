@@ -57,7 +57,7 @@ def test_view_carries_the_disclaimer_and_run_id(store):
 
 @pytest.mark.parametrize("number", [1, 2, 3])
 def test_draft_items_flag_matches_the_bank(number, tmp_path):
-    bank = three_paper_bank(tmp_path / "bank")  # the real bank only has paper 1 finished
+    bank = three_paper_bank(tmp_path / "bank")
     store = ExamStore(tmp_path / "mock.db", trace_dir=tmp_path / "traces", bank_dir=bank)
     paper, draft = build_paper_with_meta(number, bank)
     groups = {q["group"] for skill in ("listening", "reading") for q in paper[skill]}
@@ -71,11 +71,23 @@ def test_draft_items_flag_matches_the_bank(number, tmp_path):
     assert store.create(number)["draft_items"] is expected
 
 
+def test_all_three_real_papers_can_be_started(store):
+    assert [p["ready"] for p in store.catalog()] == [True, True, True]
+    for number in (2, 3):
+        view = store.create(number)
+        assert view["skill"] == "reading" and len(view["questions"]) == 40
+
+
 @pytest.mark.parametrize("number", [2, 3])
-def test_unfinished_papers_cannot_be_started(store, number):
+def test_unfinished_papers_cannot_be_started(tmp_path, number):
+    bank = three_paper_bank(tmp_path / "bank")
+    data = json.loads((bank / "mock_papers.json").read_text(encoding="utf8"))
+    data["papers"][number - 1]["reading"].pop()  # a passage still to author
+    (bank / "mock_papers.json").write_text(json.dumps(data), encoding="utf8")
+    store = ExamStore(tmp_path / "mock.db", trace_dir=tmp_path / "traces", bank_dir=bank)
     with pytest.raises(PaperNotReady, match="chưa sẵn sàng"):
         store.create(number)
-    assert [p["ready"] for p in store.catalog()] == [True, False, False]
+    assert [p["ready"] for p in store.catalog()] == [n != number for n in (1, 2, 3)]
 
 
 # ---- P1-2 server-side guarantees -----------------------------------------------------------

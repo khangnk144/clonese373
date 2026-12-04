@@ -47,7 +47,7 @@ export const PanelFromAttempt: React.FC<{
 
   if (held) {
     return (
-      <p className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+      <p className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-sm text-amber-900">
         Bài này đang chờ giáo viên duyệt điểm nên chưa chấm lại bằng hội đồng
         được. Quay lại sau khi giáo viên duyệt nhé.
       </p>
@@ -56,12 +56,10 @@ export const PanelFromAttempt: React.FC<{
 
   return (
     <div className="space-y-4">
-      <div className="bg-white border border-[#FFE0EC] rounded-3xl p-6 shadow-sm space-y-3">
-        <h2 className="text-base font-extrabold text-[#5B2B3F] flex items-center gap-2">
-          <Scale className="w-5 h-5 text-[#E04A86]" /> Muốn một ý kiến thứ hai?
-        </h2>
-        <p className="text-xs sm:text-sm text-[#8B6275]">
-          Hội đồng gồm 2 giám khảo agent chấm độc lập cùng bài này. Nếu điểm
+      <div className="bg-white border border-[#F3E3E3] rounded-2xl p-5 sm:p-6 space-y-3">
+        <h2 className="font-display text-xl font-bold text-[#45303F]">Muốn một ý kiến thứ hai?</h2>
+        <p className="text-sm text-[#75606F]">
+          Hội đồng gồm 2 giám khảo AI chấm độc lập cùng bài này. Nếu điểm
           tổng lệch quá 0,5 hoặc một tiêu chí lệch từ 1,0, moderator xem cả hai
           bản chấm và chốt điểm kèm lý do; nếu vẫn thiếu cơ sở, bài được chuyển
           giáo viên duyệt. Mỗi lượt chấm gọi mô hình nhiều lần nên thường mất 1
@@ -72,7 +70,7 @@ export const PanelFromAttempt: React.FC<{
             type="button"
             onClick={() => void run()}
             disabled={busy}
-            className="px-6 py-3 rounded-2xl bg-[#FF6FA5] hover:bg-[#E04A86] disabled:opacity-60 disabled:cursor-not-allowed text-white font-extrabold text-sm shadow-md flex items-center gap-2"
+            className="px-5 py-2.5 rounded-xl bg-[#C73C78] hover:bg-[#A8305F] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors flex items-center gap-2"
           >
             {busy ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -81,18 +79,18 @@ export const PanelFromAttempt: React.FC<{
             )}
             {busy
               ? "Hội đồng đang chấm..."
-              : "Chấm lại bằng hội đồng (2 giám khảo + moderator)"}
+              : "Chấm lại bằng hội đồng"}
           </button>
         )}
         {busy && (
           <div
-            className="p-4 rounded-2xl bg-[#FFF9FC] border border-[#FFE6F0] space-y-2"
+            className="p-4 rounded-2xl bg-[#FFFCFA] border border-[#F3E3E3] space-y-2"
             role="status"
           >
-            <p className="text-xs font-bold text-[#5B2B3F]">
+            <p className="text-sm font-semibold text-[#45303F] tabular-nums">
               Đã chạy {elapsed} giây (thường mất 1 đến 3 phút)
             </p>
-            <ol className="list-decimal list-inside text-xs text-[#8B6275] space-y-0.5">
+            <ol className="list-decimal list-inside text-sm text-[#75606F] space-y-0.5">
               {PANEL_STEPS.map((s) => (
                 <li key={s}>{s}</li>
               ))}
@@ -102,15 +100,14 @@ export const PanelFromAttempt: React.FC<{
       </div>
 
       {error && (
-        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-800 space-y-1">
+        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-sm text-rose-800 space-y-1">
           <div className="flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />{" "}
             <span>{error}</span>
           </div>
           {failed && (
-            <p className="text-[#8B6275]">
-              Bài làm đã được lưu (mã lượt chấm {failed.run_id.slice(0, 8)}).
-              Bấm chấm lại để thử lần nữa.
+            <p className="text-[#75606F]">
+              Bài làm đã được lưu. Bấm chấm lại để thử lần nữa.
             </p>
           )}
         </div>

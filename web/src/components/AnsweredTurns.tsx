@@ -8,20 +8,17 @@ export const AnsweredTurns: React.FC<{ answers: AnswerView[] }> = ({ answers }) 
   return (
     <div className="space-y-3">
       {answers.map((a) => (
-        <div
-          key={a.turn_id}
-          className="stationery-card-soft rounded-2xl p-4 border border-[#FFE0EC] space-y-2"
-        >
+        <div key={a.turn_id} className="rounded-2xl p-4 border border-[#F3E3E3] bg-white space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#FFEBF3] text-[#E04A86] border border-[#FFCCD9]">
+            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#FFF5F8] text-[#C73C78] tabular-nums">
               Part {a.part} · Lượt {a.turn_id}
             </span>
-            <span className="text-[10px] text-[#8B6275] flex items-center gap-1">
-              <Lock className="w-3 h-3" /> Đã gửi
+            <span className="text-xs text-[#75606F] flex items-center gap-1">
+              <Lock className="w-3 h-3" aria-hidden="true" /> Đã gửi
             </span>
           </div>
-          <p className="text-xs sm:text-sm font-semibold text-[#5B2B3F] whitespace-pre-line">🎀 {a.question}</p>
-          <p className="text-xs sm:text-sm text-[#5B2B3F] bg-white border border-[#FFE6F0] rounded-xl p-3 whitespace-pre-wrap break-words">
+          <p className="text-sm font-semibold text-[#45303F] whitespace-pre-line">{a.question}</p>
+          <p className="text-sm text-[#45303F] bg-[#FFFCFA] border border-[#F3E3E3] rounded-xl p-3 whitespace-pre-wrap break-words">
             {a.text}
           </p>
         </div>

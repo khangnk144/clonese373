@@ -52,6 +52,9 @@ export const authApi = {
   me: () => request<AuthUser>('/api/auth/me'),
   login: (username: string, password: string) =>
     request<AuthUser>('/api/auth/login', jsonPost({ username, password })),
+  /** Learner self-registration; logs in immediately (same cookie as login). 409 = username taken, 422 = invalid field. */
+  register: (username: string, display_name: string, password: string) =>
+    request<AuthUser>('/api/auth/register', jsonPost({ username, display_name, password })),
   logout: () => request<{ ok: boolean }>('/api/auth/logout', jsonPost()),
   /** Learner only; the server deletes the caller's own data in every store. */
   deleteMyData: () =>

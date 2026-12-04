@@ -21,7 +21,7 @@ const BENEFITS = [
 ];
 
 const SKILLS = [
-  { icon: BookOpen, name: 'Reading', text: 'Câu hỏi thích ứng theo từng cụm 5 câu. Reading + Listening tối đa 30 câu cộng lại.' },
+  { icon: BookOpen, name: 'Reading', text: 'Câu hỏi theo từng cụm 5 câu, độ khó đổi theo kết quả. Reading và Listening tổng cộng tối đa 30 câu.' },
   { icon: Headphones, name: 'Listening', text: 'Nghe audio và trả lời theo cụm, độ khó thay đổi theo kết quả. Cần tai nghe hoặc loa.' },
   { icon: PenLine, name: 'Writing', text: 'Một bài viết ngắn dạng Task 2, 100–150 từ.' },
   { icon: Mic, name: 'Speaking', text: 'Part 1, 4–6 câu hỏi, trả lời bằng văn bản (không cần micro).' },
@@ -35,8 +35,8 @@ export const PlacementIntro: React.FC<Props> = ({ starting, cancelling, error, h
     <div className="uc01-page">
       <section className="uc01-hero">
         <div className="uc01-hero-copy">
-          <p className="uc01-eyebrow">IELTS Academic · Adaptive Placement Test</p>
-          <h1 className="uc01-h1">Khám phá trình độ IELTS hiện tại của bạn</h1>
+          <p className="uc01-eyebrow">IELTS Academic · Kiểm tra đầu vào thích ứng</p>
+          <h1 className="uc01-h1">Ước lượng trình độ IELTS hiện tại của bạn</h1>
           <p className="uc01-lead">
             Bài kiểm tra đầu vào 4 kỹ năng trong khoảng 30–40 phút. Hệ thống điều chỉnh độ khó dựa trên câu trả lời và trả về band
             ước lượng cùng kỹ năng cần ưu tiên.
@@ -66,11 +66,11 @@ export const PlacementIntro: React.FC<Props> = ({ starting, cancelling, error, h
               <button type="button" className="uc01-btn uc01-btn-primary uc01-btn-lg" onClick={onStart} disabled={busy}>
                 {starting ? (
                   <>
-                    <Loader2 size={18} className="uc01-spin animate-spin" aria-hidden="true" /> Đang chuẩn bị bài test…
+                    <Loader2 size={18} className="uc01-spin animate-spin" aria-hidden="true" /> Đang chuẩn bị bài kiểm tra…
                   </>
                 ) : (
                   <>
-                    Bắt đầu bài test <ArrowRight size={18} aria-hidden="true" />
+                    Bắt đầu kiểm tra <ArrowRight size={18} aria-hidden="true" />
                   </>
                 )}
               </button>
@@ -129,7 +129,7 @@ export const PlacementIntro: React.FC<Props> = ({ starting, cancelling, error, h
             <li>Cần tai nghe hoặc loa; bạn có thể nghe lại và tua audio.</li>
             <li>Speaking trả lời bằng cách gõ văn bản, không cần micro.</li>
             <li>
-              Bài chỉ là ước lượng phục vụ luyện tập, không phải bài thi chính thức; thời gian 35 phút chỉ để tham khảo, bài không tự nộp
+              Bài chỉ là ước lượng phục vụ luyện tập, không phải bài thi chính thức; đồng hồ 35 phút chỉ để tham khảo, bài không tự nộp
               khi hết giờ.
             </li>
           </ul>

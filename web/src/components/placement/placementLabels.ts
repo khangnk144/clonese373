@@ -63,7 +63,7 @@ export const QUESTION_INSTRUCTION = {
 } as const;
 
 export const PENDING_LABEL: Record<string, string> = {
-  starting: 'Đang chuẩn bị bài test…',
+  starting: 'Đang chuẩn bị bài kiểm tra…',
   saving: 'Đang lưu câu trả lời…',
   scoring_cluster: 'Đang phân tích câu trả lời và điều chỉnh độ khó…',
   submitting: 'Đang lưu phần đã nộp…',

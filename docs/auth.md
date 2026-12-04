@@ -1,7 +1,7 @@
 # Đăng nhập, phân quyền và dữ liệu cá nhân
 
 Ứng dụng có hai vai trò: **học viên (`learner`)** và **giáo viên (`teacher`)**. Mọi route `/api/*` đều
-cần đăng nhập, trừ `GET /api/health`, `POST /api/auth/login`, `POST /api/auth/logout` và tệp audio
+cần đăng nhập, trừ `GET /api/health`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/register` và tệp audio
 nghe (chỉ đọc, `GET /api/placement/audio/{tên}.mp3`). Toàn bộ tài khoản trong repo là **người hư cấu**
 (`simulated: true`), không có dữ liệu người thật.
 
@@ -43,6 +43,27 @@ Cách code thực thi (không nhờ model):
   tên đăng nhập có tồn tại hay không.
 - Giao diện: `AuthGate` gọi `/api/auth/me` khi mở trang; 401 thì hiện màn hình đăng nhập. Khi phiên hết hạn
   giữa chừng, mọi request nhận 401 sẽ đưa người dùng về màn hình đăng nhập.
+
+## Đăng ký tài khoản
+
+Học viên tự tạo tài khoản ở màn hình đăng nhập ("Chưa có tài khoản? Đăng ký") hoặc bằng
+`POST /api/auth/register` `{username, display_name, password}` (xem `docs/web-api.md`).
+
+- Vai trò luôn là `learner`; không có đường nào tạo giáo viên qua API (giáo viên chỉ do seed). Trường
+  `role`/`class_id` trong body bị bỏ qua.
+- Tên đăng nhập 3-32 ký tự, chỉ `a-z 0-9 . _`, bắt đầu bằng chữ cái, lưu chữ thường, không trùng không phân
+  biệt hoa thường (409 "Tên đăng nhập đã có người dùng."). Họ tên 2-60 ký tự sau khi cắt khoảng trắng, không
+  có ký tự điều khiển. Mật khẩu 8-200 ký tự, không trùng tên đăng nhập. Vi phạm: 422 với `detail` tiếng Việt
+  và `field`. Máy chủ là nơi quyết định; form chỉ phản chiếu quy tắc (`registerRules.ts`).
+- Lớp: tự xếp vào lớp có **ít học viên nhất** trong các lớp đã có giáo viên (bằng nhau thì `class_id` nhỏ nhất),
+  chọn trong cùng một giao dịch SQLite với việc tạo tài khoản. Chưa có lớp nào thì `class_id = null`.
+- Tài khoản mới: `simulated=false`, không `consent_code`, `allow_teacher_audio=false`, `user_id = "u-" + 16 hex`.
+  Mật khẩu băm PBKDF2 như tài khoản seed.
+- Thành công: 201, đăng nhập luôn (cookie như đăng nhập, phiên cũ của cookie bị thu hồi), body là `Me`.
+  Ghi một dòng audit `register` (không chứa mật khẩu).
+- Chống lạm dụng: tối đa 5 lần đăng ký thành công mỗi IP (`request.client.host`) trong 10 phút, quá thì 429
+  "Đăng ký quá nhiều lần, vui lòng thử lại sau." (bộ đếm trong bộ nhớ, mất khi khởi động lại).
+- `AUTH_REQUIRED=0`: 400 như đăng nhập.
 
 ## Tài khoản demo
 
@@ -92,7 +113,7 @@ request là học viên cục bộ `local`, không kiểm tra chủ sở hữu, 
 
 `runtime/audit.sqlite3`, chỉ ghi thêm (không có API sửa/xóa, ngoại trừ "xóa dữ liệu của tôi" để lại dấu vết).
 Mỗi dòng: thời điểm, người thực hiện + vai trò, hành động, học viên bị tác động, loại/ID tài nguyên, giá trị cũ
-và mới, kết quả (`allowed`/`denied`), lý do. Hành động: `login`, `login_failed`, `logout`, `view_report`,
+và mới, kết quả (`allowed`/`denied`), lý do. Hành động: `register`, `login`, `login_failed`, `logout`, `view_report`,
 `view_attempt`, `view_records`, `review_approve`, `review_adjust`, `review_reject`, `publish_report`,
 `delete_data`, `access_denied`. Giá trị chỉ chứa band/trạng thái, **không bao giờ chứa văn bản bài làm**.
 Module nền tảng: `agent/auth/` (tài khoản, phiên, quyền), `agent/audit.py`, `agent/progress/` (sổ điểm và

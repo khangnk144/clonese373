@@ -12,6 +12,7 @@ from pathlib import Path
 
 from agent.auth.models import OWNER_KINDS, ClassInfo, Principal, User
 from agent.auth.passwords import hash_password, verify_password
+from agent.auth.registration import UsernameTaken, clean_registration, pick_class_id
 from agent.config import ROOT
 
 SESSION_TTL_SECONDS = 12 * 3600
@@ -120,6 +121,33 @@ class AuthStore:
                     db.execute("INSERT INTO enrollments VALUES (?, ?)",
                                (user.user_id, user.class_id))
         return "updated" if row else "created"
+
+    def register_learner(self, username: str, display_name: str, password: str) -> User:
+        """Self-registration: always a learner, placed in the least-populated class (chosen in
+        the same transaction as the insert). Raises RegistrationError / UsernameTaken."""
+        name, shown = clean_registration(username, display_name, password)
+        password_hash = hash_password(password)
+        user_id = "u-" + secrets.token_hex(8)
+        db = sqlite3.connect(self.path, timeout=10, isolation_level=None)
+        try:
+            db.row_factory = sqlite3.Row
+            db.execute("BEGIN IMMEDIATE")  # serialises concurrent sign-ups: no double count
+            try:
+                if db.execute("SELECT 1 FROM users WHERE username=?", (name,)).fetchone():
+                    raise UsernameTaken()
+                class_id = pick_class_id(db)
+                db.execute("INSERT INTO users VALUES (?, ?, ?, 'learner', ?, ?, NULL, 0, 0)",
+                           (user_id, name, shown, password_hash, class_id))
+                if class_id:
+                    db.execute("INSERT INTO enrollments VALUES (?, ?)", (user_id, class_id))
+                db.execute("COMMIT")
+            except BaseException:
+                db.execute("ROLLBACK")
+                raise
+        finally:
+            db.close()
+        return User(user_id=user_id, username=name, display_name=shown, role="learner",
+                    class_id=class_id, simulated=False)
 
     def get_user(self, user_id: str) -> User | None:
         with self.connect() as db:

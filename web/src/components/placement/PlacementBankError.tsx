@@ -36,7 +36,8 @@ export const PlacementBankError: React.FC<Props> = ({ report, onBack }) => {
 
         <div className="uc01-bank-body">
           <p className="uc01-bank-callout">
-            Hệ thống không tự dùng câu hỏi mẫu để thay thế. Cần bổ sung hoặc gắn độ khó (low / mid / high) cho ngân hàng đề rồi thử lại.
+            Ngân hàng đề chưa đủ câu hỏi đã gắn độ khó (Dễ / Trung bình / Khó). Hệ thống không dùng câu hỏi mẫu để thay thế. Hãy báo
+            nhóm phụ trách bổ sung đề rồi thử lại.
           </p>
 
           {Object.keys(mins).length > 0 && (

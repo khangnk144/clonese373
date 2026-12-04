@@ -18,7 +18,8 @@ COOKIE_NAME = "ielts_session"
 SESSION_MAX_AGE = 12 * 3600
 LOGIN_REQUIRED = "Vui lòng đăng nhập."
 TEACHER_NO_PRACTICE = "Tài khoản giáo viên không làm bài luyện tập."
-OPEN_PATHS = frozenset({"/api/health", "/api/auth/login", "/api/auth/logout"})
+OPEN_PATHS = frozenset({"/api/health", "/api/auth/login", "/api/auth/logout",
+                       "/api/auth/register"})
 LOCAL = Principal(user_id="local", role="learner", display_name="Local demo", class_ids=[])
 LEARNER_PATTERN = r"^[A-Za-z0-9_-]{1,40}$"
 

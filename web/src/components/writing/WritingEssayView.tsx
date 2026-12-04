@@ -6,10 +6,10 @@ import { evidenceSegments } from '../../services/evidenceSegments';
 export const WritingEssayView: React.FC<{ essay: string; evidence: WritingEvidence[] }> = ({ essay, evidence }) => {
   const segments = useMemo(() => evidenceSegments(essay, evidence), [essay, evidence]);
   return (
-    <p className="whitespace-pre-wrap text-sm leading-relaxed text-[#5B2B3F] p-4 rounded-2xl bg-[#FFFDFE] border border-[#FFE0EC]">
+    <p className="whitespace-pre-wrap text-sm leading-relaxed text-[#45303F] p-4 rounded-2xl bg-[#FFFCFA] border border-[#F3E3E3]">
       {segments.map((s, i) =>
         s.highlighted ? (
-          <mark key={i} className="bg-[#FFD6E7] text-[#5B2B3F] rounded px-0.5">
+          <mark key={i} className="bg-[#FDE6EE] text-[#45303F] rounded px-0.5">
             {s.text}
           </mark>
         ) : (

@@ -17,7 +17,7 @@ export const ResultJsonPanel: React.FC<{ envelope: PlacementResultEnvelope }> = 
 
   return (
     <details className="uc01-panel uc01-details">
-      <summary>Thông tin kỹ thuật (JSON, run_id)</summary>
+      <summary>Thông tin kỹ thuật (JSON)</summary>
       <p className="uc01-hint">
         run_id: <code>{envelope.run_id}</code> · attempt_id: <code>{envelope.attempt_id}</code> · trạng thái: {envelope.status}
       </p>

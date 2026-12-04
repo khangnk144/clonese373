@@ -1,4 +1,17 @@
 import { useEffect, useRef, useState } from "react";
+import {
+  ArrowLeft,
+  BookOpen,
+  CircleAlert,
+  Clock,
+  Headphones,
+  Mic,
+  Pause,
+  PenLine,
+  Play,
+  RotateCcw,
+  Send,
+} from "lucide-react";
 import { AnnotatedText as Annotated, type Mark } from "../mock/AnnotatedText";
 import { QuestionGroupView } from "../mock-questions/QuestionGroupView";
 import type { QuestionGroup } from "../mock-questions/types";
@@ -81,7 +94,7 @@ async function api(
     throw new Error(payload.detail);
   if (!response.ok || !payload || typeof payload.id !== "string") {
     throw new Error(
-      `API thi thử trả về HTTP ${response.status} khi gọi ${method} /api/mock/${path}. Kiểm tra backend tại http://127.0.0.1:8000/docs và thử lại.`,
+      `Máy chủ thi thử chưa phản hồi đúng (mã lỗi HTTP ${response.status}). Hãy thử lại sau.`,
     );
   }
   return payload;
@@ -257,8 +270,11 @@ export function UC09LongMockTest() {
   const warn = error && <p role="alert">{error}</p>;
   if (!exam)
     return (
-      <section className="mock">
+      <section className="mock mock-lobby">
         <h1>Thi thử IELTS Academic</h1>
+        <p className="mock-lead">
+          Ba bài thi đầy đủ, mỗi bài gồm bốn kỹ năng và kéo dài 175 phút.
+        </p>
         <div className="mock-catalog">
           {[1, 2, 3].map((n) => {
             // A paper still being written cannot be started, but a saved exam on it can resume.
@@ -266,23 +282,43 @@ export function UC09LongMockTest() {
             const status = papers.find((p) => p.number === n);
             const writing = status && !status.ready && !resumable;
             return (
-              <article key={n}>
+              <article key={n} className="mock-paper">
                 <h2>Bài thi thử {n}</h2>
-                <p>Reading · Listening · Writing · Speaking</p>
-                <p>175 phút</p>
-                {writing && <p role="note" title={status.why}>Đang soạn nội dung, chưa mở thi.</p>}
-                <button disabled={busy || Boolean(writing)} onClick={() => open(n)}>
-                  {resumable ? "Tiếp tục" : "Bắt đầu thi"}
-                </button>
-                {resumable && (
-                  <button
-                    className="mock-restart"
-                    disabled={busy}
-                    onClick={() => void restart(n, Boolean(status?.ready))}
-                  >
-                    Làm lại từ đầu
-                  </button>
+                <ul className="mock-skills" aria-label="Bốn kỹ năng">
+                  <li><BookOpen aria-hidden className="h-4 w-4" />Reading</li>
+                  <li><Headphones aria-hidden className="h-4 w-4" />Listening</li>
+                  <li><PenLine aria-hidden className="h-4 w-4" />Writing</li>
+                  <li><Mic aria-hidden className="h-4 w-4" />Speaking</li>
+                </ul>
+                <p className="mock-paper-meta">
+                  <Clock aria-hidden className="h-4 w-4" />
+                  175 phút
+                  {resumable && <span className="mock-paper-state">Đang làm dở</span>}
+                </p>
+                {writing && (
+                  <p className="mock-paper-note" role="note" title={status.why}>
+                    Đang soạn nội dung, chưa mở thi.
+                  </p>
                 )}
+                <div className="mock-paper-actions">
+                  <button
+                    className="mock-btn"
+                    disabled={busy || Boolean(writing)}
+                    onClick={() => open(n)}
+                  >
+                    {resumable ? "Tiếp tục" : "Bắt đầu thi"}
+                  </button>
+                  {resumable && (
+                    <button
+                      className="mock-btn mock-btn-quiet mock-restart"
+                      disabled={busy}
+                      onClick={() => void restart(n, Boolean(status?.ready))}
+                    >
+                      <RotateCcw aria-hidden className="h-4 w-4" />
+                      Làm lại từ đầu
+                    </button>
+                  )}
+                </div>
               </article>
             );
           })}
@@ -336,44 +372,73 @@ export function UC09LongMockTest() {
     }
   }
   const time = Math.ceil(s.remaining);
+  const clock = `${Math.floor(time / 60)}:${String(time % 60).padStart(2, "0")}`;
+  const skillName = s.skill[0].toUpperCase() + s.skill.slice(1);
+  const active = s.skill !== "done" && !s.paused;
+  const partName = q
+    ? `${skillName} · ${s.skill === "writing" ? "Task" : "Phần"} ${groups.indexOf(q.group) + 1}`
+    : skillName;
   return (
-    <section className="mock">
-      <header>
-        <button onClick={leave} disabled={busy}>
-          ← Danh sách đề
+    <section className="mock mock-room">
+      <header className="mock-bar">
+        <button className="mock-btn mock-btn-quiet" onClick={leave} disabled={busy} aria-label="Danh sách đề">
+          <ArrowLeft aria-hidden className="h-4 w-4" />
+          <span className="mock-bar-label">Danh sách đề</span>
         </button>
-        <h1>Bài thi thử {s.number}</h1>
-        {s.draft_items && (
-          <span
-            className="mock-draft-badge"
-            role="note"
-            title="Một số câu hỏi chưa được người duyệt xác nhận; điểm chỉ để tham khảo."
-          >
-            {DRAFT_BADGE}
-          </span>
+        <h1>
+          <span>Bài thi thử {s.number}</span>
+          {active && <strong>{partName}</strong>}
+        </h1>
+        {active && (
+          <>
+            <strong
+              className="mock-timer"
+              data-low={time <= 300}
+              aria-label={"Thời gian còn lại " + clock}
+            >
+              <Clock aria-hidden className="h-4 w-4" />
+              {clock}
+            </strong>
+            <button className="mock-btn mock-btn-quiet" disabled={busy} onClick={togglePause}>
+              <Pause aria-hidden className="h-4 w-4" />
+              Tạm dừng
+            </button>
+          </>
         )}
       </header>
+      {s.draft_items && (
+        <p
+          className="mock-draft-note"
+          role="note"
+          title="Một số câu hỏi chưa được người duyệt xác nhận; điểm chỉ để tham khảo."
+        >
+          <CircleAlert aria-hidden className="h-4 w-4" />
+          {DRAFT_BADGE}
+        </p>
+      )}
       {warn}
       {s.skill === "done" ? (
-        <article>
+        <article className="mock-card mock-result">
           <h2>Kết quả bốn kỹ năng</h2>
           <p className="mock-disclaimer">{s.disclaimer ?? DISCLAIMER_TEXT}</p>
-          <p>Speaking dạng văn bản không đánh giá phát âm.</p>
+          <p className="mock-muted">Speaking dạng văn bản không đánh giá phát âm.</p>
           {["reading", "listening", "writing", "speaking"].map((k) => (
-            <div key={k}>
+            <div key={k} className="mock-result-row">
               <p>
-                {k}:{" "}
-                {s.scores[k] ??
-                  (s.score_status?.[k]
-                    ? s.score_status[k].label
-                    : s.pending.includes(k)
-                      ? "Chờ chấm" +
-                        (s.pending_reasons?.[k]
-                          ? " — " +
-                            (REASON_TEXT[s.pending_reasons[k]] ??
-                              s.pending_reasons[k])
-                          : "")
-                      : PENDING_REVIEW)}
+                <span>{k[0].toUpperCase() + k.slice(1)}</span>
+                <b>
+                  {s.scores[k] ??
+                    (s.score_status?.[k]
+                      ? s.score_status[k].label
+                      : s.pending.includes(k)
+                        ? "Chờ chấm" +
+                          (s.pending_reasons?.[k]
+                            ? " — " +
+                              (REASON_TEXT[s.pending_reasons[k]] ??
+                                s.pending_reasons[k])
+                            : "")
+                        : PENDING_REVIEW)}
+                </b>
               </p>
               {k === "writing" && !!s.task_scores?.writing?.length && (
                 <MockWritingTaskResults
@@ -384,7 +449,7 @@ export function UC09LongMockTest() {
               )}
             </div>
           ))}
-          <strong>
+          <strong className="mock-overall">
             Overall:{" "}
             {s.overall ??
               (["writing", "speaking"].some(
@@ -394,56 +459,50 @@ export function UC09LongMockTest() {
                 : "Chờ đủ bốn điểm")}
           </strong>
           <p className="mock-disclaimer">{s.disclaimer ?? DISCLAIMER_TEXT}</p>
-          {!!s.pending.length && (
+          <div className="mock-actions">
+            {!!s.pending.length && (
+              <button
+                className="mock-btn mock-btn-quiet"
+                onClick={() =>
+                  api(s.id + "/retry", "POST").catch((e) => setError(e.message))
+                }
+              >
+                <RotateCcw aria-hidden className="h-4 w-4" />
+                Thử chấm lại
+              </button>
+            )}
             <button
-              onClick={() =>
-                api(s.id + "/retry", "POST").catch((e) => setError(e.message))
-              }
+              className="mock-btn"
+              onClick={() => {
+                localStorage.removeItem(key(userId, s.number));
+                show(null);
+              }}
             >
-              Thử chấm lại
+              Kết thúc và về danh sách
             </button>
-          )}
-          <button
-            onClick={() => {
-              localStorage.removeItem(key(userId, s.number));
-              show(null);
-            }}
-          >
-            Kết thúc và về danh sách
-          </button>
+          </div>
         </article>
       ) : s.paused ? (
-        <article>
-          <h2>Đã tạm dừng · {s.skill.toUpperCase()}</h2>
-          <p>
-            Đã lưu bài và thời gian còn lại: {Math.floor(time / 60)}:
-            {String(time % 60).padStart(2, "0")}.
-          </p>
-          <button disabled={busy} onClick={togglePause}>
+        <article className="mock-card mock-paused">
+          <Pause aria-hidden className="h-6 w-6" />
+          <h2>Đã tạm dừng · {skillName}</h2>
+          <p>Đã lưu bài và thời gian còn lại: {clock}.</p>
+          <button className="mock-btn" disabled={busy} onClick={togglePause}>
+            <Play aria-hidden className="h-4 w-4" />
             Tiếp tục làm bài
           </button>
         </article>
       ) : (
         <>
-          <header>
-            <h2>{s.skill.toUpperCase()}</h2>
-            <button disabled={busy} onClick={togglePause}>
-              Tạm dừng
-            </button>
-            <strong>
-              Thời gian còn lại {Math.floor(time / 60)}:
-              {String(time % 60).padStart(2, "0")}
-            </strong>
-          </header>
           {time <= 300 && (
-            <p role="status">
+            <p role="status" className="mock-time-alert">
               {time
                 ? "Còn dưới 5 phút. Hãy kiểm tra câu trả lời trước khi nộp."
                 : "Đã hết giờ. Vui lòng xác nhận nộp phần thi."}
             </p>
           )}
           <div className={"mock-layout mock-" + s.skill}>
-            <article>
+            <article className="mock-panel">
               <h3>{s.skill === "writing" ? `Writing Task ${s.cursor + 1}` : q.topic}</h3>
               {s.skill === "writing" && (
                 <Annotated
@@ -498,7 +557,7 @@ export function UC09LongMockTest() {
                 ),
               )}
             </article>
-            <article>
+            <article className="mock-panel">
               {objective && !grouped && (
                 <h3>
                   Phần {groups.indexOf(q.group) + 1} · Câu {indices[0] + 1}–
@@ -728,7 +787,9 @@ export function UC09LongMockTest() {
                 <button
                   key={i}
                   disabled={busy}
-                  aria-label={"Đến câu " + (i + 1)}
+                  aria-label={
+                    "Đến câu " + (i + 1) + (s.answers[i]?.trim() ? " (đã trả lời)" : "")
+                  }
                   aria-current={i === s.cursor ? "step" : undefined}
                   data-answered={Boolean(s.answers[i]?.trim())}
                   onClick={() => jump(i)}
@@ -756,10 +817,11 @@ export function UC09LongMockTest() {
                   câu chưa trả lời.
                 </p>
                 <p>
-                  Nộp phần {s.skill}? Sau khi nộp bạn sẽ không thể sửa câu trả
+                  Nộp phần {s.skill[0].toUpperCase() + s.skill.slice(1)}? Sau khi nộp bạn sẽ không thể sửa câu trả
                   lời.
                 </p>
                 <button
+                  className="mock-btn"
                   disabled={busy}
                   onClick={async () => {
                     lock(true);
@@ -774,19 +836,22 @@ export function UC09LongMockTest() {
                 >
                   Xác nhận nộp
                 </button>
-                <button disabled={busy} onClick={() => ask(false)}>
+                <button className="mock-btn mock-btn-quiet" disabled={busy} onClick={() => ask(false)}>
                   Làm tiếp
                 </button>
               </dialog>
             ) : (
-              <button onClick={() => ask(true)}>Nộp phần thi</button>
+              <button className="mock-btn mock-submit" onClick={() => ask(true)}>
+                <Send aria-hidden className="h-4 w-4" />
+                Nộp phần thi
+              </button>
             )}
           </nav>
           <details>
             <summary>Trợ lý quy chế</summary>
             {!!s.compaction_count && !!s.summary && (
               <aside aria-label="Tóm tắt hội thoại">
-                <strong>Tóm tắt phiên (lần {s.compaction_count})</strong>
+                <strong>Tóm tắt cuộc trò chuyện (đã rút gọn {s.compaction_count} lần)</strong>
                 <ul>
                   <li>Mục tiêu: {String(s.summary.goal ?? "")}</li>
                   <li>Ràng buộc: {String(s.summary.constraints ?? "")}</li>
@@ -835,7 +900,7 @@ export function UC09LongMockTest() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
               />
-              <button>Gửi</button>
+              <button className="mock-btn">Gửi</button>
             </form>
           </details>
         </>

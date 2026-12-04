@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AlertTriangle, Loader2, Scale, Sparkles } from 'lucide-react';
+import { AlertTriangle, ChevronDown, Loader2, Scale } from 'lucide-react';
 import type { TraceEvent } from '../../types';
 import type { PanelRun, PanelRunResult, WritingItemView } from '../../types/usecases';
 import { api, ApiError } from '../../services/api-client';
@@ -97,28 +97,24 @@ export const UC07DualExaminerPanel: React.FC = () => {
   }, [outcome, failed]);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
-      <div className="bg-gradient-to-r from-[#FFF0F6] via-white to-[#FFF5F9] border border-[#FFE0EC] rounded-3xl p-6 shadow-sm space-y-1">
-        <h1 className="text-xl sm:text-2xl font-extrabold text-[#5B2B3F] flex items-center gap-2">
-          <Scale className="w-6 h-6 text-[#E04A86]" /> Hội đồng chấm hai giám khảo và moderator
-        </h1>
-        <p className="text-xs sm:text-sm text-[#8B6275]">
-          Hai giám khảo agent chấm độc lập cùng một bài Writing. Khi điểm tổng lệch quá 0,5 hoặc một tiêu chí lệch từ 1,0,
-          moderator xem cả hai bản chấm và chốt điểm kèm lý do; nếu vẫn thiếu cơ sở, bài được chuyển giáo viên. Điểm ước
-          lượng do AI chấm, chỉ dùng để luyện tập, không thay thế điểm thi chính thức.
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div className="space-y-1">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#45303F]">Hội đồng chấm</h1>
+        <p className="text-sm sm:text-base text-[#75606F]">
+          Hai giám khảo AI chấm độc lập cùng một bài Writing. Khi điểm lệch nhiều, moderator xem cả hai bản chấm và chốt điểm; nếu vẫn thiếu cơ sở, bài được chuyển giáo viên. Điểm chỉ là ước lượng để luyện tập, không thay thế điểm thi chính thức.
         </p>
       </div>
 
       {loadError && (
-        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-center justify-between gap-3">
+        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-sm text-rose-800 flex items-center justify-between gap-3">
           <span>{loadError}</span>
-          <button type="button" onClick={loadBank} className="px-3 py-1.5 rounded-xl bg-white border border-rose-200 font-bold">
+          <button type="button" onClick={loadBank} className="px-3 py-1.5 rounded-xl bg-white border border-rose-200 font-semibold">
             Tải lại
           </button>
         </div>
       )}
       {!items && !loadError && (
-        <p className="text-xs text-[#8B6275] flex items-center gap-2">
+        <p className="text-sm text-[#75606F] flex items-center gap-2">
           <Loader2 className="w-4 h-4 animate-spin" /> Đang tải kho đề...
         </p>
       )}
@@ -134,7 +130,7 @@ export const UC07DualExaminerPanel: React.FC = () => {
       )}
 
       {item && (
-        <div className="bg-white border border-[#FFE0EC] rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div className="bg-white border border-[#F3E3E3] rounded-2xl p-5 sm:p-8 space-y-6">
           <WritingPromptCard item={item} />
           {outcome ? (
             <button
@@ -143,18 +139,18 @@ export const UC07DualExaminerPanel: React.FC = () => {
                 clearResult();
                 setEssay('');
               }}
-              className="px-4 py-2 rounded-xl border border-[#FFCCD9] text-xs font-bold text-[#E04A86] hover:bg-[#FFF0F6]"
+              className="px-4 py-2 rounded-xl border border-[#F3E3E3] bg-white text-sm font-semibold text-[#C73C78] hover:bg-[#FFF5F8]"
             >
               Viết bài mới cho đề này
             </button>
           ) : (
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <label htmlFor="panel-essay" className="text-xs font-bold text-[#5B2B3F]">
-                  Bài làm (viết hoặc dán vào):
+                <label htmlFor="panel-essay" className="text-sm font-semibold text-[#45303F]">
+                  Bài làm (viết hoặc dán vào)
                 </label>
                 <span
-                  className={`text-sm font-mono font-extrabold ${words < item.min_words ? 'text-rose-600' : 'text-emerald-700'}`}
+                  className={`text-sm font-semibold tabular-nums ${words < item.min_words ? 'text-[#75606F]' : 'text-emerald-700'}`}
                 >
                   {words} / {item.min_words} từ (đếm tạm)
                 </span>
@@ -166,25 +162,25 @@ export const UC07DualExaminerPanel: React.FC = () => {
                 disabled={busy}
                 rows={14}
                 placeholder="Nhập hoặc dán bài viết tại đây..."
-                className="w-full p-4 rounded-2xl border border-[#FFE0EC] bg-[#FFFDFE] focus:outline-none focus:border-[#FF6FA5] focus:ring-2 focus:ring-[#FFCCE1] text-sm text-[#5B2B3F] leading-relaxed disabled:opacity-70"
+                className="w-full p-4 rounded-2xl border border-[#F3E3E3] bg-white focus:outline-none focus:border-[#C73C78] focus:ring-1 focus:ring-[#C73C78] text-sm text-[#45303F] leading-relaxed disabled:opacity-70"
               />
               <div className="flex justify-end">
                 <button
                   type="button"
                   onClick={() => void submit()}
                   disabled={busy || !essay.trim()}
-                  className="px-8 py-3 rounded-2xl bg-[#FF6FA5] hover:bg-[#E04A86] disabled:opacity-60 disabled:cursor-not-allowed text-white font-extrabold text-sm shadow-md flex items-center gap-2"
+                  className="px-6 py-2.5 rounded-xl bg-[#C73C78] hover:bg-[#A8305F] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors flex items-center gap-2"
                 >
-                  {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                  {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Scale className="w-4 h-4" />}
                   {busy ? 'Hội đồng đang chấm...' : 'Chạy hội đồng chấm'}
                 </button>
               </div>
             </div>
           )}
           {busy && (
-            <div className="p-4 rounded-2xl bg-[#FFF9FC] border border-[#FFE6F0] space-y-2" role="status">
-              <p className="text-xs font-bold text-[#5B2B3F]">Đã chạy {elapsed} giây (thường mất 1 đến 3 phút)</p>
-              <ol className="list-decimal list-inside text-xs text-[#8B6275] space-y-0.5">
+            <div className="p-4 rounded-2xl bg-[#FFFCFA] border border-[#F3E3E3] space-y-2" role="status">
+              <p className="text-sm font-semibold text-[#45303F] tabular-nums">Đã chạy {elapsed} giây (thường mất 1 đến 3 phút)</p>
+              <ol className="list-decimal list-inside text-sm text-[#75606F] space-y-0.5">
                 {PANEL_STEPS.map((s) => (
                   <li key={s}>{s}</li>
                 ))}
@@ -195,20 +191,21 @@ export const UC07DualExaminerPanel: React.FC = () => {
       )}
 
       {error && (
-        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-800 space-y-1">
+        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-sm text-rose-800 space-y-1">
           <div className="flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" /> <span>{error}</span>
           </div>
-          {failed && <p className="text-[#8B6275]">Bài làm đã được lưu (mã lượt chấm {failed.run_id.slice(0, 8)}). Bấm chạy lại để chấm lại.</p>}
+          {failed && <p className="text-[#75606F]">Bài làm đã được lưu. Bấm "Chạy hội đồng chấm" để thử lại.</p>}
         </div>
       )}
 
       {outcome && result && <PanelResultView key={outcome.run.run_id} run={outcome.run} result={result} events={events} />}
       {!outcome && failed && events.length > 0 && <PanelTraceFallback events={events} />}
 
-      <details className="rounded-2xl border border-dashed border-[#FFCCD9] bg-white/60">
-        <summary className="cursor-pointer px-4 py-3 text-xs font-bold text-[#8B6275]">
-          Ví dụ minh hoạ (dữ liệu tĩnh), không phải kết quả của agent
+      <details className="group rounded-2xl border border-[#F3E3E3] bg-white">
+        <summary className="cursor-pointer list-none px-4 py-3 text-sm font-semibold text-[#45303F] flex items-center justify-between gap-2">
+          Xem ví dụ minh hoạ (dữ liệu mẫu, không phải bài chấm thật)
+          <ChevronDown className="w-4 h-4 text-[#75606F] transition-transform group-open:rotate-180" aria-hidden="true" />
         </summary>
         <UC07StaticExamples />
       </details>
@@ -217,5 +214,5 @@ export const UC07DualExaminerPanel: React.FC = () => {
 };
 
 const PanelTraceFallback: React.FC<{ events: TraceEvent[] }> = ({ events }) => (
-  <p className="text-[11px] text-[#8B6275]">Đã ghi {events.length} sự kiện coordination trace cho lượt chấm lỗi.</p>
+  <p className="text-xs text-[#75606F]">Đã ghi lại {events.length} bước xử lý của lượt chấm bị lỗi.</p>
 );

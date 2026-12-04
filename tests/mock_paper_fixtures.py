@@ -1,6 +1,6 @@
 """A temporary bank directory with three complete mock papers, built from the real bank items.
 
-The real manifest has one finished paper; tests that need papers 2 and 3 (clock, listening order,
+The fixture keeps a fixed three-paper bank so tests do not depend on how the real manifest is filled; tests (clock, listening order,
 API on other papers) point `ExamStore(bank_dir=...)` here. Items are renamed per paper by a plain
 string replace of the item id, which also renames question ids, group ids and template placeholders."""
 

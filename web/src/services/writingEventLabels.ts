@@ -17,7 +17,7 @@ const TOOLS: Record<string, string> = {
 };
 
 const NODES: Record<string, string> = {
-  model: 'Model đang chấm bài',
+  model: 'Mô hình AI đang chấm bài',
   tool: 'Chạy công cụ tra cứu/tính toán',
   validate_final: 'Kiểm tra kết quả cuối (trích dẫn, band descriptors)',
 };
@@ -33,9 +33,9 @@ const tool = (v: unknown): string => (typeof v === 'string' && TOOLS[v]) || text
 const LABELS: Record<string, (e: TraceEvent) => string> = {
   node_started: (e) => `Bước: ${(typeof e.node === 'string' && NODES[e.node]) || text(e.node)}`,
   tool_started: (e) =>
-    byCode(e) ? 'Hệ thống tra descriptor ở band giới hạn' : `Gọi tool: ${tool(e.tool)}`,
+    byCode(e) ? 'Hệ thống tra descriptor ở band giới hạn' : `Dùng công cụ: ${tool(e.tool)}`,
   tool_completed: (e) =>
-    byCode(e) ? 'Hệ thống đã tra descriptor ở band giới hạn' : `Tool hoàn tất: ${tool(e.tool)}`,
+    byCode(e) ? 'Hệ thống đã tra descriptor ở band giới hạn' : `Công cụ đã chạy xong: ${tool(e.tool)}`,
   tool_error: (e) =>
     byCode(e) ? 'Hệ thống không tra được descriptor ở band giới hạn' : eventLabel(e),
   guardrail: (e) =>
@@ -46,7 +46,7 @@ const LABELS: Record<string, (e: TraceEvent) => string> = {
     e.level === 'confirmed'
       ? 'Bài lạc đề (cả hai kiểm tra đồng ý): TR/TA ≤ 2, CC ≤ 2, LR ≤ 4 theo band descriptors'
       : 'Bài có dấu hiệu lạc đề: band Task Achievement/Response bị giới hạn tối đa 5.0',
-  validation_error: () => 'Kết quả chưa hợp lệ, agent sẽ sửa lại',
+  validation_error: () => 'Kết quả chưa hợp lệ, AI đang sửa lại',
 };
 
 export function writingEventLabel(e: TraceEvent): string {

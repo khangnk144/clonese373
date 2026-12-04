@@ -101,7 +101,7 @@ export const PlacementRoom: React.FC<{ session: PlacementSession; state: Placeme
         </p>
       ),
       actions: [
-        { label: 'Ở lại bài test', onClick: () => setDialog(null), variant: 'primary' },
+        { label: 'Ở lại làm bài', onClick: () => setDialog(null), variant: 'primary' },
         { label: 'Thoát', onClick: session.leave },
         { label: 'Hủy bài kiểm tra', onClick: () => (setDialog(null), session.cancel()), variant: 'danger' },
       ],

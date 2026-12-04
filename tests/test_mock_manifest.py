@@ -32,10 +32,10 @@ def test_real_manifest_has_no_errors_and_ready_means_complete():
         assert report["errors"] == [], (number, report["errors"])
         if manifest[number]["status"] == "ready":
             assert report["missing"] == []
-    assert manifest[1]["status"] == "ready"
-    # Papers 2 and 3 are still being authored; the report lists exactly what is missing.
-    assert any(m.startswith("reading") for m in reports[2]["missing"])
-    assert [p["ready"] for p in paper_catalog()] == [True, False, False]
+    # All three papers are complete and published.
+    assert [manifest[n]["status"] for n in (1, 2, 3)] == ["ready", "ready", "ready"]
+    assert all(reports[n]["missing"] == [] for n in (1, 2, 3)), reports
+    assert [p["ready"] for p in paper_catalog()] == [True, True, True]
 
 
 def test_no_item_is_shared_between_papers_in_the_real_manifest_or_the_fixture(bank):

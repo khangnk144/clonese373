@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronsRight, Frown, Meh, Smile, X } from 'lucide-react';
 import type { SrsCard } from '@legacy/types';
+import { PippiMascot } from '@legacy/components/PippiMascot';
 import { FlipCard } from './flip-card';
 import { isFinished, rateCurrent, startPractice, type PracticeState, type Rating } from './practice-queue';
 
@@ -70,25 +71,26 @@ export const FlashcardPractice: React.FC<FlashcardPracticeProps> = ({ cards, shu
 
   if (finished) {
     return (
-      <div className="space-y-5 rounded-3xl border border-line bg-surface p-8 text-center shadow-[0_2px_12px_rgba(74,58,64,0.06)]">
-        <p className="font-display text-2xl font-bold text-ink">🎉 Xong lượt luyện</p>
+      <div className="space-y-5 rounded-2xl border border-line bg-surface p-8 text-center shadow-sm">
+        <PippiMascot size={64} mood="celebrating" className="mx-auto" />
+        <p className="font-display text-xl font-bold text-ink">Xong lượt luyện</p>
         <ul className="mx-auto grid max-w-md grid-cols-2 gap-2 text-sm text-ink sm:grid-cols-4">
           {RATINGS.map(({ rating, label, icon: Icon, color }) => (
-            <li key={rating} className="rounded-2xl bg-cream-100 px-3 py-2">
+            <li key={rating} className="rounded-xl border border-line px-3 py-2">
               <Icon className={`mx-auto h-5 w-5 ${color}`} aria-hidden="true" />
               <span className="block text-xs text-ink-soft">{label}</span>
-              <span className="font-bold">{state.counts[rating]}</span>
+              <span className="font-semibold tabular-nums">{state.counts[rating]}</span>
             </li>
           ))}
         </ul>
         <div className="flex flex-wrap justify-center gap-3">
-          <button type="button" onClick={restart} className="rounded-full border border-blush-200 bg-blush-50 px-5 py-2 text-sm font-semibold text-blush-600 hover:bg-blush-100 hover:text-blush-700">
+          <button type="button" onClick={restart} className="rounded-xl border border-line bg-surface px-5 py-2 text-sm font-semibold text-ink hover:bg-blush-50">
             Luyện lại
           </button>
-          <button type="button" onClick={onGoToExercise} className="rounded-full bg-blush-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blush-700">
+          <button type="button" onClick={onGoToExercise} className="rounded-xl bg-blush-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blush-700">
             Làm bài tập
           </button>
-          <button type="button" onClick={onExit} className="rounded-full px-4 py-2 text-sm font-semibold text-ink-soft hover:bg-cream-100">
+          <button type="button" onClick={onExit} className="rounded-xl px-4 py-2 text-sm font-semibold text-ink-soft hover:bg-blush-50">
             Về danh sách
           </button>
         </div>
@@ -101,11 +103,11 @@ export const FlashcardPractice: React.FC<FlashcardPracticeProps> = ({ cards, shu
   const position = Math.min(state.done + 1, state.total);
   return (
     <div ref={rootRef} className="scroll-mt-32 space-y-4 lg:scroll-mt-24">
-      <p role="note" className="rounded-2xl bg-butter px-4 py-3 text-sm text-ink">
+      <p role="note" className="rounded-xl border border-line bg-blush-50 px-4 py-3 text-sm text-ink-soft">
         Luyện nhanh bằng flashcards — không thay đổi lịch ôn. Muốn agent chấm và xếp lịch SM-2, hãy làm phần Bài tập.
       </p>
       <div className="flex items-center gap-3">
-        <span className="text-sm font-semibold text-ink" aria-live="polite">Thẻ {position}/{state.total}</span>
+        <span className="text-sm font-semibold tabular-nums text-ink" aria-live="polite">Thẻ {position}/{state.total}</span>
         <div
           role="progressbar"
           aria-label="Tiến độ lượt luyện"
@@ -116,7 +118,7 @@ export const FlashcardPractice: React.FC<FlashcardPracticeProps> = ({ cards, shu
         >
           <div className="h-full rounded-full bg-blush-500 transition-[width]" style={{ width: `${(state.done / state.total) * 100}%` }} />
         </div>
-        <button type="button" onClick={onExit} className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-ink-soft hover:bg-cream-100">
+        <button type="button" onClick={onExit} className="inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-sm font-semibold text-ink-soft hover:bg-blush-50">
           <X className="h-4 w-4" aria-hidden="true" />
           Thoát
         </button>
@@ -124,14 +126,14 @@ export const FlashcardPractice: React.FC<FlashcardPracticeProps> = ({ cards, shu
       {/* New key per rating: the next card mounts fresh and unflipped, so it never animates back from the
           flipped side (which would flash the next card's definition). */}
       <FlipCard key={pressCount} card={current} flipped={flipped} onFlip={() => setFlipped((f) => !f)} />
-      <div className="grid grid-cols-4 gap-2 rounded-3xl border border-line bg-surface p-2 shadow-[0_2px_12px_rgba(74,58,64,0.06)]">
+      <div className="grid grid-cols-4 gap-2 rounded-2xl border border-line bg-surface p-2">
         {RATINGS.map(({ rating, label, key, icon: Icon, color }) => (
           <button
             key={rating}
             type="button"
             onClick={() => rate(rating)}
             aria-keyshortcuts={key}
-            className={`flex flex-col items-center gap-1 rounded-2xl px-1 py-3 text-center text-xs font-semibold hover:bg-cream-100 sm:text-sm ${color}`}
+            className={`flex flex-col items-center gap-1 rounded-xl px-1 py-3 text-center text-xs font-semibold hover:bg-blush-50 sm:text-sm ${color}`}
           >
             <Icon className="h-6 w-6" aria-hidden="true" />
             {label}

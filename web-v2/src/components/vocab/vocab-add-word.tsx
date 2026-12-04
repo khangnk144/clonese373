@@ -28,7 +28,7 @@ export const VocabAddWord: React.FC<{ onChanged: () => void; onLock: (locked: bo
             aria-pressed={mode === id}
             onClick={() => setMode(id)}
             className={`rounded-full px-4 py-1.5 text-sm font-semibold transition disabled:opacity-60 ${
-              mode === id ? 'bg-blush-50 text-blush-600 border border-blush-200' : 'bg-cream-100 text-ink hover:bg-cream-200 border border-transparent'
+              mode === id ? 'border border-blush-200 bg-blush-50 text-blush-600' : 'border border-line bg-surface text-ink hover:bg-blush-50'
             }`}
           >
             {label}
@@ -110,7 +110,7 @@ const AddWordForm: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
       </button>
       {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">{error}</p>}
       {added && (
-        <div role="status" className="rounded-2xl border border-line bg-cream-100 p-4 text-sm text-ink space-y-2">
+        <div role="status" className="rounded-xl border border-line bg-blush-50 p-4 text-sm text-ink space-y-2">
           <p className="font-display text-base font-bold">Đã thêm thẻ «{added.word}»</p>
           <p><span className="font-semibold">Định nghĩa:</span> {added.meaning}</p>
           <p><span className="font-semibold">Ví dụ:</span> <em>{added.example}</em></p>

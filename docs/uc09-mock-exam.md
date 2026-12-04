@@ -63,8 +63,9 @@ ra khỏi server), `draft_items`, `order`, `skill` (`reading|listening|writing|s
   trả lời vẫn là chuỗi theo số câu: văn bản, hoặc nhãn (`iv`, `C`), hoặc nguyên văn lựa chọn; mỗi ô choose-N giữ một chữ cái.
 - Ngoài phạm vi: plan/map/diagram labelling (cần hình). Writing Task 1 process/map: giao diện vẽ bằng `WritingDiagramFigure`, model chấm nhận
   mô tả chữ qua `grader_charts` (không gửi hình học thô), `changes`/`key_features` không bao giờ ra client.
-- Hiện có: Đề 1 sẵn sàng (3 bài Reading mẫu mới có đủ các dạng, Listening part 3 mới + 3 script cũ). Đề 2 và 3 là `draft` (xem danh sách
-  việc còn lại trong báo cáo/`validate_bank.py`).
+- Hiện có: cả 3 đề `ready` (validator báo đủ). Đề 1: 3 bài Reading mẫu có đủ các dạng, Listening 4 script. Đề 2 và 3: Reading là 6 bài
+  lấy từ branch `datav1` của nhóm, chuyển sang nhóm câu và kiểm lại đáp án (thêm 1 câu mỗi đề cho đủ 40), Listening 4 script mỗi đề (đề 2 dùng lại
+  `ls-metro-project`, còn lại viết mới; chi tiết `docs/bank/changes-2026-12.md`). Các mục mới vẫn `pending_human_review`.
 
 ## 4. Checkpoint, khoá phần đã nộp, tạm dừng
 `PUT /api/mock/{key}` nhận `Checkpoint`: `revision`, **`skill`** (bắt buộc), `cursor`, `answers`, `marks`,

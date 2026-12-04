@@ -1,9 +1,13 @@
-"""Login, logout and "who am I". Credential checks live in agent.auth.AuthStore."""
+"""Sign-up, login, logout and "who am I". Credential checks live in agent.auth.AuthStore."""
+
+import time
+from collections import defaultdict
 
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
+from agent.auth.registration import RegistrationError, UsernameTaken
 from agent.auth.store import BAD_CREDENTIALS, InvalidCredentials, LoginLocked
 from api.auth import (
     COOKIE_NAME,
@@ -19,6 +23,20 @@ from api.auth import (
 class LoginBody(BaseModel):
     username: str = Field(min_length=1, max_length=64)
     password: str = Field(min_length=1, max_length=200)
+
+
+REGISTER_LIMIT = 5
+REGISTER_WINDOW_SECONDS = 600
+REGISTER_THROTTLED = "Đăng ký quá nhiều lần, vui lòng thử lại sau."
+
+
+class RegisterBody(BaseModel):
+    """Plain strings: the rules and their Vietnamese messages live in agent.auth.registration.
+    Unknown fields (role, class_id...) are ignored."""
+
+    username: str = Field(max_length=200)
+    display_name: str = Field(max_length=500)
+    password: str = Field(max_length=1000)
 
 
 def me_view(request: Request, principal) -> dict:
@@ -38,6 +56,34 @@ def me_view(request: Request, principal) -> dict:
 
 def build_router() -> APIRouter:
     router = APIRouter(prefix="/api/auth")
+    signups: dict[str, list[float]] = defaultdict(list)  # client ip -> successful sign-up times
+
+    @router.post("/register", status_code=201)
+    def register(body: RegisterBody, request: Request):
+        if not auth_on(request):
+            return JSONResponse({"detail": "Đăng ký đang tắt (AUTH_REQUIRED=0)."}, status_code=400)
+        auth = request.app.state.auth
+        ip = request.client.host if request.client else "unknown"
+        now = time.time()
+        recent = [t for t in signups[ip] if now - t < REGISTER_WINDOW_SECONDS]
+        signups[ip] = recent
+        if len(recent) >= REGISTER_LIMIT:
+            return JSONResponse({"detail": REGISTER_THROTTLED}, status_code=429,
+                                headers={"Retry-After": str(int(REGISTER_WINDOW_SECONDS - (now - recent[0])) + 1)})
+        try:
+            user = auth.register_learner(body.username, body.display_name, body.password)
+        except UsernameTaken as exc:
+            return JSONResponse({"detail": str(exc), "field": exc.field}, status_code=409)
+        except RegistrationError as exc:
+            return JSONResponse({"detail": str(exc), "field": exc.field}, status_code=422)
+        signups[ip].append(now)
+        auth.revoke_session(request.cookies.get(COOKIE_NAME))
+        principal = auth.principal_for(user)
+        response = JSONResponse(me_view(request, principal), status_code=201)
+        set_session_cookie(response, auth.create_session(user.user_id))
+        audit(request, principal, "register", target_learner_id=user.user_id,
+              new_value={"class_id": user.class_id})
+        return response
 
     @router.post("/login")
     def login(body: LoginBody, request: Request):

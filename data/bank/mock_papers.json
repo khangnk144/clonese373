@@ -24,11 +24,11 @@
     },
     {
       "number": 2,
-      "status": "draft",
+      "status": "ready",
       "reading": [
-        "rd-global-warming-02",
-        "rd-gothic-evo-03",
-        "rd-chocolate-04"
+        "rd-oc-eo-trade-14",
+        "rd-seaweed-bioplastic-16",
+        "rd-bilingual-brain-15"
       ],
       "listening": [
         "ls-language-course",
@@ -44,11 +44,11 @@
     },
     {
       "number": 3,
-      "status": "draft",
+      "status": "ready",
       "reading": [
-        "rd-ai-evo-05",
-        "rd-egypt-06",
-        "rd-sleep-07"
+        "rd-gig-economy-17",
+        "rd-honeybee-dance-18",
+        "rd-typhoon-forecasting-19"
       ],
       "listening": [
         "ls-sports-centre",

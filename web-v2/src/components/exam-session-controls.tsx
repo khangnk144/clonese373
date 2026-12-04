@@ -55,8 +55,8 @@ export const ExamSessionControls: React.FC<ExamSessionControlsProps> = ({ sessio
   return (
     <>
       <div className="flex shrink-0 items-center gap-2">
-        <div className="flex items-center gap-1 rounded-full border border-line bg-surface py-1 pl-3 pr-1.5 font-mono text-xs font-bold text-blush-600">
-          <span className="mr-1 hidden font-sans text-[10px] font-medium uppercase text-ink-soft sm:inline">Phiên:</span>
+        <div className="flex items-center gap-1 rounded-full border border-line bg-surface py-1 pl-3 pr-1.5 text-xs font-semibold tabular-nums text-blush-600">
+          <span className="mr-1 hidden text-xs font-medium text-ink-soft sm:inline">Mã phiên</span>
           <span>{session.code}</span>
           <button
             type="button"
@@ -73,7 +73,7 @@ export const ExamSessionControls: React.FC<ExamSessionControlsProps> = ({ sessio
           type="button"
           onClick={handleRefresh}
           disabled={refreshing || busy}
-          className={`flex items-center gap-1.5 rounded-full border border-blush-200 bg-blush-50 px-2.5 py-1.5 text-xs font-bold text-blush-600 transition-colors hover:bg-blush-100 disabled:opacity-60 ${FOCUS_RING}`}
+          className={`flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink-soft transition-colors hover:bg-blush-50 hover:text-ink disabled:opacity-60 ${FOCUS_RING}`}
           title="Tải lại phiên từ máy chủ (máy chủ đã tự lưu mỗi bước)"
           aria-label="Tải lại phiên"
         >

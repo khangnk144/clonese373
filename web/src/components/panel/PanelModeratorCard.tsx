@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertTriangle, Scale } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
 import type { PanelExaminerResult, PanelModeratorOutput } from '../../types/usecases';
 import { CRITERION_NAMES } from '../../services/writingLabels';
 
@@ -13,53 +13,54 @@ interface Props {
 export const PanelModeratorCard: React.FC<Props> = ({ moderator, examiners, disclaimer }) => {
   const [a, b] = examiners;
   return (
-    <section className="p-5 rounded-2xl border border-[#FFCCD9] bg-[#FFF9FC] space-y-4" aria-label="Moderator">
+    <section className="p-4 sm:p-5 rounded-2xl border border-[#F3E3E3] bg-white space-y-4" aria-label="Moderator">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="font-extrabold text-[#5B2B3F] flex items-center gap-2">
-          <Scale className="w-4 h-4 text-[#E04A86]" /> Moderator
-        </h3>
-        <span className="text-[10px] font-mono text-[#8B6275] break-all">
-          {moderator.model} · {moderator.prompt_version}
-        </span>
+        <h3 className="font-display text-lg font-bold text-[#45303F]">Moderator</h3>
+        <details className="text-xs text-[#75606F] text-right">
+          <summary className="cursor-pointer">Chi tiết kỹ thuật</summary>
+          <p className="mt-1 break-all">
+            Mô hình: {moderator.model} · Phiên bản chấm: {moderator.prompt_version}
+          </p>
+        </details>
       </div>
-      <p className="text-xs text-[#5B2B3F]">
+      <p className="text-sm text-[#45303F]">
         Quyết định:{' '}
-        <strong>{moderator.decision === 'resolved' ? 'Chốt điểm' : 'Chuyển giáo viên'}</strong>
-        {moderator.repairs > 0 && ` · ${moderator.repairs} lần sửa đầu ra`}
-        {!moderator.valid && ' · đầu ra không hợp lệ'}
+        <strong className="font-semibold">{moderator.decision === 'resolved' ? 'Chốt điểm' : 'Chuyển giáo viên'}</strong>
+        {moderator.repairs > 0 && ` · AI sửa kết quả ${moderator.repairs} lần`}
+        {!moderator.valid && ' · kết quả không hợp lệ'}
       </p>
-      {moderator.rationale && <p className="text-xs leading-relaxed text-[#5B2B3F]">{moderator.rationale}</p>}
+      {moderator.rationale && <p className="text-sm leading-relaxed text-[#45303F]">{moderator.rationale}</p>}
       {moderator.escalate_reason && (
-        <p className="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+        <p className="text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
           Lý do chuyển: {moderator.escalate_reason}
         </p>
       )}
       {moderator.validation_error && (
-        <p className="text-[11px] text-rose-800">Lỗi kiểm tra đầu ra: {moderator.validation_error}</p>
+        <p className="text-xs text-rose-800">Lỗi khi kiểm tra kết quả: {moderator.validation_error}</p>
       )}
 
       {moderator.criteria.length > 0 && (
-        <table className="w-full text-xs">
+        <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-[#8B6275]">
-              <th className="py-1 font-bold">Tiêu chí</th>
-              <th className="py-1 font-bold">A</th>
-              <th className="py-1 font-bold">B</th>
-              <th className="py-1 font-bold">Moderator</th>
+            <tr className="text-left text-[#75606F]">
+              <th className="py-1 font-semibold">Tiêu chí</th>
+              <th className="py-1 font-semibold">A</th>
+              <th className="py-1 font-semibold">B</th>
+              <th className="py-1 font-semibold">Moderator</th>
             </tr>
           </thead>
           <tbody>
             {moderator.criteria.map((c) => {
               const flagged = moderator.out_of_range.includes(c.criterion);
               return (
-                <tr key={c.criterion} className="border-t border-[#FFE0EC] align-top">
-                  <td className="py-1.5 font-bold text-[#5B2B3F]">{CRITERION_NAMES[c.criterion]}</td>
-                  <td className="py-1.5 font-mono">{a?.criteria_bands[c.criterion]}</td>
-                  <td className="py-1.5 font-mono">{b?.criteria_bands[c.criterion]}</td>
-                  <td className="py-1.5 font-mono font-extrabold text-[#E04A86]">
+                <tr key={c.criterion} className="border-t border-[#F3E3E3] align-top">
+                  <td className="py-1.5 pr-2 font-semibold text-[#45303F]">{CRITERION_NAMES[c.criterion]}</td>
+                  <td className="py-1.5 tabular-nums">{a?.criteria_bands[c.criterion]}</td>
+                  <td className="py-1.5 tabular-nums">{b?.criteria_bands[c.criterion]}</td>
+                  <td className="py-1.5 font-semibold tabular-nums text-[#C73C78]">
                     {c.band.toFixed(1)}
                     {flagged && (
-                      <span className="block text-[10px] font-sans font-normal text-amber-900">
+                      <span className="block text-xs font-normal text-amber-900">
                         Ngoài khoảng hai giám khảo. Giải thích: {c.out_of_range_justification}
                       </span>
                     )}
@@ -72,27 +73,24 @@ export const PanelModeratorCard: React.FC<Props> = ({ moderator, examiners, disc
       )}
 
       <div>
-        <div className="text-[10px] font-bold text-[#E04A86] uppercase mb-1">Dẫn chứng moderator viện dẫn</div>
+        <div className="text-sm font-semibold text-[#45303F] mb-1">Dẫn chứng moderator viện dẫn</div>
         {moderator.citations.length === 0 ? (
-          <p className="text-[11px] text-[#8B6275]">Không có dẫn chứng.</p>
+          <p className="text-sm text-[#75606F]">Không có dẫn chứng.</p>
         ) : (
           <ul className="space-y-1">
             {moderator.citations.map((c, i) => (
-              <li key={i} className="text-xs text-[#5B2B3F]">
-                <span className="font-bold">
+              <li key={i} className="text-sm text-[#45303F]">
+                <span className="font-semibold">
                   Giám khảo {c.examiner} · {CRITERION_NAMES[c.criterion]} · #{c.evidence_index}:
                 </span>{' '}
-                <span className="italic font-serif">"{c.quote}"</span>{' '}
-                <span className="font-mono text-[10px] text-[#8B6275]">
-                  [{c.start_char}–{c.end_char}]
-                </span>
+                <span className="italic">"{c.quote}"</span>
               </li>
             ))}
           </ul>
         )}
       </div>
-      <p className="text-[10px] text-[#8B6275] flex items-start gap-1">
-        <AlertTriangle className="w-3 h-3 text-amber-500 shrink-0 mt-0.5" /> {disclaimer}
+      <p className="text-xs text-[#75606F] flex items-start gap-1">
+        <AlertTriangle className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" /> {disclaimer}
       </p>
     </section>
   );

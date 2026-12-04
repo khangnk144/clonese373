@@ -35,7 +35,7 @@ export const PlacementResultView: React.FC<Props> = ({ envelope, onNewAttempt, o
           <DraftBadge show={envelope.draft_items} />
           <p className="uc01-hint">
             {when}
-            {when ? ' · ' : ''}run_id <code>{envelope.run_id}</code>
+            {when ? ' · ' : ''}Mã kết quả <code>{envelope.run_id}</code>
           </p>
         </div>
         <div className="uc01-result-actions">

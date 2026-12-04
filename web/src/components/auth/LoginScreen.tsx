@@ -1,8 +1,9 @@
 import React, { useId, useRef, useState } from 'react';
-import { Loader2, Lock, LogIn } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Loader2, Lock, LogIn } from 'lucide-react';
 import { ApiError } from '../../services/api-client';
 import { authApi } from '../../services/auth-api';
 import type { AuthUser } from '../../services/auth-api';
+import { RegisterForm } from './RegisterForm';
 
 interface LoginScreenProps {
   onLoggedIn: (user: AuthUser) => void;
@@ -20,6 +21,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoggedIn, notice }) 
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [problem, setProblem] = useState<Problem | null>(null);
+  const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [welcome, setWelcome] = useState<AuthUser | null>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const userId = useId();
   const passId = useId();
@@ -60,15 +63,52 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoggedIn, notice }) 
           <span aria-hidden="true" className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FFEBF3] text-2xl">
             🎀
           </span>
-          <h1 className="mt-3 text-xl font-extrabold">Đăng nhập luyện IELTS</h1>
+          <h1 className="mt-3 text-xl font-extrabold">
+            {welcome ? 'Đã tạo tài khoản' : mode === 'login' ? 'Đăng nhập luyện IELTS' : 'Đăng ký tài khoản'}
+          </h1>
         </div>
 
-        {notice && (
+        {welcome && (
+          <div className="mt-5 space-y-4">
+            <p role="status" className="flex items-start gap-2 rounded-xl border border-[#FFCCD9] bg-[#FFF9FC] p-3 text-sm">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#E04A86]" aria-hidden="true" />
+              <span>
+                {welcome.classes.length > 0
+                  ? `Bạn đã được xếp vào lớp ${welcome.classes[0].name}.`
+                  : 'Hiện chưa có lớp nào, bạn vẫn có thể luyện tập bình thường.'}
+              </span>
+            </p>
+            <button
+              type="button"
+              autoFocus
+              onClick={() => onLoggedIn(welcome)}
+              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF6FA5] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#E04A86]"
+            >
+              Bắt đầu luyện tập
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        )}
+
+        {!welcome && mode === 'register' && (
+          <>
+            <RegisterForm onRegistered={setWelcome} />
+            <p className="mt-4 text-center text-xs text-[#8B6275]">
+              Đã có tài khoản?{' '}
+              <button type="button" onClick={() => setMode('login')} className="cursor-pointer font-bold text-[#E04A86] underline">
+                Đăng nhập
+              </button>
+            </p>
+          </>
+        )}
+
+        {notice && !welcome && mode === 'login' && (
           <p role="status" className="mt-5 rounded-xl border border-[#FFE499] bg-[#FFFDF7] p-3 text-xs text-[#A66300]">
             {notice}
           </p>
         )}
 
+        {!welcome && mode === 'login' && (
         <form onSubmit={submit} noValidate className="mt-5 space-y-4" aria-describedby={problem ? problemId : undefined}>
           <div>
             <label htmlFor={userId} className="mb-1 block text-xs font-bold">
@@ -144,6 +184,16 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoggedIn, notice }) 
             )}
           </button>
         </form>
+        )}
+
+        {!welcome && mode === 'login' && (
+          <p className="mt-4 text-center text-xs text-[#8B6275]">
+            Chưa có tài khoản?{' '}
+            <button type="button" onClick={() => setMode('register')} className="cursor-pointer font-bold text-[#E04A86] underline">
+              Đăng ký
+            </button>
+          </p>
+        )}
       </div>
     </main>
   );

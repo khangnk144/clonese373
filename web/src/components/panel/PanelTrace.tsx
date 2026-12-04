@@ -5,25 +5,25 @@ import { panelEventLabel } from '../../services/panelLabels';
 
 /** Coordination trace: metadata only (scores, diff, moderator called or not, final), no essay text. */
 export const PanelTrace: React.FC<{ events: TraceEvent[] }> = ({ events }) => {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   return (
-    <section className="rounded-2xl bg-white border border-[#FFE0EC] overflow-hidden">
+    <section className="rounded-2xl bg-white border border-[#F3E3E3] overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="w-full px-4 py-3 bg-[#FFF9FC] hover:bg-[#FFEBF3] flex items-center justify-between text-left"
+        className="w-full px-4 py-3 bg-white hover:bg-[#FFF5F8] flex items-center justify-between text-left"
       >
-        <span className="font-bold text-xs text-[#5B2B3F] flex items-center gap-2">
-          <Activity className="w-4 h-4 text-[#FF6FA5]" /> Coordination trace ({events.length} sự kiện)
+        <span className="font-semibold text-sm text-[#45303F] flex items-center gap-2">
+          <Activity className="w-4 h-4 text-[#75606F]" /> Các bước chấm của hội đồng ({events.length})
         </span>
-        {open ? <ChevronUp className="w-4 h-4 text-gray-400" /> : <ChevronDown className="w-4 h-4 text-gray-400" />}
+        {open ? <ChevronUp className="w-4 h-4 text-[#75606F]" /> : <ChevronDown className="w-4 h-4 text-[#75606F]" />}
       </button>
       {open && (
-        <ol className="p-4 border-t border-[#FFE0EC] text-xs text-[#5B2B3F] space-y-1 max-h-80 overflow-y-auto">
+        <ol className="p-4 border-t border-[#F3E3E3] text-sm text-[#45303F] space-y-1 max-h-80 overflow-y-auto">
           {events.map((e, i) => (
             <li key={i} className="flex gap-3">
-              <span className="font-mono text-[10px] text-[#8B6275] shrink-0 w-16">
-                {new Date(e.timestamp * 1000).toLocaleTimeString('vi-VN')}
+              <span className="text-xs text-[#75606F] shrink-0 w-12 tabular-nums">
+                {new Date(e.timestamp * 1000).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}
               </span>
               <span>{panelEventLabel(e)}</span>
             </li>

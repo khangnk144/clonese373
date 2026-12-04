@@ -37,6 +37,7 @@ from agent.progress.view_masking import mask_session_view, mask_trace_rows
 from agent.provider import ModelError, UITModel
 from agent.reports.service import ReportService
 from agent.reports.store import ReportStore
+from agent.reports.submission import Sources
 from agent.service import SpeakingService
 from agent.srs.intake import speaking_lexis_candidates
 from agent.srs.store import SrsStore
@@ -373,6 +374,10 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
 
     def get_panel_store():
         return once("panel_store", lambda: panel_store or PanelStore())
+
+    # The teacher's submission view reads the same stores this app writes to.
+    app.state.submission_sources = Sources(get_writing_store, get_panel_store, lambda: store,
+                                           make_exam_store)
 
     def default_panel_service():
         try:

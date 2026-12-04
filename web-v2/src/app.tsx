@@ -182,7 +182,7 @@ const AppShell: React.FC = () => {
         {currentUsecase === 'uc10-reports' && <UC10TeacherReports />}
       </main>
 
-      <SiteFooter busy={busy} onNavigate={handleSelectUsecase} />
+      <SiteFooter />
     </div>
   );
 };

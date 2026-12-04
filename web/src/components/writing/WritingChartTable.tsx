@@ -8,7 +8,7 @@ export const WritingChartTable: React.FC<{ chart: WritingChart }> = ({ chart }) 
       <table className="w-full text-sm text-left border-collapse">
         <caption className="px-4 py-3 text-center bg-[#FFF9FC] border-b border-[#EADDE3]">
           <span className="block text-sm font-bold text-[#3F2A35] leading-snug">{chart.title}</span>
-          <span className="block text-[11px] font-normal text-[#8B6275]">Đơn vị: {chart.unit}</span>
+          <span className="block text-xs font-normal text-[#75606F]">Đơn vị: {chart.unit}</span>
         </caption>
         <thead>
           <tr className="text-[#3F2A35] border-b-2 border-[#8B6275]/40">

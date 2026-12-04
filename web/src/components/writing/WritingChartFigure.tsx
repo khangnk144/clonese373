@@ -32,7 +32,7 @@ export const WritingChartFigure: React.FC<{ chart: WritingChart }> = ({ chart })
     <figure className="rounded-2xl border border-[#EADDE3] bg-white p-3 sm:p-4 m-0 space-y-3">
       <figcaption className="text-center">
         <div className="text-sm font-bold text-[#3F2A35] leading-snug">{chart.title}</div>
-        <div className="text-[11px] text-[#8B6275]">Đơn vị: {chart.unit}</div>
+        <div className="text-xs text-[#75606F]">Đơn vị: {chart.unit}</div>
       </figcaption>
 
       {kind === 'pie' ? (

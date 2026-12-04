@@ -32,7 +32,7 @@ export const PlacementCountdown: React.FC<Props> = ({ onDone }) => {
         <span className="uc01-dot uc01-dot-3" />
         <span className="uc01-dot uc01-dot-4" />
       </div>
-      <p className="uc01-count-label">Bài test sẽ bắt đầu trong</p>
+      <p className="uc01-count-label">Bài kiểm tra bắt đầu sau</p>
       <div className="uc01-count-number" role="status" aria-live="polite">
         <span key={STEPS[index]} className="uc01-pop">
           {STEPS[index]}

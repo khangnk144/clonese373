@@ -133,3 +133,45 @@ New scripts (source `llm_generated`, CC-BY-4.0, `pending_human_review`, TTS draf
   kingfisher nose, Barthlott's lotus-effect work, bamboo growth rate and treatment, Võ Trọng Nghĩa's bamboo dome). Venues and
   people in parts 1–3 are fictional. All part 3 recordings use two voices (only two SAPI voices are installed).
 - `ls-teens-english` (VOA) stays placement-only, in no paper.
+
+## Reading — papers 2 and 3 (2026-12-04)
+
+Six original passages by teammate BNgocsayhiii were imported from branch `datav1` (`data/bank/reading.json` on
+`clone/datav1`, commit `30c666e`). Only these six items were copied; that branch's listening, audio, manifest and code
+changes were not merged. Passages are unchanged. Items stay `llm_generated`, CC-BY-4.0, `pending_human_review`, with
+`author = "nhom-38 — BNgocsayhiii (LLM-assisted draft)"` and a `revision_log` entry naming the source id. Old flat
+questions were converted to `question_groups`. Teammate `difficulty` tags are kept on MCQ/TFNG/YNNG/short-answer
+questions and dropped on matching questions (mock only, as in the Listening scripts above).
+
+| Paper | Passage | New id (datav1 id) | Words | Questions | Groups |
+|---|---|---|---|---|---|
+| 2 | 1 | `rd-oc-eo-trade-14` (`rd-oc-eo-trade-10`) | 786 | 13 | headings ×7, TFNG ×4, sentence completion ×2 |
+| 2 | 2 | `rd-seaweed-bioplastic-16` (`rd-seaweed-bioplastic-12`) | 716 | 13 | matching information ×7, sentence completion ×3, summary ×3 |
+| 2 | 3 | `rd-bilingual-brain-15` (`rd-bilingual-brain-11`) | 752 | 14 | MCQ ×6, YNNG ×2, sentence completion ×6 |
+| 3 | 1 | `rd-gig-economy-17` (`rd-gig-economy-13`) | 698 | 13 | TFNG ×7, sentence completion ×3, notes ×3 |
+| 3 | 2 | `rd-honeybee-dance-18` (`rd-honeybee-dance-14`) | 762 | 13 | headings ×7, MCQ ×4, sentence completion ×2 |
+| 3 | 3 | `rd-typhoon-forecasting-19` (`rd-typhoon-forecasting-15`) | 688 | 14 | matching information ×7, TFNG ×5, short answer ×2 |
+
+Changes to the teammate's questions (each datav1 item had only two task types; the validator needs three):
+- Rewritten in another format, same fact and key: oc-eo TFNG q11/q12 → completion (`technologies`, `stilts`); seaweed
+  q11–q13 → summary; bilingual MCQ q7 → YNNG (`No`); gig q11–q13 → notes; honeybee MCQ q8/q13 → completion
+  (`kilometre`, `lean seasons`); typhoon TFNG q11 → short answer (`hybrid approaches`, also `hybrid`).
+- Key/format fixes: seaweed q8 key `half a metre` is three words but had `word_limit` 2 (group now THREE WORDS);
+  typhoon q9 NOT GIVEN was arguable as FALSE ("Japan's Himawari satellites … exclusively funded by Southeast Asian
+  governments") and was replaced by a clean NOT GIVEN ("first satellites to provide images every ten minutes"); gig q7
+  asked for the author's view in a TFNG group and now states information; bilingual completion "MRI studies of ______"
+  could also be filled with "adults" and "Greater integrity in ______" with "nerve fibres"; both reworded; bilingual MCQ
+  q1/q5 distractors that gave away completion answers ("military interpreters", "white-matter tracts") replaced.
+- Hyphenated answers (`white-matter tracts`, `video-game design`, `portable social-protection`) sit in THREE-WORD
+  groups so the unhyphenated spelling is accepted; other `accepted_answers` added where a second spelling is reasonable.
+- After the blind check: gig q5, oc-eo TFNG on ground-penetrating radar and seaweed q9 reworded (see report).
+
+Added questions (40 per paper): `rd-bilingual-brain-15-q7` (YES: evidence is more consistent in infancy and old age
+than among young adults, paragraphs D–E) and `rd-typhoon-forecasting-19-q14` (`dry season`, paragraph F).
+
+Manifest: paper 2 reading = oc-eo, seaweed, bilingual; paper 3 reading = gig, honeybee, typhoon (easiest → hardest
+by target band); both papers `ready`. The old reading items of papers 2/3 (`rd-global-warming-02` … `rd-sleep-07`)
+stay in the bank for placement. Blind check: an independent agent solved all 80 questions without keys, scored with
+`agent/mock_scoring.section_flags`: 80/80. Full report: `plans/reports/reading-import-datav1-2026-12-04.md`.
+Needs human review: fact-check real-world details in the passages (Notpla at the 2019 London Marathon, GraphCast /
+Pangu-Weather speed claims, track-error figures, the 2005 radar and 2023 bee-learning studies).

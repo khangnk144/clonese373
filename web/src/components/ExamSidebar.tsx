@@ -32,65 +32,47 @@ export const ExamSidebar: React.FC<ExamSidebarProps> = ({ session, elapsedSecond
   };
 
   return (
-    <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-20">
-      <div className="stationery-card rounded-2xl p-4 bg-white border border-[#FFE0EC] space-y-3 shadow-xs">
+    <aside className="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
+      <div className="rounded-2xl p-4 bg-white border border-[#F3E3E3] space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-[#8B6275] uppercase tracking-wider flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-[#FF6FA5]" />
+          <span className="text-sm font-semibold text-[#45303F] flex items-center gap-1.5">
+            <Clock className="w-4 h-4 text-[#75606F]" aria-hidden="true" />
             <span>Thời gian làm bài</span>
           </span>
-          <span className="text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md font-bold">
-            LIVE
-          </span>
+          <span className="text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Đang chạy</span>
         </div>
-        <div className="bg-[#FFF9FC] border border-[#FFE6F0] rounded-xl p-3 text-center">
-          <span className="text-[10px] text-[#8B6275] uppercase block font-semibold">Đã trôi qua</span>
-          <span className="font-mono text-xl font-extrabold text-[#5B2B3F]">{formatClock(elapsedSeconds)}</span>
-        </div>
+        <p className="text-3xl font-semibold tabular-nums text-[#45303F] text-center py-1">
+          {formatClock(elapsedSeconds)}
+        </p>
       </div>
 
-      <div className="stationery-card rounded-2xl p-4 bg-white border border-[#FFE0EC] space-y-3 shadow-xs text-xs">
-        <div className="flex items-center justify-between">
-          <span className="font-bold text-[#5B2B3F]">Mã phiên làm bài:</span>
-          <div className="flex items-center gap-1 bg-[#FFF5F9] border border-[#FFCCD9] px-2 py-0.5 rounded-lg font-mono font-bold text-[#E04A86]">
+      <div className="rounded-2xl p-4 bg-white border border-[#F3E3E3] space-y-3 text-sm">
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-semibold text-[#45303F]">Mã phiên</span>
+          <div className="flex items-center gap-1 bg-[#FFF5F8] px-2.5 py-0.5 rounded-full font-semibold tabular-nums text-[#C73C78]">
             <span>{session.code}</span>
-            <button onClick={copyCode} className="p-1 hover:text-[#5B2B3F] text-[#8B6275]" title="Sao chép mã phiên">
-              {copied ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
+            <button onClick={copyCode} className="p-1 hover:text-[#A8305F] text-[#75606F] cursor-pointer" title="Sao chép mã phiên" aria-label="Sao chép mã phiên">
+              {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
             </button>
           </div>
         </div>
-        <p className="text-[11px] text-[#8B6275]">Máy chủ tự lưu sau mỗi lượt trả lời.</p>
+        <p className="text-xs text-[#75606F]">Máy chủ tự lưu sau mỗi lượt trả lời.</p>
         <a
           href={api.exportUrl(session.session_id)}
           download
-          className="w-full py-2 px-3 rounded-xl bg-white hover:bg-[#FFF9FC] border border-[#FFE0EC] text-[#5B2B3F] font-semibold flex items-center justify-center gap-1.5 transition-colors"
+          className="w-full py-2 px-3 rounded-xl bg-white hover:bg-[#FFF5F8] border border-[#F3E3E3] text-[#45303F] font-medium flex items-center justify-center gap-1.5 transition-colors"
         >
-          <Download className="w-3.5 h-3.5 text-[#FF6FA5]" />
-          <span>⬇ Xuất file (.json)</span>
+          <Download className="w-4 h-4 text-[#75606F]" />
+          <span>Tải về (.json)</span>
         </a>
       </div>
 
-      <div className="stationery-card rounded-2xl p-4 bg-white border border-[#FFE0EC] space-y-4 shadow-xs">
-        <div className="flex items-center justify-between border-b border-[#FFE0EC] pb-2.5">
-          <span className="text-xs font-bold text-[#5B2B3F] uppercase tracking-wider">Tiến độ (Question Palette)</span>
-          <span className="text-[11px] font-mono text-[#8B6275]">
+      <div className="rounded-2xl p-4 bg-white border border-[#F3E3E3] space-y-4">
+        <div className="flex items-center justify-between border-b border-[#F3E3E3] pb-2.5">
+          <span className="text-sm font-semibold text-[#45303F]">Tiến độ</span>
+          <span className="text-xs tabular-nums text-[#75606F]">
             {session.progress.answered}/{session.progress.total} đã trả lời
           </span>
-        </div>
-
-        <div className="grid grid-cols-3 gap-1.5 text-[10px] text-[#8B6275] pb-2 border-b border-[#FFE0EC]">
-          <div className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-full bg-[#E04A86]" />
-            <span>Đã trả lời</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-full bg-[#FFE0EC] border-2 border-[#FF6FA5]" />
-            <span>Đang hỏi</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-full bg-white border border-gray-300" />
-            <span>Chưa tới</span>
-          </div>
         </div>
 
         <div className="space-y-3">
@@ -99,11 +81,12 @@ export const ExamSidebar: React.FC<ExamSidebarProps> = ({ session, elapsedSecond
             if (total <= 0) return null;
             const done = by_part[String(p) as keyof typeof by_part];
             return (
-              <div key={p} className="space-y-1.5 pt-2 first:pt-0 first:border-t-0 border-t border-[#FFE0EC]">
-                <div className="flex items-center justify-between text-[11px] font-bold text-[#8B6275]">
+              <div key={p} className="space-y-1.5 pt-3 first:pt-0 first:border-t-0 border-t border-[#F3E3E3]">
+                <div className="flex items-center justify-between text-xs font-semibold text-[#75606F]">
                   <span>{PART_TITLES[p]}</span>
-                  <span className={`font-mono ${active === p ? 'text-[#E04A86]' : 'text-gray-400'}`}>
-                    {done}/{total} {active === p && '• đang mở'}
+                  <span className={`tabular-nums ${active === p ? 'text-[#C73C78]' : ''}`}>
+                    {done}/{total}
+                    {active === p && ' · đang làm'}
                   </span>
                 </div>
                 <div className="grid grid-cols-5 gap-2">
@@ -113,12 +96,12 @@ export const ExamSidebar: React.FC<ExamSidebarProps> = ({ session, elapsedSecond
                     return (
                       <span
                         key={i}
-                        className={`h-9 rounded-xl font-bold text-xs font-mono flex items-center justify-center ${
+                        className={`h-9 rounded-xl font-semibold text-sm tabular-nums flex items-center justify-center ${
                           answered
-                            ? 'bg-[#E04A86] text-white shadow-2xs'
+                            ? 'bg-[#C73C78] text-white'
                             : isCurrent
-                            ? 'bg-[#FFE0EC] border-2 border-[#FF6FA5] text-[#5B2B3F]'
-                            : 'bg-white border border-gray-200 text-gray-400'
+                            ? 'bg-white border-2 border-[#C73C78] text-[#C73C78]'
+                            : 'bg-white border border-[#F3E3E3] text-[#75606F]/60'
                         }`}
                       >
                         {i + 1}
@@ -129,6 +112,11 @@ export const ExamSidebar: React.FC<ExamSidebarProps> = ({ session, elapsedSecond
               </div>
             );
           })}
+        </div>
+        <div className="flex items-center gap-4 text-xs text-[#75606F] border-t border-[#F3E3E3] pt-3">
+          <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#C73C78]" />Đã trả lời</span>
+          <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full border-2 border-[#C73C78]" />Đang hỏi</span>
+          <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full border border-[#F3E3E3]" />Chưa tới</span>
         </div>
       </div>
     </aside>

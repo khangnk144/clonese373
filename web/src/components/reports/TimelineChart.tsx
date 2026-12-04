@@ -16,7 +16,7 @@ export const TimelineChart: React.FC<Props> = ({ timeline }) => {
   const weeks = timeline.writing?.map((p) => p.week_start) ?? [];
   const bands = SKILL_ORDER.flatMap((s) => timeline[s] ?? []).flatMap((p) => (p.band === null ? [] : [p.band]));
   if (weeks.length === 0 || bands.length === 0) {
-    return <p className="text-xs text-[#8B6275]">Chưa có điểm hiển thị nào để vẽ biểu đồ.</p>;
+    return <p className="text-sm text-[#75606F]">Chưa có điểm hiển thị nào để vẽ biểu đồ.</p>;
   }
   const lo = Math.max(0, Math.floor(Math.min(...bands)) - 1);
   const hi = Math.min(9, Math.ceil(Math.max(...bands)) + 1);
@@ -42,14 +42,14 @@ export const TimelineChart: React.FC<Props> = ({ timeline }) => {
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Biểu đồ band theo tuần của từng kỹ năng">
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="#FFE0EC" strokeWidth={1} />
-            <text x={PAD.left - 6} y={y(t) + 3} textAnchor="end" fontSize={10} fill="#8B6275">
+            <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} stroke="#F3E3E3" strokeWidth={1} />
+            <text x={PAD.left - 6} y={y(t) + 3} textAnchor="end" fontSize={10} fill="#75606F">
               {t}
             </text>
           </g>
         ))}
         {weeks.map((w, i) => (
-          <text key={w} x={x(i)} y={H - 8} textAnchor="middle" fontSize={10} fill="#8B6275">
+          <text key={w} x={x(i)} y={H - 8} textAnchor="middle" fontSize={10} fill="#75606F">
             {formatDate(w)}
           </text>
         ))}
@@ -74,7 +74,7 @@ export const TimelineChart: React.FC<Props> = ({ timeline }) => {
           </g>
         ))}
       </svg>
-      <ul className="flex flex-wrap gap-3 text-xs text-[#5B2B3F]">
+      <ul className="flex flex-wrap gap-4 text-sm text-[#45303F]">
         {SKILL_ORDER.map((skill) => (
           <li key={skill} className="flex items-center gap-1.5">
             <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: SKILL_COLORS[skill] }} />
@@ -82,14 +82,14 @@ export const TimelineChart: React.FC<Props> = ({ timeline }) => {
           </li>
         ))}
       </ul>
-      <details className="text-xs text-[#5B2B3F]">
-        <summary className="cursor-pointer font-bold">Bảng số liệu và nguồn điểm từng tuần</summary>
+      <details className="text-sm text-[#45303F]">
+        <summary className="cursor-pointer font-semibold text-[#75606F]">Bảng số liệu và nguồn điểm từng tuần</summary>
         <table className="mt-2 w-full text-left">
           <thead>
-            <tr className="text-[#8B6275]">
+            <tr className="text-[#75606F]">
               <th className="py-1">Kỹ năng</th>
               {weeks.map((w) => (
-                <th key={w} className="py-1 font-mono">
+                <th key={w} className="py-1 font-medium tabular-nums">
                   {formatDate(w)}
                 </th>
               ))}
@@ -97,19 +97,19 @@ export const TimelineChart: React.FC<Props> = ({ timeline }) => {
           </thead>
           <tbody>
             {SKILL_ORDER.map((skill) => (
-              <tr key={skill} className="border-t border-[#FFE0EC] align-top">
-                <td className="py-1 font-bold">{SKILL_NAMES[skill]}</td>
+              <tr key={skill} className="border-t border-[#F3E3E3] align-top">
+                <td className="py-1 font-semibold">{SKILL_NAMES[skill]}</td>
                 {(timeline[skill] ?? []).map((p) => (
                   <td key={p.week_start} className="py-1">
-                    <span className="font-mono">{formatBand(p.band)}</span>
+                    <span className="font-semibold tabular-nums">{formatBand(p.band)}</span>
                     {p.band !== null && (
-                      <span className="block text-[10px] text-[#8B6275]">
+                      <span className="block text-xs text-[#75606F]">
                         {Object.keys(p.sources)
                           .map((s) => SOURCE_SHORT[s as BandSource])
                           .join(', ')}
                       </span>
                     )}
-                    {p.n_pending > 0 && <span className="block text-[10px] text-[#6B5A75]">+{p.n_pending} chờ duyệt</span>}
+                    {p.n_pending > 0 && <span className="block text-xs text-[#75606F]">+{p.n_pending} chờ duyệt</span>}
                   </td>
                 ))}
               </tr>

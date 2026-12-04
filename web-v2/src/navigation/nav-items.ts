@@ -44,7 +44,7 @@ const SPEAKING = item('uc03-speaking', 'Speaking', Mic, LEARNER, '3 phần');
 const VOCAB = item('uc06-srs', 'Từ vựng', BrainCircuit, LEARNER, 'Flashcard');
 const MY_PROGRESS = item('uc10-reports', 'Tiến bộ của tôi', BarChart3, LEARNER, 'Điểm & mục tiêu tuần');
 const PANEL = item('uc07-panel', 'Writing – hội đồng chấm', Scale, LEARNER, '2 giám khảo + moderator');
-const REPORTS = item('uc10-reports', 'Báo cáo & duyệt điểm', BarChart3, TEACHER, 'Tiến độ học tập');
+const REPORTS = item('uc10-reports', 'Báo cáo & duyệt điểm', BarChart3, TEACHER, 'Lớp được phân công');
 
 // Single source for top nav (+ dropdowns), mobile menu, home cards, footer and breadcrumb. Order = learner journey.
 // Learners practise; teachers review (accounts and roles come from the login, see docs/auth.md).
@@ -55,7 +55,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   { id: 'practice', label: 'Luyện đề', tone: 'blush', items: [WRITING, PANEL, SPEAKING] },
   { id: 'review', label: 'Ôn tập', tone: 'blush', items: [VOCAB] },
   { id: 'progress', label: 'Tiến bộ của tôi', tone: 'lavender', items: [MY_PROGRESS] },
-  { id: 'teacher', label: 'Giáo viên', tone: 'lavender', items: [REPORTS] },
+  { id: 'teacher', label: 'Báo cáo & duyệt điểm', tone: 'lavender', items: [REPORTS] },
 ];
 
 export interface SiteSection {
@@ -71,8 +71,6 @@ export interface RoleNav {
   sections: readonly SiteSection[];
   byId: (id: UsecaseId) => NavItem;
   groupOfItem: (id: UsecaseId) => NavGroup;
-  /** The learning features (everything except the home entry). */
-  featureCount: number;
   canOpen: (id: UsecaseId) => boolean;
 }
 
@@ -102,7 +100,6 @@ export function buildNav(role: Role): RoleNav {
     sections,
     byId: (id) => byIdMap.get(id) ?? HOME,
     groupOfItem: (id) => groups.find((g) => g.items.some((i) => i.id === id)) ?? groups[0],
-    featureCount: items.length - 1,
     canOpen: (id) => byIdMap.has(id),
   };
   cache.set(role, nav);

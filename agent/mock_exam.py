@@ -258,6 +258,15 @@ class ExamStore:
         with closing(sqlite3.connect(self.path)) as db:
             return db.execute("SELECT 1 FROM exams WHERE id=?", (key,)).fetchone() is not None
 
+    def snapshot(self, key) -> dict:
+        """Read-only copy of the stored state (paper included); unlike `update` it writes nothing,
+        so a teacher reading an exam neither touches the learner's state nor extends retention."""
+        with closing(sqlite3.connect(self.path, timeout=10)) as db:
+            row = db.execute("SELECT body, paper FROM exams WHERE id=?", (key,)).fetchone()
+        if not row:
+            raise KeyError(key)
+        return {**json.loads(row[0]), "paper": json.loads(row[1])}
+
     def pending_sessions(self):
         with closing(sqlite3.connect(self.path)) as db:
             return [

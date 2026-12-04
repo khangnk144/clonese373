@@ -67,51 +67,51 @@ export const TeacherWeekPanel: React.FC<Props> = ({ learnerId, onChanged, refres
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-end gap-3">
-        <label className="text-xs font-bold text-[#5B2B3F]">
+        <label className="text-sm font-semibold text-[#45303F]">
           Tuần (chọn một ngày trong tuần)
           <input type="date" value={week} onChange={(e) => e.target.value && setWeek(e.target.value)}
-            className="mt-1 block rounded-lg border border-[#FFCCD9] px-2 py-1 text-sm font-normal" />
+            className="mt-1 block rounded-xl border border-[#F3E3E3] px-2 py-1.5 text-sm font-normal" />
         </label>
         <button type="button" disabled={busy}
           onClick={() => run(async () => {
             const result = await reportsApi.startReport(learnerId, week);
-            return result.created ? 'Đã chạy workflow báo cáo.' : 'Báo cáo đã có; đã tiếp tục nếu đang chờ duyệt.';
+            return result.created ? 'Đã tạo báo cáo tuần.' : 'Báo cáo tuần này đã có; đã cập nhật trạng thái.';
           })}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#FF6FA5] px-3 py-2 text-xs font-bold text-white disabled:opacity-50">
-          {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
-          {stored ? 'Tiếp tục / làm mới trạng thái' : 'Tạo báo cáo tuần'}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#C73C78] px-4 py-2 text-sm font-semibold text-white hover:bg-[#A8305F] disabled:opacity-50">
+          {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+          {stored ? 'Cập nhật báo cáo' : 'Tạo báo cáo tuần'}
         </button>
         <button type="button" disabled={busy || !canPublish} title={publishHint ?? undefined}
           onClick={() => stored && run(async () => {
             await reportsApi.publish(stored.report_id);
             return 'Đã xuất bản báo cáo cho học viên.';
           })}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#1E9E78] px-3 py-2 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">
-          <Send className="h-3.5 w-3.5" aria-hidden="true" /> Xuất bản cho học viên
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#F3E3E3] bg-white px-4 py-2 text-sm font-semibold text-[#45303F] hover:bg-[#FFF5F8] disabled:cursor-not-allowed disabled:opacity-40">
+          <Send className="h-4 w-4" aria-hidden="true" /> Xuất bản cho học viên
         </button>
       </div>
-      {publishHint && <p className="text-[11px] text-[#8B6275]">{publishHint}</p>}
+      {publishHint && <p className="text-xs text-[#75606F]">{publishHint}</p>}
       <ErrorNote message={error} />
-      {notice && <p role="status" className="rounded-xl bg-[#E8F7EF] px-3 py-2 text-xs text-[#1B6B44]">{notice}</p>}
+      {notice && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">{notice}</p>}
 
       {view && (
         <>
-          <p className="text-sm font-bold text-[#5B2B3F]">
+          <p className="text-sm font-semibold text-[#45303F]">
             {view.learner.display_name} · trạng thái:{' '}
             {stored ? STATUS_LABELS[stored.status] : 'chưa tạo báo cáo'}
           </p>
           <Disclaimer text={view.estimate_disclaimer} />
-          <section className="space-y-2 rounded-2xl border border-[#FFE0EC] bg-white p-4">
-            <h4 className="text-sm font-extrabold text-[#5B2B3F]">Điểm trong tuần (góc nhìn giáo viên)</h4>
+          <section className="space-y-2 rounded-2xl border border-[#F3E3E3] bg-white p-5">
+            <h4 className="text-base font-semibold text-[#45303F]">Điểm trong tuần (góc nhìn giáo viên)</h4>
             {view.records.length === 0 ? (
-              <p className="text-xs text-[#8B6275]">Học viên chưa có bài chấm nào trong tuần này.</p>
+              <p className="text-sm text-[#75606F]">Học viên chưa có bài chấm nào trong tuần này.</p>
             ) : (
-              <ul className="divide-y divide-[#FFE0EC] text-sm">
+              <ul className="divide-y divide-[#F3E3E3] text-sm">
                 {view.records.map((r) => (
-                  <li key={r.record_id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-[#5B2B3F]">
+                  <li key={r.record_id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-[#45303F]">
                     <span>
-                      <b>{SKILL_NAMES[r.skill]}</b> · AI {r.ai_band.toFixed(1)} · {formatTime(r.created_at)}
-                      {r.review_reason && <span className="ml-2 text-[11px] text-[#8A5A00]">({REASON_LABELS[r.review_reason]})</span>}
+                      <span className="font-semibold">{SKILL_NAMES[r.skill]}</span> · AI <span className="tabular-nums">{r.ai_band.toFixed(1)}</span> · {formatTime(r.created_at)}
+                      {r.review_reason && <span className="ml-2 text-xs text-amber-800">({REASON_LABELS[r.review_reason]})</span>}
                     </span>
                     <BandChip band={r.visible_band} source={r.band_source} />
                   </li>
@@ -122,9 +122,9 @@ export const TeacherWeekPanel: React.FC<Props> = ({ learnerId, onChanged, refres
           {stored?.report ? (
             <ReportView report={stored.report} />
           ) : (
-            <p className="text-xs text-[#8B6275]">
+            <p className="text-sm text-[#75606F]">
               {stored?.status === 'awaiting_review'
-                ? 'Báo cáo đang chờ giáo viên duyệt các điểm ở tab "Duyệt điểm"; sau khi duyệt xong workflow tự chạy tiếp.'
+                ? 'Báo cáo đang chờ giáo viên duyệt các điểm ở tab "Duyệt điểm"; duyệt xong thì báo cáo tự hoàn tất.'
                 : 'Chưa có báo cáo cho tuần này.'}
             </p>
           )}

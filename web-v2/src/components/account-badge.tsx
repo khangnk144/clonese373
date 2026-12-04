@@ -53,13 +53,29 @@ export const AccountBadge: React.FC<AccountBadgeProps> = ({ busy, variant, onBef
     );
   }
 
+  // Bar: initial avatar, name over role, icon-only sign-out (named for screen readers and on hover).
+  const initial = user.display_name.trim().split(/\s+/).pop()?.charAt(0).toUpperCase() ?? '?';
   return (
-    <div className="hidden items-center gap-2 lg:flex">
-      <span title={user.display_name} className="hidden max-w-[9rem] truncate text-sm font-semibold text-ink xl:block">
-        {user.display_name}
+    <div className="hidden items-center gap-2.5 border-l border-line pl-3 lg:flex">
+      <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blush-50 text-sm font-semibold text-blush-700">
+        {initial}
       </span>
-      <RoleChip role={role} />
-      {button}
+      <span className="min-w-0 leading-tight">
+        <span title={user.display_name} className="block max-w-[9rem] truncate text-sm font-medium text-ink xl:max-w-[11rem]">
+          {user.display_name}
+        </span>
+        <span className="block text-xs text-ink-soft">{ROLE_LABEL[role]}</span>
+      </span>
+      <button
+        type="button"
+        onClick={signOut}
+        disabled={busy}
+        aria-label="Đăng xuất"
+        title="Đăng xuất"
+        className={`flex h-8 w-8 items-center justify-center rounded-lg text-ink-soft transition-colors hover:bg-cream-100 hover:text-ink disabled:cursor-not-allowed disabled:opacity-60 ${NAV_FOCUS_RING}`}
+      >
+        <LogOut className="h-4 w-4" aria-hidden="true" />
+      </button>
     </div>
   );
 };

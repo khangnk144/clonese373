@@ -8,19 +8,19 @@ import { WritingDiagramFigure } from './WritingDiagramFigure';
 export const WritingPromptCard: React.FC<{ item: WritingItemView }> = ({ item }) => (
   <div className="space-y-4">
     <div className="flex flex-wrap items-center gap-2">
-      <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase bg-[#FFF0F6] text-[#E04A86] border border-[#FFCCD9]">
+      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FFF5F8] text-[#C73C78]">
         {TASK_TYPE_NAMES[item.task_type]}
       </span>
-      <span className="text-xs text-[#8B6275]">{questionTypeName(item.question_type)}</span>
-      <span className="text-xs text-[#8B6275]">· Tối thiểu {item.min_words} từ</span>
-      <span className="text-xs text-[#8B6275] flex items-center gap-1">
-        <Clock className="w-3 h-3" /> Gợi ý {item.time_minutes} phút
+      <span className="text-sm text-[#75606F]">{questionTypeName(item.question_type)}</span>
+      <span className="text-sm text-[#75606F] tabular-nums">Tối thiểu {item.min_words} từ</span>
+      <span className="text-sm text-[#75606F] flex items-center gap-1 tabular-nums">
+        <Clock className="w-4 h-4" /> Gợi ý {item.time_minutes} phút
       </span>
     </div>
 
-    <div className="p-4 rounded-2xl bg-[#FFF9FC] border border-[#FFE6F0] space-y-1">
-      <span className="text-[11px] font-bold text-[#8B6275] uppercase">Đề bài:</span>
-      <p className="text-sm font-semibold text-[#5B2B3F] whitespace-pre-line">{item.prompt}</p>
+    <div className="p-4 rounded-2xl bg-[#FFFCFA] border border-[#F3E3E3] space-y-1.5">
+      <span className="text-sm font-semibold text-[#45303F]">Đề bài</span>
+      <p className="text-sm text-[#45303F] leading-relaxed whitespace-pre-line">{item.prompt}</p>
     </div>
 
     {item.charts && item.charts.length > 0 && (
@@ -37,8 +37,8 @@ export const WritingPromptCard: React.FC<{ item: WritingItemView }> = ({ item })
     )}
 
     {item.data_note && (
-      <p className="text-[11px] text-[#8B6275] flex items-start gap-1.5">
-        <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#E04A86]" /> {item.data_note}
+      <p className="text-xs text-[#75606F] flex items-start gap-1.5">
+        <Info className="w-4 h-4 shrink-0 text-[#C73C78]" /> {item.data_note}
       </p>
     )}
   </div>

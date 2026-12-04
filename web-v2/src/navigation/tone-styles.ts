@@ -7,24 +7,19 @@ export interface ToneStyle {
   bubble: string;
   /** Badge chip. */
   chip: string;
-  /** Decorative ✦ marker before section titles. */
-  marker: string;
 }
 
 export const TONE_STYLES: Readonly<Record<Tone, ToneStyle>> = {
   peach: {
     bubble: 'bg-peach-100 text-peach-700',
     chip: 'bg-peach-100 text-peach-700',
-    marker: 'text-peach-700',
   },
   blush: {
     bubble: 'bg-blush-100 text-blush-600',
     chip: 'bg-blush-100 text-blush-700',
-    marker: 'text-blush-500',
   },
   lavender: {
     bubble: 'bg-lavender-100 text-lavender-600',
     chip: 'bg-lavender-100 text-lavender-600',
-    marker: 'text-lavender-300',
   },
 };

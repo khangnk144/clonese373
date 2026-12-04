@@ -18,7 +18,7 @@ export const PageContextBar: React.FC<PageContextBarProps> = ({ currentUsecase, 
   const group = nav.groupOfItem(currentUsecase);
 
   return (
-    <div className="border-b border-line bg-cream-100">
+    <div className="border-b border-line bg-page">
       <div className="mx-auto flex min-h-12 max-w-6xl items-center px-4 py-2 sm:px-6">
         <nav aria-label="Vị trí trang" className="min-w-0">
           <ol className="flex items-center gap-1.5 text-sm">

@@ -14,7 +14,7 @@ interface FlipCardProps {
 // showing is aria-hidden so screen readers only meet the visible side.
 export const FlipCard: React.FC<FlipCardProps> = ({ card, flipped, onFlip }) => {
   const face =
-    'absolute inset-0 flex flex-col overflow-y-auto rounded-3xl border border-line bg-surface p-6 [backface-visibility:hidden]';
+    'absolute inset-0 flex flex-col overflow-y-auto rounded-2xl border border-line bg-surface p-6 [backface-visibility:hidden]';
   return (
     <div className="relative min-h-[300px] [perspective:1200px] sm:min-h-[360px]">
       <div
@@ -25,7 +25,7 @@ export const FlipCard: React.FC<FlipCardProps> = ({ card, flipped, onFlip }) => 
         <div
           aria-hidden={flipped}
           onClick={onFlip}
-          className={`${face} cursor-pointer items-center justify-center gap-4 shadow-[0_2px_12px_rgba(74,58,64,0.06)] ${
+          className={`${face} cursor-pointer items-center justify-center gap-4 shadow-sm ${
             flipped ? 'motion-reduce:hidden' : ''
           }`}
         >
@@ -37,7 +37,7 @@ export const FlipCard: React.FC<FlipCardProps> = ({ card, flipped, onFlip }) => 
           aria-hidden={!flipped}
           onClick={onFlip}
           // pt-12 / pb-16 keep text clear of the "Từ mới" pill (top-right) and the flip button (bottom-right).
-          className={`${face} cursor-pointer gap-3 pb-16 pt-12 text-left shadow-[0_2px_12px_rgba(74,58,64,0.06)] motion-safe:[transform:rotateY(180deg)] ${
+          className={`${face} cursor-pointer gap-3 pb-16 pt-12 text-left shadow-sm motion-safe:[transform:rotateY(180deg)] ${
             flipped ? '' : 'motion-reduce:hidden'
           }`}
         >
@@ -69,7 +69,7 @@ export const FlipCard: React.FC<FlipCardProps> = ({ card, flipped, onFlip }) => 
         type="button"
         onClick={onFlip}
         aria-label={flipped ? 'Lật về mặt từ' : 'Lật xem định nghĩa'}
-        className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-cream-100 text-ink-soft hover:bg-cream-200"
+        className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink-soft hover:bg-blush-50"
       >
         <Repeat2 className="h-5 w-5" aria-hidden="true" />
       </button>

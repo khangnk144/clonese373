@@ -19,11 +19,41 @@ export interface ReviewInput {
   note?: string;
 }
 
+/** One answered question of a Speaking submission. */
+export interface SubmissionTurn {
+  part: number | null;
+  question: string;
+  answer: string;
+}
+
+/** One task (essay) or one Speaking part (turns) of a learner's submission. */
+export interface SubmissionPart {
+  title: string;
+  prompt: string | null;
+  kind: 'essay' | 'turns';
+  text: string | null;
+  word_count: number | null;
+  turns: SubmissionTurn[] | null;
+}
+
+/** The learner's own work behind a score; `available` false carries the reason in `note`. */
+export interface TeacherSubmission {
+  record_id: string;
+  uc: string;
+  skill: string;
+  task: string | null;
+  available: boolean;
+  note: string | null;
+  parts: SubmissionPart[];
+}
+
 /** UC-10. Every number, label and permission is decided by the server; the UI only shows it. */
 export const reportsApi = {
   // Teacher (own classes only; another class answers 404).
   teacherClasses: () => request<{ estimate_disclaimer: string; classes: ClassOverview[] }>('/api/teacher/classes'),
   teacherReviews: () => request<ReviewQueue>('/api/teacher/reviews'),
+  teacherSubmission: (recordId: string) =>
+    request<TeacherSubmission>(`/api/teacher/reviews/${key(recordId)}/submission`),
   review: (recordId: string, input: ReviewInput) =>
     request<ReviewResult>(`/api/teacher/reviews/${key(recordId)}`, jsonPost(input)),
   learnerWeek: (learnerId: string, week?: string) =>

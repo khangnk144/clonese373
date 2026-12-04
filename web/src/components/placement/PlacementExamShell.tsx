@@ -35,7 +35,7 @@ export const PlacementExamShell: React.FC<Props> = ({ deadlineMs, onExit, onTime
           <span className="uc01-header-mark" aria-hidden="true">
             <GraduationCap size={18} />
           </span>
-          <span className="uc01-title-long">IELTS Adaptive Placement Test</span>
+          <span className="uc01-title-long">Kiểm tra đầu vào IELTS</span>
           <span className="uc01-title-short">Kiểm tra đầu vào</span>
         </h1>
         <div className="uc01-header-right">

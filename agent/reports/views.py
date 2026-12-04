@@ -17,7 +17,7 @@ ACTION_LABELS = {
     "view_report": "Xem báo cáo", "view_attempt": "Xem bài làm", "view_records": "Xem điểm",
     "review_approve": "Duyệt điểm", "review_adjust": "Sửa điểm", "review_reject": "Từ chối điểm",
     "publish_report": "Xuất bản báo cáo", "delete_data": "Xoá dữ liệu",
-    "access_denied": "Truy cập bị từ chối",
+    "access_denied": "Truy cập bị từ chối", "register": "Đăng ký",
 }
 STATUS_LABELS = {
     "processing": "Đang xử lý", "awaiting_review": "Chờ giáo viên duyệt điểm",

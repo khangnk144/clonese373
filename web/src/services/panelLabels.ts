@@ -17,9 +17,9 @@ export const ESCALATION_NAMES: Record<PanelEscalationCode, string> = {
 
 /** Steps shown while a panel run is in progress (same order the server runs them). */
 export const PANEL_STEPS = [
-  'Code kiểm tra một lần: đếm từ, đạo văn, lạc đề, câu hướng tới người chấm',
-  'Giám khảo A và B chấm độc lập (mỗi bên prompt, model riêng; không thấy kết quả của nhau)',
-  'Code đo độ lệch và quyết định có gọi moderator không',
+  'Hệ thống kiểm tra một lần: đếm từ, trùng bài mẫu, lạc đề, câu nhắm vào người chấm',
+  'Giám khảo A và B chấm độc lập (mỗi bên có hướng dẫn và mô hình riêng, không thấy kết quả của nhau)',
+  'Hệ thống đo độ lệch và quyết định có gọi moderator không',
   'Moderator (nếu vượt ngưỡng) chốt điểm hoặc chuyển giáo viên',
 ];
 
@@ -35,6 +35,8 @@ export const reasonLabel = (reason: string): string =>
     .map((r) => REASONS[r] ?? r)
     .join('; ');
 
+const DECISIONS: Record<string, string> = { resolved: 'chốt điểm', escalate_to_teacher: 'chuyển giáo viên' };
+
 const num = (v: unknown): string => (typeof v === 'number' ? String(v) : '…');
 const str = (v: unknown): string => (typeof v === 'string' && v ? v : '…');
 
@@ -44,13 +46,15 @@ export function panelEventLabel(e: TraceEvent): string {
     case 'panel_started':
       return 'Bắt đầu lượt chấm hội đồng';
     case 'checks_completed':
-      return `Kiểm tra bằng code (một lần, dùng chung): ${num(e.word_count)} từ`;
+      return `Hệ thống kiểm tra (một lần, dùng chung): ${num(e.word_count)} từ`;
     case 'examiner_started':
       return `Giám khảo ${str(e.examiner)} bắt đầu (${str(e.prompt_version)})`;
     case 'examiner_completed':
-      return `Giám khảo ${str(e.examiner)} nộp điểm: overall ${num(e.overall)} (${num(e.latency_ms)} ms)`;
+      return typeof e.overall === 'number'
+        ? `Giám khảo ${str(e.examiner)} nộp điểm: overall ${e.overall} (${num(e.latency_ms)} ms)`
+        : `Giám khảo ${str(e.examiner)} nộp điểm (điểm ẩn tới khi giáo viên duyệt) (${num(e.latency_ms)} ms)`;
     case 'independence_verified':
-      return 'Xác minh độc lập: cùng input do code dựng, không có output của bên kia trong input';
+      return 'Đã xác minh hai giám khảo chấm độc lập: cùng dữ liệu đầu vào, không bên nào thấy kết quả của bên kia';
     case 'disagreement':
       return `Độ lệch: tổng ${num(e.overall_diff)}, tiêu chí lớn nhất ${num(e.max_criterion_diff)} → ${
         e.triggered ? 'vượt ngưỡng' : 'trong ngưỡng'
@@ -62,13 +66,19 @@ export function panelEventLabel(e: TraceEvent): string {
     case 'moderator_started':
       return `Moderator bắt đầu (${str(e.prompt_version)})`;
     case 'moderator_completed':
-      return `Moderator ${e.valid ? 'xong' : 'không hợp lệ'}: ${str(e.decision)}, ${num(e.repairs)} lần sửa`;
+      return `Moderator ${e.valid ? 'xong' : 'trả kết quả không hợp lệ'}: ${DECISIONS[str(e.decision)] ?? str(e.decision)}, sửa kết quả ${num(e.repairs)} lần`;
     case 'escalated':
       return 'Chuyển giáo viên duyệt';
     case 'on_result_failed':
-      return 'Ghi kết quả vào hồ sơ thất bại (kết quả chấm vẫn được lưu)';
-    case 'panel_final':
-      return `Kết thúc: ${str(e.status)}${typeof e.final_overall === 'number' ? `, overall ${e.final_overall}` : ', chưa có điểm cuối'}`;
+      return 'Chưa ghi được điểm vào sổ điểm (kết quả chấm vẫn được lưu)';
+    case 'panel_final': {
+      const status = PANEL_STATUS_NAMES[e.status as PanelStatus] ?? str(e.status);
+      if (typeof e.final_overall === 'number') return `Kết thúc: ${status}, overall ${e.final_overall}`;
+      // Escalated runs have no final band; otherwise the band is masked while it awaits review.
+      return e.status === 'escalated_to_teacher' || e.status === 'failed'
+        ? `Kết thúc: ${status}, chưa có điểm cuối`
+        : `Kết thúc: ${status}; điểm đang chờ giáo viên duyệt nên chưa hiện`;
+    }
     case 'panel_failed':
       return 'Lượt chấm thất bại (bài đã lưu)';
     default:

@@ -3331,5 +3331,1501 @@
         }
       }
     ]
+  },
+  {
+    "item_id": "rd-oc-eo-trade-14",
+    "skill": "reading",
+    "question_type": "mixed_reading",
+    "topic": "Óc Eo Culture and Ancient Maritime Trade in the Mekong Delta",
+    "target_band": [
+      5.5,
+      7.0
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
+    "created_at": "2026-12-04",
+    "passage": "THE FORGOTTEN PORT OF ÓC EO\n\nA\nBeneath the flat, emerald rice paddies of An Giang province in southern Vietnam lies the imprint of one of early Southeast Asia's most cosmopolitan urban centres. Known to archaeologists as Óc Eo, the site flourished between the first and seventh centuries CE as a major port of the Funan polity, a loose confederation of riverine and coastal settlements recorded in Chinese diplomatic chronicles. For centuries, however, the city's timber buildings rotted away in the humid delta climate, leaving little visible above ground save for scattered brick mounds and low earthen embankments. It was only in the 1940s, when aerial photography revealed a vast geometric grid of silted-up canals and a rectangular moated enclosure, that scholars realized they were looking at a planned metropolis rather than an isolated village.\n\nB\nExcavations initiated by the French archaeologist Louis Malleret in 1944, and expanded by Vietnamese and international teams since the late twentieth century, have uncovered a startlingly diverse assemblage of artefacts. Alongside locally fired earthenware and tin amulets, diggers recovered Roman gold medallions bearing the likenesses of emperors Antoninus Pius and Marcus Aurelius, Persian glass beads, Indian seals inscribed in Brahmi script, and bronze mirrors from Han-dynasty China. Such finds demonstrate that Óc Eo was not a peripheral outpost; it functioned as a vital entrepôt linking the Indian Ocean world with the South China Sea long before the rise of later regional powers such as Angkor or Srivijaya.\n\nC\nGeography and hydraulic engineering together explain why this low-lying wetland became a commercial magnet. Positioned near the southern tip of the Indochinese peninsula, the delta lay directly along the seasonal monsoon routes used by merchant vessels sailing between India and China. Because ancient ships relied on predictable wind reversals, sailors often had to wait for months before continuing their journeys, creating a steady demand for safe harbours, fresh water, and repair facilities. To make the marshy terrain habitable and navigable, Óc Eo's inhabitants dug an intricate network of straight canals stretching dozens of kilometres. These waterways simultaneously drained excess floodwater for wet-rice agriculture and connected the inland urban core to the Gulf of Thailand, allowing cargo boats to reach workshops and warehouses deep inside the delta.\n\nD\nBeyond transshipping foreign luxury goods, Óc Eo was a sophisticated manufacturing hub in its own right. Archaeological trenches have revealed specialised artisan quarters containing crucibles, stone moulds, slag heaps, and unfinished gemstones. Local craftspeople imported raw glass ingots and semi-precious stones such as carnelian and agate, transforming them into finely drilled beads and signet rings for export. Goldsmiths produced delicate repoussé plaques and filigree jewellery that combined Indian religious motifs with distinctly local stylistic flourishes. This evidence challenges an older colonial-era assumption that early Southeast Asian societies were merely passive recipients of Indian or Chinese civilization; instead, Óc Eo's workshops actively adapted foreign technologies to suit regional tastes and markets.\n\nE\nLife in the port was shaped by constant water, and its architecture reflected that reality. While religious sanctuaries—dedicated predominantly to Hindu deities such as Vishnu and Shiva, as well as to the Buddha—were constructed on solid brick foundations atop natural granite outcrops like Mount Ba Thê, ordinary dwellings were built on wooden stilts over the canals and floodplains. Excavated house posts of ironwood and palm-leaf roofing fragments suggest an amphibious cityscape not unlike the floating and stilt-house communities still found in parts of the Mekong Delta today. Such elevated structures protected residents from seasonal inundation and allowed waste to be washed away by tidal currents.\n\nF\nBy the late sixth and seventh centuries, however, Óc Eo's fortunes began to wane. Historians point to a convergence of economic and environmental pressures rather than a single catastrophic invasion. Shifts in maritime trade routes played a decisive role: as navigators mastered direct open-sea voyages through the Strait of Malacca, ships no longer needed to hug the coast of the Gulf of Thailand or unload cargo across the Malay Peninsula. At the same time, political power in the region was consolidating inland around the Chenla kingdoms of modern-day Cambodia, drawing tribute and labour away from the coastal delta. Sedimentation may also have gradually choked the port's artificial canals, raising the cost of maintaining navigable channels.\n\nG\nToday, Óc Eo is the focus of renewed conservation efforts and an ongoing nomination for UNESCO World Heritage status. Modern geophysical surveys, including ground-penetrating radar and satellite imagery, continue to map buried brick temples and ancient waterways without disturbing the surrounding farmland. Yet preservation remains a delicate balancing act. Intensive agriculture, canal dredging, and illicit looting have damaged several peripheral mounds over the past decades. Protecting what remains requires not only legal safeguards and museum displays, but also the active involvement of local farming communities whose ancestors have lived above this submerged crossroads for generations.",
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
+      "proposed_at": "2026-12-04",
+      "guide": "docs/uc01-placement.md §9",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "questions": [
+      {
+        "question_id": "rd-oc-eo-trade-14-q1",
+        "question_type": "matching",
+        "question_text": "Paragraph A",
+        "answer_key": "ii",
+        "evidence_span": "It was only in the 1940s, when aerial photography revealed a vast geometric grid of silted-up canals and a rectangular moated enclosure, that scholars realized they were looking at a planned metropolis rather than an isolated village.",
+        "explanation": "Paragraph A describes how Óc Eo remained hidden beneath rice paddies until 1940s aerial photography revealed it was a planned city."
+      },
+      {
+        "question_id": "rd-oc-eo-trade-14-q2",
+        "question_type": "matching",
+        "question_text": "Paragraph B",
+        "answer_key": "i",
+        "evidence_span": "diggers recovered Roman gold medallions bearing the likenesses of emperors Antoninus Pius and Marcus Aurelius, Persian glass beads, Indian seals inscribed in Brahmi script, and bronze mirrors from Han-dynasty China.",
+        "explanation": "Paragraph B lists artefacts from Rome, Persia, India, and China, proving Óc Eo's role in a wide international trade network."
+      },
+      {
+        "question_id": "rd-oc-eo-trade-14-q3",
+        "question_type": "matching",
+        "question_text": "Paragraph C",
+        "answer_key": "vii",
+        "evidence_span": "Geography and hydraulic engineering together explain why this low-lying wetland became a commercial magnet.",
+        "explanation": "Paragraph C explains how Óc Eo's position on monsoon routes and its engineered canal network enabled trade and agriculture."
+      },
+      {
+        "question_id": "rd-oc-eo-trade-14-q4",
+        "question_type": "matching",
+        "question_text": "Paragraph D",
+        "answer_key": "v",
+        "evidence_span": "Beyond transshipping foreign luxury goods, Óc Eo was a sophisticated manufacturing hub in its own right.",
+        "explanation": "Paragraph D focuses on Óc Eo's artisan quarters, bead-making, and goldsmithing workshops."
+      },
+      {
+        "question_id": "rd-oc-eo-trade-14-q5",
+        "question_type": "matching",
+        "question_text": "Paragraph E",
+        "answer_key": "iii",
+        "evidence_span": "Life in the port was shaped by constant water, and its architecture reflected that reality.",
+        "explanation": "Paragraph E describes how temples were built on rocky outcrops while ordinary homes stood on wooden stilts over the floodplains."
+      },
+      {
+        "question_id": "rd-oc-eo-trade-14-q6",
+        "question_type": "matching",
+        "question_text": "Paragraph F",
+        "answer_key": "iv",
+        "evidence_span": "Historians point to a convergence of economic and environmental pressures rather than a single catastrophic invasion.",
+        "explanation": "Paragraph F outlines shifting sea routes, inland political consolidation, and canal sedimentation as combined causes of Óc Eo's decline."
+      },
+      {
+        "question_id": "rd-oc-eo-trade-14-q7",
+        "question_type": "matching",
+        "question_text": "Paragraph G",
+        "answer_key": "vi",
+        "evidence_span": "Today, Óc Eo is the focus of renewed conservation efforts and an ongoing nomination for UNESCO World Heritage status... Intensive agriculture, canal dredging, and illicit looting have damaged several peripheral mounds over the past decades.",
+        "explanation": "Paragraph G discusses current conservation, UNESCO nomination, non-invasive surveys, and modern threats to the archaeological site."
+      },
+      {
+        "question_id": "rd-oc-eo-trade-14-q8",
+        "question_type": "true_false_not_given",
+        "question_text": "Before the 1940s, the timber structures of Óc Eo were still well preserved above ground.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "For centuries, however, the city's timber buildings rotted away in the humid delta climate, leaving little visible above ground save for scattered brick mounds and low earthen embankments.",
+        "explanation": "Paragraph A states that the timber buildings rotted away in the humid climate, leaving almost nothing visible above ground.",
+        "difficulty": "low"
+      },
+      {
+        "question_id": "rd-oc-eo-trade-14-q9",
+        "question_type": "true_false_not_given",
+        "question_text": "Louis Malleret was the first archaeologist to discover Roman gold medallions anywhere in Southeast Asia.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "Not Given",
+        "evidence_span": "",
+        "explanation": "Paragraph B notes that Malleret began excavations in 1944 and that Roman medallions were recovered at Óc Eo, but it does not state whether he was the first to find them in Southeast Asia.",
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-oc-eo-trade-14-q10",
+        "question_type": "true_false_not_given",
+        "question_text": "Óc Eo's canal network served both agricultural and commercial purposes.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "These waterways simultaneously drained excess floodwater for wet-rice agriculture and connected the inland urban core to the Gulf of Thailand, allowing cargo boats to reach workshops and warehouses deep inside the delta.",
+        "explanation": "Paragraph C explicitly confirms that the canals drained floodwater for farming and enabled cargo boats to reach inland workshops.",
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-oc-eo-trade-14-q11",
+        "question_type": "true_false_not_given",
+        "question_text": "Ground-penetrating radar helps researchers to map buried structures at Óc Eo without digging up the farmland around the site.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "Modern geophysical surveys, including ground-penetrating radar and satellite imagery, continue to map buried brick temples and ancient waterways without disturbing the surrounding farmland.",
+        "explanation": "Paragraph G confirms that ground-penetrating radar helps map buried temples and waterways without disturbing surrounding farmland.",
+        "difficulty": "high"
+      },
+      {
+        "question_id": "rd-oc-eo-trade-14-q12",
+        "question_type": "short_answer",
+        "question_text": "Rather than simply copying foreign culture, Óc Eo's workshops adapted foreign ______ to suit regional tastes and markets.",
+        "answer_key": "technologies",
+        "evidence_span": "instead, Óc Eo's workshops actively adapted foreign technologies to suit regional tastes and markets",
+        "explanation": "Paragraph D (same fact as the teammate's TFNG statement on the colonial-era view).",
+        "word_limit": 1,
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-oc-eo-trade-14-q13",
+        "question_type": "short_answer",
+        "question_text": "Ordinary homes in Óc Eo stood on wooden ______ over the canals and floodplains.",
+        "answer_key": "stilts",
+        "evidence_span": "ordinary dwellings were built on wooden stilts over the canals and floodplains",
+        "explanation": "Paragraph E (same fact as the teammate's TFNG statement on religious buildings).",
+        "word_limit": 1,
+        "difficulty": "low"
+      }
+    ],
+    "question_groups": [
+      {
+        "group_id": "rd-oc-eo-trade-14-g1",
+        "type": "matching_headings",
+        "question_ids": [
+          "rd-oc-eo-trade-14-q1",
+          "rd-oc-eo-trade-14-q2",
+          "rd-oc-eo-trade-14-q3",
+          "rd-oc-eo-trade-14-q4",
+          "rd-oc-eo-trade-14-q5",
+          "rd-oc-eo-trade-14-q6",
+          "rd-oc-eo-trade-14-q7"
+        ],
+        "instruction": "The passage has seven paragraphs, A–G.\nChoose the correct heading for each paragraph from the list of headings below.\nWrite the correct number, i–viii, next to each paragraph.",
+        "options_title": "List of Headings",
+        "options": [
+          {
+            "label": "i",
+            "text": "Evidence of a global trading network"
+          },
+          {
+            "label": "ii",
+            "text": "Rediscovering a hidden urban landscape"
+          },
+          {
+            "label": "iii",
+            "text": "Adapting housing to a watery environment"
+          },
+          {
+            "label": "iv",
+            "text": "Multiple factors behind the port's decline"
+          },
+          {
+            "label": "v",
+            "text": "Local craftsmanship and industrial production"
+          },
+          {
+            "label": "vi",
+            "text": "Modern threats and efforts to protect the site"
+          },
+          {
+            "label": "vii",
+            "text": "How location and water management drove commerce"
+          },
+          {
+            "label": "viii",
+            "text": "Military conflicts that destroyed the Funan polity"
+          }
+        ],
+        "reuse": false
+      },
+      {
+        "group_id": "rd-oc-eo-trade-14-g2",
+        "type": "true_false_not_given",
+        "question_ids": [
+          "rd-oc-eo-trade-14-q8",
+          "rd-oc-eo-trade-14-q9",
+          "rd-oc-eo-trade-14-q10",
+          "rd-oc-eo-trade-14-q11"
+        ],
+        "instruction": "Do the following statements agree with the information given in the passage?\nWrite\nTRUE if the statement agrees with the information\nFALSE if the statement contradicts the information\nNOT GIVEN if there is no information on this"
+      },
+      {
+        "group_id": "rd-oc-eo-trade-14-g3",
+        "type": "sentence_completion",
+        "question_ids": [
+          "rd-oc-eo-trade-14-q12",
+          "rd-oc-eo-trade-14-q13"
+        ],
+        "instruction": "Complete the sentences below.\nChoose ONE WORD ONLY from the passage for each answer."
+      }
+    ],
+    "revision_log": [
+      {
+        "date": "2026-12-04",
+        "by": "nhom-38 — reading import from datav1",
+        "summary": "Imported from branch datav1 item rd-oc-eo-trade-10 (author BNgocsayhiii); passage unchanged; converted to question_groups. TFNG q11/q12 (both False) rewritten as sentence completion so the passage has three task types; per-question difficulty kept on TFNG/completion, dropped on matching (mock only). TFNG on ground-penetrating radar reworded (dropped 'active', which the passage does not say).",
+        "details": "docs/bank/changes-2026-12.md"
+      }
+    ]
+  },
+  {
+    "item_id": "rd-seaweed-bioplastic-16",
+    "skill": "reading",
+    "question_type": "mixed_reading",
+    "topic": "Seaweed-Based Bioplastics as an Alternative to Conventional Packaging",
+    "target_band": [
+      5.5,
+      7.0
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
+    "created_at": "2026-12-04",
+    "passage": "PACKAGING FROM THE SEA\n\nA\nEvery year, the world produces more than 400 million tonnes of petroleum-based plastic, nearly forty percent of which is used for single-use packaging that is discarded within minutes of being opened. Because conventional polymers resist microbial breakdown, they persist in landfills and oceans for centuries, fragmenting into microplastics that enter marine food webs. In the search for genuinely biodegradable substitutes, bioplastics derived from terrestrial crops such as corn starch and sugarcane have attracted early investment. Yet these first-generation bioplastics carry their own environmental trade-offs: they compete with food production for arable land, demand substantial freshwater and chemical fertilisers, and frequently require high-temperature industrial composting facilities to break down.\n\nB\nAgainst this backdrop, marine macroalgae—commonly known as seaweed—have emerged as a compelling alternative feedstock. Seaweed grows rapidly in coastal waters without requiring a single drop of freshwater, synthetic fertiliser, or agricultural land. Some brown kelp species can lengthen by up to half a metre per day under favourable conditions. Even more attractively, seaweed cultivation can deliver positive ecological side effects: as the algae grow, they absorb dissolved carbon dioxide and excess nitrogen and phosphorus runoff from coastal farms, helping to curb harmful algal blooms and local ocean acidification.\n\nC\nThe secret to seaweed's usefulness in materials science lies in its cell walls, which are rich in long-chain polysaccharides such as alginate (extracted from brown seaweed), agar, and carrageenan (both obtained from red seaweed). When purified and mixed with water and natural plasticisers like glycerol, these biopolymers form flexible, transparent films that closely resemble conventional plastic wrap. Unlike polylactic acid (PLA) made from corn, untreated seaweed films can decompose naturally in ordinary home compost bins or soil within four to six weeks, leaving behind no toxic residues. In fact, because the base polymers are food-grade, some prototypes are completely edible, allowing instant-noodle seasoning sachets or single-serve sauce pouches to dissolve directly into hot water.\n\nD\nOver the past decade, several startups have moved seaweed packaging from laboratory benches into commercial trials. In London, a company called Notpla gained international attention after supplying tens of thousands of seaweed-lined water bubbles to runners during the 2019 London Marathon, replacing traditional plastic cups. The firm has since pivoted toward seaweed-based coatings for takeaway food boxes, which normally rely on thin layers of petroleum plastic to resist grease and moisture. In Indonesia—one of the world's largest seaweed producers—entrepreneurs have developed seaweed-based wrappers for local snacks and soap bars, aiming to curb plastic waste entering the archipelago's rivers while creating higher-value markets for coastal farming families.\n\nE\nDespite these promising milestones, seaweed bioplastics face formidable technical hurdles before they can replace conventional packaging on a global scale. Their greatest weakness is sensitivity to moisture. Because alginate and agar are naturally hydrophilic—meaning they attract water—pure seaweed films tend to swell, soften, or lose mechanical strength in humid environments or when holding liquid products for extended periods. They also generally exhibit lower tensile strength and poorer oxygen-barrier performance than polyethylene or polypropylene, which limits their suitability for perishable foods that require a shelf life of several months.\n\nF\nMaterials scientists are actively experimenting with ways to overcome these limitations without sacrificing biodegradability. One strategy involves blending seaweed polysaccharides with other natural polymers, such as cellulose fibres or chitosan derived from crustacean shells, to reinforce the film's structure. Another approach uses thin coatings of plant-derived waxes—like carnauba or beeswax—to create a water-repellent surface. However, every additional processing step adds complexity and expense. At present, seaweed-based packaging typically costs two to five times more to manufacture than conventional petroleum plastic, a price gap that makes mass-market supermarkets reluctant to switch without regulatory pressure.\n\nG\nScaling up raw material supply presents a further challenge. Although global seaweed aquaculture already harvests over 35 million tonnes annually, the vast majority is destined for human food, cosmetics, and animal feed, and is concentrated in a handful of Asian nations such as China, Indonesia, and the Philippines. Expanding offshore farms to supply a global packaging industry will require careful marine spatial planning to avoid disrupting seagrass meadows, coral reefs, or shipping lanes. Nonetheless, as governments tighten bans on single-use plastics and consumers grow increasingly wary of persistent waste, seaweed bioplastics are poised to carve out a significant niche—not as a silver bullet for every packaging need, but as a practical, regenerative solution for short-lived wrappers, coatings, and sachets.",
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
+      "proposed_at": "2026-12-04",
+      "guide": "docs/uc01-placement.md §9",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "questions": [
+      {
+        "question_id": "rd-seaweed-bioplastic-16-q1",
+        "question_type": "matching",
+        "question_text": "a comparison between the decomposition requirements of corn-based and seaweed-based films",
+        "answer_key": "C",
+        "evidence_span": "Unlike polylactic acid (PLA) made from corn, untreated seaweed films can decompose naturally in ordinary home compost bins or soil within four to six weeks, leaving behind no toxic residues.",
+        "explanation": "Paragraph C contrasts PLA made from corn with untreated seaweed films that decompose in ordinary home compost bins."
+      },
+      {
+        "question_id": "rd-seaweed-bioplastic-16-q2",
+        "question_type": "matching",
+        "question_text": "an example of seaweed packaging being tested at a major sporting event",
+        "answer_key": "D",
+        "evidence_span": "In London, a company called Notpla gained international attention after supplying tens of thousands of seaweed-lined water bubbles to runners during the 2019 London Marathon, replacing traditional plastic cups.",
+        "explanation": "Paragraph D describes Notpla supplying seaweed water bubbles at the 2019 London Marathon."
+      },
+      {
+        "question_id": "rd-seaweed-bioplastic-16-q3",
+        "question_type": "matching",
+        "question_text": "the environmental benefits of farming seaweed in coastal waters",
+        "answer_key": "B",
+        "evidence_span": "as the algae grow, they absorb dissolved carbon dioxide and excess nitrogen and phosphorus runoff from coastal farms, helping to curb harmful algal blooms and local ocean acidification.",
+        "explanation": "Paragraph B details how seaweed farming absorbs carbon dioxide and agricultural runoff, reducing algal blooms and ocean acidification."
+      },
+      {
+        "question_id": "rd-seaweed-bioplastic-16-q4",
+        "question_type": "matching",
+        "question_text": "the current cost disadvantage of seaweed packaging compared with petroleum plastic",
+        "answer_key": "F",
+        "evidence_span": "At present, seaweed-based packaging typically costs two to five times more to manufacture than conventional petroleum plastic, a price gap that makes mass-market supermarkets reluctant to switch without regulatory pressure.",
+        "explanation": "Paragraph F states that seaweed-based packaging costs two to five times more than conventional petroleum plastic."
+      },
+      {
+        "question_id": "rd-seaweed-bioplastic-16-q5",
+        "question_type": "matching",
+        "question_text": "reasons why land-crop bioplastics are not an ideal environmental solution",
+        "answer_key": "A",
+        "evidence_span": "Yet these first-generation bioplastics carry their own environmental trade-offs: they compete with food production for arable land, demand substantial freshwater and chemical fertilisers, and frequently require high-temperature industrial composting facilities to break down.",
+        "explanation": "Paragraph A outlines the land, water, fertiliser, and industrial composting drawbacks of crop-based bioplastics."
+      },
+      {
+        "question_id": "rd-seaweed-bioplastic-16-q6",
+        "question_type": "matching",
+        "question_text": "potential ecological and logistical concerns about expanding offshore seaweed farms",
+        "answer_key": "G",
+        "evidence_span": "Expanding offshore farms to supply a global packaging industry will require careful marine spatial planning to avoid disrupting seagrass meadows, coral reefs, or shipping lanes.",
+        "explanation": "Paragraph G highlights the need for marine spatial planning to protect habitats and shipping lanes when scaling up."
+      },
+      {
+        "question_id": "rd-seaweed-bioplastic-16-q7",
+        "question_type": "matching",
+        "question_text": "why pure seaweed films struggle to protect foods that need a long shelf life",
+        "answer_key": "E",
+        "evidence_span": "They also generally exhibit lower tensile strength and poorer oxygen-barrier performance than polyethylene or polypropylene, which limits their suitability for perishable foods that require a shelf life of several months.",
+        "explanation": "Paragraph E explains that moisture sensitivity, lower tensile strength, and poorer oxygen barriers limit shelf life."
+      },
+      {
+        "question_id": "rd-seaweed-bioplastic-16-q8",
+        "question_type": "short_answer",
+        "question_text": "Under good conditions, certain species of brown kelp can grow by as much as ______ each day.",
+        "answer_key": "half a metre",
+        "evidence_span": "Some brown kelp species can lengthen by up to half a metre per day under favourable conditions.",
+        "explanation": "Paragraph B states that some brown kelp species can lengthen by up to half a metre per day.",
+        "word_limit": 3,
+        "accepted_answers": [
+          "half a meter"
+        ],
+        "difficulty": "low"
+      },
+      {
+        "question_id": "rd-seaweed-bioplastic-16-q9",
+        "question_type": "short_answer",
+        "question_text": "Alginate is obtained from ______, while agar and carrageenan come from red seaweed.",
+        "answer_key": "brown seaweed",
+        "evidence_span": "The secret to seaweed's usefulness in materials science lies in its cell walls, which are rich in long-chain polysaccharides such as alginate (extracted from brown seaweed), agar, and carrageenan (both obtained from red seaweed).",
+        "explanation": "Paragraph C notes that alginate is extracted from 'brown seaweed'.",
+        "word_limit": 3,
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-seaweed-bioplastic-16-q10",
+        "question_type": "short_answer",
+        "question_text": "Notpla has shifted its focus to producing seaweed-based coatings for ______.",
+        "answer_key": "takeaway food boxes",
+        "evidence_span": "The firm has since pivoted toward seaweed-based coatings for takeaway food boxes, which normally rely on thin layers of petroleum plastic to resist grease and moisture.",
+        "explanation": "Paragraph D states that Notpla pivoted toward seaweed-based coatings for 'takeaway food boxes'.",
+        "word_limit": 3,
+        "accepted_answers": [
+          "food boxes",
+          "take-away food boxes"
+        ],
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-seaweed-bioplastic-16-q11",
+        "question_type": "short_answer",
+        "question_text": "Pure seaweed films soften in humid conditions because alginate and agar are naturally ______.",
+        "answer_key": "hydrophilic",
+        "evidence_span": "Because alginate and agar are naturally hydrophilic—meaning they attract water—pure seaweed films tend to swell, soften, or lose mechanical strength in humid environments or when holding liquid products for extended periods.",
+        "explanation": "Paragraph E explains that alginate and agar are naturally 'hydrophilic' (water-attracting).",
+        "word_limit": 2,
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-seaweed-bioplastic-16-q12",
+        "question_type": "short_answer",
+        "question_text": "To strengthen seaweed films, researchers may blend them with cellulose fibres or ______ from crustacean shells.",
+        "answer_key": "chitosan",
+        "evidence_span": "One strategy involves blending seaweed polysaccharides with other natural polymers, such as cellulose fibres or chitosan derived from crustacean shells, to reinforce the film's structure.",
+        "explanation": "Paragraph F mentions 'chitosan' derived from crustacean shells as a reinforcing natural polymer.",
+        "word_limit": 2,
+        "difficulty": "high"
+      },
+      {
+        "question_id": "rd-seaweed-bioplastic-16-q13",
+        "question_type": "short_answer",
+        "question_text": "Most of the seaweed harvested today is used for human food, cosmetics and ______.",
+        "answer_key": "animal feed",
+        "evidence_span": "Although global seaweed aquaculture already harvests over 35 million tonnes annually, the vast majority is destined for human food, cosmetics, and animal feed",
+        "explanation": "Paragraph G states that most harvested seaweed goes to human food, cosmetics, and 'animal feed'.",
+        "word_limit": 2,
+        "difficulty": "high"
+      }
+    ],
+    "question_groups": [
+      {
+        "group_id": "rd-seaweed-bioplastic-16-g1",
+        "type": "matching_information",
+        "question_ids": [
+          "rd-seaweed-bioplastic-16-q1",
+          "rd-seaweed-bioplastic-16-q2",
+          "rd-seaweed-bioplastic-16-q3",
+          "rd-seaweed-bioplastic-16-q4",
+          "rd-seaweed-bioplastic-16-q5",
+          "rd-seaweed-bioplastic-16-q6",
+          "rd-seaweed-bioplastic-16-q7"
+        ],
+        "instruction": "The passage has seven paragraphs, A–G.\nWhich paragraph contains the following information?\nWrite the correct letter, A–G.\nNB You may use any letter more than once.",
+        "options": [
+          {
+            "label": "A",
+            "text": "Paragraph A"
+          },
+          {
+            "label": "B",
+            "text": "Paragraph B"
+          },
+          {
+            "label": "C",
+            "text": "Paragraph C"
+          },
+          {
+            "label": "D",
+            "text": "Paragraph D"
+          },
+          {
+            "label": "E",
+            "text": "Paragraph E"
+          },
+          {
+            "label": "F",
+            "text": "Paragraph F"
+          },
+          {
+            "label": "G",
+            "text": "Paragraph G"
+          }
+        ],
+        "reuse": true
+      },
+      {
+        "group_id": "rd-seaweed-bioplastic-16-g2",
+        "type": "sentence_completion",
+        "question_ids": [
+          "rd-seaweed-bioplastic-16-q8",
+          "rd-seaweed-bioplastic-16-q9",
+          "rd-seaweed-bioplastic-16-q10"
+        ],
+        "instruction": "Complete the sentences below.\nChoose NO MORE THAN THREE WORDS from the passage for each answer."
+      },
+      {
+        "group_id": "rd-seaweed-bioplastic-16-g3",
+        "type": "summary_completion",
+        "question_ids": [
+          "rd-seaweed-bioplastic-16-q11",
+          "rd-seaweed-bioplastic-16-q12",
+          "rd-seaweed-bioplastic-16-q13"
+        ],
+        "instruction": "Complete the summary below.\nChoose NO MORE THAN TWO WORDS from the passage for each answer.",
+        "template": {
+          "title": "Problems still to be solved",
+          "lines": [
+            "Pure seaweed films lose strength in damp conditions because alginate and agar are naturally {rd-seaweed-bioplastic-16-q11}. To reinforce the films, scientists blend them with other natural polymers such as cellulose fibres or {rd-seaweed-bioplastic-16-q12}, which is made from crustacean shells. Supplying enough raw material is also difficult, because most of the seaweed farmed today is used for human food, cosmetics and {rd-seaweed-bioplastic-16-q13}."
+          ]
+        }
+      }
+    ],
+    "revision_log": [
+      {
+        "date": "2026-12-04",
+        "by": "nhom-38 — reading import from datav1",
+        "summary": "Imported from branch datav1 item rd-seaweed-bioplastic-12 (author BNgocsayhiii); passage unchanged; converted to question_groups. q8 'half a metre' is three words but had word_limit 2: the sentence group now says NO MORE THAN THREE WORDS; q11-q13 form a summary so the passage has three task types. q9 reworded so 'cell walls' cannot fill the blank.",
+        "details": "docs/bank/changes-2026-12.md"
+      }
+    ]
+  },
+  {
+    "item_id": "rd-bilingual-brain-15",
+    "skill": "reading",
+    "question_type": "mixed_reading",
+    "topic": "The Bilingual Brain: Cognitive Control and Neural Plasticity",
+    "target_band": [
+      6.0,
+      7.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
+    "created_at": "2026-12-04",
+    "passage": "HOW TWO LANGUAGES RESHAPE THE MIND\n\nA\nFor much of the twentieth century, educators and psychologists in Western countries viewed childhood bilingualism with suspicion. Early studies, many of which failed to control for socioeconomic status or educational access, claimed that exposing young children to two languages caused \"mental confusion\" and delayed academic progress. Parents from immigrant families were routinely advised to abandon their heritage language at home so that their children could master the dominant school language without interference. Over the past four decades, however, advances in neuroimaging and developmental psychology have thoroughly overturned this deficit model, revealing that managing two linguistic systems is not a burden on the brain but a complex form of mental exercise.\n\nB\nOne of the most striking discoveries of modern neurolinguistics is that in a bilingual brain, both languages remain continuously active, even when only one is being spoken. Functional magnetic resonance imaging (fMRI) and eye-tracking experiments show that when a fluent Spanish-English speaker hears the English word \"candle\", neural networks associated with the phonologically similar Spanish word \"candado\" (padlock) briefly light up as well. Rather than possessing a simple mental switch that turns one language completely off, bilinguals rely on an ongoing process of selection and inhibition. Every time they construct a sentence, their brain must promote the target vocabulary and grammar while suppressing competitors from the non-target language.\n\nC\nThis constant mental juggling recruits a set of domain-general cognitive abilities known collectively as executive function, centred primarily in the dorsolateral prefrontal cortex and the anterior cingulate cortex. Executive function governs tasks such as sustaining attention, switching between rules, updating working memory, and ignoring distracting information. Because bilinguals practise these control mechanisms thousands of times a day, researchers led by Ellen Bialystok proposed the \"bilingual advantage\" hypothesis: the idea that lifelong language management strengthens executive control even in non-linguistic tasks, such as sorting shapes by changing criteria or filtering out irrelevant visual cues.\n\nD\nIn recent years, however, the bilingual advantage hypothesis has become one of the most vigorously debated topics in cognitive science. Several large-scale replication studies and meta-analyses have found little or no consistent difference between bilinguals and monolinguals on standard laboratory tests of executive function, particularly among healthy young adults who are already operating at peak cognitive efficiency. Critics argue that earlier positive findings may have been inflated by publication bias—the tendency of academic journals to publish studies showing statistically significant effects while leaving null results in the file drawer. In response, proponents contend that bilingualism is not a simple binary trait; its neural effects depend heavily on how intensely and frequently a person switches between languages in daily life.\n\nE\nWhere the evidence appears far more consistent is at the two ends of the human lifespan: early infancy and older adulthood. Infants raised in bilingual households display heightened perceptual flexibility, remaining sensitive to subtle phonetic contrasts across languages for longer than monolingual peers and paying closer attention to speakers' mouths to extract visual speech cues. At the other extreme, epidemiological studies from Canada, India, and Europe have repeatedly observed that lifelong bilinguals tend to be diagnosed with symptoms of dementia—including Alzheimer's disease—roughly four to five years later than monolinguals with comparable levels of education and health. Crucially, brain scans indicate that bilingualism does not prevent the physical pathology of dementia from accumulating; rather, it builds \"cognitive reserve\", enabling the brain to compensate for damaged neural pathways for a longer period.\n\nF\nPhysically, acquiring and maintaining a second language leaves measurable structural traces in the brain, a phenomenon known as neuroplasticity. Longitudinal MRI studies of adults undergoing intensive language training—such as military interpreters—have documented increases in grey-matter density within the hippocampus and parts of the cerebral cortex involved in language processing. In addition, lifelong bilinguals often exhibit greater integrity in white-matter tracts, the insulated nerve fibres that connect distant brain regions and speed up information transfer. Notably, while early childhood acquisition produces the most native-like phonological processing, measurable structural adaptation occurs even when a second language is learned in adulthood.\n\nG\nTaken together, contemporary research paints a nuanced picture of the bilingual mind. Speaking two languages does not automatically make someone smarter, nor does it guarantee superior performance on every laboratory puzzle. In fact, bilinguals sometimes retrieve individual words slightly more slowly than monolinguals in naming tasks, simply because they divide their usage across a larger total lexicon. Yet the broader takeaway is unmistakable: the human brain is remarkably adaptable, and the daily effort of navigating two linguistic worlds enriches neural connectivity, fosters social perspective-taking, and may help protect cognitive vitality well into old age.",
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
+      "proposed_at": "2026-12-04",
+      "guide": "docs/uc01-placement.md §9",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "questions": [
+      {
+        "question_id": "rd-bilingual-brain-15-q1",
+        "question_type": "multiple_choice",
+        "question_text": "According to the writer, what was a weakness of many early studies on childhood bilingualism?",
+        "options": [
+          "A. They focused exclusively on adult language learners.",
+          "B. They failed to account for factors such as socioeconomic status and educational access.",
+          "C. They relied too heavily on functional magnetic resonance imaging.",
+          "D. They ignored children who spoke European languages at home."
+        ],
+        "answer_key": "B. They failed to account for factors such as socioeconomic status and educational access.",
+        "evidence_span": "Early studies, many of which failed to control for socioeconomic status or educational access, claimed that exposing young children to two languages caused \"mental confusion\" and delayed academic progress.",
+        "explanation": "Paragraph A notes that early studies failed to control for socioeconomic status or educational access.",
+        "difficulty": "low"
+      },
+      {
+        "question_id": "rd-bilingual-brain-15-q2",
+        "question_type": "multiple_choice",
+        "question_text": "What does the example of the words \"candle\" and \"candado\" in Paragraph B illustrate?",
+        "options": [
+          "A. Bilingual speakers frequently confuse the meanings of similar-sounding words.",
+          "B. The brain completely shuts down one language while the other is in use.",
+          "C. Both languages remain active simultaneously in a bilingual person's brain.",
+          "D. Spanish vocabulary is processed faster than English vocabulary during listening."
+        ],
+        "answer_key": "C. Both languages remain active simultaneously in a bilingual person's brain.",
+        "evidence_span": "One of the most striking discoveries of modern neurolinguistics is that in a bilingual brain, both languages remain continuously active, even when only one is being spoken.",
+        "explanation": "Paragraph B uses the 'candle'/'candado' experiment to show that both languages stay active at the same time.",
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-bilingual-brain-15-q3",
+        "question_type": "multiple_choice",
+        "question_text": "According to critics of the \"bilingual advantage\" hypothesis in Paragraph D, what may have distorted earlier positive findings?",
+        "options": [
+          "A. The tendency of journals to favour studies with statistically significant results.",
+          "B. The use of outdated eye-tracking equipment in university laboratories.",
+          "C. The exclusion of healthy young adults from cognitive testing.",
+          "D. The inability of researchers to define what constitutes a second language."
+        ],
+        "answer_key": "A. The tendency of journals to favour studies with statistically significant results.",
+        "evidence_span": "Critics argue that earlier positive findings may have been inflated by publication bias—the tendency of academic journals to publish studies showing statistically significant effects while leaving null results in the file drawer.",
+        "explanation": "Paragraph D explicitly attributes possible inflation of earlier findings to publication bias.",
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-bilingual-brain-15-q4",
+        "question_type": "multiple_choice",
+        "question_text": "What do brain scans reveal about the relationship between lifelong bilingualism and dementia?",
+        "options": [
+          "A. Bilingualism stops the physical brain damage associated with Alzheimer's disease.",
+          "B. Bilinguals develop dementia symptoms earlier but recover more quickly than monolinguals.",
+          "C. Bilingualism helps the brain cope with physical pathology for longer before symptoms appear.",
+          "D. Only bilinguals with university degrees show a delay in dementia diagnosis."
+        ],
+        "answer_key": "C. Bilingualism helps the brain cope with physical pathology for longer before symptoms appear.",
+        "evidence_span": "Crucially, brain scans indicate that bilingualism does not prevent the physical pathology of dementia from accumulating; rather, it builds \"cognitive reserve\", enabling the brain to compensate for damaged neural pathways for a longer period.",
+        "explanation": "Paragraph E clarifies that bilingualism does not prevent physical pathology, but builds cognitive reserve to compensate for it.",
+        "difficulty": "high"
+      },
+      {
+        "question_id": "rd-bilingual-brain-15-q5",
+        "question_type": "multiple_choice",
+        "question_text": "What does Paragraph F suggest about learning a second language in adulthood?",
+        "options": [
+          "A. It produces native-like phonological processing identical to childhood learning.",
+          "B. It has no measurable effect on grey-matter density in the cortex.",
+          "C. It can still lead to observable physical changes in brain structure.",
+          "D. It weakens the connections between distant brain regions."
+        ],
+        "answer_key": "C. It can still lead to observable physical changes in brain structure.",
+        "evidence_span": "Notably, while early childhood acquisition produces the most native-like phonological processing, measurable structural adaptation occurs even when a second language is learned in adulthood.",
+        "explanation": "Paragraph F states that measurable structural adaptation occurs even when a second language is learned in adulthood.",
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-bilingual-brain-15-q6",
+        "question_type": "multiple_choice",
+        "question_text": "Why might bilinguals perform slightly more slowly than monolinguals on certain word-naming tasks?",
+        "options": [
+          "A. They have lower overall intelligence scores on verbal assessments.",
+          "B. Their language use is spread across a larger combined vocabulary.",
+          "C. They lack the executive control needed to focus on visual cues.",
+          "D. Their working memory is overloaded by grammatical rules."
+        ],
+        "answer_key": "B. Their language use is spread across a larger combined vocabulary.",
+        "evidence_span": "In fact, bilinguals sometimes retrieve individual words slightly more slowly than monolinguals in naming tasks, simply because they divide their usage across a larger total lexicon.",
+        "explanation": "Paragraph G explains that slower word retrieval happens because bilinguals divide their usage across a larger total lexicon.",
+        "difficulty": "high"
+      },
+      {
+        "question_id": "rd-bilingual-brain-15-q7",
+        "question_type": "yes_no_not_given",
+        "question_text": "Evidence that bilingualism benefits the brain is more consistent in infancy and old age than among healthy young adults.",
+        "options": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "answer_key": "Yes",
+        "evidence_span": "particularly among healthy young adults who are already operating at peak cognitive efficiency... Where the evidence appears far more consistent is at the two ends of the human lifespan: early infancy and older adulthood.",
+        "explanation": "D: little or no consistent difference among healthy young adults; E: the evidence is far more consistent in infancy and older adulthood.",
+        "difficulty": "high"
+      },
+      {
+        "question_id": "rd-bilingual-brain-15-q8",
+        "question_type": "yes_no_not_given",
+        "question_text": "Speaking two languages automatically makes a person more intelligent.",
+        "options": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "answer_key": "No",
+        "evidence_span": "Speaking two languages does not automatically make someone smarter",
+        "explanation": "Paragraph G (teammate's MCQ on the writer's conclusion, rewritten as a writer's-view item).",
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-bilingual-brain-15-q9",
+        "question_type": "short_answer",
+        "question_text": "In the twentieth century, immigrant parents were often advised to stop using their ______ at home.",
+        "answer_key": "heritage language",
+        "evidence_span": "Parents from immigrant families were routinely advised to abandon their heritage language at home so that their children could master the dominant school language without interference.",
+        "explanation": "Paragraph A states that immigrant parents were advised to abandon their 'heritage language' at home.",
+        "word_limit": 3,
+        "difficulty": "low"
+      },
+      {
+        "question_id": "rd-bilingual-brain-15-q10",
+        "question_type": "short_answer",
+        "question_text": "The domain-general cognitive skills recruited when managing two languages are collectively called ______.",
+        "answer_key": "executive function",
+        "evidence_span": "This constant mental juggling recruits a set of domain-general cognitive abilities known collectively as executive function, centred primarily in the dorsolateral prefrontal cortex and the anterior cingulate cortex.",
+        "explanation": "Paragraph C defines this set of abilities as 'executive function'.",
+        "word_limit": 3,
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-bilingual-brain-15-q11",
+        "question_type": "short_answer",
+        "question_text": "Proponents of the bilingual advantage argue that neural effects depend on how often a person ______ between languages.",
+        "answer_key": "switches",
+        "evidence_span": "In response, proponents contend that bilingualism is not a simple binary trait; its neural effects depend heavily on how intensely and frequently a person switches between languages in daily life.",
+        "explanation": "Paragraph D notes that effects depend on how intensely and frequently a person 'switches' between languages.",
+        "word_limit": 3,
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-bilingual-brain-15-q12",
+        "question_type": "short_answer",
+        "question_text": "To gather visual speech cues, infants in bilingual homes pay closer attention to speakers' ______.",
+        "answer_key": "mouths",
+        "evidence_span": "Infants raised in bilingual households display heightened perceptual flexibility, remaining sensitive to subtle phonetic contrasts across languages for longer than monolingual peers and paying closer attention to speakers' mouths to extract visual speech cues.",
+        "explanation": "Paragraph E states that bilingual infants pay closer attention to speakers' 'mouths'.",
+        "word_limit": 3,
+        "difficulty": "low"
+      },
+      {
+        "question_id": "rd-bilingual-brain-15-q13",
+        "question_type": "short_answer",
+        "question_text": "Grey-matter density increased in adults such as ______ who were undergoing intensive language training.",
+        "answer_key": "military interpreters",
+        "evidence_span": "Longitudinal MRI studies of adults undergoing intensive language training—such as military interpreters—have documented increases in grey-matter density within the hippocampus and parts of the cerebral cortex involved in language processing.",
+        "explanation": "Paragraph F cites 'military interpreters' as an example of adults undergoing intensive language training.",
+        "word_limit": 3,
+        "accepted_answers": [
+          "interpreters"
+        ],
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-bilingual-brain-15-q14",
+        "question_type": "short_answer",
+        "question_text": "In lifelong bilinguals, the ______, which are the insulated nerve fibres linking distant brain regions, often show greater integrity.",
+        "answer_key": "white-matter tracts",
+        "evidence_span": "In addition, lifelong bilinguals often exhibit greater integrity in white-matter tracts, the insulated nerve fibres that connect distant brain regions and speed up information transfer.",
+        "explanation": "Paragraph F explains that 'white-matter tracts' connect distant brain regions and speed up information transfer.",
+        "word_limit": 3,
+        "accepted_answers": [
+          "white matter tracts"
+        ],
+        "difficulty": "high"
+      }
+    ],
+    "question_groups": [
+      {
+        "group_id": "rd-bilingual-brain-15-g1",
+        "type": "multiple_choice",
+        "question_ids": [
+          "rd-bilingual-brain-15-q1",
+          "rd-bilingual-brain-15-q2",
+          "rd-bilingual-brain-15-q3",
+          "rd-bilingual-brain-15-q4",
+          "rd-bilingual-brain-15-q5",
+          "rd-bilingual-brain-15-q6"
+        ],
+        "instruction": "Choose the correct letter, A, B, C or D."
+      },
+      {
+        "group_id": "rd-bilingual-brain-15-g2",
+        "type": "yes_no_not_given",
+        "question_ids": [
+          "rd-bilingual-brain-15-q7",
+          "rd-bilingual-brain-15-q8"
+        ],
+        "instruction": "Do the following statements agree with the views of the writer in the passage?\nWrite\nYES if the statement agrees with the views of the writer\nNO if the statement contradicts the views of the writer\nNOT GIVEN if it is impossible to say what the writer thinks about this"
+      },
+      {
+        "group_id": "rd-bilingual-brain-15-g3",
+        "type": "sentence_completion",
+        "question_ids": [
+          "rd-bilingual-brain-15-q9",
+          "rd-bilingual-brain-15-q10",
+          "rd-bilingual-brain-15-q11",
+          "rd-bilingual-brain-15-q12",
+          "rd-bilingual-brain-15-q13",
+          "rd-bilingual-brain-15-q14"
+        ],
+        "instruction": "Complete the sentences below.\nChoose NO MORE THAN THREE WORDS from the passage for each answer."
+      }
+    ],
+    "revision_log": [
+      {
+        "date": "2026-12-04",
+        "by": "nhom-38 — reading import from datav1",
+        "summary": "Imported from branch datav1 item rd-bilingual-brain-11 (author BNgocsayhiii); passage unchanged; converted to question_groups. MCQ q1 reworded; MCQ q1/q5 distractors that gave away completion answers replaced; MCQ q7 rewritten as a YES/NO/NOT GIVEN statement and one YES/NO/NOT GIVEN statement added (14 questions); completion q12/q13 reworded to remove a second possible answer; completion group raised to THREE WORDS so unhyphenated spellings fit.",
+        "details": "docs/bank/changes-2026-12.md"
+      }
+    ]
+  },
+  {
+    "item_id": "rd-gig-economy-17",
+    "skill": "reading",
+    "question_type": "mixed_reading",
+    "topic": "The Platform Economy and Algorithmic Management of Work",
+    "target_band": [
+      5.5,
+      7.0
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
+    "created_at": "2026-12-04",
+    "passage": "WORK BY ALGORITHM: THE RISE OF THE PLATFORM ECONOMY\n\nA\nOver the past fifteen years, smartphone applications have transformed how millions of people find short-term work, from delivering hot meals and driving passengers to transcribing audio files and designing websites. Often termed the \"gig economy\" or \"platform economy\", this labour model relies on digital intermediaries that match independent workers with customers on demand. Proponents praise platforms for lowering barriers to entry, allowing students, parents, and rural freelancers to earn income on flexible schedules without committing to traditional nine-to-five contracts. In many developing cities, ride-hailing and delivery apps have also formalized previously fragmented street-level services by introducing transparent pricing and digital payment records.\n\nB\nAt the core of most labour platforms lies a system known as algorithmic management. Rather than relying on human supervisors to assign shifts, monitor productivity, and evaluate performance, platforms delegate these managerial functions to automated software. Using real-time GPS data, customer ratings, and predictive demand models, algorithms decide which courier receives a delivery order, how much a trip pays through dynamic surge pricing, and whether a driver's account is temporarily suspended for declining too many requests. Because software can coordinate hundreds of thousands of dispersed workers simultaneously at negligible marginal cost, platform firms are able to scale rapidly across borders.\n\nC\nYet the promise of autonomy that attracts many workers to platform labour often proves more complicated in practice. While couriers and drivers are technically free to log in and out whenever they choose, algorithms frequently deploy subtle behavioural nudges—borrowed from video-game design—to keep them working during peak hours or bad weather. Badges, streak bonuses, and countdown timers encourage workers to accept consecutive jobs, while opaque rating systems create constant anxiety. A handful of low customer scores, sometimes caused by restaurant delays or heavy traffic beyond the worker's control, can push a driver below a minimum threshold and trigger automated \"deactivation\", the digital equivalent of dismissal without a human hearing.\n\nD\nCentral to the legal and economic debate surrounding the gig economy is the question of worker classification. Most platforms classify their drivers and couriers as independent contractors rather than employees. This distinction carries profound financial consequences: independent contractors are typically excluded from minimum-wage guarantees, paid sick leave, employer-funded health insurance, and pension contributions, and they must bear the full cost of fuel, vehicle maintenance, and smartphones themselves. Platform executives argue that reclassifying workers as employees would destroy the schedule flexibility that workers value and force companies to raise consumer prices sharply.\n\nE\nEconomists and labour sociologists, however, note that the workforce is far from homogeneous. Survey data from Europe, North America, and Southeast Asia reveal a sharp divide between supplemental earners—who use platforms for a few hours a week to top up household income—and full-time platform workers who depend on apps for their primary livelihood. For the latter group, working fifty or sixty hours a week just to cover living expenses and vehicle depreciation leaves little genuine flexibility. Moreover, because full-time couriers rarely have access to formal training or promotion ladders, extended reliance on gig work can trap younger workers in low-skill occupations with stagnant lifetime earnings.\n\nF\nGovernments and courts have responded to these tensions with a patchwork of regulatory experiments. In 2021, the United Kingdom Supreme Court ruled that Uber drivers were \"workers\"—an intermediate legal category entitling them to the national minimum wage and paid holidays while preserving some scheduling autonomy. Spain passed its \"Riders' Law\", establishing a presumption of employment for food-delivery couriers and requiring companies to disclose how their algorithms affect working conditions. Meanwhile, several Asian jurisdictions have focused on portable social-protection schemes, allowing gig workers and platforms to co-contribute to accident insurance and retirement funds regardless of formal employment status.\n\nG\nLooking ahead, the platform model is unlikely to disappear; its convenience for urban consumers and its capacity to absorb surplus labour during economic downturns ensure its persistence. The central challenge for policymakers is therefore not how to ban digital platforms, but how to update twentieth-century labour laws for an era of algorithmic coordination. Ensuring algorithmic transparency, guaranteeing a fair floor for earnings after expenses, and decoupling basic social security from single-employer contracts could allow society to retain the genuine flexibility of platform work without shifting all economic risk onto the shoulders of individual workers.",
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
+      "proposed_at": "2026-12-04",
+      "guide": "docs/uc01-placement.md §9",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "questions": [
+      {
+        "question_id": "rd-gig-economy-17-q1",
+        "question_type": "true_false_not_given",
+        "question_text": "In some developing cities, ride-hailing and delivery apps have introduced digital payment records to previously informal services.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "In many developing cities, ride-hailing and delivery apps have also formalized previously fragmented street-level services by introducing transparent pricing and digital payment records.",
+        "explanation": "Paragraph A explicitly states that these apps formalized street-level services with transparent pricing and digital payment records.",
+        "difficulty": "low"
+      },
+      {
+        "question_id": "rd-gig-economy-17-q2",
+        "question_type": "true_false_not_given",
+        "question_text": "Algorithmic management requires platform companies to hire large numbers of human supervisors as they expand internationally.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "Rather than relying on human supervisors to assign shifts, monitor productivity, and evaluate performance, platforms delegate these managerial functions to automated software... Because software can coordinate hundreds of thousands of dispersed workers simultaneously at negligible marginal cost, platform firms are able to scale rapidly across borders.",
+        "explanation": "Paragraph B explains that software replaces human supervisors, allowing firms to scale rapidly at negligible marginal cost.",
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-gig-economy-17-q3",
+        "question_type": "true_false_not_given",
+        "question_text": "Drivers can sometimes lose access to a platform automatically due to low ratings caused by factors outside their control.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "A handful of low customer scores, sometimes caused by restaurant delays or heavy traffic beyond the worker's control, can push a driver below a minimum threshold and trigger automated \"deactivation\", the digital equivalent of dismissal without a human hearing.",
+        "explanation": "Paragraph C confirms that low scores from restaurant delays or traffic can trigger automated deactivation.",
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-gig-economy-17-q4",
+        "question_type": "true_false_not_given",
+        "question_text": "Most gig workers who are classified as independent contractors prefer to pay for their own health insurance.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "Not Given",
+        "evidence_span": "",
+        "explanation": "Paragraph D states that independent contractors are excluded from employer-funded health insurance, but it does not mention whether they prefer paying for it themselves.",
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-gig-economy-17-q5",
+        "question_type": "true_false_not_given",
+        "question_text": "Full-time platform workers have a great deal of genuine flexibility in their working hours.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "For the latter group, working fifty or sixty hours a week just to cover living expenses and vehicle depreciation leaves little genuine flexibility.",
+        "explanation": "Paragraph E: for full-time platform workers, fifty or sixty hours a week leaves little genuine flexibility.",
+        "difficulty": "high"
+      },
+      {
+        "question_id": "rd-gig-economy-17-q6",
+        "question_type": "true_false_not_given",
+        "question_text": "Spain's Riders' Law obliges delivery platforms to reveal how their algorithms influence working conditions.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "Spain passed its \"Riders' Law\", establishing a presumption of employment for food-delivery couriers and requiring companies to disclose how their algorithms affect working conditions.",
+        "explanation": "Paragraph F confirms that Spain's Riders' Law requires companies to disclose how their algorithms affect working conditions.",
+        "difficulty": "high"
+      },
+      {
+        "question_id": "rd-gig-economy-17-q7",
+        "question_type": "true_false_not_given",
+        "question_text": "The main challenge facing policymakers is deciding how to ban digital platforms.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "The central challenge for policymakers is therefore not how to ban digital platforms, but how to update twentieth-century labour laws for an era of algorithmic coordination.",
+        "explanation": "Paragraph G explicitly states that the challenge is not banning platforms, but updating labour laws.",
+        "difficulty": "low"
+      },
+      {
+        "question_id": "rd-gig-economy-17-q8",
+        "question_type": "short_answer",
+        "question_text": "Algorithms calculate trip fares using dynamic ______.",
+        "answer_key": "surge pricing",
+        "evidence_span": "algorithms decide which courier receives a delivery order, how much a trip pays through dynamic surge pricing",
+        "explanation": "Paragraph B states that algorithms decide trip pay through dynamic 'surge pricing'.",
+        "word_limit": 3,
+        "difficulty": "low"
+      },
+      {
+        "question_id": "rd-gig-economy-17-q9",
+        "question_type": "short_answer",
+        "question_text": "To keep workers online during busy periods, apps use behavioural nudges inspired by ______.",
+        "answer_key": "video-game design",
+        "evidence_span": "algorithms frequently deploy subtle behavioural nudges—borrowed from video-game design—to keep them working during peak hours or bad weather.",
+        "explanation": "Paragraph C notes that these behavioural nudges are borrowed from 'video-game design'.",
+        "word_limit": 3,
+        "accepted_answers": [
+          "video game design"
+        ],
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-gig-economy-17-q10",
+        "question_type": "short_answer",
+        "question_text": "Independent contractors must pay for their own smartphones, fuel, and ______.",
+        "answer_key": "vehicle maintenance",
+        "evidence_span": "and they must bear the full cost of fuel, vehicle maintenance, and smartphones themselves.",
+        "explanation": "Paragraph D lists fuel, 'vehicle maintenance', and smartphones as costs borne by contractors.",
+        "word_limit": 3,
+        "difficulty": "low"
+      },
+      {
+        "question_id": "rd-gig-economy-17-q11",
+        "question_type": "short_answer",
+        "question_text": "A lack of formal training and ______ can keep younger gig workers stuck in low-skill jobs.",
+        "answer_key": "promotion ladders",
+        "evidence_span": "Moreover, because full-time couriers rarely have access to formal training or promotion ladders, extended reliance on gig work can trap younger workers in low-skill occupations with stagnant lifetime earnings.",
+        "explanation": "Paragraph E mentions lack of formal training or 'promotion ladders'.",
+        "word_limit": 3,
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-gig-economy-17-q12",
+        "question_type": "short_answer",
+        "question_text": "In 2021, the UK Supreme Court placed Uber drivers in an intermediate legal category known as ______.",
+        "answer_key": "workers",
+        "evidence_span": "In 2021, the United Kingdom Supreme Court ruled that Uber drivers were \"workers\"—an intermediate legal category entitling them to the national minimum wage and paid holidays",
+        "explanation": "Paragraph F states that the UK Supreme Court ruled Uber drivers were 'workers'.",
+        "word_limit": 3,
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-gig-economy-17-q13",
+        "question_type": "short_answer",
+        "question_text": "Several Asian jurisdictions have explored ______ schemes to fund accident insurance and retirement for gig workers.",
+        "answer_key": "portable social-protection",
+        "evidence_span": "Meanwhile, several Asian jurisdictions have focused on portable social-protection schemes, allowing gig workers and platforms to co-contribute to accident insurance and retirement funds regardless of formal employment status.",
+        "explanation": "Paragraph F refers to 'portable social-protection' schemes.",
+        "word_limit": 3,
+        "accepted_answers": [
+          "portable social protection"
+        ],
+        "difficulty": "high"
+      }
+    ],
+    "question_groups": [
+      {
+        "group_id": "rd-gig-economy-17-g1",
+        "type": "true_false_not_given",
+        "question_ids": [
+          "rd-gig-economy-17-q1",
+          "rd-gig-economy-17-q2",
+          "rd-gig-economy-17-q3",
+          "rd-gig-economy-17-q4",
+          "rd-gig-economy-17-q5",
+          "rd-gig-economy-17-q6",
+          "rd-gig-economy-17-q7"
+        ],
+        "instruction": "Do the following statements agree with the information given in the passage?\nWrite\nTRUE if the statement agrees with the information\nFALSE if the statement contradicts the information\nNOT GIVEN if there is no information on this"
+      },
+      {
+        "group_id": "rd-gig-economy-17-g2",
+        "type": "sentence_completion",
+        "question_ids": [
+          "rd-gig-economy-17-q8",
+          "rd-gig-economy-17-q9",
+          "rd-gig-economy-17-q10"
+        ],
+        "instruction": "Complete the sentences below.\nChoose NO MORE THAN THREE WORDS from the passage for each answer."
+      },
+      {
+        "group_id": "rd-gig-economy-17-g3",
+        "type": "note_completion",
+        "question_ids": [
+          "rd-gig-economy-17-q11",
+          "rd-gig-economy-17-q12",
+          "rd-gig-economy-17-q13"
+        ],
+        "instruction": "Complete the notes below.\nChoose NO MORE THAN THREE WORDS from the passage for each answer.",
+        "template": {
+          "title": "Problems and policy responses",
+          "lines": [
+            "# Full-time platform workers",
+            "- often work fifty or sixty hours a week to cover their costs",
+            "- lack formal training and {rd-gig-economy-17-q11}, so may stay in low-skill jobs",
+            "# Regulatory experiments",
+            "- UK (2021): Uber drivers ruled to be {rd-gig-economy-17-q12}, entitled to the minimum wage and paid holidays",
+            "- Asia: {rd-gig-economy-17-q13} schemes paying for accident insurance and retirement"
+          ]
+        }
+      }
+    ],
+    "revision_log": [
+      {
+        "date": "2026-12-04",
+        "by": "nhom-38 — reading import from datav1",
+        "summary": "Imported from branch datav1 item rd-gig-economy-13 (author BNgocsayhiii); passage unchanged; converted to question_groups. q7 asked for the author's view inside a TRUE/FALSE/NOT GIVEN group; reworded as information. q11-q13 form a note completion so the passage has three task types. q5 reworded so FALSE is a direct contradiction (the comparison with supplemental earners was only implied).",
+        "details": "docs/bank/changes-2026-12.md"
+      }
+    ]
+  },
+  {
+    "item_id": "rd-honeybee-dance-18",
+    "skill": "reading",
+    "question_type": "mixed_reading",
+    "topic": "The Honeybee Waggle Dance and Symbolic Animal Communication",
+    "target_band": [
+      6.0,
+      7.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
+    "created_at": "2026-12-04",
+    "passage": "THE LANGUAGE OF THE HIVE\n\nA\nFor centuries, beekeepers noticed that whenever a lone scout bee discovered a rich patch of blooming flowers, dozens of her nestmates would soon arrive at the exact same spot. Yet how an insect with a brain the size of a sesame seed could share spatial coordinates remained a mystery until the mid-twentieth century. Working in Austria and Germany, ethologist Karl von Frisch spent decades observing glass-walled hives and marking individual bees with tiny dots of paint. In 1945, he published a landmark discovery that would later earn him the Nobel Prize: honeybees communicate the distance, direction, and quality of distant food sources through a choreographed movement known as the waggle dance.\n\nB\nPerformed on the vertical surface of the honeycomb in pitch darkness, the waggle dance consists of a figure-eight pattern. The dancer walks forward in a straight line while rapidly vibrating her abdomen from side to side—the \"waggle run\"—before looping alternately to the left and right to return to her starting point. Von Frisch decoded two remarkable pieces of geometry embedded in this motion. First, the duration of the waggle run indicates distance: roughly one second of waggling corresponds to one kilometre of flight. Second, the angle of the waggle run relative to straight up represents the direction of the food relative to the sun's current position. If a bee waggles thirty degrees to the right of vertical, recruits know to fly thirty degrees to the right of the sun.\n\nC\nTranslating a horizontal flight path into a vertical gravity-based map is an extraordinary cognitive feat, made even more impressive by the fact that the sun moves across the sky at roughly fifteen degrees per hour. Bees that dance continuously inside a dark hive for several minutes—or even hours, as happens when scouts advertise a new nesting cavity—automatically adjust the angle of their waggle runs to compensate for the sun's movement, guided by an internal circadian clock. Even on overcast days, honeybees can still orient themselves by detecting patterns of polarized ultraviolet light scattered across small patches of blue sky, allowing the dance to remain accurate without a direct view of the sun.\n\nD\nFor decades after von Frisch's breakthrough, a lively scientific controversy persisted over how much recruits actually relied on the dance's symbolic information. Some sceptics argued that follower bees simply picked up floral scents clinging to the dancer's body and then searched downwind until they smelled the flowers. The debate was decisively settled in 2005, when researchers fitted honeybees with miniature harmonic radar transponders weighing just a few milligrams. Radar tracks revealed that recruits who watched a dance flew directly toward the advertised coordinates—even when displaced by wind—before switching to odour cues only when they were close to the target.\n\nE\nEqually fascinating is how bees measure the distance they report. Early hypotheses suggested that foragers gauged distance by calculating how much energy they expended during flight. However, ingenious tunnel experiments led by Mandyam Srinivasan demonstrated that bees actually rely on \"optic flow\"—the speed at which visual scenery passes across their compound eyes. When bees were trained to fly through a short, narrow tunnel painted with dense black-and-white stripes, the rapid visual motion tricked them into perceiving a much longer journey. Upon returning to the hive, they performed long waggle runs that would normally indicate a food source hundreds of metres away, even though the feeder sat only six metres from the entrance.\n\nF\nRecent research has revealed that the waggle dance is not purely innate; young bees must also learn to refine it through social observation. In a 2023 study, scientists raised colonies composed entirely of young bees that had no opportunity to watch experienced older dancers. Although these novices still spontaneously produced waggle dances upon finding food, their dances contained significantly larger errors in both direction and distance than those of normal colonies. Over time, the bees improved their directional accuracy through trial and error, but their distance encoding remained permanently less precise, suggesting that cultural transmission plays a vital role in maintaining the hive's communication system.\n\nG\nBeyond its intrinsic biological wonder, the waggle dance has become a practical tool for modern ecology. Because researchers can film hives and decode hundreds of dances per day, honeybees effectively act as living environmental sensors. By mapping where colonies are foraging across a landscape, conservationists can identify which wildflower habitats are most valuable during lean seasons, assess the effectiveness of agricultural pollinator strips, and detect how urban expansion or pesticide exposure alters bee behaviour. In decoding the hive's ancient choreography, humans have gained a unique window into the health of the ecosystems we share.",
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
+      "proposed_at": "2026-12-04",
+      "guide": "docs/uc01-placement.md §9",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "questions": [
+      {
+        "question_id": "rd-honeybee-dance-18-q1",
+        "question_type": "matching",
+        "question_text": "Paragraph A",
+        "answer_key": "iv",
+        "evidence_span": "In 1945, he published a landmark discovery that would later earn him the Nobel Prize: honeybees communicate the distance, direction, and quality of distant food sources through a choreographed movement known as the waggle dance.",
+        "explanation": "Paragraph A introduces the mystery of bee foraging and Karl von Frisch's 1945 discovery of the waggle dance."
+      },
+      {
+        "question_id": "rd-honeybee-dance-18-q2",
+        "question_type": "matching",
+        "question_text": "Paragraph B",
+        "answer_key": "vi",
+        "evidence_span": "Performed on the vertical surface of the honeycomb in pitch darkness, the waggle dance consists of a figure-eight pattern... Von Frisch decoded two remarkable pieces of geometry embedded in this motion.",
+        "explanation": "Paragraph B explains how waggle duration encodes distance and the vertical angle encodes direction."
+      },
+      {
+        "question_id": "rd-honeybee-dance-18-q3",
+        "question_type": "matching",
+        "question_text": "Paragraph C",
+        "answer_key": "vii",
+        "evidence_span": "automatically adjust the angle of their waggle runs to compensate for the sun's movement, guided by an internal circadian clock. Even on overcast days, honeybees can still orient themselves by detecting patterns of polarized ultraviolet light",
+        "explanation": "Paragraph C focuses on how bees compensate for the sun's movement and navigate on overcast days."
+      },
+      {
+        "question_id": "rd-honeybee-dance-18-q4",
+        "question_type": "matching",
+        "question_text": "Paragraph D",
+        "answer_key": "ii",
+        "evidence_span": "The debate was decisively settled in 2005, when researchers fitted honeybees with miniature harmonic radar transponders weighing just a few milligrams.",
+        "explanation": "Paragraph D describes how harmonic radar experiments settled the debate over whether recruits rely on dance coordinates or scent alone."
+      },
+      {
+        "question_id": "rd-honeybee-dance-18-q5",
+        "question_type": "matching",
+        "question_text": "Paragraph E",
+        "answer_key": "i",
+        "evidence_span": "Equally fascinating is how bees measure the distance they report... bees actually rely on \"optic flow\"—the speed at which visual scenery passes across their compound eyes.",
+        "explanation": "Paragraph E explains the optic flow mechanism that bees use to measure flight distance."
+      },
+      {
+        "question_id": "rd-honeybee-dance-18-q6",
+        "question_type": "matching",
+        "question_text": "Paragraph F",
+        "answer_key": "v",
+        "evidence_span": "Recent research has revealed that the waggle dance is not purely innate; young bees must also learn to refine it through social observation.",
+        "explanation": "Paragraph F details the 2023 study showing that young bees need to observe experienced dancers to achieve accurate communication."
+      },
+      {
+        "question_id": "rd-honeybee-dance-18-q7",
+        "question_type": "matching",
+        "question_text": "Paragraph G",
+        "answer_key": "iii",
+        "evidence_span": "Because researchers can film hives and decode hundreds of dances per day, honeybees effectively act as living environmental sensors.",
+        "explanation": "Paragraph G explains how conservationists decode waggle dances to map habitats and monitor ecosystem health."
+      },
+      {
+        "question_id": "rd-honeybee-dance-18-q8",
+        "question_type": "multiple_choice",
+        "question_text": "How do honeybees maintain accurate directional dances on cloudy days?",
+        "options": [
+          "A. By relying solely on the scent of nearby trees",
+          "B. By waiting inside the hive until the clouds clear",
+          "C. By sensing polarized ultraviolet light in small patches of sky",
+          "D. By following the Earth's magnetic field lines"
+        ],
+        "answer_key": "C. By sensing polarized ultraviolet light in small patches of sky",
+        "evidence_span": "Even on overcast days, honeybees can still orient themselves by detecting patterns of polarized ultraviolet light scattered across small patches of blue sky",
+        "explanation": "Paragraph C explains that bees detect patterns of polarized ultraviolet light on overcast days.",
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-honeybee-dance-18-q9",
+        "question_type": "multiple_choice",
+        "question_text": "What did the 2005 harmonic radar experiment demonstrate?",
+        "options": [
+          "A. Recruits ignore the waggle dance and only follow floral scents.",
+          "B. Radar transponders prevent honeybees from flying in strong winds.",
+          "C. Recruits use dance coordinates to approach the target before relying on odour cues.",
+          "D. Only experienced scout bees can understand the waggle dance."
+        ],
+        "answer_key": "C. Recruits use dance coordinates to approach the target before relying on odour cues.",
+        "evidence_span": "Radar tracks revealed that recruits who watched a dance flew directly toward the advertised coordinates—even when displaced by wind—before switching to odour cues only when they were close to the target.",
+        "explanation": "Paragraph D shows that recruits flew directly to the advertised coordinates and switched to odour cues only near the target.",
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-honeybee-dance-18-q10",
+        "question_type": "multiple_choice",
+        "question_text": "Why did bees in Mandyam Srinivasan's striped tunnel perform unexpectedly long waggle runs?",
+        "options": [
+          "A. They spent a large amount of physical energy navigating the narrow space.",
+          "B. The dense stripes created rapid visual motion that made the short flight seem much longer.",
+          "C. The darkness inside the tunnel disrupted their internal circadian clocks.",
+          "D. The feeder at the end of the tunnel contained unusually sweet nectar."
+        ],
+        "answer_key": "B. The dense stripes created rapid visual motion that made the short flight seem much longer.",
+        "evidence_span": "When bees were trained to fly through a short, narrow tunnel painted with dense black-and-white stripes, the rapid visual motion tricked them into perceiving a much longer journey.",
+        "explanation": "Paragraph E explains that rapid visual motion (optic flow) from the dense stripes tricked the bees into perceiving a much longer distance.",
+        "difficulty": "high"
+      },
+      {
+        "question_id": "rd-honeybee-dance-18-q11",
+        "question_type": "multiple_choice",
+        "question_text": "What happened to the novice bees in the 2023 study that had never observed older dancers?",
+        "options": [
+          "A. They were completely unable to perform any waggle dances.",
+          "B. They eventually corrected both their direction and distance errors completely.",
+          "C. They improved their directional accuracy over time, but their distance encoding stayed less precise.",
+          "D. They abandoned the hive to join colonies with older bees."
+        ],
+        "answer_key": "C. They improved their directional accuracy over time, but their distance encoding stayed less precise.",
+        "evidence_span": "Over time, the bees improved their directional accuracy through trial and error, but their distance encoding remained permanently less precise",
+        "explanation": "Paragraph F notes that directional accuracy improved through trial and error, while distance encoding remained permanently less precise.",
+        "difficulty": "high"
+      },
+      {
+        "question_id": "rd-honeybee-dance-18-q12",
+        "question_type": "short_answer",
+        "question_text": "Each second of the waggle run represents a flight of about one ______.",
+        "answer_key": "kilometre",
+        "evidence_span": "roughly one second of waggling corresponds to one kilometre of flight",
+        "explanation": "Paragraph B (teammate's MCQ on what the waggle duration shows, rewritten as completion).",
+        "word_limit": 2,
+        "accepted_answers": [
+          "kilometer",
+          "km"
+        ],
+        "difficulty": "low"
+      },
+      {
+        "question_id": "rd-honeybee-dance-18-q13",
+        "question_type": "short_answer",
+        "question_text": "Decoded dances show conservationists which wildflower habitats are most valuable during ______.",
+        "answer_key": "lean seasons",
+        "evidence_span": "conservationists can identify which wildflower habitats are most valuable during lean seasons",
+        "explanation": "Paragraph G (teammate's MCQ on conservation use, rewritten as completion).",
+        "word_limit": 2,
+        "accepted_answers": [
+          "lean season"
+        ],
+        "difficulty": "mid"
+      }
+    ],
+    "question_groups": [
+      {
+        "group_id": "rd-honeybee-dance-18-g1",
+        "type": "matching_headings",
+        "question_ids": [
+          "rd-honeybee-dance-18-q1",
+          "rd-honeybee-dance-18-q2",
+          "rd-honeybee-dance-18-q3",
+          "rd-honeybee-dance-18-q4",
+          "rd-honeybee-dance-18-q5",
+          "rd-honeybee-dance-18-q6",
+          "rd-honeybee-dance-18-q7"
+        ],
+        "instruction": "The passage has seven paragraphs, A–G.\nChoose the correct heading for each paragraph from the list of headings below.\nWrite the correct number, i–viii, next to each paragraph.",
+        "options_title": "List of Headings",
+        "options": [
+          {
+            "label": "i",
+            "text": "How bees judge the length of a flight"
+          },
+          {
+            "label": "ii",
+            "text": "Tracking bees with radar to resolve a scientific dispute"
+          },
+          {
+            "label": "iii",
+            "text": "Using bee dances to monitor ecosystem health"
+          },
+          {
+            "label": "iv",
+            "text": "The historical discovery of the waggle dance"
+          },
+          {
+            "label": "v",
+            "text": "The role of social learning in perfecting dance accuracy"
+          },
+          {
+            "label": "vi",
+            "text": "Decoding distance and direction inside the dark hive"
+          },
+          {
+            "label": "vii",
+            "text": "Adjusting for a moving sun and cloudy skies"
+          },
+          {
+            "label": "viii",
+            "text": "Why honeybees prefer urban gardens over rural meadows"
+          }
+        ],
+        "reuse": false
+      },
+      {
+        "group_id": "rd-honeybee-dance-18-g2",
+        "type": "multiple_choice",
+        "question_ids": [
+          "rd-honeybee-dance-18-q8",
+          "rd-honeybee-dance-18-q9",
+          "rd-honeybee-dance-18-q10",
+          "rd-honeybee-dance-18-q11"
+        ],
+        "instruction": "Choose the correct letter, A, B, C or D."
+      },
+      {
+        "group_id": "rd-honeybee-dance-18-g3",
+        "type": "sentence_completion",
+        "question_ids": [
+          "rd-honeybee-dance-18-q12",
+          "rd-honeybee-dance-18-q13"
+        ],
+        "instruction": "Complete the sentences below.\nChoose NO MORE THAN TWO WORDS from the passage for each answer."
+      }
+    ],
+    "revision_log": [
+      {
+        "date": "2026-12-04",
+        "by": "nhom-38 — reading import from datav1",
+        "summary": "Imported from branch datav1 item rd-honeybee-dance-14 (author BNgocsayhiii); passage unchanged; converted to question_groups. MCQ q8 and q13 rewritten as sentence completion so the passage has three task types.",
+        "details": "docs/bank/changes-2026-12.md"
+      }
+    ]
+  },
+  {
+    "item_id": "rd-typhoon-forecasting-19",
+    "skill": "reading",
+    "question_type": "mixed_reading",
+    "topic": "Typhoon Forecasting and Early Warning Systems in Southeast Asia",
+    "target_band": [
+      6.0,
+      7.5
+    ],
+    "source": "llm_generated",
+    "license": "CC-BY-4.0",
+    "author": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
+    "created_at": "2026-12-04",
+    "passage": "READING THE STORM: TYPHOON FORECASTING IN SOUTHEAST ASIA\n\nA\nEach year, the western North Pacific Ocean generates more tropical cyclones—known locally as typhoons—than any other ocean basin on Earth. For coastal nations across Southeast Asia, particularly the Philippines and Vietnam, these towering spiral systems are both an annual hydrological lifeline and a recurring existential threat. While monsoon-linked storms replenish reservoirs for rice cultivation, severe typhoons unleash destructive winds, coastal storm surges, and torrential rainfall capable of triggering deadly landslides hundreds of kilometres inland. Improving the accuracy of typhoon forecasts by even a few hours can mean the difference between an orderly evacuation and a humanitarian catastrophe.\n\nB\nOver the past three decades, meteorologists have achieved remarkable progress in predicting where a typhoon will travel. In the 1990s, a three-day track forecast was routinely off by more than 300 kilometres; today, average three-day errors have shrunk to roughly 100 kilometres. This leap forward has been driven by a combination of dense geostationary satellite networks—such as Japan's Himawari satellites, which capture high-resolution infrared and visible imagery every ten minutes—and supercomputer-powered numerical weather prediction (NWP) models. By dividing the atmosphere into a three-dimensional grid and solving fluid-dynamics equations at each point, NWP models simulate how large-scale steering winds will guide a storm across the sea.\n\nC\nPredicting a storm's intensity, however, has proven far more stubborn than predicting its path. Whereas track is governed largely by broad atmospheric currents spanning thousands of kilometres, intensity depends on chaotic, small-scale processes inside the storm's eyewall and on the temperature of the upper ocean beneath it. A particularly dangerous phenomenon known as rapid intensification—defined as an increase in maximum sustained winds of at least 55 kilometres per hour within 24 hours—can transform a moderate tropical storm into a super typhoon overnight. Because climate warming has raised sea-surface temperatures across the South China Sea and Philippine Sea, observational studies indicate that rapid intensification events near densely populated coastlines are becoming more frequent.\n\nD\nRecently, artificial intelligence has begun to reshape operational meteorology. Deep-learning weather models trained on forty years of global reanalysis data—such as Google DeepMind's GraphCast and Huawei's Pangu-Weather—can generate ten-day global forecasts in under a minute on a single desktop-class processor, rather than requiring hours on a massive supercomputer. In blind evaluations during recent typhoon seasons, several AI models matched or outperformed traditional physics-based models in forecasting storm tracks. Yet atmospheric scientists caution that pure AI systems still struggle with unprecedented extreme events and subtle eyewall dynamics, making hybrid approaches that combine physical laws with machine learning the most promising path forward.\n\nE\nAccurate meteorological charts, however, save no lives unless warnings reach vulnerable communities in time and prompt decisive action. This \"last-mile\" challenge is acute in archipelagic and rural coastal regions, where fishermen may be at sea without mobile reception and elderly residents may be reluctant to abandon livestock or homes. In Vietnam's central provinces, disaster-management agencies pair automated SMS alerts and smartphone apps with low-tech community loudspeakers, village hazard maps, and pre-positioned rescue boats. Similarly, the Philippines has adopted \"impact-based forecasting\", shifting bulletins from abstract wind-speed numbers to concrete descriptions of what the storm will actually do—such as tearing roofs off wooden houses or flooding specific river valleys.\n\nF\nOne persistent obstacle in risk communication is the \"cry wolf\" effect, or warning fatigue. When a forecast cone shifts slightly at the last minute and a town spared by a storm experiences only light rain after a mandatory evacuation, residents may grow sceptical of future alerts. Sociologists who study disaster response emphasize that transparency about uncertainty—explaining probabilities clearly rather than presenting a single deterministic track line—builds greater long-term public trust. Equally important is investing in community-led drills during the dry season so that evacuation routes and shelter locations become second nature before a crisis hits.\n\nG\nUltimately, forecasting technology is only one pillar of climate resilience. Even with five days of flawless warning, low-lying deltas and rapidly expanding coastal cities remain exposed to compound hazards when heavy typhoon rain coincides with astronomical high tides. Pairing cutting-edge satellite and AI forecasts with nature-based defences—such as restoring coastal mangrove belts that absorb wave energy—and stricter urban drainage standards offers Southeast Asia its strongest shield against an increasingly volatile atmosphere.",
+    "difficulty_review": {
+      "status": "pending_human_review",
+      "proposed_by": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
+      "proposed_at": "2026-12-04",
+      "guide": "docs/uc01-placement.md §9",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "verification": {
+      "status": "pending_human_review",
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "questions": [
+      {
+        "question_id": "rd-typhoon-forecasting-19-q1",
+        "question_type": "matching",
+        "question_text": "a comparison between the computing speed of AI weather models and traditional supercomputer models",
+        "answer_key": "D",
+        "evidence_span": "Deep-learning weather models trained on forty years of global reanalysis data—such as Google DeepMind's GraphCast and Huawei's Pangu-Weather—can generate ten-day global forecasts in under a minute on a single desktop-class processor, rather than requiring hours on a massive supercomputer.",
+        "explanation": "Paragraph D contrasts the sub-minute runtime of AI models on a desktop processor with hours on a supercomputer."
+      },
+      {
+        "question_id": "rd-typhoon-forecasting-19-q2",
+        "question_type": "matching",
+        "question_text": "a positive role that tropical storms play in Southeast Asian agriculture",
+        "answer_key": "A",
+        "evidence_span": "While monsoon-linked storms replenish reservoirs for rice cultivation, severe typhoons unleash destructive winds, coastal storm surges, and torrential rainfall",
+        "explanation": "Paragraph A notes that monsoon-linked storms replenish reservoirs for rice cultivation."
+      },
+      {
+        "question_id": "rd-typhoon-forecasting-19-q3",
+        "question_type": "matching",
+        "question_text": "a shift toward describing expected physical damage rather than just wind speeds in public warnings",
+        "answer_key": "E",
+        "evidence_span": "Similarly, the Philippines has adopted \"impact-based forecasting\", shifting bulletins from abstract wind-speed numbers to concrete descriptions of what the storm will actually do—such as tearing roofs off wooden houses or flooding specific river valleys.",
+        "explanation": "Paragraph E describes impact-based forecasting in the Philippines."
+      },
+      {
+        "question_id": "rd-typhoon-forecasting-19-q4",
+        "question_type": "matching",
+        "question_text": "reasons why forecasting a typhoon's strength is more difficult than forecasting its path",
+        "answer_key": "C",
+        "evidence_span": "Whereas track is governed largely by broad atmospheric currents spanning thousands of kilometres, intensity depends on chaotic, small-scale processes inside the storm's eyewall and on the temperature of the upper ocean beneath it.",
+        "explanation": "Paragraph C explains why intensity is harder to predict than track."
+      },
+      {
+        "question_id": "rd-typhoon-forecasting-19-q5",
+        "question_type": "matching",
+        "question_text": "natural coastal ecosystems that can help reduce wave damage during storms",
+        "answer_key": "G",
+        "evidence_span": "Pairing cutting-edge satellite and AI forecasts with nature-based defences—such as restoring coastal mangrove belts that absorb wave energy—and stricter urban drainage standards",
+        "explanation": "Paragraph G mentions restoring coastal mangrove belts to absorb wave energy."
+      },
+      {
+        "question_id": "rd-typhoon-forecasting-19-q6",
+        "question_type": "matching",
+        "question_text": "how false alarms can undermine public compliance with future evacuation orders",
+        "answer_key": "F",
+        "evidence_span": "When a forecast cone shifts slightly at the last minute and a town spared by a storm experiences only light rain after a mandatory evacuation, residents may grow sceptical of future alerts.",
+        "explanation": "Paragraph F explains the 'cry wolf' effect or warning fatigue."
+      },
+      {
+        "question_id": "rd-typhoon-forecasting-19-q7",
+        "question_type": "matching",
+        "question_text": "figures showing how much three-day storm track errors have decreased since the 1990s",
+        "answer_key": "B",
+        "evidence_span": "In the 1990s, a three-day track forecast was routinely off by more than 300 kilometres; today, average three-day errors have shrunk to roughly 100 kilometres.",
+        "explanation": "Paragraph B gives the exact reduction in three-day track errors from over 300 km to roughly 100 km."
+      },
+      {
+        "question_id": "rd-typhoon-forecasting-19-q8",
+        "question_type": "true_false_not_given",
+        "question_text": "The western North Pacific Ocean produces more tropical cyclones each year than any other ocean basin.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "Each year, the western North Pacific Ocean generates more tropical cyclones—known locally as typhoons—than any other ocean basin on Earth.",
+        "explanation": "Paragraph A states this directly in the opening sentence.",
+        "difficulty": "low"
+      },
+      {
+        "question_id": "rd-typhoon-forecasting-19-q9",
+        "question_type": "true_false_not_given",
+        "question_text": "Himawari satellites were the first satellites to provide images of typhoons every ten minutes.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "Not Given",
+        "evidence_span": "",
+        "explanation": "Paragraph B says Himawari captures imagery every ten minutes but not that it was the first to do so.",
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-typhoon-forecasting-19-q10",
+        "question_type": "true_false_not_given",
+        "question_text": "Rapid intensification occurs when a storm's maximum sustained winds increase by at least 55 km/h in a single day.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "True",
+        "evidence_span": "A particularly dangerous phenomenon known as rapid intensification—defined as an increase in maximum sustained winds of at least 55 kilometres per hour within 24 hours",
+        "explanation": "Paragraph C provides this exact definition of rapid intensification.",
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-typhoon-forecasting-19-q11",
+        "question_type": "true_false_not_given",
+        "question_text": "In central Vietnam, disaster-management agencies rely solely on smartphone apps to warn rural residents.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "In Vietnam's central provinces, disaster-management agencies pair automated SMS alerts and smartphone apps with low-tech community loudspeakers, village hazard maps, and pre-positioned rescue boats.",
+        "explanation": "Paragraph E shows that agencies pair digital alerts with low-tech community loudspeakers and village hazard maps.",
+        "difficulty": "low"
+      },
+      {
+        "question_id": "rd-typhoon-forecasting-19-q12",
+        "question_type": "true_false_not_given",
+        "question_text": "Sociologists recommend hiding forecast uncertainty from the public so that evacuation orders appear more authoritative.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer_key": "False",
+        "evidence_span": "Sociologists who study disaster response emphasize that transparency about uncertainty—explaining probabilities clearly rather than presenting a single deterministic track line—builds greater long-term public trust.",
+        "explanation": "Paragraph F states the opposite: sociologists emphasize transparency about uncertainty to build long-term trust.",
+        "difficulty": "high"
+      },
+      {
+        "question_id": "rd-typhoon-forecasting-19-q13",
+        "question_type": "short_answer",
+        "question_text": "What kind of approaches do atmospheric scientists regard as the most promising path forward?",
+        "answer_key": "hybrid approaches",
+        "evidence_span": "making hybrid approaches that combine physical laws with machine learning the most promising path forward",
+        "explanation": "Paragraph D (teammate's TFNG on AI replacing physics-based models, rewritten as a question).",
+        "word_limit": 2,
+        "accepted_answers": [
+          "hybrid",
+          "hybrid approach"
+        ],
+        "difficulty": "mid"
+      },
+      {
+        "question_id": "rd-typhoon-forecasting-19-q14",
+        "question_type": "short_answer",
+        "question_text": "In which season should community-led evacuation drills be held?",
+        "answer_key": "dry season",
+        "evidence_span": "investing in community-led drills during the dry season",
+        "explanation": "Paragraph F. New question added so the paper has 40 Reading questions.",
+        "word_limit": 2,
+        "accepted_answers": [
+          "dry"
+        ],
+        "difficulty": "mid"
+      }
+    ],
+    "question_groups": [
+      {
+        "group_id": "rd-typhoon-forecasting-19-g1",
+        "type": "matching_information",
+        "question_ids": [
+          "rd-typhoon-forecasting-19-q1",
+          "rd-typhoon-forecasting-19-q2",
+          "rd-typhoon-forecasting-19-q3",
+          "rd-typhoon-forecasting-19-q4",
+          "rd-typhoon-forecasting-19-q5",
+          "rd-typhoon-forecasting-19-q6",
+          "rd-typhoon-forecasting-19-q7"
+        ],
+        "instruction": "The passage has seven paragraphs, A–G.\nWhich paragraph contains the following information?\nWrite the correct letter, A–G.\nNB You may use any letter more than once.",
+        "options": [
+          {
+            "label": "A",
+            "text": "Paragraph A"
+          },
+          {
+            "label": "B",
+            "text": "Paragraph B"
+          },
+          {
+            "label": "C",
+            "text": "Paragraph C"
+          },
+          {
+            "label": "D",
+            "text": "Paragraph D"
+          },
+          {
+            "label": "E",
+            "text": "Paragraph E"
+          },
+          {
+            "label": "F",
+            "text": "Paragraph F"
+          },
+          {
+            "label": "G",
+            "text": "Paragraph G"
+          }
+        ],
+        "reuse": true
+      },
+      {
+        "group_id": "rd-typhoon-forecasting-19-g2",
+        "type": "true_false_not_given",
+        "question_ids": [
+          "rd-typhoon-forecasting-19-q8",
+          "rd-typhoon-forecasting-19-q9",
+          "rd-typhoon-forecasting-19-q10",
+          "rd-typhoon-forecasting-19-q11",
+          "rd-typhoon-forecasting-19-q12"
+        ],
+        "instruction": "Do the following statements agree with the information given in the passage?\nWrite\nTRUE if the statement agrees with the information\nFALSE if the statement contradicts the information\nNOT GIVEN if there is no information on this"
+      },
+      {
+        "group_id": "rd-typhoon-forecasting-19-g3",
+        "type": "short_answer_questions",
+        "question_ids": [
+          "rd-typhoon-forecasting-19-q13",
+          "rd-typhoon-forecasting-19-q14"
+        ],
+        "instruction": "Answer the questions below.\nChoose NO MORE THAN TWO WORDS from the passage for each answer."
+      }
+    ],
+    "revision_log": [
+      {
+        "date": "2026-12-04",
+        "by": "nhom-38 — reading import from datav1",
+        "summary": "Imported from branch datav1 item rd-typhoon-forecasting-15 (author BNgocsayhiii); passage unchanged; converted to question_groups. TFNG q9 replaced (Not Given was arguable as False because 'Japan's' satellites implies Japanese funding); TFNG q11 rewritten as a short-answer question; one short-answer question added (14 questions).",
+        "details": "docs/bank/changes-2026-12.md"
+      }
+    ]
   }
 ]

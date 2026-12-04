@@ -11,11 +11,11 @@
   margin: 0 0 0.8rem;
 }
 .mq-box {
-  border: 1px solid #b69fae;
+  border: 1px solid #aeb4bb;
   border-radius: 8px;
   padding: 8px 12px;
   margin: 0 0 0.8rem;
-  background: #fffafc;
+  background: #f8f9fa;
 }
 .mq-box ul {
   list-style: none;
@@ -46,7 +46,7 @@
 }
 .mq-blank select {
   min-width: 4.5rem;
-  border: 1px solid #b69fae;
+  border: 1px solid #aeb4bb;
   border-radius: 6px;
   padding: 6px;
   background: #fff;
@@ -76,7 +76,7 @@
   padding: 0;
 }
 .mq-flow li {
-  border: 1px solid #b69fae;
+  border: 1px solid #aeb4bb;
   border-radius: 8px;
   padding: 8px 12px;
   text-align: center;
@@ -98,5 +98,5 @@
 }
 .mq-hint {
   font-size: 0.85rem;
-  color: #6b5260;
+  color: #5f6b76;
 }

@@ -2,7 +2,7 @@ import React from 'react';
 import { Trash2 } from 'lucide-react';
 import type { SrsCard } from '@legacy/types';
 import { SpeakButton } from './speak-button';
-import { isNewCard } from './vocab-shared';
+import { formatDueDate, isNewCard } from './vocab-shared';
 
 interface WordCardProps {
   card: SrsCard;
@@ -10,9 +10,9 @@ interface WordCardProps {
 }
 
 export const WordCard: React.FC<WordCardProps> = ({ card, onDelete }) => (
-  <article className="rounded-3xl border border-line bg-surface p-5 shadow-[0_2px_12px_rgba(74,58,64,0.06)]">
+  <article className="rounded-2xl border border-line bg-surface p-5">
     <div className="flex items-center gap-3">
-      <h3 className="font-display text-xl font-bold text-ink">{card.word}</h3>
+      <h3 className="text-lg font-semibold text-ink">{card.word}</h3>
       <SpeakButton word={card.word} />
       {isNewCard(card) && (
         <span className="rounded-full border border-peach-200 bg-peach-50 px-2.5 py-0.5 text-xs font-semibold text-peach-700">
@@ -42,12 +42,12 @@ export const WordCard: React.FC<WordCardProps> = ({ card, onDelete }) => (
       </ul>
     )}
     <div className="mt-4 flex items-center justify-between gap-3">
-      <span className="text-xs text-ink-soft">Ôn tiếp {card.due_date}</span>
+      <span className="text-xs text-ink-soft tabular-nums">Ôn tiếp {formatDueDate(card.due_date)}</span>
       {onDelete && (
         <button
           type="button"
           onClick={() => onDelete(card)}
-          className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold text-red-700 hover:bg-red-50"
+          className="inline-flex items-center gap-1 rounded-xl px-2 py-1 text-xs font-semibold text-red-700 hover:bg-red-50"
         >
           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
           Xoá

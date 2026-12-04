@@ -60,7 +60,7 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     res = await fetch(path, init);
   } catch {
-    throw new ApiError(0, 'Không kết nối được máy chủ agent. Hãy kiểm tra API đã chạy chưa.');
+    throw new ApiError(0, 'Không kết nối được máy chủ. Hãy kiểm tra kết nối mạng rồi thử lại.');
   }
 
   if (res.status === 204) return undefined as T;

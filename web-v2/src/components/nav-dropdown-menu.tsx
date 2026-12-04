@@ -110,7 +110,7 @@ export const NavDropdownMenu: React.FC<NavDropdownMenuProps> = ({
           aria-hidden="true"
           className={`h-4 w-4 motion-safe:transition-transform motion-safe:duration-200 ${open ? 'rotate-180' : ''}`}
         />
-        {active && <span aria-hidden="true" className="absolute inset-x-3 -bottom-0.5 h-[3px] rounded-full bg-blush-500 xl:inset-x-4" />}
+        {active && <span aria-hidden="true" className="absolute inset-x-3 -bottom-[14px] h-0.5 rounded-full bg-blush-600" />}
       </button>
 
       <div

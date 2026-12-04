@@ -88,6 +88,10 @@ Mọi từ chối ghi audit `access_denied` (lý do là mã, **không** ghi nộ
 
 Mọi lần xem báo cáo/điểm (`view_report`, `view_records`), duyệt/sửa/từ chối (`review_approve/adjust/reject` kèm giá trị cũ và mới), xuất bản (`publish_report`), và mọi lần bị từ chối (`access_denied`) đều vào `runtime/audit.sqlite3` (thời điểm, người thực hiện, hành động, giá trị cũ/mới). Ghi chú tự do của giáo viên nằm trong bản ghi điểm, không nằm trong audit. Giáo viên xem được nhật ký của học viên trong lớp mình và hành động của chính mình (`GET /api/teacher/audit`). Báo cáo và bản ghi điểm lưu 365 ngày (tự xoá khi mở kho); `DELETE /api/me/data` xoá cả báo cáo của người gọi.
 
+## Xem bài làm gốc của điểm chờ duyệt
+
+`GET /api/teacher/reviews/{record_id}/submission` (chỉ giáo viên; code ở `agent/reports/submission.py`) cho giáo viên đọc bài Writing hoặc câu trả lời Speaking (gõ chữ, không có audio) đằng sau một điểm, để quyết định duyệt, sửa hoặc từ chối. Chỉ xem, không sửa. Bản ghi không tồn tại hoặc của học viên lớp khác trả **404** giống hệt nhau kèm audit `access_denied`; học viên gọi nhận **403**. Mỗi lần xem ghi audit `view_attempt` (`resource_kind` = uc, `resource_id` = mã bài làm; chỉ id, không có nội dung bài, trace cũng không chứa nội dung). Nguồn theo `uc`: `uc02` kho Writing, `uc07` kho hội đồng chấm, `uc03` phiên Speaking (nhóm theo Part), `uc09` bài thi thử (Writing: Task 1 và Task 2; Speaking: các câu hỏi/trả lời). Bài đã bị xoá ("Xoá dữ liệu của tôi"), hết hạn lưu 7 ngày hoặc không còn thì `available=false` kèm `note`. Bản ghi mẫu (`simulated`) không có bài làm thật: nội dung hư cấu của 3 bản ghi đang chờ duyệt nằm trong `data/demo/submissions.json` (khoá theo `record_id`), bản ghi mẫu khác trả `available=false`, note "Điểm mẫu để demo, không có bài làm gốc." Bài thi thử được đọc bằng `ExamStore.snapshot` (chỉ đọc), nên giáo viên xem không ghi vào bài và không kéo dài hạn lưu.
+
 ## Màn hình (web, web-v2)
 
 `UC10TeacherReports` chọn giao diện theo vai trò từ `useAuth()`.

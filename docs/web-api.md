@@ -191,7 +191,7 @@ Khi bản ghi sổ điểm của bài đang `pending`/`rejected`, `assessment.ov
 # Đăng nhập và dữ liệu cá nhân: `/api/auth/*`, `/api/me/*`
 
 Chi tiết vai trò, phiên và seed: [auth.md](auth.md). Khi `AUTH_REQUIRED=1` (mặc định), mọi `/api/*` trừ
-`GET /api/health`, `POST /api/auth/login`, `POST /api/auth/logout` và audio nghe của kiểm tra đầu vào
+`GET /api/health`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/register` và audio nghe của kiểm tra đầu vào
 cần cookie `ielts_session`; thiếu/hết hạn trả `401 {"detail": "Vui lòng đăng nhập."}`. Giáo viên gọi route
 luyện tập nhận `403 {"detail": "Tài khoản giáo viên không làm bài luyện tập."}`. Tài nguyên của người khác
 trả `404` như tài nguyên không tồn tại.
@@ -199,6 +199,7 @@ trả `404` như tài nguyên không tồn tại.
 | Method | Path | Mô tả |
 |---|---|---|
 | POST | `/api/auth/login` | Body `{username, password}`. 200: đặt cookie (`HttpOnly`, `SameSite=Strict`, `Path=/`, `Secure` nếu `COOKIE_SECURE=1`) và trả `Me`. 401 sai thông tin (thông báo chung), 429 + `Retry-After` khi bị khóa tạm. |
+| POST | `/api/auth/register` | Học viên tự đăng ký. Body `{username, display_name, password}` (trường khác như `role` bị bỏ qua). 201: tạo học viên, xếp lớp ít người nhất, đặt cookie như login và trả `Me`. 409 tên đăng nhập đã có; 422 `{detail, field}` sai quy tắc; 429 quá 5 lần/10 phút/IP; 400 khi `AUTH_REQUIRED=0`. Quy tắc: [auth.md](auth.md#đăng-ký-tài-khoản). |
 | POST | `/api/auth/logout` | Thu hồi phiên, xóa cookie. Luôn 200 `{"ok": true}`. |
 | GET | `/api/auth/me` | `Me` của người đang đăng nhập; 401 nếu chưa. |
 | GET | `/api/me/records` | (Học viên) `{estimate_disclaimer, records[]}`; mỗi bản ghi có `visible_band` (null khi chờ duyệt/bị từ chối), `band_source`, `label`, `estimate_disclaimer`. |
@@ -275,6 +276,7 @@ Cùng quy ước chung. Thiết kế, workflow, validator, audit, eval: [`uc10-r
 | --- | --- | --- | --- |
 | `GET /api/teacher/classes` | giáo viên | `{classes[{class_id, name, pending_count, learners[{learner_id, display_name, pending_count, latest_report}]}]}` (chỉ lớp mình dạy) | 401, 403 |
 | `GET /api/teacher/reviews` | giáo viên | `{count, reviews[]}` hàng đợi duyệt: bản ghi, học viên, lý do, band AI, band lần trước, mã bài | 401, 403 |
+| `GET /api/teacher/reviews/{record_id}/submission` | giáo viên | `{record_id, uc, skill, task, available, note, parts[{title, prompt, kind: essay\|turns, text, word_count, turns[{part, question, answer}]}]}`: bài Writing hoặc câu trả lời Speaking gốc, chỉ xem; `available=false` kèm `note` khi bài đã xoá/hết hạn hoặc là điểm mẫu; ghi audit `view_attempt` (chỉ id) | 401, 403; 404 bản ghi không có hoặc của lớp khác |
 | `POST /api/teacher/reviews/{record_id}` `{decision: approve\|adjust\|reject, teacher_band?, note?}` | giáo viên | 200 `{record, old, new, reports_resumed[]}`; `adjust` cần `teacher_band` (bội 0.5, 0–9) và `note`; `reject` cần `note` | 400 thiếu/sai dữ liệu; 404 bản ghi không có hoặc của lớp khác; 409 không còn ở trạng thái chờ duyệt |
 | `GET /api/teacher/learners/{learner_id}/reports?week=YYYY-MM-DD` | giáo viên | `{learner, week_start, report \| null, records[], reports[]}` (`week` là ngày bất kỳ trong tuần; mặc định tuần hiện tại) | 400 `week` sai; 404 học viên lớp khác/không có |
 | `POST /api/teacher/learners/{learner_id}/reports` `{week?}` | giáo viên | 201 `{created: true, report}` (chạy workflow); 200 `{created: false, report}` nếu đã có (báo cáo đang chờ duyệt sẽ được tiếp tục) | 400 tuần sai/chưa tới; 404; 409 đang xử lý |

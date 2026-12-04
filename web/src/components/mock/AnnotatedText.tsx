@@ -198,6 +198,10 @@ export function AnnotatedText({
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             openMark(m, true);
+          } else if (e.key === "Delete" || e.key === "Backspace") {
+            // Like "Clear" in the computer-delivered exam: a clicked (focused) mark goes away with its note.
+            e.preventDefault();
+            if (!locked()) commit(clearRange(marks, target, m.start, m.end));
           }
         }}
         onMouseEnter={(e) => {

@@ -31,14 +31,14 @@ export const PanelRunViewer: React.FC<{ runId: string }> = ({ runId }) => {
 
   if (state.kind === 'loading') {
     return (
-      <p className="flex items-center gap-2 text-xs text-[#8B6275]">
+      <p className="flex items-center gap-2 text-sm text-[#75606F]">
         <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Đang tải bản chấm của hội đồng...
       </p>
     );
   }
-  if (state.kind === 'error') return <p className="text-xs text-rose-700">{state.message}</p>;
+  if (state.kind === 'error') return <p className="text-sm text-rose-700">{state.message}</p>;
   if (!state.run.result) {
-    return <p className="text-xs text-[#8B6275]">Lượt chấm này chưa có kết quả của hội đồng.</p>;
+    return <p className="text-sm text-[#75606F]">Lượt chấm này chưa có kết quả của hội đồng.</p>;
   }
   return <PanelResultView run={state.run} result={state.run.result} events={state.events} />;
 };

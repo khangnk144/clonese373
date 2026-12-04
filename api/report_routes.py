@@ -5,7 +5,8 @@ Thin: permissions live in agent/auth/policy.py, workflow rules in agent/reports/
   `access_denied` audit row (the caller learns nothing about what exists);
 - a role calling the other role's route -> 403 (+ `access_denied`);
 - publishing while a score is pending, or before the report is ready -> 409.
-Every view of a report or of score records is audited (`view_report`, `view_records`)."""
+Every view of a report, of score records or of a learner's submission is audited
+(`view_report`, `view_records`, `view_attempt`)."""
 
 import logging
 import time
@@ -19,11 +20,13 @@ from pydantic import BaseModel
 from agent.auth.policy import can_view_learner
 from agent.config import ROOT
 from agent.progress.models import ESTIMATE_DISCLAIMER
+from agent.progress.store import RecordNotFound
 from agent.reports import views
 from agent.reports.assistant import ReportAssistant, bind_audit
 from agent.reports.review import ReviewError, review_score
 from agent.reports.service import PublishRefused, ReportBusy
 from agent.reports.store import ReportNotFound
+from agent.reports.submission import default_sources, load_submission
 from agent.reports.tools import ToolBox
 from agent.reports.weeks import parse_week, week_bounds
 from agent.trace import Trace
@@ -112,6 +115,24 @@ def build_router(get_store, get_service, model_factory, clock=time.time, trace_d
                   resource_kind="review_queue", new_value={"pending": count})
         return {"estimate_disclaimer": ESTIMATE_DISCLAIMER, "count": len(queue),
                 "reviews": queue}
+
+    @router.get("/teacher/reviews/{record_id}/submission")
+    def review_submission(record_id: str, request: Request, principal=Depends(teacher_only)):
+        """The learner's own Writing essay / Speaking answers behind a score, read-only. Missing
+        record and another class's record answer the same 404; every view is audited by ids."""
+        state = request.app.state
+        try:
+            record = state.progress.get_record(record_id)
+        except RecordNotFound:
+            audit(request, principal, "access_denied", resource_kind="score_record",
+                  resource_id=record_id, outcome="denied", reason="not_found")
+            return not_found(NOT_FOUND)
+        if not can_view(request, principal, record.learner_id):
+            return deny_learner(request, principal, record.learner_id, "score_record", record_id)
+        audit(request, principal, "view_attempt", target_learner_id=record.learner_id,
+              resource_kind=record.uc, resource_id=record.attempt_ref)
+        sources = getattr(state, "submission_sources", None) or default_sources()
+        return load_submission(record, sources)
 
     @router.post("/teacher/reviews/{record_id}")
     def review(record_id: str, body: ReviewBody, request: Request,
