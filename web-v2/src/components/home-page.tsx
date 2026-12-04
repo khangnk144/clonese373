@@ -18,8 +18,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const nav = useNav();
   const { role } = useAuth();
   // Learners start with a practice screen, teachers with the review screens.
-  const [primary, secondary] =
-    role === 'teacher' ? (['uc10-reports', 'uc07-panel'] as const) : (['uc03-speaking', 'uc01-placement'] as const);
+  const [primary, secondary]: readonly [UsecaseId, UsecaseId | undefined] =
+    role === 'teacher' ? ['uc10-reports', undefined] : ['uc03-speaking', 'uc01-placement'];
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blush-50 via-cream-100 to-lavender-50 px-6 py-8 sm:px-10 sm:py-12">
@@ -53,13 +53,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               >
                 {role === 'teacher' ? nav.byId(primary).label : 'Thi thử Speaking'}
               </button>
-              <button
-                type="button"
-                onClick={() => onNavigate(secondary)}
-                className={`rounded-full border border-line bg-surface px-6 py-3 text-sm font-bold text-ink transition-colors hover:border-blush-200 hover:bg-blush-50 ${FOCUS_RING}`}
-              >
-                {nav.byId(secondary).label}
-              </button>
+              {secondary && (
+                <button
+                  type="button"
+                  onClick={() => onNavigate(secondary)}
+                  className={`rounded-full border border-line bg-surface px-6 py-3 text-sm font-bold text-ink transition-colors hover:border-blush-200 hover:bg-blush-50 ${FOCUS_RING}`}
+                >
+                  {nav.byId(secondary).label}
+                </button>
+              )}
             </div>
 
             <p className="mt-5 text-sm font-semibold text-ink-soft">

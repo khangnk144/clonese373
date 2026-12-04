@@ -3,6 +3,7 @@
 import json
 
 from agent.panel.models import ModeratorDraft
+from agent.writing.diagram_text import grader_charts
 from agent.writing.models import CRITERIA_BY_TASK
 
 DATA_START = "<<<PANEL_UNTRUSTED_DATA_START>>>"
@@ -46,7 +47,7 @@ def build_context(item: dict, essay: str, checks: dict, assess_a: dict, assess_b
         "essay": essay,
     }
     if item["task_type"] == "task1":
-        context["charts"] = item.get("charts")
+        context["charts"] = grader_charts(item) if item.get("charts") else None
     return defang(context)
 
 

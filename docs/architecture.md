@@ -1,4 +1,8 @@
-# Kiến trúc Phase 1
+# Kiến trúc hệ thống
+
+Tài liệu này mở đầu bằng kiến trúc Speaking (UC-03, Phase 1), rồi UC-02 và các use case thêm sau (UC-01, UC-07, UC-09, UC-10, đăng nhập và sổ điểm). Mỗi UC có doc riêng với chi tiết.
+
+## UC-03 Speaking (Phase 1)
 
 ```mermaid
 flowchart TD
@@ -29,8 +33,8 @@ nhận xét theo tiêu chí. Tool tính tổng bằng Decimal, làm tròn đến
 State `Session`: part, asked_questions, candidate_points (exact spans có turn_id),
 elapsed_seconds, answers, preparation_started_at, pending_action, assessment,
 flags, run_ids. Lưu state trước mọi network call. Retry chỉ thực hiện bước còn
-thiếu, không ghi thêm câu trả lời. Đây là phục hồi phiên Speaking local, không
-phải triển khai UC09 full mock test.
+thiếu, không ghi thêm câu trả lời. Đây là phục hồi phiên Speaking local; thi thử
+bốn kỹ năng là UC-09 với kho riêng (xem mục UC-09 bên dưới).
 
 Bản v2 bắt buộc có bank_item snapshot và bank_version/hash; chỉ dùng bộ đề mới.
 Mỗi lượt Part 3 lấy một discussion focus
@@ -102,3 +106,27 @@ Cùng nguyên tắc với Speaking: model chỉ viết nhận xét, chọn band 
 Khi bài hoàn tất, route ghi một bản ghi vào `ProgressStore` (`agent/progress/hooks.py`): UC-02 `skill=writing, uc=uc02, task=task1|task2`; UC-03 `skill=speaking, uc=uc03, task=<mode>` (pronunciation `null`); UC-07 qua `PanelService(on_result=...)` với `uc=uc07`, `escalated=True` khi chuyển giáo viên (điểm tham khảo là trung bình tạm thời của hai giám khảo). Chủ lượt chấm lấy từ người gọi (`panel_request` + `owner_hook`). Lỗi ghi không làm hỏng request: ghi log và sự kiện trace `score_record_failed`. Không có đăng nhập và không truyền `progress_store` thì không ghi gì.
 
 Người học **không bao giờ** nhận band của bản ghi `pending`/`rejected` qua các endpoint UC-02/03/07 (phản hồi, export, trace, events): `agent/progress/view_masking.py` thay band bằng `null` và thêm `band_review {band, band_source, label, band_hidden}` (nhãn: "Đang chờ giáo viên duyệt", ...). Giáo viên của lớp xem UC-07 không che. Chi tiết: [`auth.md`](auth.md), [`uc07-panel.md`](uc07-panel.md).
+
+## UC-01 Kiểm tra đầu vào
+
+Workflow LangGraph (`agent/placement/graph.py`): mỗi lượt làm bài là một thread (`thread_id = attempt_id`) với checkpointer `SqliteSaver` trong `runtime/placement.sqlite3`; mỗi cổng dừng bằng `interrupt()` và được resume đúng một lần. Reading/Listening thích ứng theo cụm 5 câu do code chấm (`policy.py`); Writing và Speaking được model ước lượng nhẹ, code kiểm tra trích dẫn và tính confidence; kết quả `PlacementResult` do code lắp ráp. Trace riêng trong `runtime/traces/placement/`. Route: `/api/placement/*`. Chi tiết: [`uc01-placement.md`](uc01-placement.md).
+
+## UC-07 Hội đồng chấm Writing
+
+`PanelService` (`agent/panel/`) chạy một lần kiểm tra bằng code, rồi hai giám khảo song song (mỗi bên là `WritingAgent` của UC-02 với vai trò, prompt và model riêng, không thấy nhau); code đo độ lệch, gọi moderator khi vượt ngưỡng, kiểm tra đầu ra moderator và quyết định chuyển giáo viên. Lưu trong `runtime/panel.sqlite3`, trace phối hợp metadata trong `runtime/traces/`. Route: `/api/panel/*`. Chi tiết: [`uc07-panel.md`](uc07-panel.md).
+
+## UC-09 Thi thử bốn kỹ năng
+
+`ExamStore` (`agent/mock_exam.py`, SQLite `runtime/mock.sqlite3`) giữ checkpoint, đồng hồ, khoá phần đã nộp và trợ lý quy chế dựa trên luật (nén hội thoại sau 6 tin, tóm tắt qua `validate_summary`). Reading/Listening do code chấm khi nộp; Writing/Speaking vào hàng đợi `grade_pending` (`agent/mock_grading.py`), có thử lại và vòng recovery trong lifespan của `create_app`. Route: `/api/mock/*`. Chi tiết: [`uc09-mock-exam.md`](uc09-mock-exam.md).
+
+## UC-10 Báo cáo tiến bộ và duyệt điểm
+
+Workflow LangGraph (`agent/reports/workflow.py`, checkpoint SQLite `runtime/reports.sqlite3`) với hai cổng `interrupt`: chờ giáo viên duyệt điểm Writing/Speaking và chờ xuất bản; validator đối chiếu từng con số với sổ điểm. Trợ lý hỏi đáp có tool chỉ đọc và quyền ép bằng code. Route: `/api/teacher/*`, `/api/me/reports`, `/api/me/assistant`. Chi tiết: [`uc10-reports.md`](uc10-reports.md).
+
+## Đăng nhập và phân quyền
+
+`agent/auth/` (tài khoản, phiên, mật khẩu, `policy.can_view_learner`) với kho `runtime/auth.sqlite3`; chủ sở hữu từng bài làm được ghi ở `resource_owners`; nhật ký truy cập ghi vào `runtime/audit.sqlite3` (`agent/audit.py`). Route: `/api/auth/*`, `/api/me/*`. Chi tiết: [`auth.md`](auth.md).
+
+## Giao diện
+
+`web-v2/` là giao diện chính (thanh điều hướng ngang theo vai trò, `web-v2/src/navigation/nav-items.ts`); các màn hình chức năng dùng lại mã của `web/` qua alias `@legacy`. API chỉ tự phục vụ bản dựng của `web/` (`WEB_DIST = web/dist`). Xem [`../web-v2/README.md`](../web-v2/README.md).

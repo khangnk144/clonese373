@@ -1,9 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { Highlighter, X } from "lucide-react";
+import { AnnotatedText as Annotated, type Mark } from "../mock/AnnotatedText";
+import { QuestionGroupView } from "../mock-questions/QuestionGroupView";
+import type { QuestionGroup } from "../mock-questions/types";
+import { WritingDiagramFigure } from "../writing/WritingDiagramFigure";
+import type { WritingFigureData } from "../../types/writing";
 import { ListeningTrack, audioKey } from "./ListeningTrack";
+import { MockWritingTaskResults, type MockWritingTask } from "./MockWritingTaskResults";
 import "./mock-exam.css";
+import { useAuth } from "../auth/AuthGate";
 
-type Mark = { target: string; start: number; end: number; note: string };
 type Question = {
   heading?: string;
   task_instruction?: string;
@@ -13,8 +18,11 @@ type Question = {
   question_text: string;
   options?: string[];
   audio?: string;
-  charts?: { title: string; columns: string[]; rows: (string | number)[][] }[];
+  charts?: WritingFigureData[];
+  question_id?: string;
+  question_type?: string;
 };
+type PaperStatus = { number: number; ready: boolean; why: string };
 type Exam = {
   id: string;
   number: number;
@@ -25,6 +33,8 @@ type Exam = {
   paused: boolean;
   audio_progress: Record<string, number>;
   questions: Question[];
+  /** Layout of the open Reading/Listening section; absent in exams saved before question groups. */
+  question_groups?: QuestionGroup[];
   answers: Record<string, string>;
   marks: Mark[];
   pending: string[];
@@ -33,6 +43,8 @@ type Exam = {
   /** A null score is hidden until a teacher reviews it. */
   scores: Record<string, number | null>;
   score_status?: Record<string, { band_source: string; label: string }>;
+  /** Writing per task (bands null while the section band is hidden). */
+  task_scores?: Record<string, MockWritingTask[]>;
   overall: number | null;
   disclaimer?: string;
   /** True when some items of this paper have no recorded approval. */
@@ -50,7 +62,10 @@ const REASON_TEXT: Record<string, string> = {
   model_error: "Máy chấm gặp lỗi; hệ thống sẽ tự thử lại.",
 };
 const PENDING_REVIEW = "Đang chờ giáo viên duyệt";
-const key = (n: number) => "mock-exam-bank-v2-" + n;
+// Saved-exam pointer per account: one browser can be shared by several learners.
+const key = (user: string, n: number) => `mock-exam-bank-v2-${user}-${n}`;
+// Pointer written before it was per account; it may belong to another learner.
+const legacyKey = (n: number) => "mock-exam-bank-v2-" + n;
 async function api(
   path: string,
   method = "GET",
@@ -72,176 +87,18 @@ async function api(
   return payload;
 }
 
-function Annotated({
-  text,
-  target,
-  marks,
-  change,
-}: {
-  text: string;
-  target: string;
-  marks: Mark[];
-  change: (m: Mark[]) => void;
-}) {
-  const root = useRef<HTMLDivElement>(null);
-  const [selection, select] = useState<[number, number] | null>(null);
-  const [note, setNote] = useState("");
-  const [editing, setEditing] = useState(false);
-  const [top, setTop] = useState(0);
-  function choose(start: number, end: number, y: number) {
-    select([start, end]);
-    setEditing(false);
-    setNote(
-      marks.find(
-        (m) => m.target === target && m.start === start && m.end === end,
-      )?.note || "",
-    );
-    setTop(y);
-  }
-  function commit(value: string) {
-    if (!selection) return;
-    const [start, end] = selection;
-    change([
-      ...marks.filter(
-        (m) => m.target !== target || m.end <= start || m.start >= end,
-      ),
-      { target, start, end, note: value },
-    ]);
-    select(null);
-    window.getSelection()?.removeAllRanges();
-  }
-  const local = marks
-    .filter((m) => m.target === target)
-    .sort((a, b) => a.start - b.start);
-  const segments = [];
-  let last = 0;
-  for (const m of local) {
-    segments.push(
-      text.slice(last, m.start),
-      <mark
-        key={m.start}
-        tabIndex={0}
-        aria-label={m.note ? "Đoạn có ghi chú" : "Đoạn đã tô"}
-        onClick={(e) =>
-          choose(
-            m.start,
-            m.end,
-            e.currentTarget.getBoundingClientRect().bottom -
-              root.current!.getBoundingClientRect().top,
-          )
-        }
-        onKeyDown={(e) => {
-          if (e.key === "Enter")
-            choose(
-              m.start,
-              m.end,
-              e.currentTarget.getBoundingClientRect().bottom -
-                root.current!.getBoundingClientRect().top,
-            );
-        }}
-      >
-        {text.slice(m.start, m.end)}
-      </mark>,
-    );
-    last = m.end;
-  }
-  segments.push(text.slice(last));
-  function capture() {
-    const sel = window.getSelection();
-    if (!root.current || !sel?.rangeCount || sel.isCollapsed) return;
-    const range = sel.getRangeAt(0);
-    if (!root.current.contains(range.commonAncestorContainer)) return;
-    const prefix = range.cloneRange();
-    prefix.selectNodeContents(root.current);
-    prefix.setEnd(range.startContainer, range.startOffset);
-    const start = prefix.toString().length;
-    choose(
-      start,
-      start + range.toString().length,
-      range.getBoundingClientRect().bottom -
-        root.current.getBoundingClientRect().top,
-    );
-  }
-  return (
-    <div className="mock-annotated">
-      <div
-        className="mock-copy"
-        ref={root}
-        onMouseUp={capture}
-        onTouchEnd={capture}
-        onKeyUp={capture}
-      >
-        {segments}
-      </div>
-      {selection && (
-        <div
-          className="mock-annotation-tools"
-          style={{ top: top + 4 }}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") select(null);
-          }}
-        >
-          {editing ? (
-            <>
-              <textarea
-                autoFocus
-                placeholder="Nhập ghi chú…"
-                aria-label="Nội dung ghi chú"
-                value={note}
-                maxLength={2000}
-                onChange={(e) => setNote(e.target.value)}
-              />
-              <button onClick={() => commit(note)}>Lưu ghi chú</button>
-            </>
-          ) : (
-            <>
-              <button
-                aria-label="Tô đoạn đã chọn"
-                title="Tô đoạn đã chọn"
-                onClick={() => commit(note)}
-              >
-                <Highlighter size={18} />
-              </button>
-              <button onClick={() => setEditing(true)}>Ghi chú</button>
-              {local.some(
-                (m) => m.start === selection[0] && m.end === selection[1],
-              ) && (
-                <button
-                  onClick={() => {
-                    change(
-                      marks.filter(
-                        (m) =>
-                          !(
-                            m.target === target &&
-                            m.start === selection[0] &&
-                            m.end === selection[1]
-                          ),
-                      ),
-                    );
-                    select(null);
-                  }}
-                >
-                  Xóa
-                </button>
-              )}
-            </>
-          )}
-          <button aria-label="Đóng công cụ" onClick={() => select(null)}>
-            <X size={16} />
-          </button>
-        </div>
-      )}
-    </div>
-  );
-}
-
 export function UC09LongMockTest() {
+  const userId = useAuth().user.user_id;
+  const savedId = (n: number) =>
+    localStorage.getItem(key(userId, n)) ?? localStorage.getItem(legacyKey(n));
+  const [, refresh] = useState(0);
   const [exam, render] = useState<Exam | null>(null),
     current = useRef<Exam | null>(null);
   const [error, setError] = useState(""),
     [busy, lock] = useState(false),
     [confirm, ask] = useState(false),
     [message, setMessage] = useState("");
+  const [papers, setPapers] = useState<PaperStatus[]>([]);
   const queue = useRef<Promise<void>>(Promise.resolve());
   const generation = useRef(0);
   function show(s: Exam | null) {
@@ -329,15 +186,27 @@ export function UC09LongMockTest() {
     }, 1000);
     return () => clearInterval(tick);
   }, [exam?.id]);
+  useEffect(() => {
+    if (exam) return;
+    fetch("/api/mock/papers")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list) => Array.isArray(list) && setPapers(list))
+      .catch(() => setPapers([]));
+  }, [exam]);
   async function open(n: number) {
     lock(true);
     setError("");
     try {
-      const id = localStorage.getItem(key(n));
-      let s = id
-        ? await api(id + "/reopen", "POST")
-        : await api("papers/" + n, "POST");
-      localStorage.setItem(key(n), s.id);
+      const own = localStorage.getItem(key(userId, n));
+      const legacy = own ? null : localStorage.getItem(legacyKey(n));
+      let s: Exam;
+      if (own) s = await api(own + "/reopen", "POST");
+      else if (legacy) {
+        // Another learner's exam answers 404: start this learner's own paper instead.
+        s = await api(legacy + "/reopen", "POST").catch(() => api("papers/" + n, "POST"));
+        if (s.id === legacy) localStorage.removeItem(legacyKey(n));
+      } else s = await api("papers/" + n, "POST");
+      localStorage.setItem(key(userId, n), s.id);
       const draft = JSON.parse(
         localStorage.getItem("mock-draft-" + s.id) || "null",
       );
@@ -355,22 +224,68 @@ export function UC09LongMockTest() {
       lock(false);
     }
   }
+  async function restart(n: number, ready: boolean) {
+    const id = savedId(n);
+    if (!id) return;
+    const ok = window.confirm(
+      `Bỏ bài đang làm dở của Bài thi thử ${n} và làm lại từ đầu?
+` +
+        "Câu trả lời, bài viết và ghi chú của lần làm này sẽ bị xóa vĩnh viễn.",
+    );
+    if (!ok) return;
+    lock(true);
+    setError("");
+    try {
+      const response = await fetch("/api/mock/" + encodeURIComponent(id), { method: "DELETE" });
+      // 404: already gone (expired, or a pointer left by another account) — just forget it.
+      if (!response.ok && response.status !== 404) {
+        const payload = await response.json().catch(() => null);
+        throw new Error(payload?.detail || `Không xóa được bài cũ (HTTP ${response.status}).`);
+      }
+      localStorage.removeItem(key(userId, n));
+      if (localStorage.getItem(legacyKey(n)) === id) localStorage.removeItem(legacyKey(n));
+      localStorage.removeItem("mock-draft-" + id);
+    } catch (e) {
+      setError(String((e as Error).message || e));
+      lock(false);
+      return;
+    }
+    lock(false);
+    if (ready) await open(n);
+    else refresh((x) => x + 1);
+  }
   const warn = error && <p role="alert">{error}</p>;
   if (!exam)
     return (
       <section className="mock">
         <h1>Thi thử IELTS Academic</h1>
         <div className="mock-catalog">
-          {[1, 2, 3].map((n) => (
-            <article key={n}>
-              <h2>Bài thi thử {n}</h2>
-              <p>Reading · Listening · Writing · Speaking</p>
-              <p>175 phút</p>
-              <button disabled={busy} onClick={() => open(n)}>
-                {localStorage.getItem(key(n)) ? "Mở lại phiên" : "Bắt đầu thi"}
-              </button>
-            </article>
-          ))}
+          {[1, 2, 3].map((n) => {
+            // A paper still being written cannot be started, but a saved exam on it can resume.
+            const resumable = Boolean(savedId(n));
+            const status = papers.find((p) => p.number === n);
+            const writing = status && !status.ready && !resumable;
+            return (
+              <article key={n}>
+                <h2>Bài thi thử {n}</h2>
+                <p>Reading · Listening · Writing · Speaking</p>
+                <p>175 phút</p>
+                {writing && <p role="note" title={status.why}>Đang soạn nội dung, chưa mở thi.</p>}
+                <button disabled={busy || Boolean(writing)} onClick={() => open(n)}>
+                  {resumable ? "Tiếp tục" : "Bắt đầu thi"}
+                </button>
+                {resumable && (
+                  <button
+                    className="mock-restart"
+                    disabled={busy}
+                    onClick={() => void restart(n, Boolean(status?.ready))}
+                  >
+                    Làm lại từ đầu
+                  </button>
+                )}
+              </article>
+            );
+          })}
         </div>
         {warn}
       </section>
@@ -382,6 +297,7 @@ export function UC09LongMockTest() {
   const indices = s.questions
     .map((_, i) => i)
     .filter((i) => s.questions[i].group === q?.group);
+  const grouped = objective && !!s.question_groups?.length;
   const booking = s.skill === "listening" && q?.group === "ls-cooking-class";
   function completion(text: string) {
     const match =
@@ -444,20 +360,29 @@ export function UC09LongMockTest() {
           <p className="mock-disclaimer">{s.disclaimer ?? DISCLAIMER_TEXT}</p>
           <p>Speaking dạng văn bản không đánh giá phát âm.</p>
           {["reading", "listening", "writing", "speaking"].map((k) => (
-            <p key={k}>
-              {k}:{" "}
-              {s.scores[k] ??
-                (s.score_status?.[k]
-                  ? s.score_status[k].label
-                  : s.pending.includes(k)
-                    ? "Chờ chấm" +
-                      (s.pending_reasons?.[k]
-                        ? " — " +
-                          (REASON_TEXT[s.pending_reasons[k]] ??
-                            s.pending_reasons[k])
-                        : "")
-                    : PENDING_REVIEW)}
-            </p>
+            <div key={k}>
+              <p>
+                {k}:{" "}
+                {s.scores[k] ??
+                  (s.score_status?.[k]
+                    ? s.score_status[k].label
+                    : s.pending.includes(k)
+                      ? "Chờ chấm" +
+                        (s.pending_reasons?.[k]
+                          ? " — " +
+                            (REASON_TEXT[s.pending_reasons[k]] ??
+                              s.pending_reasons[k])
+                          : "")
+                      : PENDING_REVIEW)}
+              </p>
+              {k === "writing" && !!s.task_scores?.writing?.length && (
+                <MockWritingTaskResults
+                  tasks={s.task_scores.writing}
+                  section={s.scores.writing ?? null}
+                  adjusted={s.score_status?.writing?.band_source === "teacher_adjusted"}
+                />
+              )}
+            </div>
           ))}
           <strong>
             Overall:{" "}
@@ -480,7 +405,7 @@ export function UC09LongMockTest() {
           )}
           <button
             onClick={() => {
-              localStorage.removeItem(key(s.number));
+              localStorage.removeItem(key(userId, s.number));
               show(null);
             }}
           >
@@ -547,7 +472,10 @@ export function UC09LongMockTest() {
                   change={(marks) => update({ marks })}
                 />
               )}
-              {q.charts?.map((c) => (
+              {q.charts?.map((c) =>
+                c.chart_type === "process" || c.chart_type === "map" ? (
+                  <WritingDiagramFigure key={c.title} chart={c} />
+                ) : (
                 <table key={c.title}>
                   <caption>{c.title}</caption>
                   <thead>
@@ -567,16 +495,54 @@ export function UC09LongMockTest() {
                     ))}
                   </tbody>
                 </table>
-              ))}
+                ),
+              )}
             </article>
             <article>
-              {objective && (
+              {objective && !grouped && (
                 <h3>
                   Phần {groups.indexOf(q.group) + 1} · Câu {indices[0] + 1}–
                   {indices[indices.length - 1] + 1}
                 </h3>
               )}
-              {booking && !q.task_instruction && (
+              {grouped && (
+                <h3>
+                  Phần {groups.indexOf(q.group) + 1} · Câu {indices[0] + 1}–
+                  {indices[indices.length - 1] + 1}
+                </h3>
+              )}
+              {grouped &&
+                (s.question_groups ?? [])
+                  .filter((g) => g.item_id === q.group)
+                  .map((g) => (
+                    <QuestionGroupView
+                      key={g.group_id}
+                      ctx={{
+                        group: g,
+                        questions: s.questions,
+                        answers: s.answers,
+                        disabled: !time || busy,
+                        setAnswers: (patch) =>
+                          update({
+                            cursor: Number(Object.keys(patch)[0]),
+                            answers: { ...current.current!.answers, ...patch },
+                          }),
+                        commit: () => void save().catch(() => {}),
+                        focusQuestion: (i) => {
+                          if (current.current?.cursor !== i) update({ cursor: i });
+                        },
+                        renderText: (text, target) => (
+                          <Annotated
+                            text={text}
+                            target={target}
+                            marks={s.marks}
+                            change={(marks) => update({ marks })}
+                          />
+                        ),
+                      }}
+                    />
+                  ))}
+              {booking && !q.task_instruction && !grouped && (
                 <div className="mock-instructions">
                   <p>Complete the booking form below.</p>
                   <p>
@@ -586,7 +552,7 @@ export function UC09LongMockTest() {
                   <h3>Lantern Kitchen Cooking School · Booking form</h3>
                 </div>
               )}
-              {(objective ? indices : [s.cursor]).map((i) => {
+              {(grouped ? [] : objective ? indices : [s.cursor]).map((i) => {
                 const item = s.questions[i];
                 const instruction = item.task_instruction &&
                   (i === indices[0] || s.questions[i - 1].task_instruction !== item.task_instruction)

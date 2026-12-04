@@ -29,6 +29,8 @@ export const QUESTION_TYPE_NAMES: Record<string, string> = {
   pie_chart: 'Biểu đồ tròn',
   table: 'Bảng số liệu',
   mixed_charts: 'Biểu đồ kết hợp',
+  process_diagram: 'Sơ đồ quy trình',
+  map: 'Bản đồ',
   opinion: 'Opinion',
   discussion: 'Discussion',
   advantages_disadvantages: 'Advantages / Disadvantages',

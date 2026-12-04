@@ -117,10 +117,24 @@ Mỗi bài có một "claim" trong tiến trình (`WritingService._claim`, khóa
 
 ## Dữ liệu và nguồn gốc
 
-- Đề: `data/bank/writing.json`, 20 đề (10 Task 1, 10 Task 2) do nhóm soạn nháp với ChatGPT, đã được thành viên nhóm duyệt: `source=llm_generated_verified`, `verification.status=approved`, người duyệt và thời điểm duyệt ghi trong `verification`. `ALLOW_DRAFT_BANK=0` vẫn nạp được vì không còn đề nháp. Số liệu biểu đồ Task 1 là dữ liệu minh họa tự dựng (`data_note`). Xem [`data_sources.md`](data_sources.md).
+- Đề: `data/bank/writing.json`, 24 đề: 20 đề (10 Task 1 biểu đồ/bảng, 10 Task 2) do nhóm soạn nháp với ChatGPT, đã được thành viên nhóm duyệt (`source=llm_generated_verified`, `verification.status=approved`, người duyệt và thời điểm duyệt ghi trong `verification`), cộng 4 đề Task 1 **sơ đồ quy trình / bản đồ** (xem "Task 1: sơ đồ quy trình và bản đồ") ở trạng thái nháp `llm_generated` / `pending_human_review`. Với `ALLOW_DRAFT_BANK=0`, `load_writing_bank` bỏ qua đề nháp và chỉ phục vụ 20 đề đã duyệt (không báo lỗi cả ngân hàng). Số liệu biểu đồ Task 1 là dữ liệu minh họa tự dựng (`data_note`). Xem [`data_sources.md`](data_sources.md).
 - API `GET /api/writing/bank` chỉ trả view cho người học: không có `key_features`, `topic_keywords`, `required_parts`, `reference_ids`, `author`. `bank_item` trong bài làm cũng là view này.
 - Mỗi kết quả mang `bank_provenance`, `descriptor_version`, `prompt_version` (`writing-v1.3`), `run_id`.
 - Descriptor chính thức thuộc bản quyền chủ sở hữu IELTS: repo chỉ có URL và script tải.
+
+## Task 1: sơ đồ quy trình và bản đồ
+
+Hai dạng này dùng chung trường `charts[]` của đề Task 1 (không có trường mới ngoài `changes` của bản đồ). `question_type` là `process_diagram` hoặc `map`; mỗi phần tử `charts[]` có `chart_type` là `process` / `map` thay vì `line|bar|pie|table`. Quy tắc nằm ở `agent/writing/diagram_validation.py` (chỉ dùng stdlib; `bank_validation.py` và `scripts/validate_bank.py` cùng gọi), nên loader và script kiểm tra không lệch nhau.
+
+| Dạng | Dữ liệu | Quy tắc chính |
+| --- | --- | --- |
+| `process_diagram` (1 sơ đồ) | `title`, `cycle`, `groups[{id,label}]` (≤ 3, tuỳ chọn, ví dụ "tự nhiên" / "nhân tạo"), `stages[{id,label,caption,group?,col?,row?}]` (3–12), `edges[{from,to}]` | id duy nhất; cạnh nối hai giai đoạn có thật; **mọi cạnh đi tới giai đoạn đứng sau** trong `stages` (thứ tự quy trình), riêng chu trình có cạnh đóng giai đoạn cuối → đầu; `cycle=true` cần cạnh mỗi giai đoạn → giai đoạn kế (xếp trên vòng tròn, không có `col/row`); `cycle=false` không được có vòng lặp, mỗi giai đoạn có ô `col/row` riêng; đồ thị liên thông; nhánh = giai đoạn có nhiều cạnh ra |
+| `map` (1 hoặc 2 bản đồ) | mỗi bản đồ: `title`, `width`, `height` (300–1200), `features[{id,type,label,geometry,label_at?}]` (2–30), `scale?{metres,length}`; **phía bắc luôn ở trên** | `type` thuộc `building house road path railway river bridge sea lake beach park trees car_park field area`; đường/lối đi/đường sắt/sông là `polyline`, còn lại là `rect`/`circle`/`polygon`; toàn bộ toạ độ (và `label_at`) nằm trong khung; mọi feature có nhãn; hai bản đồ phải cùng kích thước khung, khác tiêu đề và có ít nhất một `id` chung (để so sánh trước/sau) |
+| `changes` (cấp đề, chỉ bản đồ, bắt buộc) | danh sách câu | Tham chiếu chấm như `key_features`: **không nằm trong view người học** (`ITEM_FIELDS`) |
+
+**Đầu vào cho giám khảo.** Model không nhìn thấy SVG. `agent/writing/diagram_text.py::grader_charts` thay mỗi sơ đồ/bản đồ trong `charts` bằng `{chart_type, title, description}`; `description` do code dựng cố định từ dữ liệu (`diagram_map_text.py` cho bản đồ): giai đoạn theo thứ tự + mũi tên + nhánh/hợp lưu + vòng lặp; với bản đồ, từng feature theo hướng la bàn ("in the south-west of the map, south-west of the Fish market"), và với hai bản đồ có thêm các dòng Added / Removed / Changed (đổi tên, di chuyển, to ra/nhỏ đi, kéo dài) / Unchanged. Dùng ở `graph.build_context` (UC-02, và UC-07 qua cùng `WritingAgent`) và `panel/moderator_input.py`. Đề biểu đồ/bảng giữ nguyên đầu vào cũ. Kiểm tra lạc đề (`relevance.py`) lấy nhãn giai đoạn / nhãn feature làm từ khóa.
+
+**Giao diện.** `WritingPromptCard` (dùng ở UC-02 và UC-07) chọn `WritingDiagramFigure` cho `process`/`map`: SVG thuần, không thêm thư viện (`WritingProcessDiagram` + `process-layout.ts`, `WritingMapDiagram` + `map-geometry.ts` + `map-symbols.tsx`), `role="img"` + `aria-label` + đoạn mô tả `sr-only` (`diagram-text.ts`, không nêu thay đổi giữa hai bản đồ). Co theo `viewBox`; màn hình hẹp thì cuộn ngang thay vì thu chữ nhỏ hơn mức đọc được. UC-09 hiện không chọn các đề này (mock chỉ lấy Task 1 thứ 1–3 trong ngân hàng) nên không cần đổi; xem báo cáo giao việc.
 
 ## Eval offline (`uv run python -m evals.run --all`)
 

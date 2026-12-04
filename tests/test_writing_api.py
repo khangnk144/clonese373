@@ -27,7 +27,7 @@ def test_health_reports_the_writing_index(tmp_path):
 def test_bank_is_a_learner_view_without_answer_hints(tmp_path):
     client, _ = build(tmp_path)
     bank = client.get("/api/writing/bank").json()
-    assert len(bank) == 20 and {i["task_type"] for i in bank} == {"task1", "task2"}
+    assert len(bank) == 24 and {i["task_type"] for i in bank} == {"task1", "task2"}
     for item in bank:
         assert not HIDDEN & set(item) and "verification" in item and item["prompt"]
     assert all(i["charts"] for i in bank if i["task_type"] == "task1")

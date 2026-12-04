@@ -80,7 +80,7 @@ def test_open_license_needs_url_and_attribution():
 
 
 def test_validator_flags_a_broken_copy_of_the_bank(tmp_path):
-    for name in ("reading", "listening", "writing", "speaking"):
+    for name in ("reading", "listening", "writing", "speaking", "mock_papers"):
         shutil.copy(ROOT / "data" / "bank" / f"{name}.json", tmp_path / f"{name}.json")
     path = tmp_path / "reading.json"
     items = json.loads(path.read_text(encoding="utf-8"))

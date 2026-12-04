@@ -8,6 +8,7 @@ import { WritingPromptCard } from '../writing/WritingPromptCard';
 import { WritingEditor } from '../writing/WritingEditor';
 import { WritingResult } from '../writing/WritingResult';
 import { LexisIntake } from '../LexisIntake';
+import { PanelFromAttempt } from '../panel/PanelFromAttempt';
 import { WritingTracePanel } from '../writing/WritingTracePanel';
 
 const errorText = (e: unknown): string =>
@@ -191,6 +192,13 @@ export const UC02WritingGrader: React.FC = () => {
 
       {assessment && <WritingResult key={attempt?.attempt_id} assessment={assessment} />}
       {assessment && attempt && <LexisIntake kind="writing" id={attempt.attempt_id} />}
+      {assessment && attempt && (
+        <PanelFromAttempt
+          key={attempt.attempt_id}
+          attemptId={attempt.attempt_id}
+          held={!!assessment.band_review?.band_hidden}
+        />
+      )}
       {events.length > 0 && <WritingTracePanel events={events} />}
     </div>
   );

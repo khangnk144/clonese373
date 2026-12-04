@@ -25,6 +25,7 @@ from agent.config import ROOT, Settings
 from agent.graph import AgentError
 from agent.lazy import Lazy
 from agent.mock_exam import ExamStore
+from agent.mock_writing import MockWritingGrader
 from agent.panel.model_config import default_model_factories
 from agent.panel.service import PanelService
 from agent.panel.storage import PanelStore
@@ -99,9 +100,11 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
                auth_store=None, audit_log=None, progress_store=None, auth_required=None,
                exam_store_factory=None,
                panel_service_factory=None, panel_store=None, mock_recovery_interval=60.0,
-               report_store=None, report_service_factory=None, report_model_factory=None):
+               report_store=None, report_service_factory=None, report_model_factory=None,
+               mock_writing_grader=None):
     """`service_factory`/`store`/`trace_dir`/`clock` let tests inject offline doubles; the
-    store given here must be the one the factory's service writes to.
+    store given here must be the one the factory's service writes to. `mock_writing_grader`
+    replaces the UC-09 Writing grader (agent.mock_writing.MockWritingGrader).
 
     `auth_required=None` reads env AUTH_REQUIRED (default on). Off: every request is the local
     learner and no ownership is enforced. The auth/audit/progress stores open on first use."""
@@ -413,8 +416,18 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
 
     from api.mock_routes import build_mock_router, mock_recovery
     mock_model = srs_model_factory or default_srs_model
+
+    def default_mock_writing_model():
+        # Same settings as UC-02: a Writing run needs the longer timeout and output budget.
+        return BudgetedModel(UITModel(writing_settings(Settings.load())))
+
+    # UC-09 Writing tasks use the UC-02 pipeline (shared index and loaded embedder).
+    mock_writing = mock_writing_grader or MockWritingGrader(
+        srs_model_factory or default_mock_writing_model, index_path=writing_index_path,
+        embedder_factory=lambda: once("embedder", LocalEmbedder))
     exam_gradebook = exam_gradebook_for(app.state)
-    app.include_router(build_mock_router(mock_model, make_exam_store, gradebook=exam_gradebook))
+    app.include_router(build_mock_router(mock_model, make_exam_store, gradebook=exam_gradebook,
+                                         writing=mock_writing))
 
     # The grading recovery loop must run under the app itself: a router-level lifespan is not
     # guaranteed to be honoured by include_router. No request or principal is involved.
@@ -424,7 +437,7 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
     async def lifespan_with_mock_recovery(application):
         async with outer_lifespan(application):
             async with mock_recovery(mock_model, make_exam_store, exam_gradebook,
-                                     mock_recovery_interval):
+                                     mock_recovery_interval, mock_writing):
                 yield
 
     app.router.lifespan_context = lifespan_with_mock_recovery

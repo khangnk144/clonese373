@@ -31,12 +31,12 @@ def _safe(what, run, default=None):
 
 
 def _record_once(progress, *, uc, attempt_ref, skill, task, learner_id, ai_band, confidence=None,
-                 activity=None) -> ScoreRecord | None:
+                 activity=None, criteria=None) -> ScoreRecord | None:
     """record_score + one activity, only the first time this attempt/skill is recorded."""
     known = progress.find(uc, attempt_ref, skill=skill, task=task)
     record = progress.record_score(
         learner_id=learner_id, skill=skill, uc=uc, attempt_ref=attempt_ref, task=task,
-        ai_band=ai_band, confidence=confidence)
+        ai_band=ai_band, confidence=confidence, criteria=criteria)
     if not known and activity:
         progress.record_activity(learner_id, activity)
     return record
@@ -103,9 +103,10 @@ class ExamGradebook:
     def _progress(self):
         return _safe("progress store", self.progress_getter)
 
-    def record_section(self, exam_id, skill, band):
+    def record_section(self, exam_id, skill, band, tasks=None):
         """Called when a section score exists (R/L at submit; W/S once graded, also by the
-        recovery loop, which has no request or principal)."""
+        recovery loop, which has no request or principal). `tasks` (Writing per-task results)
+        become the record's criteria so the teacher sees why the section has its band."""
         progress = self._progress()
         if progress is None or band is None:
             return None
@@ -115,7 +116,8 @@ class ExamGradebook:
             return None
         return _safe("record_section", lambda: _record_once(
             progress, uc="uc09", attempt_ref=exam_id, skill=skill, task="section",
-            learner_id=learner, ai_band=band, activity=EXAM_ACTIVITY[skill]))
+            learner_id=learner, ai_band=band, activity=EXAM_ACTIVITY[skill],
+            criteria=exam_task_criteria(tasks)))
 
     def mask_view(self, exam_id, view):
         """Learner-facing view: a Writing/Speaking score whose record is pending (or rejected) is
@@ -131,11 +133,12 @@ class ExamGradebook:
             return {r.skill: r for r in progress.find("uc09", exam_id, task="section")}
 
         records = _safe("mask_view", load, {})
+        tasks = view.get("task_scores") or {}
         for skill, band in scores.items():
             if skill not in records:
                 # The grader stores the score a moment before the hook records it (or the hook
                 # failed): record now, so a score awaiting review is never shown by accident.
-                self.record_section(exam_id, skill, band)
+                self.record_section(exam_id, skill, band, tasks.get(skill))
         records = _safe("mask_view", load, {})
         if not records:
             return view
@@ -150,7 +153,39 @@ class ExamGradebook:
         overall = overall_of(shown) if all(
             shown.get(s) is not None for s in ("reading", "listening", "writing", "speaking")
         ) else None
-        return {**view, "scores": shown, "overall": overall, "score_status": status}
+        # A hidden section hides its task bands too (an unknown record hides them as well).
+        shown_tasks = {skill: items if shown.get(skill) is not None else hide_task_bands(items)
+                       for skill, items in tasks.items()}
+        return {**view, "scores": shown, "overall": overall, "score_status": status,
+                "task_scores": shown_tasks}
+
+    def hidden_trace(self, exam_id) -> bool:
+        """True while a Writing/Speaking band of this exam is hidden from the learner (its
+        trace rows then carry no band values)."""
+        progress = self._progress()
+        if progress is None:
+            return False
+        records = _safe("hidden_trace", lambda: progress.find("uc09", exam_id, task="section"), [])
+        return any(mask_band(r)["band"] is None for r in records)
+
+
+def exam_task_criteria(tasks) -> dict | None:
+    """Writing per-task bands and word counts for the uc09 record: {"task1": 8.5,
+    "task1_words": 170, "task2": 0.0, "task2_words": 0}. Zero words = left empty."""
+    if not tasks:
+        return None
+    criteria = {}
+    for task in tasks:
+        criteria[f"task{task['task']}"] = float(task["band"])
+        criteria[f"task{task['task']}_words"] = task["words"]
+    return criteria
+
+
+def hide_task_bands(tasks):
+    """Copy of per-task results without any band (overall or criterion); text stays."""
+    return [{**task, "band": None,
+             "criteria": [{**c, "band": None} for c in task.get("criteria", [])]}
+            for task in tasks or []]
 
 
 def exam_gradebook_for(app_state) -> ExamGradebook:

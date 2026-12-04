@@ -61,7 +61,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoggedIn, notice }) 
             🎀
           </span>
           <h1 className="mt-3 text-xl font-extrabold">Đăng nhập luyện IELTS</h1>
-          <p className="mt-1 text-xs text-[#8B6275]">Học viên và giáo viên dùng chung màn hình này.</p>
         </div>
 
         {notice && (
@@ -145,8 +144,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoggedIn, notice }) 
             )}
           </button>
         </form>
-
-        <p className="mt-5 text-center text-xs text-[#8B6275]">Tài khoản demo: xem README</p>
       </div>
     </main>
   );

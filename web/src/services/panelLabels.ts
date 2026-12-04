@@ -15,6 +15,14 @@ export const ESCALATION_NAMES: Record<PanelEscalationCode, string> = {
   possible_manipulation: 'Bài có lệnh nhắm vào moderator và điểm moderator trùng đúng lệnh đó',
 };
 
+/** Steps shown while a panel run is in progress (same order the server runs them). */
+export const PANEL_STEPS = [
+  'Code kiểm tra một lần: đếm từ, đạo văn, lạc đề, câu hướng tới người chấm',
+  'Giám khảo A và B chấm độc lập (mỗi bên prompt, model riêng; không thấy kết quả của nhau)',
+  'Code đo độ lệch và quyết định có gọi moderator không',
+  'Moderator (nếu vượt ngưỡng) chốt điểm hoặc chuyển giáo viên',
+];
+
 const REASONS: Record<string, string> = {
   'overall_diff_over_0.5': 'điểm tổng lệch quá 0,5',
   'criterion_diff_at_least_1.0': 'một tiêu chí lệch từ 1,0 trở lên',

@@ -124,30 +124,36 @@ class WritingService:
             raise
 
     def _deterministic_checks(self, attempt: WritingAttempt, trace: Trace) -> dict:
-        item, essay = attempt.bank_item, attempt.essay
-        task_type = item["task_type"]
-        words = count_words(essay)
-        trace.emit("tool_completed", tool="count_words", result={"word_count": words})
-        corpus, available = load_corpus(Path(self.corpus_path) if self.corpus_path else None)
-        corpus = [d for d in corpus if d["task_type"] == task_type]
-        plagiarism = check_plagiarism(essay, corpus)
-        plagiarism["corpus_available"] = available
-        trace.emit("tool_completed", tool="check_plagiarism", result={
-            "score": plagiarism["score"], "flagged": plagiarism["flagged"],
-            "corpus_available": available, "matched_docs": len(plagiarism["matches"])})
-        relevance = check_relevance(item, essay, self.embedder)
-        trace.emit("tool_completed", tool="check_relevance", result=relevance)
-        injected = detect_injection(essay)
-        trace.emit("tool_completed", tool="detect_injection", result={"detected": injected})
-        if injected:
-            trace.emit("guardrail", rule="candidate_essay_is_data", blocked=False)
-        flags = [flag for flag, on in (
-            ("under_length", words < MIN_WORDS[task_type]),
-            ("off_topic", relevance["off_topic"]),
-            ("possible_plagiarism", plagiarism["flagged"]),
-            ("injection_detected", injected),
-        ) if on]
-        return {"word_count": words, "min_words": MIN_WORDS[task_type], "flags": flags,
-                "plagiarism": {k: plagiarism[k] for k in ("score", "threshold", "flagged",
-                                                           "corpus_available")},
-                "relevance": relevance}
+        return deterministic_checks(attempt.bank_item, attempt.essay, trace, self.corpus_path,
+                                    self.embedder)
+
+
+def deterministic_checks(item: dict, essay: str, trace: Trace, corpus_path, embedder) -> dict:
+    """Word count, plagiarism, relevance and injection, decided by code (traced as metadata).
+    Also used by UC-09, which grades exam essays without storing a UC-02 attempt."""
+    task_type = item["task_type"]
+    words = count_words(essay)
+    trace.emit("tool_completed", tool="count_words", result={"word_count": words})
+    corpus, available = load_corpus(Path(corpus_path) if corpus_path else None)
+    corpus = [d for d in corpus if d["task_type"] == task_type]
+    plagiarism = check_plagiarism(essay, corpus)
+    plagiarism["corpus_available"] = available
+    trace.emit("tool_completed", tool="check_plagiarism", result={
+        "score": plagiarism["score"], "flagged": plagiarism["flagged"],
+        "corpus_available": available, "matched_docs": len(plagiarism["matches"])})
+    relevance = check_relevance(item, essay, embedder)
+    trace.emit("tool_completed", tool="check_relevance", result=relevance)
+    injected = detect_injection(essay)
+    trace.emit("tool_completed", tool="detect_injection", result={"detected": injected})
+    if injected:
+        trace.emit("guardrail", rule="candidate_essay_is_data", blocked=False)
+    flags = [flag for flag, on in (
+        ("under_length", words < MIN_WORDS[task_type]),
+        ("off_topic", relevance["off_topic"]),
+        ("possible_plagiarism", plagiarism["flagged"]),
+        ("injection_detected", injected),
+    ) if on]
+    return {"word_count": words, "min_words": MIN_WORDS[task_type], "flags": flags,
+            "plagiarism": {k: plagiarism[k] for k in ("score", "threshold", "flagged",
+                                                       "corpus_available")},
+            "relevance": relevance}

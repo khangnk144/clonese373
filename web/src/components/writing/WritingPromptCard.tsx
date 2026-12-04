@@ -3,6 +3,7 @@ import { Clock, Info } from 'lucide-react';
 import type { WritingItemView } from '../../types/usecases';
 import { TASK_TYPE_NAMES, questionTypeName } from '../../services/writingLabels';
 import { WritingChartFigure } from './WritingChartFigure';
+import { WritingDiagramFigure } from './WritingDiagramFigure';
 
 export const WritingPromptCard: React.FC<{ item: WritingItemView }> = ({ item }) => (
   <div className="space-y-4">
@@ -23,10 +24,15 @@ export const WritingPromptCard: React.FC<{ item: WritingItemView }> = ({ item })
     </div>
 
     {item.charts && item.charts.length > 0 && (
-      <div className="space-y-3">
-        {item.charts.map((chart, i) => (
-          <WritingChartFigure key={i} chart={chart} />
-        ))}
+      // Two maps sit side by side when each gets at least 480px, otherwise they stack.
+      <div className={item.question_type === 'map' ? 'grid gap-3 grid-cols-[repeat(auto-fit,minmax(min(100%,480px),1fr))]' : 'space-y-3'}>
+        {item.charts.map((chart, i) =>
+          chart.chart_type === 'process' || chart.chart_type === 'map' ? (
+            <WritingDiagramFigure key={i} chart={chart} />
+          ) : (
+            <WritingChartFigure key={i} chart={chart} />
+          ),
+        )}
       </div>
     )}
 

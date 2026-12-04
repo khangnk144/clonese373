@@ -9,6 +9,7 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import ValidationError
 
 from agent.graph import MAX_MODEL_CALLS, MAX_REPAIRS, AgentError, parse_action
+from agent.writing.diagram_text import grader_charts
 from agent.writing.embedder import Embedder
 from agent.writing.models import CRITERIA_BY_TASK, WritingDraft
 from agent.writing.repair_hints import describe_validation_error
@@ -93,7 +94,7 @@ def build_context(item: dict, essay: str, checks: dict) -> dict:
         "essay": f"{ESSAY_START}\n{essay}\n{ESSAY_END}",
     }
     if item["task_type"] == "task1":
-        context["charts"] = item["charts"]
+        context["charts"] = grader_charts(item)
     else:
         context["required_parts"] = item.get("required_parts", [])
     return context

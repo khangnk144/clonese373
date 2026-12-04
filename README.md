@@ -15,7 +15,7 @@ Task 2 hệ số hai; điểm tổng là trung bình bốn kỹ năng làm tròn
 
 ## 1. Giới thiệu
 
-IELTS Learning Agent là hệ thống AI hỗ trợ người học tự luyện IELTS Academic. Các luồng có backend gồm kiểm tra đầu vào (UC-01), chấm Writing (UC-02), Speaking dạng văn bản (UC-03), ôn từ vựng (UC-06) và thi thử bốn kỹ năng (UC-09). Hội đồng giám khảo và báo cáo cho giáo viên đang được phát triển.
+IELTS Learning Agent là hệ thống AI hỗ trợ người học tự luyện IELTS Academic. Các luồng có backend gồm kiểm tra đầu vào (UC-01), chấm Writing (UC-02), Speaking dạng văn bản (UC-03), ôn từ vựng (UC-06), hội đồng chấm Writing hai giám khảo kèm moderator (UC-07), thi thử bốn kỹ năng (UC-09) và báo cáo tiến bộ có giáo viên duyệt điểm (UC-10). Ứng dụng có đăng nhập và phân quyền học viên/giáo viên (tài khoản demo hư cấu).
 
 Trọng tâm của dự án là **harness** bao quanh model: tool có phân quyền, skill có contract, validator cho mọi đầu ra của model, trace cho từng lần chạy và bộ evaluation tự động.
 
@@ -28,12 +28,12 @@ Trọng tâm của dự án là **harness** bao quanh model: tool có phân quy�
 | UC-02 | Chấm Writing Task 1/2 có dẫn chứng | Hoàn thành (chưa có benchmark có nhãn) | RAG descriptor (embedding + vector store), agent LangGraph, validator, API `/api/writing/*`, giao diện, trace, 17 eval case offline, eval model thật opt-in |
 | UC-03 | Speaking mock test nhiều phần, câu hỏi đào sâu | Hoàn thành | Agent LangGraph, API, giao diện, trace, 16 eval case |
 | UC-06 | Ôn từ vựng lặp ngắt quãng (SM-2) qua tool | Hoàn thành (chờ nhóm xác nhận nhãn chấm) | Tool SRS, skill `vocab-coach`, API, giao diện, trace, 14 eval case |
-| UC-01 | Kiểm tra đầu vào 4 kỹ năng | Giao diện mẫu | Màn hình với dữ liệu tĩnh |
-| UC-07 | Hội đồng hai giám khảo và moderator | Giao diện mẫu | Màn hình với dữ liệu tĩnh |
-| UC-09 | Thi thử dài và khôi phục | Đã triển khai | SQLite, hàng đợi chấm, giao diện 4 kỹ năng, 5 eval offline |
+| UC-01 | Kiểm tra đầu vào 4 kỹ năng | Đã triển khai (đề nháp chờ duyệt, nhãn hồ sơ giả lập chưa xác nhận) | Workflow LangGraph có checkpoint SQLite và các cổng xác nhận (`interrupt`), Reading/Listening thích ứng do code chấm, Writing/Speaking ước lượng nhẹ bằng model, API `/api/placement/*`, giao diện, trace, 14 eval case offline; xem [`docs/uc01-placement.md`](docs/uc01-placement.md) |
+| UC-07 | Hội đồng hai giám khảo và moderator | Backend + API + giao diện + eval offline; chưa chạy bằng model thật | Hai giám khảo độc lập, luật lệch do code, moderator, chuyển giáo viên, coordination trace, API `/api/panel/*`, 9 eval case offline; xem [`docs/uc07-panel.md`](docs/uc07-panel.md) |
+| UC-09 | Thi thử dài và khôi phục | Đã triển khai (chưa chạy bằng model thật) | SQLite, hàng đợi chấm có recovery, giao diện 4 kỹ năng, 7 eval offline; xem [`docs/uc09-mock-exam.md`](docs/uc09-mock-exam.md) |
 | UC-10 | Báo cáo tiến bộ, giáo viên duyệt điểm | Backend + giao diện | Workflow LangGraph có hai cổng chờ giáo viên, validator, audit; xem [`docs/uc10-reports.md`](docs/uc10-reports.md) |
 
-Các use case ở trạng thái *Giao diện mẫu* xuất hiện trong sidebar để định hình trải nghiệm người dùng; chúng chưa kết nối backend và chưa được tính là chức năng hoàn chỉnh.
+Chưa có use case nào ở trạng thái giao diện mẫu. Eval offline dùng model giả lập nên chỉ chứng minh luồng và bộ kiểm tra; phần chưa chạy bằng model thật hoặc chưa có nhãn xác nhận của từng UC nằm ở mục "Giới hạn" trong doc tương ứng và ở mục 7.
 
 ### UC-03 — Speaking mock test
 
@@ -51,7 +51,7 @@ Chế độ: **full** (Part 1 → 2 → 3) hoặc luyện riêng **part1**, **pa
 
 | Thành phần | Mô tả |
 | --- | --- |
-| Ngân hàng đề | 20 đề tự soạn (10 Task 1 có bảng số liệu, 10 Task 2 đủ 5 dạng), mỗi đề có `source`, `license`; đã được nhóm duyệt (`source=llm_generated_verified`, `verification.status=approved`). |
+| Ngân hàng đề | 24 đề Writing tự soạn (14 Task 1 gồm biểu đồ/bảng, sơ đồ quy trình, bản đồ; 10 Task 2 đủ 5 dạng), mỗi đề có `source`, `license`; 20 đề đã được nhóm duyệt (`llm_generated_verified`), 4 đề sơ đồ/bản đồ còn nháp (`pending_human_review`). |
 | RAG descriptor | PDF band descriptors chính thức → 72 chunk theo task × tiêu chí × band → embedding `bge-small-en-v1.5` → vector store SQLite → truy xuất lọc theo `test_part` và `criterion` trước khi xếp hạng. |
 | Kiểm tra bằng code | Đếm từ, cờ `under_length`, phát hiện chỉ dẫn chèn trong bài (`injection_detected`), so n-gram với kho bài mẫu (`possible_plagiarism`), đo mức bám đề bằng embedding (`off_topic`). |
 | Agent chấm | Vòng lặp LangGraph với ba tool (`load_skill`, `retrieve_descriptors`, `compute_band`); trường hợp thông thường cần 4 lần gọi model, tối đa 2 lần tự sửa. |
@@ -74,13 +74,13 @@ Chi tiết: [`docs/uc06-vocab-srs.md`](docs/uc06-vocab-srs.md).
 
 ## 3. Kiến trúc và công nghệ
 
-- **React + Vite (`web/`):** giao diện có sidebar theo use case; chỉ hiển thị, không tự quyết định câu hỏi hay điểm.
-- **FastAPI (`api/`):** lớp HTTP mỏng: `/api/sessions/*` (UC-03), `/api/srs/*` (UC-06), `/api/writing/*` (UC-02). Hợp đồng ở [`docs/web-api.md`](docs/web-api.md).
-- **LangGraph:** vòng lặp agent của UC-03 và UC-02 (model → tool → kiểm tra kết quả cuối).
+- **React + Vite (`web-v2/`, giao diện chính):** thanh điều hướng ngang theo vai trò; dùng lại các màn hình chức năng của `web/` qua alias `@legacy` (xem [`web-v2/README.md`](web-v2/README.md)). `web/` (sidebar theo use case) vẫn còn và là bản API tự phục vụ khi build. Giao diện chỉ hiển thị, không tự quyết định câu hỏi hay điểm.
+- **FastAPI (`api/`):** lớp HTTP mỏng: `/api/sessions/*` (UC-03), `/api/srs/*` (UC-06), `/api/writing/*` (UC-02), `/api/placement/*` (UC-01), `/api/panel/*` (UC-07), `/api/mock/*` (UC-09), `/api/teacher/*`, `/api/me/*` (UC-10 và dữ liệu cá nhân), `/api/auth/*` (đăng nhập). Hợp đồng ở [`docs/web-api.md`](docs/web-api.md).
+- **LangGraph:** vòng lặp agent của UC-03 và UC-02 (model → tool → kiểm tra kết quả cuối), dùng lại cho hai giám khảo và moderator của UC-07; workflow có checkpoint `SqliteSaver` và `interrupt` cho UC-01 (cổng xác nhận nộp bài) và UC-10 (cổng giáo viên duyệt, cổng xuất bản).
 - **fastembed (ONNX, CPU):** embedding cục bộ `BAAI/bge-small-en-v1.5` cho RAG descriptor Writing; không cần GPU hay dịch vụ ngoài.
 - **Model tương thích OpenAI:** mặc định Gemma qua UIT LLM API; đổi provider chỉ cần sửa `.env`.
 - **Pydantic:** schema đầu vào/đầu ra của model và dữ liệu.
-- **SQLite:** phiên UC-03 (`runtime/`), thẻ và lịch ôn UC-06 (`runtime/srs.sqlite3`), bài Writing UC-02 (`runtime/writing.sqlite3`), chỉ mục vector descriptor (`runtime/knowledge/writing_index.sqlite3`).
+- **SQLite:** phiên UC-03 (`runtime/`), thẻ và lịch ôn UC-06 (`runtime/srs.sqlite3`), bài Writing UC-02 (`runtime/writing.sqlite3`), chỉ mục vector descriptor (`runtime/knowledge/writing_index.sqlite3`); thêm `runtime/placement.sqlite3` (UC-01, gồm checkpoint LangGraph), `runtime/mock.sqlite3` (UC-09), `runtime/panel.sqlite3` (UC-07), `runtime/reports.sqlite3` (UC-10, gồm checkpoint LangGraph), `runtime/progress.sqlite3` (sổ điểm), `runtime/auth.sqlite3` (tài khoản, phiên) và `runtime/audit.sqlite3` (nhật ký).
 - **Trace JSONL (`runtime/traces/`):** mỗi lần chạy có `run_id`; chỉ ghi metadata, không ghi bài làm hay câu trả lời của người học.
 - **pytest, Ruff, eval runner, GitHub Actions:** kiểm thử và CI.
 
@@ -92,8 +92,15 @@ Nguyên tắc chung: model chỉ sinh nội dung; ghi dữ liệu, tính band, t
 agent/                       # UC-03: graph, service, provider, tools, bank, storage, trace
 agent/srs/                   # UC-06: SM-2, kho thẻ, tool, chấm, chấm nghĩa, validator
 agent/writing/               # UC-02: bank, RAG descriptor, kiểm tra bằng code, agent loop, validator
-api/                         # FastAPI (server.py, srs_routes.py, writing_routes.py)
-web/                         # Giao diện React (Vite)
+agent/placement/             # UC-01: graph LangGraph, chính sách thích ứng, ước lượng Writing/Speaking, kết quả
+agent/panel/                 # UC-07: hai giám khảo, luật lệch, moderator, kiểm tra độc lập, trace
+agent/reports/               # UC-10: workflow báo cáo tuần, validator, trợ lý hỏi đáp, duyệt/xuất bản
+agent/progress/              # Sổ điểm, quy tắc "cần duyệt", che band chờ duyệt (dùng chung UC-01/02/03/07/09/10)
+agent/auth/                  # Tài khoản, phiên, mật khẩu, phân quyền học viên/giáo viên
+agent/mock_exam.py, agent/mock_grading.py   # UC-09: kho đề thi thử, checkpoint, chấm nền
+api/                         # FastAPI (server.py; srs, writing, placement, panel, mock, report, auth, me routes)
+web/                         # Giao diện React (Vite), các màn hình chức năng
+web-v2/                      # Giao diện chính (thanh điều hướng ngang), dùng lại màn hình của web/
 data/bank/                   # Ngân hàng đề (có source, license)
 data/srs/                    # Tập câu trả lời có nhãn để đo bộ chấm UC-06
 skills/speaking-examiner/    # Skill UC-03
@@ -115,7 +122,10 @@ docs/                        # Kiến trúc, nguồn dữ liệu, demo, tài li�
 ```bash
 uv sync --frozen
 cd web && npm install && cd ..
+cd web-v2 && npm ci && cd ..
 ```
+
+`web-v2` là giao diện chính; `web/` chỉ cần cài nếu chạy hoặc build giao diện cũ (`web-v2` chỉ đọc mã nguồn của `web/` qua alias `@legacy`, các thư viện dùng chung được lấy từ `web-v2/node_modules`).
 
 ### Bước 2 — Cấu hình `.env`
 
@@ -178,11 +188,11 @@ uv run uvicorn api.server:create_app --factory --host 127.0.0.1 --port 8000
 Ở terminal khác (Vite proxy `/api` sang `127.0.0.1:8000`):
 
 ```bash
-cd web
+cd web-v2
 npm run dev
 ```
 
-Mở `http://localhost:3000`. Hoặc build một lần (`cd web && npm run build`) rồi mở thẳng `http://127.0.0.1:8000/` vì API tự phục vụ bản build. Chỉ bind API vào `127.0.0.1`. Ứng dụng yêu cầu đăng nhập (học viên/giáo viên): chạy `uv run python scripts/seed_demo_accounts.py` để tạo tài khoản demo, xem [docs/auth.md](docs/auth.md). **Chạy đúng một worker uvicorn** (không dùng `--workers`): khóa chống chấm trùng một bài Writing nằm trong tiến trình.
+Mở `http://127.0.0.1:3001` (giao diện chính). Giao diện cũ `web/` chạy bằng `cd web && npm run dev` tại `http://localhost:3000`. Nếu build một lần (`cd web && npm run build`), API tự phục vụ bản build của `web/` tại `http://127.0.0.1:8000/` (`WEB_DIST = web/dist`, không phải `web-v2`). Chỉ bind API vào `127.0.0.1`. Ứng dụng yêu cầu đăng nhập (học viên/giáo viên): chạy `uv run python scripts/seed_demo_accounts.py` để tạo tài khoản demo, xem [docs/auth.md](docs/auth.md). **Chạy đúng một worker uvicorn** (không dùng `--workers`): khóa chống chấm trùng một bài Writing nằm trong tiến trình.
 
 ## 6. Evaluation và kiểm thử
 
@@ -211,12 +221,16 @@ GitHub Actions cấu hình ở `.github/workflows/ci.yml`. Actions của organiz
 
 ## 7. Giới hạn hiện tại
 
-- UC-01, UC-02, UC-03, UC-06 và UC-09 có backend; UC-07 và UC-10 hiện là giao diện mẫu.
+- Mọi use case (UC-01, 02, 03, 06, 07, 09, 10) đều có backend và giao diện; không còn use case giao diện mẫu.
 - Chỉ xử lý **text**, chưa thu âm hay chấm phát âm.
 - Band chỉ là ước lượng; chưa có benchmark Speaking/Writing có nhãn đã xác nhận.
 - Tra cứu descriptors của UC-03 theo metadata, chưa có embedding/vector store (UC-02 đã có).
 - UC-02: chưa có kho bài mẫu nên chưa phát hiện đạo văn thật; chưa có benchmark Writing có nhãn nên chưa biết độ chính xác band; ngưỡng lạc đề hiệu chỉnh trên bài tổng hợp, cần đo lại trên bài thật; bộ phát hiện injection bằng regex có bỏ sót (cờ chỉ mang tính thông báo, không ảnh hưởng điểm); mỗi lượt chấm với Gemma qua UIT mất khoảng 40–60 giây.
-- Chưa có checkpoint LangGraph, bước người duyệt hay nén context.
+- UC-01: ngân hàng Reading/Listening còn mục nháp chờ người duyệt (`ALLOW_DRAFT_BANK` mặc định `1`, giao diện hiện huy hiệu "Đề nháp"); nhãn hồ sơ người học giả lập chưa được thành viên khác xác nhận; bảng band R/L là heuristic; Writing/Speaking offline dùng model kịch bản nên chỉ kiểm luồng ([`docs/uc01-placement.md`](docs/uc01-placement.md)).
+- UC-07: chưa chạy bằng model thật nên chưa có MAE, chi phí, độ trễ thật; chưa có benchmark có nhãn người chấm đã xác minh nên tiêu chí so sánh MAE hội đồng với chấm đơn chưa kiểm chứng được; hội đồng cho Speaking chưa làm ([`docs/uc07-panel.md`](docs/uc07-panel.md)).
+- UC-09: chưa chạy bằng model thật nên chưa đo độ chính xác chấm Writing/Speaking; tóm tắt hội thoại khi nén context dựa trên luật, chưa có bộ tóm tắt bằng LLM; đề nháp vẫn bật mặc định ([`docs/uc09-mock-exam.md`](docs/uc09-mock-exam.md)).
+- UC-10: dữ liệu và học viên là giả lập, eval chỉ chứng minh workflow và phân quyền; đề xuất do model viết chưa được đo chất lượng, luôn có phương án mẫu cố định ([`docs/uc10-reports.md`](docs/uc10-reports.md)).
+- Checkpoint LangGraph và bước người duyệt có ở UC-01 (cổng xác nhận nộp bài) và UC-10 (giáo viên duyệt điểm, xuất bản báo cáo); UC-07 chuyển bài cho giáo viên khi moderator không chốt được. Nén context chỉ có ở UC-09 (Companion). Các UC còn lại không dùng checkpoint LangGraph (phiên lưu trực tiếp trong SQLite).
 - UC-06: chưa tự lấy từ lỗi lexis từ kết quả UC-02/UC-03; chấm nghĩa câu tự đặt phụ thuộc model và chưa được đo trên model thật.
 - Ứng dụng hướng đến chạy local; có đăng nhập và phân quyền học viên/giáo viên cho tài khoản demo hư cấu (xem [docs/auth.md](docs/auth.md)), chưa dùng cho người thật.
 - UIT LLM API giới hạn 40 request đồng thời cho mỗi API key (HTTP 429). Khi key dùng chung bị quá tải, thao tác cần model trả lỗi 502 kèm chi tiết 429; chưa có cơ chế tự thử lại.
@@ -225,10 +239,15 @@ GitHub Actions cấu hình ở `.github/workflows/ci.yml`. Actions của organiz
 
 - [`docs/architecture.md`](docs/architecture.md): kiến trúc hệ thống.
 - [`docs/agent-integration.md`](docs/agent-integration.md): tích hợp và cấu hình agent.
-- [`docs/web-api.md`](docs/web-api.md): API của UC-03 và UC-02.
+- [`docs/web-api.md`](docs/web-api.md): hợp đồng API của các use case.
+- [`docs/auth.md`](docs/auth.md): đăng nhập, phân quyền, tài khoản demo, xoá dữ liệu, audit.
+- [`docs/uc01-placement.md`](docs/uc01-placement.md): workflow, chính sách thích ứng, API và giới hạn UC-01.
 - [`docs/uc02-writing.md`](docs/uc02-writing.md): thiết kế, harness, ngưỡng và giới hạn UC-02.
 - [`docs/uc06-vocab-srs.md`](docs/uc06-vocab-srs.md): thiết kế, API và tiêu chí UC-06.
+- [`docs/uc07-panel.md`](docs/uc07-panel.md): hội đồng hai giám khảo và moderator UC-07.
+- [`docs/uc09-mock-exam.md`](docs/uc09-mock-exam.md): thi thử bốn kỹ năng UC-09.
+- [`docs/uc10-reports.md`](docs/uc10-reports.md): báo cáo tiến bộ và giáo viên duyệt điểm UC-10.
 - [`docs/demo.md`](docs/demo.md): kịch bản demo.
 - [`docs/data_sources.md`](docs/data_sources.md): nguồn dữ liệu và giấy phép.
-- [`docs/bank/speaking_review.md`](docs/bank/speaking_review.md): rà soát ngân hàng đề.
+- [`docs/bank/`](docs/bank/): rà soát và nguồn ngân hàng đề (`speaking_review.md`, `speaking_sources.md`, `writing_review.md`, `writing_sources.md`, `reading_listening_review.md`, `validation-report.md`, `changes-2026-11.md`).
 - [`docs/evidence/`](docs/evidence/): bằng chứng kiểm thử nội bộ.

@@ -33,7 +33,7 @@ def reject(items, message, *, drafts=True):
 
 
 def test_real_bank_validates(bank):
-    assert len(bank) == 20
+    assert len(bank) == 24
     assert {i["task_type"] for i in bank} == {"task1", "task2"}
 
 

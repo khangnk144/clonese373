@@ -68,16 +68,21 @@ def normalise_short_answer(text: str) -> str:
     return " ".join(words_to_digits(text.split()))
 
 
+def _matches_key(text: str, key: str) -> bool:
+    given, wanted = _currencies(_prepared(text)), _currencies(_prepared(key))
+    if given and wanted and given != wanted:  # "$30" is not "£30"; a missing sign is fine
+        return False
+    return normalise_short_answer(text) == normalise_short_answer(key)
+
+
 def score_item(item: dict, response: dict) -> bool:
     """`response` holds `choice` (0-based option index) or `text`; skips are never scored."""
     if item["question_type"] == "short_answer":
         text = response["text"]
         if item.get("word_limit") and count_words(text) > item["word_limit"]:
             return False
-        given, key = _currencies(_prepared(text)), _currencies(_prepared(item["answer_key"]))
-        if given and key and given != key:  # "$30" is not "£30"; a missing sign is fine
-            return False
-        return normalise_short_answer(text) == normalise_short_answer(item["answer_key"])
+        return any(_matches_key(text, key)
+                   for key in (item["answer_key"], *item.get("accepted_answers", [])))
     return item["options"][response["choice"]] == item["answer_key"]
 
 

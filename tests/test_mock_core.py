@@ -13,6 +13,7 @@ from agent.mock_exam import (
     RETENTION_SECONDS,
     Checkpoint,
     ExamStore,
+    PaperNotReady,
     build_paper_with_meta,
     is_answer_request,
     public_view,
@@ -20,6 +21,7 @@ from agent.mock_exam import (
     validate_summary,
 )
 from agent.mock_grading import grade_pending, recover_once, recovery_loop
+from tests.mock_paper_fixtures import three_paper_bank
 
 
 @pytest.fixture
@@ -54,17 +56,26 @@ def test_view_carries_the_disclaimer_and_run_id(store):
 
 
 @pytest.mark.parametrize("number", [1, 2, 3])
-def test_draft_items_flag_matches_the_bank(number, store):
-    paper, draft = build_paper_with_meta(number)
+def test_draft_items_flag_matches_the_bank(number, tmp_path):
+    bank = three_paper_bank(tmp_path / "bank")  # the real bank only has paper 1 finished
+    store = ExamStore(tmp_path / "mock.db", trace_dir=tmp_path / "traces", bank_dir=bank)
+    paper, draft = build_paper_with_meta(number, bank)
     groups = {q["group"] for skill in ("listening", "reading") for q in paper[skill]}
     groups |= {q["group"] for q in paper["writing"]}
     items = []
     for name in ("listening", "reading", "writing"):
-        items += json.loads(open(f"data/bank/{name}.json", encoding="utf8").read())
+        items += json.loads((bank / f"{name}.json").read_text(encoding="utf8"))
     used = [i for i in items if i["item_id"] in groups]
     expected = any(i.get("verification", {}).get("status") != "approved" for i in used)
     assert draft is expected
     assert store.create(number)["draft_items"] is expected
+
+
+@pytest.mark.parametrize("number", [2, 3])
+def test_unfinished_papers_cannot_be_started(store, number):
+    with pytest.raises(PaperNotReady, match="chưa sẵn sàng"):
+        store.create(number)
+    assert [p["ready"] for p in store.catalog()] == [True, False, False]
 
 
 # ---- P1-2 server-side guarantees -----------------------------------------------------------
@@ -106,7 +117,7 @@ def test_submit_needs_confirm_and_is_separate_from_pause(store):
 def test_pause_and_resume_keep_the_clock_and_the_draft(tmp_path):
     now = [100.0]
     store = ExamStore(tmp_path / "m.db", lambda: now[0], trace_dir=tmp_path / "t")
-    view = advance(store, store.create(3), 2)
+    view = advance(store, store.create(1), 2)
     now[0] += 30
     view = store.save(view["id"], cp(view, timer_action="pause", answers={"0": "draft"}))
     now[0] += 86400
@@ -144,7 +155,7 @@ def test_rejected_requests_leave_no_trace_events(store):
 
 # ---- P1-3 retention + delete ----------------------------------------------------------------
 def test_purge_expired_removes_old_exams_and_their_traces(tmp_path, store):
-    old, fresh = store.create(1), store.create(2)
+    old, fresh = store.create(1), store.create(1)
     trace = store.trace_for(old["run_id"]).path
     assert trace.exists()
     with sqlite3.connect(store.path) as db:
@@ -251,6 +262,8 @@ def test_rule_based_summary_passes_the_checker(store):
 
 # ---- grading: reasons, backoff, hooks, recovery ---------------------------------------------
 class FakeAsk:
+    """Speaking: the light band call."""
+
     def __init__(self, bands):
         self.bands, self.calls = list(bands), 0
 
@@ -260,6 +273,26 @@ class FakeAsk:
         trace.emit("model_completed", model="fake", duration_ms=1, prompt_tokens=1,
                    completion_tokens=1)
         return SimpleNamespace(band=band)
+
+
+class FakeWriting:
+    """Writing: stands in for the UC-02 pipeline (one assessment per graded task)."""
+
+    def __init__(self, bands, model_factory=lambda: None, on_grade=None):
+        self.bands, self.calls, self.model_factory = list(bands), 0, model_factory
+        self.on_grade = on_grade
+
+    def grade(self, model, trace, item, essay):
+        band = self.bands[self.calls % len(self.bands)]
+        self.calls += 1
+        if self.on_grade:
+            self.on_grade()
+        trace.emit("model_completed", model="fake", duration_ms=1, prompt_tokens=1,
+                   completion_tokens=1)
+        return {"item_id": item["item_id"], "task_type": item["task_type"], "overall_band": band,
+                "word_count": len(essay.split()), "flags": [],
+                "criteria": [{"criterion": "lexical_resource", "band": band,
+                              "comment": "Nhận xét kiểm thử.", "evidence": [{"quote": essay[:8]}]}]}
 
 
 def submit_all(store, texts=True):
@@ -274,13 +307,14 @@ def submit_all(store, texts=True):
 def test_grading_scores_writing_and_speaking_by_code_and_traces_them(store):
     view = submit_all(store)
     scored = []
-    ask = FakeAsk([6.0, 7.0, 6.0])  # Task 1, Task 2, Speaking (one call: answers joined)
-    grade_pending(store, view["id"], lambda: None, ask=ask, sleep=lambda s: None,
-                  on_scored=lambda *a: scored.append(a))
+    writing = FakeWriting([6.0, 7.0])  # Task 1, Task 2
+    grade_pending(store, view["id"], lambda: None, ask=FakeAsk([6.0]), writing=writing,
+                  sleep=lambda s: None, on_scored=lambda *a: scored.append(a))
     final = store.update(view["id"], public_view)
-    assert final["pending"] == [] and final["scores"]["writing"] == 6.5
+    assert final["pending"] == [] and final["scores"]["writing"] == 6.5  # (6 + 2 x 7) / 3
     assert final["scores"]["speaking"] == 6.0 and final["pending_reasons"] == {}
-    assert scored == [(view["id"], "writing", 6.5), (view["id"], "speaking", 6.0)]
+    assert [a[:3] for a in scored] == [(view["id"], "writing", 6.5), (view["id"], "speaking", 6.0)]
+    assert [t["band"] for t in scored[0][3]] == [6.0, 7.0] and scored[1][3] is None
     names = [e["event"] for e in events(store, view)]
     assert names.count("grade_attempt") == 2 and names.count("grade_completed") == 2
     assert "model_completed" in names  # the provider's trace lands in the exam's own trace
@@ -296,21 +330,25 @@ def test_failed_grading_stays_pending_with_a_reason_and_backs_off(store, error, 
     def factory():
         raise error
 
-    grade_pending(store, view["id"], factory, ask=FakeAsk([6.0]), sleep=sleeps.append)
+    grade_pending(store, view["id"], factory, ask=FakeAsk([6.0]),
+                  writing=FakeWriting([6.0], factory), sleep=sleeps.append)
     seen = store.update(view["id"], public_view)
     assert seen["pending"] == ["writing", "speaking"]
     assert seen["pending_reasons"] == {"writing": reason, "speaking": reason}
     assert len(sleeps) == 2 and sleeps[0] > 0  # one backoff per skill between its two attempts
     assert [e["reason"] for e in events(store, view) if e["event"] == "grade_pending"] == [reason] * 4
     assert seen["skill"] == "done"  # the learner is not blocked by pending grades
+    assert seen["task_scores"] == {}  # nothing is stored for a section still pending
 
 
 def test_regrade_after_recovery_clears_the_reason(store):
     view = submit_all(store)
-    grade_pending(store, view["id"], lambda: (_ for _ in ()).throw(TimeoutError()),
-                  ask=FakeAsk([6.0]), sleep=lambda s: None)
+    offline = lambda: (_ for _ in ()).throw(TimeoutError())  # noqa: E731
+    grade_pending(store, view["id"], offline, ask=FakeAsk([6.0]),
+                  writing=FakeWriting([6.0], offline), sleep=lambda s: None)
     assert store.pending_sessions() == [view["id"]]
-    grade_pending(store, view["id"], lambda: None, ask=FakeAsk([6.0]), sleep=lambda s: None)
+    grade_pending(store, view["id"], lambda: None, ask=FakeAsk([6.0]),
+                  writing=FakeWriting([6.0]), sleep=lambda s: None)
     final = store.update(view["id"], public_view)
     assert final["pending"] == [] and final["pending_reasons"] == {} and final["overall"] is not None
     assert store.pending_sessions() == []
@@ -319,10 +357,10 @@ def test_regrade_after_recovery_clears_the_reason(store):
 def test_a_leased_section_is_not_graded_twice(store):
     view = submit_all(store)
     store.update(view["id"], lambda s: s["leases"].update(writing=time.time() + 300))
-    ask = FakeAsk([6.0])
-    grade_pending(store, view["id"], lambda: None, ask=ask, sleep=lambda s: None)
+    ask, writing = FakeAsk([6.0]), FakeWriting([6.0])
+    grade_pending(store, view["id"], lambda: None, ask=ask, writing=writing, sleep=lambda s: None)
     assert store.update(view["id"], lambda s: s["pending"]) == ["writing"]
-    assert ask.calls == 1  # only Speaking
+    assert ask.calls == 1 and writing.calls == 0  # only Speaking
 
 
 def test_a_failing_gradebook_hook_never_undoes_the_grade(store):
@@ -331,20 +369,17 @@ def test_a_failing_gradebook_hook_never_undoes_the_grade(store):
     def boom(*args):
         raise RuntimeError("gradebook down")
 
-    grade_pending(store, view["id"], lambda: None, ask=FakeAsk([6.0]), sleep=lambda s: None,
-                  on_scored=boom)
+    grade_pending(store, view["id"], lambda: None, ask=FakeAsk([6.0]), writing=FakeWriting([6.0]),
+                  sleep=lambda s: None, on_scored=boom)
     assert store.update(view["id"], lambda s: s["pending"]) == []
 
 
 def test_deleting_an_exam_while_it_is_graded_stops_quietly(store):
     view = submit_all(store)
-
-    def ask(*args, **kwargs):
-        store.delete_by_ids([view["id"]])
-        return SimpleNamespace(band=6.0)
-
-    grade_pending(store, view["id"], lambda: None, ask=ask, sleep=lambda s: None)
-    assert not store.exists(view["id"])
+    writing = FakeWriting([6.0], on_grade=lambda: store.delete_by_ids([view["id"]]))
+    grade_pending(store, view["id"], lambda: None, ask=FakeAsk([6.0]), writing=writing,
+                  sleep=lambda s: None)
+    assert not store.exists(view["id"]) and writing.calls == 1  # Task 2 never started
 
 
 def test_recover_once_grades_every_pending_exam_without_a_request(tmp_path):
@@ -356,7 +391,8 @@ def test_recover_once_grades_every_pending_exam_without_a_request(tmp_path):
     original = grading._default_ask
     grading._default_ask = FakeAsk([6.5])
     try:
-        keys = recover_once(lambda: store, lambda: None, lambda *a: seen.append(a))
+        keys = recover_once(lambda: store, lambda: None, lambda *a: seen.append(a),
+                            writing=FakeWriting([6.5]))
     finally:
         grading._default_ask = original
     assert sorted(keys) == sorted(v["id"] for v in views) and len(seen) == 4
@@ -371,7 +407,8 @@ def test_recovery_loop_runs_in_the_background(tmp_path):
     grading._default_ask = FakeAsk([6.0])
 
     async def scenario():
-        async with recovery_loop(lambda: store, lambda: None, None, interval=0.02):
+        async with recovery_loop(lambda: store, lambda: None, None, interval=0.02,
+                                 writing=FakeWriting([6.0])):
             for _ in range(100):
                 if not store.pending_sessions():
                     return True

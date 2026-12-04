@@ -6,7 +6,7 @@
 `DoAn/speaking_bank_draft`, được import cho demo local theo yêu cầu trực tiếp.
 Cả 10 bộ đã được thành viên nhóm duyệt: `source=llm_generated_verified`,
 `verification.status=approved`, người duyệt và thời điểm duyệt ghi trong
-`verification`.
+`verification`. Thêm 4 đề Task 1 sơ đồ quy trình / bản đồ (2 + 2) ở trạng thái nháp `llm_generated` / `pending_human_review`, ghi trong [changes-2026-12.md](bank/changes-2026-12.md) mục 5.
 
 Phần câu hỏi mới dự kiến CC BY 4.0; không áp dụng giấy phép này lên tài liệu
 tham khảo. Danh sách nguồn và tự rà soát do người dùng cung cấp được giữ ở
@@ -36,9 +36,9 @@ tiêu chí được chấm. Retrieval là metadata/rule-based, không giả nh�
 
 ## Đề Writing
 
-`data/bank/writing.json` là 20 đề (10 Task 1, 10 Task 2; mỗi question_type 2 đề)
+`data/bank/writing.json` là 24 đề (14 Task 1, 10 Task 2; mỗi question_type 2 đề)
 do nhóm soạn nháp với ChatGPT trong `DoAn/writing_bank_draft`, import nguyên văn.
-Cả 20 đề đã được thành viên nhóm duyệt: `source=llm_generated_verified`,
+20 đề đầu (biểu đồ/bảng và Task 2) đã được thành viên nhóm duyệt: `source=llm_generated_verified`,
 `verification.status=approved`, người duyệt và thời điểm duyệt ghi trong
 `verification`.
 
@@ -104,9 +104,13 @@ theobromine). Lưu ý: việc không thấy một chi tiết trong bản tóm t�
 `rd-can-gio-mangrove-08`, `rd-pavement-economy-09`, `rd-mekong-subsidence-10` do LLM soạn (`source = llm_generated`,
 CC-BY-4.0, `pending_human_review`); giữ nguyên trạng thái nháp, thành viên nhóm phải kiểm chứng số liệu/nội dung.
 
-Số liệu sau chỉnh (đo bằng quy tắc trên): 9 bài, 711 / 618 / 689 / 638 / 663 / 604 / 625 / 732 / 729 từ, mỗi bài 13
-câu, 117 câu, ≥ 3 dạng (MC, TFNG, short_answer). Thay đổi chi tiết ở [bank/changes-2026-11.md](bank/changes-2026-11.md).
+Số liệu sau chỉnh (đo bằng quy tắc trên): 9 bài, 711 / 618 / 688 / 638 / 663 / 604 / 651 / 732 / 729 từ, mỗi bài 13
+câu, 117 câu, ≥ 3 dạng (MC, TFNG, short_answer). Thay đổi chi tiết ở [bank/changes-2026-11.md](bank/changes-2026-11.md)
+và [bank/changes-2026-12.md](bank/changes-2026-12.md).
 Người cần làm: duyệt `verification` + `difficulty_review` cho 3 bài nháp và đối chiếu chi tiết nghi vấn ở trên.
+**Cập nhật 2026-12-04:** `rd-gothic-evo-03`, `rd-chocolate-04`, `rd-egypt-06` bị mở lại duyệt
+(`verification.status = pending_human_review`, lần duyệt cũ giữ ở `verification.previous_approval`) vì đã sửa đáp án
+có hai cách hiểu / lỗi sự thật; chỉ còn `rd-global-warming-02`, `rd-ai-evo-05`, `rd-sleep-07` mang `approved`.
 
 ## Đề Listening
 

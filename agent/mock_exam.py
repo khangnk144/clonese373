@@ -14,9 +14,17 @@ from uuid import uuid4
 
 from pydantic import BaseModel, Field
 
-from agent.bank import drafts_enabled
 from agent.config import DISCLAIMER, ROOT
-from agent.placement.scoring import round_half, score_item
+from agent.mock_papers import (  # noqa: F401 (re-exported)
+    BANK_DIR,
+    PaperNotReady,
+    build_paper,
+    build_paper_with_meta,
+    paper_catalog,
+)
+from agent.mock_scoring import score_section
+from agent.placement.scoring import round_half
+from agent.question_groups import GROUP_FIELDS
 from agent.trace import Trace
 
 log = logging.getLogger(__name__)
@@ -24,9 +32,8 @@ log = logging.getLogger(__name__)
 LEGACY_ORDER = ("listening", "reading", "writing", "speaking")
 SKILLS = ("reading", "listening", "writing", "speaking")
 MINUTES = {"reading": 60, "listening": 40, "writing": 60, "speaking": 15}
-# Assignment 2.1: each Reading passage has 8-13 questions, so a paper of three passages has 24-39
-# questions; the band is 9 * correct / actual question count (linear, see submit).
-READING_QUESTIONS_MIN, READING_QUESTIONS_MAX = 8, 13
+# A published paper has exactly 40 Reading and 40 Listening questions (agent/mock_manifest.py);
+# older saved exams may have 39. The band is 9 * correct / actual question count (linear, see save).
 SUMMARY_FIELDS = {"goal", "constraints", "completed", "current", "risks_and_next"}
 SUMMARY_TEXT_MAX = 500
 # Same demo retention as Writing/Placement storage: an exam untouched for 7 days is purged.
@@ -60,16 +67,27 @@ class Checkpoint(BaseModel):
 LISTENING_ORDER = ("ls-cooking-class", "ls-river-volunteers", "ls-metro-project", "ls-urban-heat")
 
 
+def _legacy_listening_questions():
+    """The four original recordings, for upgrading exams saved before per-paper manifests."""
+    items = json.loads((BANK_DIR / "listening.json").read_text(encoding="utf8"))
+    return [
+        dict(q, material=item.get("passage", ""), audio=item.get("audio_url"),
+             group=item["item_id"], topic=item["topic"])
+        for item in items if item["item_id"] in LISTENING_ORDER for q in item["questions"]
+    ]
+
+
 def repair_listening(s):
     """Upgrade unsubmitted, rotated snapshots; answers and annotations follow question IDs."""
     if "listening" in s["scores"]:
         return False
     old = s["paper"]["listening"]
     groups = tuple(dict.fromkeys(q["group"] for q in old))
-    if groups == LISTENING_ORDER:
+    # Only snapshots drawn from the original recordings are legacy; a manifest paper never is.
+    if groups == LISTENING_ORDER or not set(groups) <= {*LISTENING_ORDER, "ls-teens-english"}:
         return False
     by_group = {group: [q for q in old if q["group"] == group] for group in groups}
-    for q in build_paper(s["number"])["listening"]:
+    for q in _legacy_listening_questions():
         if q["group"] not in groups:
             by_group.setdefault(q["group"], []).append(q)
     new = [q for group in LISTENING_ORDER for q in by_group[group]]
@@ -95,100 +113,9 @@ def repair_listening(s):
     if s["skill"] == "listening":
         s["cursor"] = remap.get(s["cursor"]) or 0
     s["paper"]["listening"] = new
+    s["paper"].get("groups", {}).pop("listening", None)  # legacy snapshots render without groups
     s["revision"] += 1
     return True
-
-
-def _is_approved(item) -> bool:
-    return item.get("verification", {}).get("status") == "approved"
-
-
-def build_paper(number):
-    return build_paper_with_meta(number)[0]
-
-
-def build_paper_with_meta(number):
-    """(paper, draft_items): draft_items is True when any bank item on the paper has no approved
-    verification (only possible with ALLOW_DRAFT_BANK=1)."""
-    draft_items = False
-
-    def bank(skill):
-        items = json.loads((ROOT / f"data/bank/{skill}.json").read_text(encoding="utf8"))
-        allowed = [
-            item
-            for item in items
-            if item.get("source")
-            and item.get("license")
-            and (drafts_enabled() or item.get("verification", {}).get("status") == "approved")
-        ]
-        if not allowed:
-            raise ValueError(f"Ngân hàng {skill} chưa có đề đủ điều kiện.")
-        return allowed
-
-    def used(*items):
-        nonlocal draft_items
-        draft_items = draft_items or not all(_is_approved(item) for item in items)
-
-    paper = {}
-    for skill, count in (("listening", 4), ("reading", 3)):
-        bank_items = bank(skill)
-        if skill == "listening":
-            # These four recordings form the ordered conversation/talk sequence.
-            items = sorted(
-                (item for item in bank_items if item.get("mock_listening_part")),
-                key=lambda item: item["mock_listening_part"],
-            )
-            if [item["mock_listening_part"] for item in items] != [1, 2, 3, 4] or any(
-                len(item["questions"]) != 10 or not item.get("audio_url") for item in items
-            ):
-                raise ValueError("Listening cần bốn phần theo thứ tự, mỗi phần có audio và 10 câu.")
-        else:
-            items = [bank_items[((number - 1) * count + i) % len(bank_items)] for i in range(count)]
-        used(*items)
-        questions = []
-        for item in items:
-            for q in item["questions"]:
-                questions.append(
-                    dict(
-                        q,
-                        material=item.get("passage", ""),
-                        audio=item.get("audio_url"),
-                        group=item["item_id"],
-                        topic=item["topic"],
-                    )
-                )
-        if skill == "reading" and not all(
-            READING_QUESTIONS_MIN <= len(item["questions"]) <= READING_QUESTIONS_MAX
-            for item in items
-        ):
-            raise ValueError("Mỗi bài đọc của đề Reading cần 8–13 câu (ba bài, tổng 24–39 câu).")
-        paper[skill] = questions
-    paper["writing"] = []
-    for task in ("task1", "task2"):
-        item = [x for x in bank("writing") if x["task_type"] == task][number - 1]
-        used(item)
-        paper["writing"].append(
-            dict(
-                question_text=item["prompt"],
-                charts=item.get("charts", []),
-                material="",
-                topic=task,
-                group=item["item_id"],
-            )
-        )
-    item = bank("speaking")[number - 1]
-    used(item)
-    cue = item["cue_card"]
-    paper["speaking"] = [
-        dict(question_text=q, material="", topic=part, group=part)
-        for part, pool in [
-            ("Part 1", item["part1"]),
-            ("Part 2", [cue["prompt"] + "\n" + "\n".join(cue["bullets"])]),
-            ("Part 3", item["part3_question_pool"]),
-        ]
-        for q in pool
-    ]
-    return paper, draft_items
 
 
 def overall_of(scores):
@@ -197,6 +124,14 @@ def overall_of(scores):
     if any(value is None for value in values):
         return None
     return round_half(sum(values) / 4)
+
+
+# Hidden on purpose: answer_key, accepted_answers, evidence_span, explanation, word-limit keys.
+VISIBLE_QUESTION_FIELDS = frozenset({
+    "topic", "material", "audio", "question_text", "options", "charts", "group", "heading",
+    "task_instruction", "question_id", "question_type", "question_group", "word_limit",
+})
+GROUP_VIEW_FIELDS = frozenset(GROUP_FIELDS) | {"item_id", "first", "last"}
 
 
 def public_view(s):
@@ -218,6 +153,8 @@ def public_view(s):
     }
     result["audio_progress"] = s.get("audio_progress", {})
     result["scores"] = s["scores"] if skill == "done" else {}
+    # Writing per task: band, words, empty flag, criterion bands, short quotes (gradebook masks).
+    result["task_scores"] = s.get("task_scores", {}) if skill == "done" else {}
     result["overall"] = overall_of(s["scores"])
     # Rule 1.5.2: every band on screen carries the estimate label (the UI shows it verbatim).
     result["disclaimer"] = DISCLAIMER
@@ -229,9 +166,14 @@ def public_view(s):
         {
             k: v
             for k, v in q.items()
-            if k in {"topic", "material", "audio", "question_text", "options", "charts", "group", "heading", "task_instruction"}
+            if k in VISIBLE_QUESTION_FIELDS
         }
         for q in s["paper"].get(skill, [])
+    ]
+    # Group layout/instructions carry no answers; old exams have no groups and render as before.
+    result["question_groups"] = [
+        {k: v for k, v in g.items() if k in GROUP_VIEW_FIELDS}
+        for g in s["paper"].get("groups", {}).get(skill, [])
     ]
     # Sessions snapshot the original prompts. Normalize older Reading snapshots for display.
     if skill == "reading":
@@ -252,7 +194,8 @@ def public_view(s):
 
 
 class ExamStore:
-    def __init__(self, path=None, clock=time.time, trace_dir=None, summariser=None):
+    def __init__(self, path=None, clock=time.time, trace_dir=None, summariser=None, bank_dir=None):
+        self.bank_dir = Path(bank_dir) if bank_dir else BANK_DIR  # tests point this at fixtures
         self.path = Path(path or ROOT / "runtime/mock.sqlite3")
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.clock = clock
@@ -324,10 +267,14 @@ class ExamStore:
                 )
             ]
 
+    def catalog(self):
+        """[{number, ready, why}] for the paper list; unfinished papers cannot be started."""
+        return paper_catalog(self.bank_dir)
+
     def create(self, number):
         if number not in (1, 2, 3):
             raise ValueError("Đề không tồn tại.")
-        paper, draft_items = build_paper_with_meta(number)
+        paper, draft_items = build_paper_with_meta(number, self.bank_dir)
         s = dict(
             id=secrets.token_urlsafe(24),
             run_id=uuid4().hex,
@@ -450,14 +397,8 @@ class ExamStore:
             if request.confirm_submit:
                 events.append(("submit_confirmed", {"skill": skill}))
                 if skill in SKILLS[:2]:
-                    correct = 0
-                    for i, q in enumerate(questions):
-                        value = s["answers"].get(skill, {}).get(str(i), "")
-                        if q["question_type"] == "short_answer":
-                            correct += score_item(q, {"text": value})
-                        else:
-                            correct += bool(value and value == q["answer_key"])
-                    s["scores"][skill] = round_half(9 * correct / len(questions))
+                    correct, total = score_section(s["paper"], skill, s["answers"].get(skill, {}))
+                    s["scores"][skill] = round_half(9 * correct / total)
                     events.append(("section_scored", {"skill": skill,
                                                       "band": s["scores"][skill]}))
                 else:

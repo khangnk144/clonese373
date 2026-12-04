@@ -17,7 +17,7 @@ from agent.placement.policy import CLUSTER_SIZE, LEVELS
 from agent.writing.bank import load_writing_bank
 
 MIN_PER_LEVEL = {"low": 5, "mid": 10, "high": 5}
-CHOICE_TYPES = {"multiple_choice", "true_false_not_given"}
+CHOICE_TYPES = {"multiple_choice", "true_false_not_given", "yes_no_not_given"}
 TEXT_TYPES = {"short_answer"}
 FIXTURE_SOURCE = "test_fixture"
 AUDIO_DIR = ROOT / "data" / "bank" / "audio"
@@ -90,10 +90,17 @@ def _audio_problem(url) -> str | None:
     return "missing_audio_url"
 
 
-def _item(skill: str, stim: dict, q: dict, level: str) -> dict:
+def _group_of(stim: dict, question_id: str) -> dict | None:
+    return next((g for g in stim.get("question_groups", [])
+                 if question_id in g["question_ids"]), None)
+
+
+def _item(skill: str, stim: dict, q: dict, level: str, group: dict | None) -> dict:
+    instruction = q.get("task_instruction") or (group or {}).get("instruction")
     return {"item_id": q["question_id"], "skill": skill, "question_type": q["question_type"],
-            "prompt": " ".join(filter(None, (q.get("task_instruction"), q["question_text"]))), "options": q.get("options"),
-            "word_limit": q.get("word_limit"), "answer_key": q.get("answer_key"),
+            "prompt": " ".join(filter(None, (instruction, q["question_text"]))),
+            "options": q.get("options"), "word_limit": q.get("word_limit"),
+            "answer_key": q.get("answer_key"), "accepted_answers": q.get("accepted_answers", []),
             "difficulty": level, "stimulus_id": stim["item_id"]}
 
 
@@ -128,11 +135,14 @@ def _scan_objective(skill, stims, allow_drafts, report, pool, stimuli):
                 continue
             if problem:
                 continue
+            group = _group_of(stim, q.get("question_id"))
+            # Matching / choose-N need a shared option list, so they stay mock-exam only. Note,
+            # table and flow-chart blanks are served as their own sentence (`question_text`).
             if q.get("question_type") not in CHOICE_TYPES | TEXT_TYPES:
                 report["excluded"].append({"stimulus_id": stim["item_id"], "item_id":
                                            q.get("question_id"), "reason": "unsupported_question_type"})
                 continue
-            item = _item(skill, stim, q, level)
+            item = _item(skill, stim, q, level, group)
             if key_problem := _key_problem(item):
                 report["invalid"].append({"item_id": item["item_id"], "reason": key_problem})
                 continue

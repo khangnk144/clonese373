@@ -53,14 +53,15 @@
 .mock button:disabled {
   opacity: 0.5;
 }
+.mock button.mock-restart {
+  background: #fff;
+  color: var(--color-blush-600, #c73c78);
+  border: 1px solid currentColor;
+}
 .mock-copy {
   white-space: pre-wrap;
   line-height: 1.8;
   user-select: text;
-}
-.mock mark {
-  background: #ffe29b;
-  font-weight: 650;
 }
 .mock-note {
   border-left: 3px solid #dbb352;
@@ -97,36 +98,142 @@
 .mock-annotated {
   position: relative;
 }
-.mock-annotated mark {
+.mock-annotated .mock-copy:focus {
+  outline: none;
+}
+.mock mark.ann-mark {
+  background: #fff0a3;
+  color: inherit;
+  padding: 1px 0;
+  border-radius: 2px;
   cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
-.mock-annotation-tools {
+.mock mark.ann-mark:hover {
+  background: #ffe678;
+}
+.mock mark.ann-has-note {
+  border-bottom: 2px dotted #b7791f;
+}
+.mock mark.ann-has-note::after {
+  content: "";
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: 2px;
+  vertical-align: -1px;
+  user-select: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f6c453' stroke='%238a5a00' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 4h16v10l-6 6H4z'/%3E%3Cpath d='M14 20v-6h6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ann-sr {
   position: absolute;
-  left: 0;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  max-width: 100%;
-  padding: 4px;
-  background: #45303f;
-  color: white;
-  border-radius: 8px;
-  box-shadow: 0 4px 18px #0003;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.mock .mock-annotation-tools button {
+/* Floating panels live in a portal on <body>, so they are styled outside .mock. */
+.ann-panel,
+.ann-tip {
+  z-index: 60;
+  box-sizing: border-box;
+  max-width: min(92vw, 340px);
+  background: #fff;
+  color: #45303f;
+  border: 1px solid #ead4dc;
+  border-radius: 10px;
+  box-shadow: 0 6px 22px #45303f2e;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.ann-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+}
+.ann-menu .ann-row {
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 180px;
+}
+.ann-btn {
   display: inline-flex;
   align-items: center;
-  margin: 0;
-  padding: 6px;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 7px;
   background: transparent;
-  color: white;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
 }
-.mock .mock-annotation-tools textarea {
-  min-height: 64px;
-  width: 170px;
-  color: var(--color-ink, #45303f);
-  background: white;
+.ann-btn:hover {
+  background: #fff5f8;
+}
+.ann-btn:focus-visible,
+.ann-panel textarea:focus-visible {
+  outline: 2px solid #a8305f;
+  outline-offset: 1px;
+}
+.ann-danger {
+  color: #a32020;
+}
+.ann-primary,
+.ann-primary:hover {
+  background: #a8305f;
+  color: #fff;
+}
+.ann-ask,
+.ann-notice {
+  padding: 4px 8px;
+  margin: 0;
+}
+.ann-notice {
+  border-top: 1px solid #f3e3e3;
+  color: #883413;
+}
+.ann-note {
+  width: 300px;
+  padding: 8px;
+}
+.ann-note textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 72px;
+  resize: vertical;
+  padding: 8px;
+  border: 1px solid #b69fae;
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+}
+.ann-note-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 6px;
+}
+.ann-count {
+  flex: 1;
+  font-size: 12px;
+  color: #883413;
+}
+.ann-tip {
+  padding: 8px 10px;
+  max-width: min(92vw, 320px);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  background: #45303f;
+  color: #fff;
+  border-color: #45303f;
 }
 .mock-item {
   padding: 18px 0;
@@ -308,4 +415,25 @@
 .mock-disclaimer {
   font-weight: 600;
   opacity: 0.85;
+}
+
+/* UC-09 results: Writing per task (MockWritingTaskResults). */
+.mock-writing-tasks {
+  margin: 0 0 0.75rem 1rem;
+  font-size: 0.92em;
+}
+
+.mock-writing-tasks details {
+  margin-top: 0.35rem;
+  padding: 10px 14px;
+}
+
+.mock-writing-tasks q {
+  display: block;
+  margin: 0.2rem 0 0 0.75rem;
+  font-style: italic;
+}
+
+.mock-writing-formula {
+  opacity: 0.8;
 }

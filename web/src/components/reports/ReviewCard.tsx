@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Check, Edit3, XCircle } from 'lucide-react';
 import type { ReviewDecision, TeacherRecord } from '../../types/reports';
+import { PanelRunViewer } from '../panel/PanelRunViewer';
 import { BandChip, ErrorNote } from './BandChip';
 import { formatBand, formatTime, SKILL_NAMES } from './report-labels';
 
@@ -14,6 +15,15 @@ const CRITERIA_NAMES: Record<string, string> = {
   fluency_coherence: 'Fluency & Coherence',
   pronunciation: 'Pronunciation',
 };
+
+/** UC-09 Writing records keep per-task bands as criteria: task1, task1_words, task2, task2_words. */
+function mockWritingTasks(record: TeacherRecord) {
+  const c = record.criteria;
+  if (record.uc !== 'uc09' || record.skill !== 'writing' || !c || !('task1' in c)) return null;
+  return [1, 2]
+    .filter((n) => `task${n}` in c)
+    .map((n) => ({ task: n, band: c[`task${n}`], words: c[`task${n}_words`] ?? null }));
+}
 
 interface Pending {
   decision: ReviewDecision;
@@ -34,7 +44,9 @@ export const ReviewCard: React.FC<Props> = ({ record, busy, onDecide }) => {
   const [note, setNote] = useState('');
   const [confirm, setConfirm] = useState<Pending | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [showPanel, setShowPanel] = useState(false);
 
+  const examTasks = mockWritingTasks(record);
   const needsNote = confirm?.decision !== 'approve';
   const ask = (decision: ReviewDecision) => {
     setError(null);
@@ -85,7 +97,16 @@ export const ReviewCard: React.FC<Props> = ({ record, busy, onDecide }) => {
         </div>
       </div>
       {record.flags.length > 0 && <p className="text-xs text-[#A12B3F]">Cờ: {record.flags.join(', ')}</p>}
-      {record.criteria && (
+      {examTasks ? (
+        <div className="rounded-lg bg-[#FFF5F9] px-3 py-2 text-sm text-[#5B2B3F]">
+          <p className="font-bold">
+            {examTasks.map((t) => `Task ${t.task}: ${formatBand(t.band)}${t.words === 0 ? ' (bỏ trống)' : t.words === null ? '' : ` (${t.words} từ)`}`).join(' · ')}
+          </p>
+          <p className="text-[11px] text-[#8B6275]">
+            Điểm phần Writing = (Task 1 + 2 × Task 2) / 3, làm tròn 0.5. Task bỏ trống tính 0 điểm.
+          </p>
+        </div>
+      ) : record.criteria && (
         <table className="w-full text-xs text-[#5B2B3F]">
           <tbody>
             {Object.entries(record.criteria).map(([name, value]) => (
@@ -96,6 +117,16 @@ export const ReviewCard: React.FC<Props> = ({ record, busy, onDecide }) => {
             ))}
           </tbody>
         </table>
+      )}
+
+      {record.uc === 'uc07' && (
+        <div className="space-y-2">
+          <button type="button" aria-expanded={showPanel} onClick={() => setShowPanel((v) => !v)}
+            className="cursor-pointer rounded-xl border border-[#FFCCD9] px-3 py-1.5 text-xs font-bold text-[#E04A86] hover:bg-[#FFF0F6]">
+            {showPanel ? 'Ẩn bản chấm của hội đồng' : 'Xem bản chấm của hội đồng'}
+          </button>
+          {showPanel && <PanelRunViewer runId={record.attempt_ref} />}
+        </div>
       )}
 
       <div className="flex flex-wrap gap-2">

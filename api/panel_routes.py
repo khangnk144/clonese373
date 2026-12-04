@@ -14,7 +14,7 @@ from agent.auth.policy import can_view_learner
 from agent.config import ROOT
 from agent.panel.storage import RunDeleted, RunNotFound
 from agent.progress.hooks import record_panel_result
-from agent.progress.view_masking import mask_panel_view, mask_trace_rows
+from agent.progress.view_masking import band_hidden, mask_panel_view, mask_trace_rows
 from agent.writing.models import MAX_ESSAY_CHARS
 from api.auth import (
     audit,
@@ -32,6 +32,7 @@ from api.writing_routes import item_view
 log = logging.getLogger("uvicorn.error")
 NOT_FOUND = "Không tìm thấy lượt chấm hội đồng này."
 ATTEMPT_NOT_FOUND = "Không tìm thấy bài viết UC-02 để chấm lại bằng hội đồng."
+ATTEMPT_HELD = "Bài này đang chờ giáo viên duyệt điểm nên chưa chấm lại bằng hội đồng được."
 
 
 class ConfigError(RuntimeError):
@@ -77,6 +78,9 @@ def build_router(store_factory, service_factory, writing_store_factory,
             return None, (404, ATTEMPT_NOT_FOUND)
         if body.item_id not in (None, attempt.item_id) or body.essay not in (None, attempt.essay):
             return None, (400, "from_attempt_id không đi cùng item_id/essay khác với bài đó.")
+        # A fresh panel score for an essay whose UC-02 band is held would leak it before review.
+        if band_hidden(find_record(request, "uc02", body.from_attempt_id)):
+            return None, (409, ATTEMPT_HELD)
         return (attempt.item_id, attempt.essay), None
 
     def failure(exc, events):

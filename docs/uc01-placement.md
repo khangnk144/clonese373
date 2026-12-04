@@ -183,7 +183,13 @@ Quy tắc:
 - Tối thiểu mỗi kỹ năng: low 5 / mid 10 / high 5 câu đủ điều kiện; khuyến nghị 10 / 15 / 10 để
   luôn chạy đủ 3 cụm.
 - Đủ điều kiện: có `source`, `license`; loại câu: `multiple_choice`, `true_false_not_given`,
-  `short_answer`; câu có gắn mức phải có `answer_key` (với câu chọn: nằm trong `options`).
+  `yes_no_not_given`, `short_answer`; câu có gắn mức phải có `answer_key` (với câu chọn: nằm trong `options`).
+  Các loại câu `matching` và `multiple_select` (cần danh sách lựa chọn dùng chung của nhóm) **không** vào placement
+  (lý do loại `unsupported_question_type`); chúng chỉ dùng cho thi thử UC-09. Quyết định này giữ placement không đổi UI/scorer
+  và pool theo mức vẫn đủ (kiểm bởi `tests/test_placement_bank.py`). Lời chỉ dẫn của câu lấy từ `instruction` của nhóm
+  (`question_groups`) khi câu không có `task_instruction`; câu `short_answer` trong note/table/flow chart được phục vụ như một câu
+  đơn lẻ, nên `question_text` của chúng phải là câu tự đủ nghĩa chứa một chỗ trống. `accepted_answers` được `score_item` chấp nhận.
+  Schema đầy đủ: `docs/bank/question-types.md`.
 - Khi tắt bản nháp, loader đóng chặt (fail closed): chỉ phục vụ passage/script có cả
   `verification` và `difficulty_review` ở `status = "approved"` kèm `reviewer` và `reviewed_at`
   không rỗng (cùng quy tắc với ngân hàng Speaking `agent/bank.py`). Thiếu một trong hai, `status`

@@ -8,6 +8,9 @@ Mọi band hiển thị đều kèm nhãn: "Điểm ước lượng do AI chấm
 ## 1. Thành phần
 | Tệp | Việc |
 |---|---|
+| `data/bank/mock_papers.json`, `agent/mock_manifest.py`, `agent/mock_papers.py` | manifest bộ đề (mỗi đề dùng mục riêng) và dựng `paper` từ manifest |
+| `agent/question_groups.py`, `agent/mock_scoring.py` | schema nhóm câu, chấm mọi dạng câu bằng code |
+| `web/src/components/mock-questions/*` | hiển thị nhóm câu (matching, choose-N, completion theo bố cục) |
 | `agent/mock_exam.py` | `ExamStore` (SQLite `runtime/mock.sqlite3`), `Checkpoint`, `public_view`, companion `chat`, tóm tắt và `validate_summary`, trace, retention |
 | `agent/mock_grading.py` | `grade_pending` (chấm Writing/Speaking nền), mã lý do, vòng recovery |
 | `agent/progress/hooks.py` | ghi sổ điểm (`ProgressStore`) và che điểm đang chờ giáo viên duyệt |
@@ -47,8 +50,21 @@ ra khỏi server), `draft_items`, `order`, `skill` (`reading|listening|writing|s
 `pending` (danh sách kỹ năng chờ chấm), `pending_reasons{skill: mã}`, `leases{skill: hạn}` (khoá chấm 600 s),
 `messages`, `summary`, `compaction_count`. Cột `updated_at` (giờ thật) dùng cho retention.
 
-Đề Reading gồm 3 bài đọc, mỗi bài 8–13 câu (tổng 24–39 câu); band Reading = `round_half(9 × đúng / số câu thật)`.
-Listening 4 phần × 10 câu. Writing 2 task (band = `(task1 + 2·task2)/3`, làm tròn 0.5). Speaking gộp mọi câu.
+Đề Reading gồm 3 bài đọc, mỗi bài 8–14 câu, **tổng 40 câu** với đề mới (đề cũ đã lưu có thể 39); band Reading =
+`round_half(9 × đúng / số câu thật)`. Listening 4 phần × 10 câu. Đề lưu thêm `paper["groups"]{reading,listening}` (bố cục nhóm câu);
+đề lưu trước khi có nhóm câu không có khoá này và vẫn mở/chấm như cũ. Writing 2 task (band = `(task1 + 2·task2)/3`, làm tròn 0.5). Speaking gộp mọi câu.
+
+### 3.1. Bộ đề và dạng câu (chi tiết: `docs/bank/question-types.md`)
+- Mỗi đề (1–3) liệt kê trong manifest: 3 bài Reading, 4 script Listening (đúng thứ tự part), Writing Task 1 + Task 2, 1 bộ Speaking. Không mục
+  nào dùng ở hai đề (validator + test kiểm). `status: ready` chỉ khi đủ 40 câu Reading, 40 câu Listening và mọi mục hợp lệ; đề `draft` không
+  mở được (`POST /api/mock/papers/{n}` trả 409 "chưa sẵn sàng"; `GET /api/mock/papers` cho giao diện biết đề nào mở được).
+- Dạng câu: TFNG, YNNG, MCQ một đáp án, MCQ chọn 2–3 (mỗi chữ đúng 1 điểm, không theo thứ tự), matching headings / information / features /
+  sentence endings / listening matching, sentence/summary (từ trong bài hoặc box)/note/form/table/flow-chart completion, short-answer. Giá trị
+  trả lời vẫn là chuỗi theo số câu: văn bản, hoặc nhãn (`iv`, `C`), hoặc nguyên văn lựa chọn; mỗi ô choose-N giữ một chữ cái.
+- Ngoài phạm vi: plan/map/diagram labelling (cần hình). Writing Task 1 process/map: giao diện vẽ bằng `WritingDiagramFigure`, model chấm nhận
+  mô tả chữ qua `grader_charts` (không gửi hình học thô), `changes`/`key_features` không bao giờ ra client.
+- Hiện có: Đề 1 sẵn sàng (3 bài Reading mẫu mới có đủ các dạng, Listening part 3 mới + 3 script cũ). Đề 2 và 3 là `draft` (xem danh sách
+  việc còn lại trong báo cáo/`validate_bank.py`).
 
 ## 4. Checkpoint, khoá phần đã nộp, tạm dừng
 `PUT /api/mock/{key}` nhận `Checkpoint`: `revision`, **`skill`** (bắt buộc), `cursor`, `answers`, `marks`,
@@ -63,7 +79,8 @@ Listening 4 phần × 10 câu. Writing 2 task (band = `(task1 + 2·task2)/3`, l�
 - Phần Listening giữ vị trí audio theo từng nhóm (chỉ tăng).
 
 ## 5. Chấm, xếp hàng, thử lại, recovery
-- Nộp Reading/Listening: code chấm ngay (`score_item` cho câu ngắn, so khớp `answer_key` cho câu chọn).
+- Nộp Reading/Listening: code chấm ngay bằng `agent/mock_scoring.py::score_section` (câu ngắn qua `score_item` kèm `accepted_answers`, so
+  nhãn cho matching, chấm theo tập hợp cho choose-N, so nguyên văn cho câu chọn).
 - Nộp Writing/Speaking: thêm vào `pending`, `BackgroundTasks` gọi `grade_pending`. Mỗi kỹ năng được "thuê" (lease)
   600 s để hai worker không chấm trùng. Mỗi lần chấm thử tối đa 2 lần, nghỉ 1 s, 2 s giữa các lần (`BACKOFF_SECONDS`).
   Câu trả lời trống (< 3 ký tự) tính 0, không gọi model. Model sai định dạng được sửa tối đa 2 lần trong
@@ -123,7 +140,8 @@ mới chắc chắn chỉ phục vụ mục đã duyệt (hiện UC-09 sẽ khô
 ## 11. API
 | Method | Path | Ghi chú |
 |---|---|---|
-| POST | `/api/mock/papers/{n}` | Tạo đề (n = 1–3), 200 view; đăng ký chủ sở hữu |
+| GET | `/api/mock/papers` | `[{number, ready, why}]`: đề nào mở được |
+| POST | `/api/mock/papers/{n}` | Tạo đề (n = 1–3), 200 view; 409 nếu đề chưa sẵn sàng; đăng ký chủ sở hữu |
 | GET | `/api/mock/{key}` | View |
 | POST | `/api/mock/{key}/reopen` | Mở lại, đồng hồ chạy tiếp từ checkpoint |
 | PUT | `/api/mock/{key}` | `Checkpoint`; 409 khi phần đã nộp / revision cũ / sai trạng thái tạm dừng |
@@ -134,7 +152,7 @@ mới chắc chắn chỉ phục vụ mục đã duyệt (hiện UC-09 sẽ khô
 
 View: `id, number, skill, remaining, paused, cursor, revision, pending, pending_reasons, summary, compaction_count,
 messages, audio_progress, scores, score_status?, overall, disclaimer, draft_items, run_id, questions, answers, marks`.
-`questions` chỉ có trường hiển thị (không `answer_key`, không giải thích). `scores` chỉ có khi `skill == "done"`.
+`questions` chỉ có trường hiển thị (không `answer_key`, `accepted_answers`, `evidence_span`, giải thích); `question_groups` là bố cục nhóm câu của phần đang mở (rỗng với đề cũ). `scores` chỉ có khi `skill == "done"`.
 Mọi route yêu cầu đăng nhập học viên; đề của người khác trả 404 và được audit.
 
 ## 12. Kiểm thử

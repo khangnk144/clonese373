@@ -11,10 +11,11 @@ from agent.writing.bank_validation import validate_writing_bank
 
 def load_writing_bank(path: Path | None = None, *, allow_drafts: bool | None = None):
     path = path or ROOT / "data/bank/writing.json"
-    return validate_writing_bank(
-        json.loads(path.read_text(encoding="utf-8")),
-        allow_drafts=drafts_enabled() if allow_drafts is None else allow_drafts,
-    )
+    allow = drafts_enabled() if allow_drafts is None else allow_drafts
+    items = json.loads(path.read_text(encoding="utf-8"))
+    if not allow:  # drafts disabled: serve only the approved items instead of failing the whole bank
+        items = [i for i in items if not (isinstance(i, dict) and i.get("source") == "llm_generated")]
+    return validate_writing_bank(items, allow_drafts=allow)
 
 
 def writing_get_item(item_id):

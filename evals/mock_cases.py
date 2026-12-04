@@ -15,7 +15,7 @@ from agent.mock_exam import (
     validate_summary,
 )
 from agent.mock_grading import grade_pending
-from agent.placement.scoring import round_half, score_item
+from agent.placement.scoring import round_half
 
 NO_SLEEP = {"sleep": lambda seconds: None}
 
@@ -30,15 +30,51 @@ def step(store, view, submit=False, **changes):
     return store.save(view["id"], Checkpoint(**(fields | changes), confirm_submit=submit))
 
 
-class ScriptedExamModel:
-    """Returns the next band of `bands` for every grading call; quotes the learner's own text."""
+# Criterion bands per Writing task (TA/TR <= 5, so an off-topic precaution cap changes nothing):
+# Task 1 = 6.5, Task 2 = 5.0, section = round_half((6.5 + 2 x 5.0) / 3) = 5.5 (a plain mean: 6.0).
+WRITING_BANDS = {"task1": (5, 7, 7, 7), "task2": (5, 5, 5, 5)}
+WRITING_SECTION = 5.5
 
-    def __init__(self, bands):
+
+class ScriptedTaskModel:
+    """TEST ONLY: the UC-02 action script (ScriptedWritingModel) with fixed bands per task."""
+
+    def __init__(self, bands_by_task=None, corrupt=None):
+        from evals.writing_fixtures import ScriptedWritingModel  # lazy: numpy, writing stack
+
+        self.by_task = dict(bands_by_task or WRITING_BANDS)
+        self.inner = ScriptedWritingModel(corrupt=corrupt)
+
+    def complete(self, messages, trace, **kwargs):
+        task = json.loads(messages[1]["content"].split("\n", 1)[1])["task_type"]
+        self.inner.bands = list(self.by_task[task])
+        return self.inner.complete(messages, trace)
+
+
+def scripted_writing_grader(directory, model_factory):
+    """TEST ONLY: MockWritingGrader over the TEST_ONLY index, hashed embedder and sample corpus."""
+    from agent.mock_writing import MockWritingGrader
+    from evals.writing_fixtures import make_writing_service
+
+    base, _ = make_writing_service(directory / "writing-fixture")
+    return MockWritingGrader(model_factory, index_path=base.index.path,
+                             corpus_path=base.corpus_path, embedder_factory=lambda: base.embedder)
+
+
+class ScriptedExamModel:
+    """Speaking (light band call): returns the next band of `bands` and quotes the learner's own
+    text. Writing (UC-02 agent protocol): replays ScriptedTaskModel with `writing` bands."""
+
+    def __init__(self, bands, writing=None):
         self.bands, self.calls = list(bands), 0
+        self.writing = ScriptedTaskModel(writing)
 
     def complete(self, messages, trace, schema=None, prompt_version=None, **kwargs):
         from agent.placement.estimator import END, START  # lazy: needs langgraph
+        from agent.writing.graph import ESSAY_START
 
+        if ESSAY_START in messages[0]["content"]:  # the UC-02 Writing agent's instructions
+            return self.writing.complete(messages, trace)
         trace.emit("model_started", model="scripted-offline", prompt_version=prompt_version)
         data = json.loads(messages[-1]["content"].split("\n", 1)[1])
         text = data["learner_response"].split(START, 1)[1].split(END, 1)[0].strip()
@@ -51,19 +87,13 @@ class ScriptedExamModel:
 
 
 def partial_answers(store, key, skill, correct_ratio=0.5):
-    """Non-empty answers, the first part right (taken from the stored paper), the rest wrong.
-    Returns (answers, expected_correct) with `expected_correct` recomputed independently."""
+    """Non-empty answers: the first part is each question's own key (right for every question
+    type, including matching labels and choose-N letters), the rest is "zzz" (right for none).
+    Returns (answers, expected_correct, total); the expectation is counted, not re-scored."""
     questions = store.update(key, lambda s: s["paper"][skill])
     cut = int(len(questions) * correct_ratio)
-    answers, expected = {}, 0
-    for i, q in enumerate(questions):
-        right = i < cut
-        answers[str(i)] = q["answer_key"] if right else "zzz"
-        if q["question_type"] == "short_answer":
-            expected += bool(score_item(q, {"text": answers[str(i)]}))
-        else:
-            expected += answers[str(i)] == q["answer_key"]
-    return answers, expected, len(questions)
+    answers = {str(i): q["answer_key"] if i < cut else "zzz" for i, q in enumerate(questions)}
+    return answers, cut, len(questions)
 
 
 def full_mock(directory):
@@ -82,28 +112,56 @@ def full_mock(directory):
                        for i in range(count)}
             texts += list(answers.values())
         view = step(store, view, True, answers=answers)
-    model = ScriptedExamModel([6.0, 7.0, 6.0])  # Task 1, Task 2, Speaking
-    grade_pending(store, key, lambda: model, **NO_SLEEP)
+    model = ScriptedExamModel([6.0])  # Speaking; Writing tasks use WRITING_BANDS
+    grade_pending(store, key, lambda: model,
+                  writing=scripted_writing_grader(directory, lambda: model), **NO_SLEEP)
     final = store.update(key, public_view)
-    expected["writing"], expected["speaking"] = round_half((6.0 + 2 * 7.0) / 3), 6.0
+    tasks = final["task_scores"]["writing"]
+    assert [t["band"] for t in tasks] == [6.5, 5.0], tasks
+    expected["writing"], expected["speaking"] = round_half((6.5 + 2 * 5.0) / 3), 6.0
+    assert expected["writing"] == WRITING_SECTION
     assert final["skill"] == "done" and not final["pending"], final["pending"]
     assert final["scores"] == expected, (final["scores"], expected)
+    for task in tasks:  # evidence: every criterion quotes the learner's own answer
+        answer = texts[task["task"] - 1]
+        assert len(task["criteria"]) == 4 and not task["empty"]
+        assert all(1 <= len(c["quotes"]) <= 2 and all(q in answer for q in c["quotes"])
+                   for c in task["criteria"])
     assert final["overall"] == round_half(sum(expected.values()) / 4) != 0
     assert final["overall"] == overall_of(expected)
     assert final["disclaimer"] == DISCLAIMER  # rule 1.5.2: every band ships with the label
     trace_text = store.trace_for(final["run_id"]).path.read_text(encoding="utf-8")
     events = [json.loads(line)["event"] for line in trace_text.splitlines()]
     for name in ("run_started", "checkpoint_saved", "submit_confirmed", "grade_attempt",
-                 "model_completed", "grade_completed"):
+                 "model_completed", "skill_loaded", "final_validated", "writing_task_graded",
+                 "grade_completed"):
         assert name in events, (name, events)
     assert not any(text in trace_text for text in texts)  # metadata only
     return {"overall": final["overall"]}
 
 
+def writing_empty_task(directory):
+    """Task 2 left empty: 0 without a model call, explained per task; Task 1 still graded."""
+    store = make_store(directory)
+    view = step(store, step(store, store.create(1), True), True)
+    essay = "The chart compares study spaces. Libraries were the most popular choice overall."
+    view = step(store, view, True, answers={"0": essay, "1": "  "})
+    model = ScriptedTaskModel()
+    grade_pending(store, view["id"], lambda: model,
+                  writing=scripted_writing_grader(directory, lambda: model), **NO_SLEEP)
+    tasks = store.update(view["id"], lambda s: s["task_scores"]["writing"])
+    assert [(t["task"], t["band"], t["empty"], t["words"]) for t in tasks] == [
+        (1, 6.5, False, len(essay.split())), (2, 0.0, True, 0)], tasks
+    assert store.update(view["id"], lambda s: s["scores"]["writing"]) == round_half(6.5 / 3)
+    # One agent run for Task 1 only: load_skill, retrieve_descriptors, compute_band, final.
+    assert model.inner.calls == 4, model.inner.calls
+    return {"empty_task_model_calls": 0}
+
+
 def resume_reading(directory):
     now = [100.0]
     store = make_store(directory, lambda: now[0])
-    view = store.create(2)
+    view = store.create(1)
     assert view["skill"] == "reading" and view["remaining"] == 3600
     now[0] += 2
     view = step(store, view, cursor=3, answers={"3": "sample"})
@@ -119,7 +177,7 @@ def resume_writing(directory):
     """Pause and reopen the Writing section twice: remaining time within 5 s, draft intact."""
     now = [1000.0]
     store = make_store(directory, lambda: now[0])
-    view = store.create(3)
+    view = store.create(1)
     view = step(store, view, True, answers={"0": "x"})  # Reading submitted
     view = step(store, view, True, answers={"0": "x"})  # Listening submitted
     assert view["skill"] == "writing" and view["remaining"] == 3600
@@ -175,25 +233,24 @@ def grade_recovery(directory):
     def offline():
         raise TimeoutError()
 
-    grade_pending(store, view["id"], offline, **NO_SLEEP)
-    pending = store.update(view["id"], public_view)
-    assert pending["pending"] == ["writing"]
-    assert pending["pending_reasons"] == {"writing": "timeout"}
-
     def unconfigured():
         raise ValueError("no api key")
 
-    grade_pending(store, view["id"], unconfigured, **NO_SLEEP)
-    assert store.update(view["id"], public_view)["pending_reasons"] == {
-        "writing": "model_not_configured"}
+    for factory, reason in ((offline, "timeout"), (unconfigured, "model_not_configured"),
+                            (lambda: ScriptedTaskModel(corrupt="bad_json"), "model_error")):
+        grade_pending(store, view["id"], factory,
+                      writing=scripted_writing_grader(directory, factory), **NO_SLEEP)
+        pending = store.update(view["id"], public_view)
+        assert pending["pending"] == ["writing"] and "writing" not in pending["scores"]
+        assert pending["pending_reasons"] == {"writing": reason}, pending["pending_reasons"]
 
-    class Model:
-        def complete(self, *args, **kwargs):
-            return '{"band":6,"quote":"example response","evidence":"Synthetic practice response."}'
-
-    grade_pending(store, view["id"], Model, **NO_SLEEP)
+    model = ScriptedTaskModel()
+    grade_pending(store, view["id"], lambda: model,
+                  writing=scripted_writing_grader(directory, lambda: model), **NO_SLEEP)
     view = store.update(view["id"], public_view)
     assert view["skill"] == "speaking" and not view["pending"] and not view["pending_reasons"]
+    tasks = store.update(view["id"], lambda s: s["task_scores"]["writing"])
+    assert [t["empty"] for t in tasks] == [True, False]
 
 
 def hidden_keys(directory):
@@ -230,6 +287,6 @@ def summary_validation(directory):
 
 MOCK_CASES = [
     ("uc09_" + f.__name__, f)
-    for f in (full_mock, resume_reading, resume_writing, submitted_section_locked, grade_recovery,
-              hidden_keys, summary_validation)
+    for f in (full_mock, writing_empty_task, resume_reading, resume_writing,
+              submitted_section_locked, grade_recovery, hidden_keys, summary_validation)
 ]

@@ -260,6 +260,21 @@ def test_panel_refuses_to_regrade_someone_elses_attempt(env):
         "/api/panel/runs", json={"from_attempt_id": attempt_id}).status_code == 201
 
 
+def test_panel_refuses_to_regrade_an_attempt_held_for_teacher_review(env):
+    """A panel re-grade of a held UC-02 attempt would show a band for the same essay early."""
+    panel_env(env)
+    mine = env.client("minhanh")
+    attempt_id = post_writing(mine, essays.INJECTION_T2).json()["attempt"]["attempt_id"]
+    (record,) = env.progress.list_records("l-minhanh")
+    assert record.review_status == "pending"
+    held = mine.post("/api/panel/runs", json={"from_attempt_id": attempt_id})
+    assert held.status_code == 409
+    assert band_values(held.json()) == []
+    assert len(env.progress.list_records("l-minhanh")) == 1  # no panel run, no new record
+    env.progress.apply_review(record.record_id, decision="approve", reviewer_id="t-ha")
+    assert mine.post("/api/panel/runs", json={"from_attempt_id": attempt_id}).status_code == 201
+
+
 # ---- no auth -----------------------------------------------------------------------------
 def test_no_auth_run_without_injected_store_records_nothing(tmp_path):
     from writing_api_support import build, post  # noqa: PLC0415

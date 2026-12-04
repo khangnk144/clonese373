@@ -43,7 +43,7 @@ const WRITING = item('uc02-writing', 'Writing', PenTool, LEARNER, 'Task 1 & 2');
 const SPEAKING = item('uc03-speaking', 'Speaking', Mic, LEARNER, '3 phần');
 const VOCAB = item('uc06-srs', 'Từ vựng', BrainCircuit, LEARNER, 'Flashcard');
 const MY_PROGRESS = item('uc10-reports', 'Tiến bộ của tôi', BarChart3, LEARNER, 'Điểm & mục tiêu tuần');
-const PANEL = item('uc07-panel', 'Hội đồng chấm', Scale, TEACHER, '2 giám khảo');
+const PANEL = item('uc07-panel', 'Writing – hội đồng chấm', Scale, LEARNER, '2 giám khảo + moderator');
 const REPORTS = item('uc10-reports', 'Báo cáo & duyệt điểm', BarChart3, TEACHER, 'Tiến độ học tập');
 
 // Single source for top nav (+ dropdowns), mobile menu, home cards, footer and breadcrumb. Order = learner journey.
@@ -52,10 +52,10 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   { id: 'home', label: 'Trang chủ', tone: 'blush', items: [HOME] },
   { id: 'placement', label: 'Kiểm tra đầu vào', tone: 'peach', items: [PLACEMENT] },
   { id: 'exam', label: 'Thi thử', tone: 'peach', items: [LONG_TEST] },
-  { id: 'practice', label: 'Luyện đề', tone: 'blush', items: [WRITING, SPEAKING] },
+  { id: 'practice', label: 'Luyện đề', tone: 'blush', items: [WRITING, PANEL, SPEAKING] },
   { id: 'review', label: 'Ôn tập', tone: 'blush', items: [VOCAB] },
   { id: 'progress', label: 'Tiến bộ của tôi', tone: 'lavender', items: [MY_PROGRESS] },
-  { id: 'teacher', label: 'Giáo viên', tone: 'lavender', items: [PANEL, REPORTS] },
+  { id: 'teacher', label: 'Giáo viên', tone: 'lavender', items: [REPORTS] },
 ];
 
 export interface SiteSection {

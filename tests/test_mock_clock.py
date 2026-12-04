@@ -1,13 +1,15 @@
 import pytest
 
 from agent.mock_exam import Checkpoint, ExamStore
+from tests.mock_paper_fixtures import three_paper_bank
 
 
 @pytest.mark.parametrize("number", [1, 2, 3])
 def test_paper_clock_and_durable_pause(tmp_path, number):
     now = [100.0]
     path = tmp_path / "mock.sqlite3"
-    store = ExamStore(path, lambda: now[0])
+    bank = three_paper_bank(tmp_path / "bank")
+    store = ExamStore(path, lambda: now[0], bank_dir=bank)
     view = store.create(number)
 
     def save(**kwargs):
@@ -27,7 +29,7 @@ def test_paper_clock_and_durable_pause(tmp_path, number):
         save(timer_action="pause", answers={"1": "draft"}, cursor=1)
         assert view["paused"] and view["remaining"] == minutes * 60 - 17
         now[0] += 86400
-        store = ExamStore(path, lambda: now[0])
+        store = ExamStore(path, lambda: now[0], bank_dir=bank)
         assert store.reopen(view["id"]) == view
         with pytest.raises(ValueError):
             save(confirm_submit=True)

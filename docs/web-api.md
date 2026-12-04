@@ -147,7 +147,7 @@ Cùng quy ước chung ở trên (giây Unix, JSON UTF-8, lỗi `{"detail": "<ti
 interface WritingItemView {   // GET /bank; cũng là attempt.bank_item. Không có key_features, topic_keywords, required_parts
   item_id: string; task_type: 'task1' | 'task2'; question_type: string; topic: string;
   target_band: [number, number]; prompt: string;      // prompt giữ nguyên xuống dòng
-  charts?: WritingChart[]; data_note?: string;        // chỉ Task 1
+  charts?: WritingFigureData[]; data_note?: string;   // chỉ Task 1: chart/table, process hoặc map (docs/uc02-writing.md)
   min_words: number; time_minutes: number; source: string; license: string;
   verification: 'pending_human_review' | 'approved' | null;
 }
@@ -218,7 +218,7 @@ chính mình; giá trị khác trả `403`. Chế độ `AUTH_REQUIRED=0` giữ 
 
 # UC-07 Hội đồng chấm: `/api/panel/*`
 
-Cùng quy ước chung (giây Unix, JSON UTF-8, lỗi `{"detail": "<tiếng Việt>"}`). Thiết kế, luật lệch, quyền, trace: [`uc07-panel.md`](uc07-panel.md). Lượt chấm luôn được lưu **trước** khi gọi model. `GET /api/writing/bank` dùng để chọn đề.
+Cùng quy ước chung (giây Unix, JSON UTF-8, lỗi `{"detail": "<tiếng Việt>"}`). Thiết kế, luật lệch, quyền, trace: [`uc07-panel.md`](uc07-panel.md). Lượt chấm luôn được lưu **trước** khi gọi model. `GET /api/writing/bank` dùng để chọn đề. Giao diện (`web-v2`, màn hình trong `web/src/components/panel/`): mục "Writing – hội đồng chấm" trong nhóm "Luyện đề" của học viên, nút chấm lại bằng hội đồng trên kết quả UC-02 (gửi `from_attempt_id`), và hộp xem kết quả hội đồng từ thẻ duyệt của giáo viên (đọc `GET /api/panel/runs/{id}`).
 
 | Method & path | Body | 2xx | Lỗi |
 | --- | --- | --- | --- |

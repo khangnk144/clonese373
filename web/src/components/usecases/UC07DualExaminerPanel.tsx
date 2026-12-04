@@ -4,6 +4,7 @@ import type { TraceEvent } from '../../types';
 import type { PanelRun, PanelRunResult, WritingItemView } from '../../types/usecases';
 import { api, ApiError } from '../../services/api-client';
 import { failedRun, panelApi } from '../../services/panel-api';
+import { PANEL_STEPS } from '../../services/panelLabels';
 import { previewWordCount } from '../../services/writingLabels';
 import { WritingItemPicker, type PickerFilters } from '../writing/WritingItemPicker';
 import { WritingPromptCard } from '../writing/WritingPromptCard';
@@ -12,13 +13,6 @@ import { UC07StaticExamples } from './UC07StaticExamples';
 
 const errorText = (e: unknown): string =>
   e instanceof ApiError ? e.detail : 'Có lỗi không xác định. Hãy thử lại.';
-
-const STEPS = [
-  'Code kiểm tra một lần: đếm từ, đạo văn, lạc đề, câu hướng tới người chấm',
-  'Giám khảo A và B chấm độc lập (mỗi bên prompt, model riêng; không thấy kết quả của nhau)',
-  'Code đo độ lệch và quyết định có gọi moderator không',
-  'Moderator (nếu vượt ngưỡng) chốt điểm hoặc chuyển giáo viên',
-];
 
 /** UC-07: Writing graded by two independent examiners and, past the threshold, a moderator. */
 export const UC07DualExaminerPanel: React.FC = () => {
@@ -191,7 +185,7 @@ export const UC07DualExaminerPanel: React.FC = () => {
             <div className="p-4 rounded-2xl bg-[#FFF9FC] border border-[#FFE6F0] space-y-2" role="status">
               <p className="text-xs font-bold text-[#5B2B3F]">Đã chạy {elapsed} giây (thường mất 1 đến 3 phút)</p>
               <ol className="list-decimal list-inside text-xs text-[#8B6275] space-y-0.5">
-                {STEPS.map((s) => (
+                {PANEL_STEPS.map((s) => (
                   <li key={s}>{s}</li>
                 ))}
               </ol>

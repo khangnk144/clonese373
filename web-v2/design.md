@@ -138,12 +138,12 @@ several items is a **dropdown** (dolenglish.vn-style interaction — pattern onl
 | Trang chủ | `home` | link | `home` · Trang chủ · `Home` |
 | Kiểm tra đầu vào | `placement` | link | `uc01-placement` · Kiểm tra đầu vào · `Target` · 4 kỹ năng |
 | Thi thử | `exam` | link | `uc09-longtest` · Thi thử 4 kỹ năng · `Clock3` · Tạm dừng được |
-| Luyện đề | `practice` | dropdown | `uc02-writing` · Writing · `PenTool` · Task 1 & 2 — `uc03-speaking` · Speaking · `Mic` · 3 phần |
+| Luyện đề | `practice` | dropdown | `uc02-writing` · Writing · `PenTool` · Task 1 & 2 — `uc07-panel` · Writing – hội đồng chấm · `Scale` · 2 giám khảo + moderator (học viên) — `uc03-speaking` · Speaking · `Mic` · 3 phần |
 | Ôn tập | `review` | link | `uc06-srs` · Từ vựng · `BrainCircuit` · Flashcard |
-| Giáo viên | `teacher` | dropdown | `uc07-panel` · Hội đồng chấm · `Scale` · 2 giám khảo — `uc10-reports` · Báo cáo & duyệt điểm · `BarChart3` · Tiến độ học tập |
+| Giáo viên | `teacher` | link (một mục) | `uc10-reports` · Báo cáo & duyệt điểm · `BarChart3` · Tiến độ học tập |
 
-Why: learner journey = placement → full mock → skill practice → vocab review. "Giáo viên" (UC-07 panel + moderator,
-UC-10 teacher approval of escalated scores) is a **temporary** public entry until accounts/roles exist.
+Why: learner journey = placement → full mock → skill practice → vocab review. "Giáo viên" holds only UC-10 (teacher approval of escalated scores); the UC-07 panel is a learner entry in "Luyện đề"
+(teachers open a panel result from the UC-10 review card). Entries are filtered by login role (`docs/auth.md`).
 Reading/Listening practice is intentionally not in Luyện đề.
 
 `nav-items.ts` exports `NAV_GROUPS` (above), `NAV_BY_ID`, `groupOfItem`, and `SITE_SECTIONS` (home sections + footer
@@ -215,8 +215,8 @@ the unsent-draft confirm of the exam room fires for all of them.
    "Kiểm tra đầu vào" (label read from `nav-items.ts`). Right: `PippiMascot mood="waving" size=200` (the SVG art only fills ~60% of its box) with
    speech bubble "Hi! 🌸". Facts row: "7 chức năng · 4 kỹ năng".
 2. **Feature sections** = `SITE_SECTIONS` (order = learner journey): "Kiểm tra & thi thử" (Kiểm tra đầu vào + Thi thử
-   4 kỹ năng — the two single-test groups side by side), "Luyện đề" (Writing, Speaking), "Ôn tập" (Từ vựng),
-   "Giáo viên" (Hội đồng chấm, Báo cáo & duyệt điểm). Each: small section title, then a grid (1 / 2 / 3 columns by breakpoint) of
+   4 kỹ năng — the two single-test groups side by side), "Luyện đề" (Writing, Writing – hội đồng chấm, Speaking), "Ôn tập" (Từ vựng),
+   "Giáo viên" (Báo cáo & duyệt điểm; chỉ giáo viên thấy). Each: small section title, then a grid (1 / 2 / 3 columns by breakpoint) of
    `feature-card` = icon in blush-100 circle, name, badge chip, "Vào học →" text button. Whole card clickable,
    hover lifts 2px + border blush-200. No descriptions.
 3. Footer (all pages): cream-100, columns "CozySpeak" (logo + "Nhóm 38 · SE373") + one column per `SITE_SECTIONS`

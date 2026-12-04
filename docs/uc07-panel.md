@@ -28,7 +28,7 @@ bài viết ──► code kiểm tra MỘT lần (đếm từ, đạo văn, l�
 | Kiểm tra đầu ra moderator, quyết định chuyển giáo viên | Code (`moderator_validation.py`, `rules.decide_escalation`) |
 | Lưu, trace, callback ghi điểm | Code (`PanelService`, `PanelStore`) |
 
-Mã nguồn: `agent/panel/` (logic thuần không import fastapi/langgraph, trừ hai hàm tạo mặc định trong `service.py` import LangGraph lười), `api/panel_routes.py`, `web/src/components/usecases/UC07DualExaminerPanel.tsx` và `web/src/components/panel/`.
+Mã nguồn: `agent/panel/` (logic thuần không import fastapi/langgraph, trừ hai hàm tạo mặc định trong `service.py` import LangGraph lười), `api/panel_routes.py`, `web/src/components/usecases/UC07DualExaminerPanel.tsx` và `web/src/components/panel/` (gồm `PanelFromAttempt.tsx`, `PanelRunViewer.tsx`); mục điều hướng nằm trong `web-v2/src/navigation/nav-items.ts`.
 
 ### Hai giám khảo
 
@@ -112,11 +112,19 @@ JSONL qua `agent.trace.Trace` (`runtime/traces/{run_id}.jsonl`), chỉ metadata,
 - `on_result(result: PanelResult)` gọi một lần cho mỗi lượt kết thúc không phải `failed` (kể cả chuyển giáo viên: `result.needs_teacher_review`, `result.escalation.code`). Lỗi trong callback không làm mất kết quả (ghi sự kiện `on_result_failed`).
 - `owner_hook(run_id: str)` gọi ngay sau khi tạo lượt chấm, trước khi gọi model.
 - Trong `create_app`: `app.state.panel_hooks = {"on_result": ..., "owner_hook": ...}` được đọc mỗi lần dựng service; hoặc truyền `panel_service_factory`. Hai hook này do `api/progress_hooks.py::make_panel_hooks` dựng, biết người gọi qua `panel_request` (ContextVar đặt quanh `service.run`) vì `PanelService` không có learner id: `owner_hook` ghi `resource_owners(panel_run)`, `on_result` ghi bản ghi sổ điểm (`uc07`, `escalated=True` khi chuyển giáo viên, điểm tham khảo = trung bình tạm thời của hai giám khảo). Route còn tự ghi chủ và điểm sau khi chạy (idempotent) để service tiêm từ ngoài (test) cũng được ghi.
-- Quyền: `POST /runs` chỉ vai trò học viên (giáo viên 403); `from_attempt_id` phải là bài UC-02 của chính người gọi (khác → 404 + audit). `GET /runs/{id}` và `/trace`: chủ lượt chấm, hoặc giáo viên của lớp của chủ (chỉ đọc, ghi audit `view_attempt`, không che band); người khác 404 + audit `access_denied`. Bản học viên nhận band `null` + nhãn "Đang chờ giáo viên duyệt" khi bản ghi `pending`/`rejected` (lượt `escalated_to_teacher` luôn `pending`).
+- Quyền: `POST /runs` chỉ vai trò học viên (giáo viên 403); `from_attempt_id` phải là bài UC-02 của chính người gọi (khác → 404 + audit). Bài UC-02 đang bị che band vì chờ giáo viên duyệt (`pending`/`rejected`) thì trả 409, vì điểm hội đồng của cùng bài sẽ lộ band trước khi duyệt; giao diện ẩn nút chấm lại trong trường hợp này. `GET /runs/{id}` và `/trace`: chủ lượt chấm, hoặc giáo viên của lớp của chủ (chỉ đọc, ghi audit `view_attempt`, không che band); người khác 404 + audit `access_denied`. Bản học viên nhận band `null` + nhãn "Đang chờ giáo viên duyệt" khi bản ghi `pending`/`rejected` (lượt `escalated_to_teacher` luôn `pending`).
 
 ## API
 
 Xem [`web-api.md`](web-api.md) (mục "UC-07 Hội đồng chấm"): `POST /api/panel/runs`, `GET /api/panel/runs/{id}`, `GET /api/panel/runs/{id}/trace`.
+
+## Giao diện
+
+Ba điểm vào trong `web-v2` (chỉ học viên chạy được hội đồng, xem quyền ở trên):
+
+- Thanh điều hướng, nhóm "Luyện đề": mục UC-07 (Writing – hội đồng chấm) cho học viên, cạnh Writing. Giáo viên không còn mục UC-07 trong thanh điều hướng.
+- Màn hình kết quả UC-02 (`web/src/components/panel/PanelFromAttempt.tsx`): nút "Chấm lại bằng hội đồng (2 giám khảo + moderator)" chạy UC-07 trên cùng bài làm (`from_attempt_id`).
+- Thẻ duyệt của giáo viên (UC-10, `ReviewCard`): mở kết quả hội đồng bằng `web/src/components/panel/PanelRunViewer.tsx` cho các mục UC-07 đã chuyển giáo viên.
 
 ## Eval offline (`uv run python -m evals.run --all`)
 

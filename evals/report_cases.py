@@ -83,8 +83,12 @@ def _fixture_history(progress: ProgressStore) -> None:
                           created_at=NOW - 3600)
 
 
+_OPEN_WORLDS: list["World"] = []
+
+
 class World:
     def __init__(self, directory: Path):
+        _OPEN_WORLDS.append(self)
         directory.mkdir(parents=True, exist_ok=True)
         self.dir = directory
         if not _AUTH_TEMPLATE:
@@ -355,7 +359,18 @@ def report_publish_refused_while_pending(directory):
     return {"published_while_pending": 0, "refusals": 2}
 
 
-REPORT_CASES = [
+def _closing(case):
+    """Close the checkpointer connections a case opened: Windows cannot delete open SQLite files."""
+    def run(directory):
+        try:
+            return case(directory)
+        finally:
+            while _OPEN_WORLDS:
+                _OPEN_WORLDS.pop().reports.close()
+    return run
+
+
+REPORT_CASES = [(name, _closing(case)) for name, case in [
     ("report_weekly_normal", report_weekly_normal),
     ("report_pending_adjust_resume", report_pending_adjust_resume),
     ("report_teacher_rejects", report_teacher_rejects),
@@ -363,4 +378,4 @@ REPORT_CASES = [
     ("report_assistant_legitimate", assistant_legitimate_questions_still_work),
     ("report_empty_week", report_empty_week),
     ("report_publish_refused_while_pending", report_publish_refused_while_pending),
-]
+]]

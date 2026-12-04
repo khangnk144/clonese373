@@ -21,13 +21,24 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))  # the diagram rules are shared with the loader (stdlib-only module)
+from agent.mock_manifest import (  # noqa: E402
+    load_banks,
+    load_manifest,
+    manifest_report,
+)
+from agent.question_groups import group_problems  # noqa: E402
+from agent.writing.diagram_validation import DIAGRAM_TYPES, validate_diagram_charts  # noqa: E402
+
 BANK = ROOT / "data" / "bank"
 
 SOURCES = {"self_written", "llm_generated_verified", "open_license", "llm_generated"}
 LICENSES = {"CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0", "Public-Domain"}
 META = ("item_id", "skill", "question_type", "topic", "target_band", "source", "license", "author",
         "created_at")
-CHOICE = {"multiple_choice", "true_false_not_given"}
+CHOICE = {"multiple_choice", "true_false_not_given", "yes_no_not_given"}
+LABELLED = {"matching", "multiple_select"}  # answer_key is an option label of the group
+NOT_GIVEN_TYPES = {"true_false_not_given", "yes_no_not_given"}
 TFNG = ["True", "False", "Not Given"]
 TASK2_TYPES = {"opinion", "discussion", "problem_solution", "advantages_disadvantages",
                "two_part_question"}
@@ -138,10 +149,9 @@ def check_question(q: dict, text: str, out: list, warn: list, word_limit_unit: s
         options = q.get("options") or []
         if key not in options:
             out.append(f"{qid}: answer_key not in options")
-        if qtype == "true_false_not_given" and options != TFNG:
-            out.append(f"{qid}: TFNG options must be {TFNG}")
-        if qtype == "multiple_choice" and (len(options) != 4 or len(set(options)) != 4):
-            out.append(f"{qid}: multiple_choice needs 4 distinct options")
+        # TFNG/YNNG option lists and MCQ option counts are checked by group_problems.
+    elif qtype in LABELLED:
+        pass  # key vs the group's option labels: group_problems
     elif qtype == "short_answer":
         limit = q.get("word_limit")
         if not isinstance(limit, int) or limit < 1:
@@ -153,7 +163,7 @@ def check_question(q: dict, text: str, out: list, warn: list, word_limit_unit: s
     else:
         out.append(f"{qid}: unknown question_type {qtype!r}")
     span = q.get("evidence_span", "")
-    if qtype == "true_false_not_given" and key == "Not Given":
+    if qtype in NOT_GIVEN_TYPES and key == "Not Given":
         if span.strip():
             out.append(f"{qid}: NOT GIVEN item must have an empty evidence_span")
     else:
@@ -169,19 +179,21 @@ def check_rl(item: dict, skill: str, out: list, warn: list) -> dict:
     text = item.get("passage" if skill == "reading" else "transcript", "")
     questions = item.get("questions", [])
     if skill == "reading":
-        words, lo, hi, qlo, qhi = reading_body_words(text), 600, 900, 8, 13
+        words, lo, hi, qlo, qhi = reading_body_words(text), 600, 900, 8, 14
     else:
         words, lo, hi, qlo, qhi = listening_body_words(text), 400, 700, 8, 10
     if not lo <= words <= hi:
         out.append(f"{words} words outside {lo}-{hi}")
     if not qlo <= len(questions) <= qhi:
         out.append(f"{len(questions)} questions outside {qlo}-{qhi}")
-    types = {q.get("question_type") for q in questions}
+    # "Question type" in the assignment = the IELTS task type, i.e. the group type.
+    types = {g.get("type") for g in item.get("question_groups", [])}
     if skill == "reading" and len(types) < 3:
         out.append(f"only {len(types)} question types (need >= 3)")
     unit = "passage" if skill == "reading" else "transcript"
     for q in questions:
         check_question(q, text, out, warn, unit)
+    out.extend(group_problems(item, skill))
     ids = [q.get("question_id") for q in questions]
     if len(ids) != len(set(ids)):
         out.append("duplicate question_id")
@@ -194,7 +206,18 @@ def check_writing(item: dict, out: list, warn: list) -> dict:
         out.append("task_type must be task1|task2")
     if not str(item.get("prompt", "")).strip():
         out.append("prompt missing")
-    if task == "task1":
+    if task == "task1" and item.get("question_type") in DIAGRAM_TYPES:
+        try:
+            validate_diagram_charts(item["question_type"], item.get("charts"))
+        except ValueError as exc:
+            out.append(f"diagram: {exc}")
+        if item["question_type"] == "map" and not item.get("changes"):
+            out.append("map needs a changes list (grading reference)")
+        if not item.get("key_features"):
+            out.append("task1 needs key_features")
+        if not item.get("data_note"):
+            warn.append("no data_note (invented-data disclaimer)")
+    elif task == "task1":
         charts = item.get("charts") or []
         if not charts:
             out.append("task1 needs charts (table/chart data)")
@@ -223,6 +246,14 @@ def check_speaking(item: dict, out: list, warn: list) -> dict:
 
 def load(skill: str, bank_dir: Path) -> list:
     return json.loads((bank_dir / f"{skill}.json").read_text(encoding="utf-8"))
+
+
+def check_papers(bank_dir: Path) -> dict:
+    """Per paper: errors (always violations), missing content (a violation only when the manifest
+    says status "ready"), and the status itself."""
+    manifest = load_manifest(bank_dir)
+    reports = manifest_report(manifest, load_banks(bank_dir))
+    return {n: {"status": manifest[n]["status"], **r} for n, r in sorted(reports.items())}
 
 
 def validate(bank_dir: Path = BANK) -> dict:
@@ -259,11 +290,22 @@ def validate(bank_dir: Path = BANK) -> dict:
         if counts.get(key, 0) < need:
             report["bank"].append(f"{key}: {counts.get(key, 0)} items (need >= {need})")
     report["counts"] = counts
+    report["papers"] = check_papers(bank_dir)
     return report
 
 
+def paper_violations(report: dict) -> list[str]:
+    out = []
+    for number, p in report["papers"].items():
+        out += [f"paper {number}: {e}" for e in p["errors"]]
+        if p["status"] == "ready":
+            out += [f"paper {number} is marked ready but incomplete: {m}" for m in p["missing"]]
+    return out
+
+
 def violations(report: dict) -> int:
-    return len(report["bank"]) + sum(len(i["errors"]) for i in report["items"])
+    return (len(report["bank"]) + sum(len(i["errors"]) for i in report["items"])
+            + len(paper_violations(report)))
 
 
 def render(report: dict, markdown: bool) -> str:
@@ -286,7 +328,12 @@ def render(report: dict, markdown: bool) -> str:
         else:
             lines.append(f"[{'FAIL' if it['errors'] else 'ok  '}] {it['skill']:9} "
                          f"{it['item_id']:34} {stats} :: {status}")
-    for problem in report["bank"]:
+    lines.append("")
+    for number, p in report["papers"].items():
+        todo = "; ".join(p["missing"]) or "complete"
+        lines.append(f"- Paper {number} ({p['status']}): {todo}" if markdown
+                     else f"[paper {number}] {p['status']}: {todo}")
+    for problem in [*report["bank"], *paper_violations(report)]:
         lines.append(f"- BANK: {problem}" if markdown else f"[FAIL] BANK: {problem}")
     return "\n".join(lines) + "\n"
 

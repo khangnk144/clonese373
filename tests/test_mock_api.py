@@ -11,23 +11,31 @@ import agent.mock_grading as grading  # noqa: E402
 from agent.config import DISCLAIMER  # noqa: E402
 from agent.mock_exam import ExamStore  # noqa: E402
 from agent.progress.store import ProgressStore  # noqa: E402
+from agent.progress.view_masking import BAND_KEYS  # noqa: E402
 from agent.srs.store import SrsStore  # noqa: E402
 from agent.storage import Store  # noqa: E402
 from api.server import create_app  # noqa: E402
-from evals.mock_cases import ScriptedExamModel, partial_answers  # noqa: E402
+from evals.mock_cases import (  # noqa: E402
+    WRITING_SECTION,
+    ScriptedExamModel,
+    partial_answers,
+    scripted_writing_grader,
+)
 
 
 class Env:
     def __init__(self, tmp_path, interval=60.0):
         self.exams = ExamStore(tmp_path / "mock.sqlite3", trace_dir=tmp_path / "traces")
         self.progress = ProgressStore(tmp_path / "progress.sqlite3")
-        self.model = ScriptedExamModel([6.0, 7.0, 6.0])
+        self.model = ScriptedExamModel([6.0])  # Speaking; Writing: WRITING_BANDS (5.5)
         self.factory = lambda: self.model  # tests swap this to simulate failures
+        writing = scripted_writing_grader(tmp_path, lambda: self.factory())
         self.app = create_app(
             lambda: None, Store(tmp_path / "speaking.sqlite3"), tmp_path / "traces",
             allowed_hosts=["testserver"], srs_store=SrsStore(tmp_path / "srs.sqlite3"),
             srs_model_factory=lambda: self.factory(), progress_store=self.progress,
-            exam_store_factory=lambda: self.exams, mock_recovery_interval=interval)
+            exam_store_factory=lambda: self.exams, mock_recovery_interval=interval,
+            mock_writing_grader=writing)
         self.client = TestClient(self.app, raise_server_exceptions=False)
 
     def start(self, number=1):
@@ -57,13 +65,24 @@ def env(tmp_path):
     return Env(tmp_path)
 
 
+def band_values(value):
+    """Every non-null value stored under a band key, anywhere in a JSON value."""
+    if isinstance(value, dict):
+        return [v for k, v in value.items() if k in BAND_KEYS and v is not None] + [
+            x for v in value.values() for x in band_values(v)]
+    if isinstance(value, list):
+        return [x for v in value for x in band_values(v)]
+    return []
+
+
 def finish_exam(env, view):
     for skill in ("reading", "listening", "writing", "speaking"):
         if skill in ("reading", "listening"):
             answers = partial_answers(env.exams, view["id"], skill)[0]
         else:
             count = len(view["questions"])
-            answers = {str(i): f"Sample response text {i}" for i in range(count)}
+            answers = {str(i): f"Sample response text {i}. It has a second sentence."
+                       for i in range(count)}
         view = env.submit(view, answers)
     return view
 
@@ -113,10 +132,15 @@ def test_grading_scores_the_exam_records_the_gradebook_and_the_trace(env):
     view = finish_exam(env, env.start())
     final = env.client.get(f"/api/mock/{view['id']}").json()
     assert final["skill"] == "done" and final["pending"] == []
-    assert final["scores"]["writing"] == 6.5 and final["overall"] is not None
+    assert final["scores"]["writing"] == WRITING_SECTION and final["overall"] is not None
+    assert [t["band"] for t in final["task_scores"]["writing"]] == [6.5, 5.0]
     records = {r.skill: r for r in env.progress.list_records("local")}
     assert set(records) == {"reading", "listening", "writing", "speaking"}
     assert all(r.uc == "uc09" and r.attempt_ref == view["id"] for r in records.values())
+    # One gradebook record per section; the teacher sees the per-task bands as criteria.
+    assert records["writing"].criteria == {"task1": 6.5, "task1_words": 9, "task2": 5.0,
+                                           "task2_words": 9}
+    assert records["reading"].criteria is None
     trace = env.client.get(f"/api/mock/{view['id']}/trace").json()
     names = [row["event"] for row in trace]
     assert {"run_started", "submit_confirmed", "grade_attempt", "grade_completed"} <= set(names)
@@ -149,6 +173,20 @@ def test_pending_review_hides_the_writing_number_and_the_overall(env):
     assert final["scores"]["writing"] is None and final["overall"] is None
     assert final["score_status"]["writing"]["label"] == "Đang chờ giáo viên duyệt"
     assert final["scores"]["reading"] is not None and final["disclaimer"] == DISCLAIMER
+    tasks = final["task_scores"]["writing"]  # task bands are hidden with the section band
+    assert [t["band"] for t in tasks] == [None, None]
+    assert all(c["band"] is None for t in tasks for c in t["criteria"])
+    assert all(t["criteria"][0]["quotes"] for t in tasks)  # the learner's own quotes stay
+    trace = env.client.get(f"/api/mock/{view['id']}/trace").json()
+    assert {"grade_completed", "tool_completed"} <= {row["event"] for row in trace}
+    assert band_values(trace) == []  # grade_completed, compute_band, retrieval bands: blanked
+    # The teacher approves: bands come back, task bands too.
+    env.progress.apply_review(writing.record_id, decision="approve", reviewer_id="t1")
+    shown = env.client.get(f"/api/mock/{view['id']}").json()
+    assert shown["scores"]["writing"] == WRITING_SECTION
+    assert [t["band"] for t in shown["task_scores"]["writing"]] == [6.5, 5.0]
+    trace = env.client.get(f"/api/mock/{view['id']}/trace").json()
+    assert WRITING_SECTION in [r.get("band") for r in trace if r["event"] == "grade_completed"]
 
 
 def test_chat_paraphrases_and_compaction_over_http(env):
