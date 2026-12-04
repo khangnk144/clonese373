@@ -1,7 +1,8 @@
 [
   {
-    "item_id": "wt1-da-nang-study-spaces",
+    "item_id": "wt1-da-nang-study-spaces-01",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task1",
     "question_type": "line_graph",
     "topic": "Evening study-space visits",
@@ -18,9 +19,12 @@
     "prompt": "The line graph below shows the average number of evening visits per month to three study areas at a learning centre in Da Nang between 2022 and 2026.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
     "charts": [
       {
+        "chart_id": "wt1-da-nang-study-spaces-01-line",
         "chart_type": "line",
         "title": "Average monthly evening visits by study area, Da Nang, 2022–2026",
         "unit": "visits per month",
+        "x_axis_label": "Year",
+        "y_axis_label": "Visits per month",
         "columns": [
           "Year",
           "Quiet reading area",
@@ -62,6 +66,7 @@
       }
     ],
     "data_note": "Illustrative data invented for practice; not real statistics.",
+    "show_data_note": true,
     "key_features": [
       "Overall, visits to the quiet reading and group study areas increased throughout, while computer-area visits declined after an early peak; the quiet reading area remained the most visited.",
       "Quiet reading-area visits rose from 420 per month in 2022 to 780 in 2026, an increase of 360.",
@@ -79,8 +84,9 @@
     }
   },
   {
-    "item_id": "wt1-can-tho-clothing-repairs",
+    "item_id": "wt1-can-tho-clothing-repairs-02",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task1",
     "question_type": "line_graph",
     "topic": "Clothing repair demand",
@@ -97,9 +103,12 @@
     "prompt": "The line graph below shows the average number of garments repaired per month in three categories at a repair centre in Can Tho between 2022 and 2026.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
     "charts": [
       {
+        "chart_id": "wt1-can-tho-clothing-repairs-02-line",
         "chart_type": "line",
         "title": "Average monthly garments repaired by category, Can Tho, 2022–2026",
         "unit": "garments per month",
+        "x_axis_label": "Year",
+        "y_axis_label": "Garments per month",
         "columns": [
           "Year",
           "Trousers",
@@ -141,6 +150,7 @@
       }
     ],
     "data_note": "Illustrative data invented for practice; not real statistics.",
+    "show_data_note": true,
     "key_features": [
       "Overall, trouser repairs rose steadily and became the largest category, while shirt repairs declined; jacket repairs increased overall despite a temporary dip.",
       "Trouser repairs increased from 80 garments per month in 2022 to 150 in 2026, a rise of 70.",
@@ -158,8 +168,9 @@
     }
   },
   {
-    "item_id": "wt1-hue-exercise-classes",
+    "item_id": "wt1-hue-exercise-classes-03",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task1",
     "question_type": "bar_chart",
     "topic": "Community exercise-class attendance",
@@ -176,9 +187,12 @@
     "prompt": "The bar chart below shows average weekly attendances at three exercise classes at a community centre in Hue between 2023 and 2026.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
     "charts": [
       {
+        "chart_id": "wt1-hue-exercise-classes-03-bar",
         "chart_type": "bar",
         "title": "Average weekly exercise-class attendances, Hue, 2023–2026",
         "unit": "attendances per week",
+        "x_axis_label": "Year",
+        "y_axis_label": "Attendances per week",
         "columns": [
           "Year",
           "Yoga",
@@ -214,6 +228,7 @@
       }
     ],
     "data_note": "Illustrative data invented for practice; not real statistics.",
+    "show_data_note": true,
     "key_features": [
       "Overall, yoga and dance attendances increased each year, with dance consistently the most popular, whereas gentle exercise ended below its initial level.",
       "Dance attendances rose from 140 per week in 2023 to 190 in 2026, an increase of 50.",
@@ -231,8 +246,9 @@
     }
   },
   {
-    "item_id": "wt1-hanoi-device-helpdesk",
+    "item_id": "wt1-hanoi-device-helpdesk-04",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task1",
     "question_type": "bar_chart",
     "topic": "Digital helpdesk enquiries",
@@ -249,9 +265,12 @@
     "prompt": "The bar chart below shows the number of enquiries received each year on three topics at a digital helpdesk in Hanoi between 2023 and 2026.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
     "charts": [
       {
+        "chart_id": "wt1-hanoi-device-helpdesk-04-bar",
         "chart_type": "bar",
         "title": "Annual digital-helpdesk enquiries by topic, Hanoi, 2023–2026",
         "unit": "enquiries per year",
+        "x_axis_label": "Year",
+        "y_axis_label": "Enquiries per year",
         "columns": [
           "Year",
           "Device setup",
@@ -287,6 +306,7 @@
       }
     ],
     "data_note": "Illustrative data invented for practice; not real statistics.",
+    "show_data_note": true,
     "key_features": [
       "Overall, account-access and file-backup enquiries increased, while device-setup enquiries declined; account access became the leading topic and file backup remained the smallest category.",
       "Account-access enquiries increased from 180 in 2023 to 300 in 2026, a rise of 120 enquiries per year.",
@@ -304,8 +324,9 @@
     }
   },
   {
-    "item_id": "wt1-hoi-an-craft-materials",
+    "item_id": "wt1-hoi-an-craft-materials-05",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task1",
     "question_type": "pie_chart",
     "topic": "Craft-material spending shares",
@@ -322,44 +343,95 @@
     "prompt": "The pie charts below show how a craft studio in Hoi An divided its materials spending among four categories in 2022, 2024 and 2026, expressed as percentages.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
     "charts": [
       {
+        "chart_id": "wt1-hoi-an-craft-materials-05-pie-2022",
         "chart_type": "pie",
-        "title": "Materials expenditure at a craft studio, Hoi An, 2022, 2024 and 2026",
+        "title": "Materials expenditure at a craft studio, Hoi An, 2022",
+        "year": "2022",
         "unit": "%",
         "columns": [
           "Material",
-          "2022",
-          "2024",
-          "2026"
+          "Share (%)"
         ],
         "rows": [
           [
             "Clay",
-            40,
-            35,
+            40
+          ],
+          [
+            "Fabric",
+            30
+          ],
+          [
+            "Wood",
+            20
+          ],
+          [
+            "Recycled paper",
+            10
+          ]
+        ]
+      },
+      {
+        "chart_id": "wt1-hoi-an-craft-materials-05-pie-2024",
+        "chart_type": "pie",
+        "title": "Materials expenditure at a craft studio, Hoi An, 2024",
+        "year": "2024",
+        "unit": "%",
+        "columns": [
+          "Material",
+          "Share (%)"
+        ],
+        "rows": [
+          [
+            "Clay",
+            35
+          ],
+          [
+            "Fabric",
+            28
+          ],
+          [
+            "Wood",
+            25
+          ],
+          [
+            "Recycled paper",
+            12
+          ]
+        ]
+      },
+      {
+        "chart_id": "wt1-hoi-an-craft-materials-05-pie-2026",
+        "chart_type": "pie",
+        "title": "Materials expenditure at a craft studio, Hoi An, 2026",
+        "year": "2026",
+        "unit": "%",
+        "columns": [
+          "Material",
+          "Share (%)"
+        ],
+        "rows": [
+          [
+            "Clay",
             30
           ],
           [
             "Fabric",
-            30,
-            28,
             25
           ],
           [
             "Wood",
-            20,
-            25,
             35
           ],
           [
             "Recycled paper",
-            10,
-            12,
             10
           ]
         ]
       }
     ],
     "data_note": "Illustrative data invented for practice; not real statistics.",
+    "show_data_note": true,
     "key_features": [
       "Overall, spending shifted from clay and fabric towards wood, which became the largest category; recycled paper remained the smallest share and returned to its initial proportion.",
       "Wood increased from 20% in 2022 to 35% in 2026, a rise of 15 percentage points, and exceeded clay by 5 percentage points in 2026.",
@@ -377,8 +449,9 @@
     }
   },
   {
-    "item_id": "wt1-da-nang-family-activities",
+    "item_id": "wt1-da-nang-family-activities-06",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task1",
     "question_type": "pie_chart",
     "topic": "Shared family activity time",
@@ -395,44 +468,95 @@
     "prompt": "The pie charts below show how a sample of households in Da Nang divided their time among four shared activities in 2022, 2024 and 2026, as percentages of the total time spent on these activities.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
     "charts": [
       {
+        "chart_id": "wt1-da-nang-family-activities-06-pie-2022",
         "chart_type": "pie",
-        "title": "Shares of time spent on four family activities, Da Nang, 2022, 2024 and 2026",
+        "title": "Shares of time spent on four family activities, Da Nang, 2022",
+        "year": "2022",
         "unit": "%",
         "columns": [
           "Activity",
-          "2022",
-          "2024",
-          "2026"
+          "Share (%)"
         ],
         "rows": [
           [
             "Cooking together",
-            30,
-            35,
-            40
-          ],
-          [
-            "Playing board games",
-            25,
-            30,
             30
           ],
           [
+            "Playing board games",
+            25
+          ],
+          [
             "Gardening together",
-            20,
-            15,
             20
           ],
           [
             "Watching screens together",
-            25,
-            20,
+            25
+          ]
+        ]
+      },
+      {
+        "chart_id": "wt1-da-nang-family-activities-06-pie-2024",
+        "chart_type": "pie",
+        "title": "Shares of time spent on four family activities, Da Nang, 2024",
+        "year": "2024",
+        "unit": "%",
+        "columns": [
+          "Activity",
+          "Share (%)"
+        ],
+        "rows": [
+          [
+            "Cooking together",
+            35
+          ],
+          [
+            "Playing board games",
+            30
+          ],
+          [
+            "Gardening together",
+            15
+          ],
+          [
+            "Watching screens together",
+            20
+          ]
+        ]
+      },
+      {
+        "chart_id": "wt1-da-nang-family-activities-06-pie-2026",
+        "chart_type": "pie",
+        "title": "Shares of time spent on four family activities, Da Nang, 2026",
+        "year": "2026",
+        "unit": "%",
+        "columns": [
+          "Activity",
+          "Share (%)"
+        ],
+        "rows": [
+          [
+            "Cooking together",
+            40
+          ],
+          [
+            "Playing board games",
+            30
+          ],
+          [
+            "Gardening together",
+            20
+          ],
+          [
+            "Watching screens together",
             10
           ]
         ]
       }
     ],
     "data_note": "Illustrative data invented for practice; not real statistics.",
+    "show_data_note": true,
     "key_features": [
       "Overall, cooking and board games took a larger combined share of time, while watching screens lost share; gardening fluctuated but finished at its starting proportion.",
       "Cooking increased from 30% in 2022 to 40% in 2026, a rise of 10 percentage points, and remained the largest category.",
@@ -450,8 +574,9 @@
     }
   },
   {
-    "item_id": "wt1-ho-chi-minh-city-parcel-waits",
+    "item_id": "wt1-ho-chi-minh-city-parcel-waits-07",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task1",
     "question_type": "table",
     "topic": "Residential parcel-collection waits",
@@ -468,6 +593,7 @@
     "prompt": "The table below shows average waiting times, in minutes, for collecting parcels at four residential buildings in Ho Chi Minh City between 2023 and 2026.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
     "charts": [
       {
+        "chart_id": "wt1-ho-chi-minh-city-parcel-waits-07-table",
         "chart_type": "table",
         "title": "Average parcel-collection waiting times, Ho Chi Minh City, 2023–2026",
         "unit": "minutes per collection visit",
@@ -511,6 +637,7 @@
       }
     ],
     "data_note": "Illustrative data invented for practice; not real statistics.",
+    "show_data_note": true,
     "key_features": [
       "Overall, waiting times shortened at most buildings, but increased at Building C, which changed from the shortest wait to the longest.",
       "Building D had the largest reduction, from 15 minutes per visit in 2023 to 7 in 2026, a decrease of 8 minutes.",
@@ -528,8 +655,9 @@
     }
   },
   {
-    "item_id": "wt1-alderwick-bicycle-hire",
+    "item_id": "wt1-alderwick-bicycle-hire-08",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task1",
     "question_type": "table",
     "topic": "Bicycle-hire journey duration",
@@ -546,6 +674,7 @@
     "prompt": "The table below shows average journey times, in minutes, for three types of hired bicycle in the fictional town of Alderwick between 2023 and 2026.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
     "charts": [
       {
+        "chart_id": "wt1-alderwick-bicycle-hire-08-table",
         "chart_type": "table",
         "title": "Average bicycle-hire journey durations, fictional Alderwick, 2023–2026",
         "unit": "minutes per journey",
@@ -584,6 +713,7 @@
       }
     ],
     "data_note": "Illustrative data invented for practice; not real statistics.",
+    "show_data_note": true,
     "key_features": [
       "Overall, standard and electric bicycle journeys became longer, while family bicycle journeys became shorter; family bicycles still had the longest average journeys throughout.",
       "Standard bicycle journeys increased from 45 minutes in 2023 to 52 in 2026, a rise of 7 minutes.",
@@ -601,8 +731,9 @@
     }
   },
   {
-    "item_id": "wt1-nha-trang-small-lodgings",
+    "item_id": "wt1-nha-trang-small-lodgings-09",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task1",
     "question_type": "mixed_charts",
     "topic": "Small-lodging use and capacity",
@@ -619,9 +750,12 @@
     "prompt": "The line graph and bar chart below show annual guest nights (in thousands) and the number of beds, respectively, at a sample of small lodgings in Nha Trang in 2022, 2024 and 2026.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
     "charts": [
       {
+        "chart_id": "wt1-nha-trang-small-lodgings-09-line",
         "chart_type": "line",
         "title": "Annual guest nights by accommodation type in a fixed sample of small lodgings, Nha Trang, 2022, 2024 and 2026",
         "unit": "thousand guest nights per year",
+        "x_axis_label": "Year",
+        "y_axis_label": "Thousand guest nights per year",
         "columns": [
           "Year",
           "Guesthouses",
@@ -650,9 +784,12 @@
         ]
       },
       {
+        "chart_id": "wt1-nha-trang-small-lodgings-09-bar",
         "chart_type": "bar",
         "title": "Bed capacity by accommodation type in the same fixed lodging sample, Nha Trang, 2022, 2024 and 2026",
         "unit": "number of beds",
+        "x_axis_label": "Year",
+        "y_axis_label": "Number of beds",
         "columns": [
           "Year",
           "Guesthouses",
@@ -682,6 +819,7 @@
       }
     ],
     "data_note": "Illustrative data invented for practice; not real statistics.",
+    "show_data_note": true,
     "key_features": [
       "Overall, guest nights and bed capacity grew for guesthouses and serviced flats, with serviced flats becoming the largest category on both measures; hostels recorded fewer guest nights despite unchanged bed capacity.",
       "Serviced-flat guest nights rose from 12 thousand in 2022 to 28 thousand in 2026, an increase of 16 thousand, while available beds grew from 80 to 180, an increase of 100.",
@@ -700,8 +838,9 @@
     }
   },
   {
-    "item_id": "wt1-brindleford-market-stalls",
+    "item_id": "wt1-brindleford-market-stalls-10",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task1",
     "question_type": "mixed_charts",
     "topic": "Neighbourhood market trading",
@@ -718,9 +857,12 @@
     "prompt": "The bar chart and line graph below show average weekly sales per stall (in pounds sterling) and the number of stalls, respectively, in three categories at a market in the fictional town of Brindleford between 2023 and 2026.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
     "charts": [
       {
+        "chart_id": "wt1-brindleford-market-stalls-10-bar",
         "chart_type": "bar",
         "title": "Average weekly sales per active stall, fictional Brindleford market, 2023–2026",
         "unit": "pounds sterling per stall per week",
+        "x_axis_label": "Year",
+        "y_axis_label": "Pounds sterling per stall per week",
         "columns": [
           "Year",
           "Vegetables",
@@ -755,9 +897,12 @@
         ]
       },
       {
+        "chart_id": "wt1-brindleford-market-stalls-10-line",
         "chart_type": "line",
         "title": "Annual numbers of active stalls, fictional Brindleford market, 2023–2026",
         "unit": "number of stalls",
+        "x_axis_label": "Year",
+        "y_axis_label": "Number of stalls",
         "columns": [
           "Year",
           "Vegetables",
@@ -793,6 +938,7 @@
       }
     ],
     "data_note": "Illustrative data invented for practice; not real statistics.",
+    "show_data_note": true,
     "key_features": [
       "Overall, the number of active stalls grew in every category, while weekly sales per stall rose steadily for vegetables and baked goods; plant sales per stall declined after an early peak despite a continuing rise in stall numbers.",
       "Vegetable sales increased from 650 pounds per stall per week in 2023 to 820 in 2026, a rise of 170 pounds, while vegetable stalls increased from 12 to 15.",
@@ -810,8 +956,9 @@
     }
   },
   {
-    "item_id": "wt2-university-peer-feedback",
+    "item_id": "wt2-university-peer-feedback-11",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task2",
     "question_type": "opinion",
     "topic": "Peer feedback in university classes",
@@ -853,8 +1000,9 @@
     }
   },
   {
-    "item_id": "wt2-grocery-substitution-delivery-fees",
+    "item_id": "wt2-grocery-substitution-delivery-fees-12",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task2",
     "question_type": "opinion",
     "topic": "Delivery fees for grocery substitutions",
@@ -896,8 +1044,9 @@
     }
   },
   {
-    "item_id": "wt2-walking-tour-photo-stops",
+    "item_id": "wt2-walking-tour-photo-stops-13",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task2",
     "question_type": "discussion",
     "topic": "Photography stops on guided tours",
@@ -940,8 +1089,9 @@
     }
   },
   {
-    "item_id": "wt2-neighbourhood-news-follow-ups",
+    "item_id": "wt2-neighbourhood-news-follow-ups-14",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task2",
     "question_type": "discussion",
     "topic": "Follow-up reporting on local projects",
@@ -984,8 +1134,9 @@
     }
   },
   {
-    "item_id": "wt2-unused-shared-desk-bookings",
+    "item_id": "wt2-unused-shared-desk-bookings-15",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task2",
     "question_type": "problem_solution",
     "topic": "Unused shared-office desk bookings",
@@ -1027,8 +1178,9 @@
     }
   },
   {
-    "item_id": "wt2-canteen-meal-take-up",
+    "item_id": "wt2-canteen-meal-take-up-16",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task2",
     "question_type": "problem_solution",
     "topic": "Workplace canteen meal choices",
@@ -1070,8 +1222,9 @@
     }
   },
   {
-    "item_id": "wt2-returnable-plant-pots",
+    "item_id": "wt2-returnable-plant-pots-17",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task2",
     "question_type": "advantages_disadvantages",
     "topic": "Returnable plant pots",
@@ -1115,8 +1268,9 @@
     }
   },
   {
-    "item_id": "wt2-family-shared-digital-calendar",
+    "item_id": "wt2-family-shared-digital-calendar-18",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task2",
     "question_type": "advantages_disadvantages",
     "topic": "Shared household digital calendars",
@@ -1159,8 +1313,9 @@
     }
   },
   {
-    "item_id": "wt2-makers-audio-exhibitions",
+    "item_id": "wt2-makers-audio-exhibitions-19",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task2",
     "question_type": "two_part_question",
     "topic": "Makers' voices in exhibitions",
@@ -1202,8 +1357,9 @@
     }
   },
   {
-    "item_id": "wt2-bus-seat-reservations",
+    "item_id": "wt2-bus-seat-reservations-20",
     "skill": "writing",
+    "pool": "mock",
     "task_type": "task2",
     "question_type": "two_part_question",
     "topic": "Advance booking for bus seats",

@@ -1,13 +1,10 @@
 [
   {
-    "item_id": "sp-riverside",
+    "item_id": "sp-quiet-spaces-01",
     "skill": "speaking",
+    "pool": "mock",
     "question_type": "mock_test_parts_1_3",
     "topic": "Quiet Spaces",
-    "target_band": [
-      4,
-      8
-    ],
     "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — ChatGPT-assisted draft",
@@ -51,14 +48,11 @@
     }
   },
   {
-    "item_id": "sp-transport",
+    "item_id": "sp-everyday-journeys-02",
     "skill": "speaking",
+    "pool": "mock",
     "question_type": "mock_test_parts_1_3",
     "topic": "Everyday Journeys",
-    "target_band": [
-      4,
-      8
-    ],
     "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — ChatGPT-assisted draft",
@@ -102,14 +96,11 @@
     }
   },
   {
-    "item_id": "sp-learning",
+    "item_id": "sp-learning-from-others-03",
     "skill": "speaking",
+    "pool": "mock",
     "question_type": "mock_test_parts_1_3",
     "topic": "Learning from Others",
-    "target_band": [
-      4,
-      8
-    ],
     "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — ChatGPT-assisted draft",
@@ -153,14 +144,11 @@
     }
   },
   {
-    "item_id": "sp-food",
+    "item_id": "sp-sharing-food-04",
     "skill": "speaking",
+    "pool": "mock",
     "question_type": "mock_test_parts_1_3",
     "topic": "Sharing Food",
-    "target_band": [
-      4,
-      8
-    ],
     "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — ChatGPT-assisted draft",
@@ -204,14 +192,11 @@
     }
   },
   {
-    "item_id": "sp-technology",
+    "item_id": "sp-everyday-objects-05",
     "skill": "speaking",
+    "pool": "mock",
     "question_type": "mock_test_parts_1_3",
     "topic": "Useful Everyday Objects",
-    "target_band": [
-      4,
-      8
-    ],
     "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — ChatGPT-assisted draft",
@@ -255,14 +240,11 @@
     }
   },
   {
-    "item_id": "sp-community",
+    "item_id": "sp-everyday-kindness-06",
     "skill": "speaking",
+    "pool": "mock",
     "question_type": "mock_test_parts_1_3",
     "topic": "Everyday Kindness",
-    "target_band": [
-      4,
-      8
-    ],
     "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — ChatGPT-assisted draft",
@@ -306,14 +288,11 @@
     }
   },
   {
-    "item_id": "sp-books",
+    "item_id": "sp-memorable-stories-07",
     "skill": "speaking",
+    "pool": "mock",
     "question_type": "mock_test_parts_1_3",
     "topic": "Stories We Remember",
-    "target_band": [
-      4,
-      8
-    ],
     "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — ChatGPT-assisted draft",
@@ -357,14 +336,11 @@
     }
   },
   {
-    "item_id": "sp-exercise",
+    "item_id": "sp-physical-activities-08",
     "skill": "speaking",
+    "pool": "mock",
     "question_type": "mock_test_parts_1_3",
     "topic": "Trying Physical Activities",
-    "target_band": [
-      4,
-      8
-    ],
     "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — ChatGPT-assisted draft",
@@ -408,14 +384,11 @@
     }
   },
   {
-    "item_id": "sp-environment",
+    "item_id": "sp-changing-habits-09",
     "skill": "speaking",
+    "pool": "mock",
     "question_type": "mock_test_parts_1_3",
     "topic": "Changing a Habit",
-    "target_band": [
-      4,
-      8
-    ],
     "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — ChatGPT-assisted draft",
@@ -459,14 +432,11 @@
     }
   },
   {
-    "item_id": "sp-travel",
+    "item_id": "sp-choosing-where-to-go-10",
     "skill": "speaking",
+    "pool": "mock",
     "question_type": "mock_test_parts_1_3",
     "topic": "Choosing Where to Go",
-    "target_band": [
-      4,
-      8
-    ],
     "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — ChatGPT-assisted draft",

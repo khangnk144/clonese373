@@ -57,50 +57,20 @@ class Checkpoint(BaseModel):
     timer_action: Literal["pause", "resume"] | None = None
 
 
-LISTENING_ORDER = ("ls-cooking-class", "ls-river-volunteers", "ls-metro-project", "ls-urban-heat")
-
-
-def repair_listening(s):
-    """Upgrade unsubmitted, rotated snapshots; answers and annotations follow question IDs."""
-    if "listening" in s["scores"]:
-        return False
-    old = s["paper"]["listening"]
-    groups = tuple(dict.fromkeys(q["group"] for q in old))
-    if groups == LISTENING_ORDER:
-        return False
-    by_group = {group: [q for q in old if q["group"] == group] for group in groups}
-    for q in build_paper(s["number"])["listening"]:
-        if q["group"] not in groups:
-            by_group.setdefault(q["group"], []).append(q)
-    new = [q for group in LISTENING_ORDER for q in by_group[group]]
-    index = {(q["group"], q["question_id"]): i for i, q in enumerate(new)}
-    remap = {i: index.get((q["group"], q["question_id"])) for i, q in enumerate(old)}
-    answers = s["answers"].get("listening", {})
-    marks = s["marks"].get("listening", [])
-    # Retain original work, including any questions from the retired VOA section.
-    s["previous_listening"] = dict(questions=old, answers=answers, marks=marks, cursor=s["cursor"])
-    s["answers"]["listening"] = {
-        str(remap[int(k)]): value for k, value in answers.items() if remap.get(int(k)) is not None
-    }
-    kept = []
-    for mark in marks:
-        target = mark["target"]
-        if target.startswith("q") and target[1:].isdigit():
-            pos = remap.get(int(target[1:]))
-            if pos is not None:
-                kept.append(dict(mark, target=f"q{pos}"))
-        elif target in LISTENING_ORDER:
-            kept.append(mark)
-    s["marks"]["listening"] = kept
-    if s["skill"] == "listening":
-        s["cursor"] = remap.get(s["cursor"]) or 0
-    s["paper"]["listening"] = new
-    s["revision"] += 1
-    return True
-
-
 def _is_approved(item) -> bool:
     return item.get("verification", {}).get("status") == "approved"
+
+
+def load_papers():
+    """data/bank/papers.json: the fixed content list of every mock paper (see tests/test_papers.py)."""
+    return json.loads((ROOT / "data/bank/papers.json").read_text(encoding="utf8"))
+
+
+def paper_definition(number):
+    papers = load_papers()
+    if not isinstance(number, int) or not 1 <= number <= len(papers):
+        raise ValueError("Đề không tồn tại.")
+    return papers[number - 1]
 
 
 def build_paper(number):
@@ -109,41 +79,44 @@ def build_paper(number):
 
 def build_paper_with_meta(number):
     """(paper, draft_items): draft_items is True when any bank item on the paper has no approved
-    verification (only possible with ALLOW_DRAFT_BANK=1)."""
+    verification (only possible with ALLOW_DRAFT_BANK=1). The items come from papers.json by
+    item_id, never from their position in the bank files."""
+    definition = paper_definition(number)
     draft_items = False
 
     def bank(skill):
         items = json.loads((ROOT / f"data/bank/{skill}.json").read_text(encoding="utf8"))
-        allowed = [
-            item
+        return {
+            item["item_id"]: item
             for item in items
             if item.get("source")
             and item.get("license")
             and (drafts_enabled() or item.get("verification", {}).get("status") == "approved")
-        ]
-        if not allowed:
-            raise ValueError(f"Ngân hàng {skill} chưa có đề đủ điều kiện.")
-        return allowed
+        }
+
+    def pick(skill, item_ids):
+        available = bank(skill)
+        missing = [i for i in item_ids if i not in available]
+        if missing:
+            raise ValueError(
+                f"Đề {definition['paper_id']}: {skill} thiếu hoặc chưa đủ điều kiện: {', '.join(missing)}."
+            )
+        return [available[i] for i in item_ids]
 
     def used(*items):
         nonlocal draft_items
         draft_items = draft_items or not all(_is_approved(item) for item in items)
 
     paper = {}
-    for skill, count in (("listening", 4), ("reading", 3)):
-        bank_items = bank(skill)
-        if skill == "listening":
-            # These four recordings form the ordered conversation/talk sequence.
-            items = sorted(
-                (item for item in bank_items if item.get("mock_listening_part")),
-                key=lambda item: item["mock_listening_part"],
-            )
-            if [item["mock_listening_part"] for item in items] != [1, 2, 3, 4] or any(
-                len(item["questions"]) != 10 or not item.get("audio_url") for item in items
-            ):
-                raise ValueError("Listening cần bốn phần theo thứ tự, mỗi phần có audio và 10 câu.")
-        else:
-            items = [bank_items[((number - 1) * count + i) % len(bank_items)] for i in range(count)]
+    for skill in ("listening", "reading"):
+        items = pick(skill, definition[skill])
+        if skill == "listening" and (
+            len(items) != 4
+            or any(len(item["questions"]) != 10 or not item.get("audio_url") for item in items)
+        ):
+            raise ValueError("Listening cần bốn phần theo thứ tự, mỗi phần có audio và 10 câu.")
+        if skill == "reading" and len(items) != 3:
+            raise ValueError("Reading cần đúng ba bài đọc.")
         used(*items)
         questions = []
         for item in items:
@@ -165,7 +138,9 @@ def build_paper_with_meta(number):
         paper[skill] = questions
     paper["writing"] = []
     for task in ("task1", "task2"):
-        item = [x for x in bank("writing") if x["task_type"] == task][number - 1]
+        (item,) = pick("writing", [definition["writing"][task]])
+        if item["task_type"] != task:
+            raise ValueError(f"Đề {definition['paper_id']}: {item['item_id']} không phải {task}.")
         used(item)
         paper["writing"].append(
             dict(
@@ -176,7 +151,7 @@ def build_paper_with_meta(number):
                 group=item["item_id"],
             )
         )
-    item = bank("speaking")[number - 1]
+    (item,) = pick("speaking", [definition["speaking"]])
     used(item)
     cue = item["cue_card"]
     paper["speaking"] = [
@@ -216,6 +191,7 @@ def public_view(s):
             "messages",
         )
     }
+    result["paper_id"] = s.get("paper_id")  # absent in exams created before papers.json
     result["audio_progress"] = s.get("audio_progress", {})
     result["scores"] = s["scores"] if skill == "done" else {}
     result["overall"] = overall_of(s["scores"])
@@ -325,13 +301,13 @@ class ExamStore:
             ]
 
     def create(self, number):
-        if number not in (1, 2, 3):
-            raise ValueError("Đề không tồn tại.")
+        paper_id = paper_definition(number)["paper_id"]  # ValueError when the paper does not exist
         paper, draft_items = build_paper_with_meta(number)
         s = dict(
             id=secrets.token_urlsafe(24),
             run_id=uuid4().hex,
             number=number,
+            paper_id=paper_id,
             paper=paper,
             draft_items=draft_items,
             order=SKILLS,
@@ -358,7 +334,8 @@ class ExamStore:
                 (s["id"], json.dumps(body), json.dumps(s["paper"]), time.time()),
             )
         self.emit(s["run_id"], [("run_started", {
-            "use_case": "UC09", "paper": number, "draft_items": draft_items})])
+            "use_case": "UC09", "paper": number, "paper_id": paper_id,
+            "draft_items": draft_items})])
         return public_view(s)
 
     def update(self, key, action):
@@ -373,9 +350,6 @@ class ExamStore:
                 state["paused"] = False
                 state["remaining"] += {"listening": 600, "speaking": 60}.get(state["skill"], 0)
             state.setdefault("run_id", uuid4().hex)  # exams created before tracing existed
-            reordered = repair_listening(state)
-            if reordered:
-                db.execute("UPDATE exams SET paper=? WHERE id=?", (json.dumps(state["paper"]), key))
             result = action(state)
             del state["paper"]
             db.execute(
