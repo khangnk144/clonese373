@@ -13,17 +13,16 @@ interface HomePageProps {
 const DESCRIPTIONS: Partial<Record<UsecaseId, string>> = {
   'uc01-placement': 'Ước lượng band 4 kỹ năng trong khoảng 30–40 phút.',
   'uc09-longtest': 'Đề đầy đủ 4 kỹ năng, 175 phút như thi trên máy.',
-  'uc02-writing': 'Task 1 và Task 2, chấm theo 4 tiêu chí có dẫn chứng.',
-  'uc07-panel': 'Hai giám khảo AI chấm độc lập, lệch nhiều thì có moderator.',
+  'uc02-writing': 'Luyện Task 1 & 2 hoặc chọn chế độ hội đồng chấm.',
   'uc03-speaking': 'Part 1–3 với giám khảo Pippi, trả lời bằng văn bản.',
   'uc06-srs': 'Flashcard và bài ôn theo lịch lặp lại ngắt quãng.',
 };
 
-// Learner features in two even 2-column groups. Progress is reached from the band card; teachers get the
+// Learner features are grouped by exam and practice type. Progress is reached from the band card; teachers get the
 // review queue card (TodayRow) instead of a feature list.
 const GROUPS: { title: string; ids: UsecaseId[] }[] = [
   { title: 'Thi & kiểm tra', ids: ['uc01-placement', 'uc09-longtest'] },
-  { title: 'Luyện từng kỹ năng', ids: ['uc02-writing', 'uc07-panel', 'uc03-speaking', 'uc06-srs'] },
+  { title: 'Luyện từng kỹ năng', ids: ['uc02-writing', 'uc03-speaking', 'uc06-srs'] },
 ];
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
