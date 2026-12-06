@@ -1,0 +1,68 @@
+/* Intro page sections below the hero: four-part overview tiles, before-you-start notes. Scoped under .uc01. */
+/* four-part overview */
+.uc01-skill-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.uc01-skill-tile {
+  padding: 22px;
+  border: 1px solid var(--exam-border);
+  border-radius: 18px;
+  background: var(--exam-surface);
+  box-shadow: var(--exam-shadow-sm);
+}
+.uc01-tile-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--exam-accent-soft);
+  color: var(--exam-accent-strong);
+}
+.uc01-skill-tile h2 {
+  margin-top: 16px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.uc01-skill-tile p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--exam-muted);
+}
+.uc01-note-box {
+  display: flex;
+  gap: 14px;
+  padding: 20px 24px;
+  border: 1px solid var(--exam-border);
+  border-radius: 18px;
+  background: var(--exam-accent-tint);
+}
+.uc01-note-box > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--exam-accent-strong);
+}
+.uc01-note-box h2 {
+  font-size: 15px;
+  font-weight: 700;
+}
+.uc01-note-box ul {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+  padding-left: 18px;
+  list-style: disc;
+  font-size: 14px;
+  color: var(--exam-text-soft);
+}
+
+@media (max-width: 900px) {
+  .uc01-skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .uc01-skill-grid { grid-template-columns: 1fr; }
+  .uc01-note-box { padding: 16px 18px; }
+}
