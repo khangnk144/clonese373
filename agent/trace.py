@@ -9,8 +9,8 @@ from agent.config import ROOT
 class Trace:
     """Metadata only: never store model prompts, candidate text, quotes or raw responses."""
 
-    def __init__(self, directory: Path | None = None, callback=None):
-        self.run_id = uuid4().hex
+    def __init__(self, directory: Path | None = None, callback=None, run_id: str | None = None):
+        self.run_id = run_id or uuid4().hex
         self.directory = directory or ROOT / "runtime" / "traces"
         self.directory.mkdir(parents=True, exist_ok=True)
         self.path = self.directory / f"{self.run_id}.jsonl"

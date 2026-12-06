@@ -7,6 +7,8 @@ import { WritingItemPicker, type PickerFilters } from '../writing/WritingItemPic
 import { WritingPromptCard } from '../writing/WritingPromptCard';
 import { WritingEditor } from '../writing/WritingEditor';
 import { WritingResult } from '../writing/WritingResult';
+import { LexisIntake } from '../LexisIntake';
+import { PanelFromAttempt } from '../panel/PanelFromAttempt';
 import { WritingTracePanel } from '../writing/WritingTracePanel';
 
 const errorText = (e: unknown): string =>
@@ -111,27 +113,25 @@ export const UC02WritingGrader: React.FC = () => {
   const retry = () => failed && void run(() => api.writingRetry(failed.attempt_id));
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8 space-y-6">
-      <div className="bg-gradient-to-r from-[#FFF0F6] via-white to-[#FFF5F9] border border-[#FFE0EC] rounded-3xl p-6 shadow-sm space-y-1">
-        <h1 className="text-xl sm:text-2xl font-extrabold text-[#5B2B3F]">
-          Chấm Writing Task 1/2 theo Band Descriptors có dẫn chứng
-        </h1>
-        <p className="text-xs sm:text-sm text-[#8B6275]">
-          Agent tra cứu band descriptors, chấm 4 tiêu chí kèm trích dẫn nguyên văn từ bài làm của bạn. Điểm chỉ là ước
-          lượng để luyện tập.
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div className="space-y-1">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#45303F]">Luyện Writing</h1>
+        <p className="text-sm sm:text-base text-[#75606F]">
+          AI chấm bài theo 4 tiêu chí của band descriptors và trích nguyên văn câu trong bài làm dẫn chứng. Điểm chỉ là
+          ước lượng để luyện tập.
         </p>
       </div>
 
       {loadError && (
-        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-center justify-between gap-3">
+        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-sm text-rose-800 flex items-center justify-between gap-3">
           <span>{loadError}</span>
-          <button type="button" onClick={loadBank} className="px-3 py-1.5 rounded-xl bg-white border border-rose-200 font-bold">
+          <button type="button" onClick={loadBank} className="px-3 py-1.5 rounded-xl bg-white border border-rose-200 font-semibold">
             Tải lại
           </button>
         </div>
       )}
       {!items && !loadError && (
-        <p className="text-xs text-[#8B6275] flex items-center gap-2">
+        <p className="text-sm text-[#75606F] flex items-center gap-2">
           <Loader2 className="w-4 h-4 animate-spin" /> Đang tải kho đề...
         </p>
       )}
@@ -148,7 +148,7 @@ export const UC02WritingGrader: React.FC = () => {
       )}
 
       {item && (
-        <div className="bg-white border border-[#FFE0EC] rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div className="bg-white border border-[#F3E3E3] rounded-2xl p-5 sm:p-8 space-y-6">
           <WritingPromptCard item={item} />
           {assessment ? (
             <button
@@ -157,7 +157,7 @@ export const UC02WritingGrader: React.FC = () => {
                 clearResult();
                 setEssay('');
               }}
-              className="px-4 py-2 rounded-xl border border-[#FFCCD9] text-xs font-bold text-[#E04A86] hover:bg-[#FFF0F6]"
+              className="px-4 py-2 rounded-xl border border-[#F3E3E3] bg-white text-sm font-semibold text-[#C73C78] hover:bg-[#FFF5F8]"
             >
               Viết bài mới cho đề này
             </button>
@@ -168,18 +168,18 @@ export const UC02WritingGrader: React.FC = () => {
       )}
 
       {error && (
-        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-800 space-y-2">
+        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-sm text-rose-800 space-y-2">
           <div className="flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" /> <span>{error}</span>
           </div>
           {failed && (
             <>
-              <p className="text-[#8B6275]">Bài làm của bạn đã được lưu trên máy chủ; thử lại sẽ không cần nộp lại.</p>
+              <p className="text-[#75606F]">Bài làm của bạn đã được lưu trên máy chủ; thử lại sẽ không cần nộp lại.</p>
               <button
                 type="button"
                 onClick={retry}
                 disabled={busy}
-                className="px-4 py-2 rounded-xl bg-[#FF6FA5] hover:bg-[#E04A86] disabled:opacity-60 text-white font-bold flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-[#C73C78] hover:bg-[#A8305F] disabled:opacity-60 text-white font-semibold flex items-center gap-1.5"
               >
                 {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <RotateCw className="w-4 h-4" />} Thử chấm lại
               </button>
@@ -189,6 +189,14 @@ export const UC02WritingGrader: React.FC = () => {
       )}
 
       {assessment && <WritingResult key={attempt?.attempt_id} assessment={assessment} />}
+      {assessment && attempt && <LexisIntake kind="writing" id={attempt.attempt_id} />}
+      {assessment && attempt && (
+        <PanelFromAttempt
+          key={attempt.attempt_id}
+          attemptId={attempt.attempt_id}
+          held={!!assessment.band_review?.band_hidden}
+        />
+      )}
       {events.length > 0 && <WritingTracePanel events={events} />}
     </div>
   );

@@ -2,6 +2,8 @@
 
 from numbers import Real
 
+from agent.writing.diagram_validation import DIAGRAM_TYPES, validate_diagram_charts
+
 LICENSES = {"CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0"}
 COMMON_KEYS = {
     "item_id", "skill", "task_type", "question_type", "topic", "target_band", "source",
@@ -11,7 +13,9 @@ COMMON_KEYS = {
 TASK1_KEYS = COMMON_KEYS | {"charts", "data_note", "key_features"}
 TASK2_KEYS = COMMON_KEYS | {"required_parts", "topic_keywords"}
 CHART_FOR_QUESTION = {"line_graph": "line", "bar_chart": "bar", "pie_chart": "pie", "table": "table"}
-TASK1_TYPES = set(CHART_FOR_QUESTION) | {"mixed_charts"}
+TASK1_TYPES = set(CHART_FOR_QUESTION) | {"mixed_charts"} | set(DIAGRAM_TYPES)
+# `changes` is the grading reference for maps (what differs between the maps); never shown to learners.
+MAP_KEYS = TASK1_KEYS | {"changes"}
 TASK2_TYPES = {
     "opinion", "discussion", "problem_solution", "advantages_disadvantages",
     "two_part_question",
@@ -85,6 +89,13 @@ def _check_task1(item):
     if not isinstance(charts, list):
         raise ValueError("Task 1 requires a charts list.")
     qtype = item["question_type"]
+    if qtype in DIAGRAM_TYPES:
+        validate_diagram_charts(qtype, charts)
+        if qtype == "map" and not _text_list(item["changes"], 1):
+            raise ValueError("A map item requires a non-empty changes list.")
+        if not _text(item["data_note"]) or not _text_list(item["key_features"], 1):
+            raise ValueError("Task 1 requires data_note and key_features.")
+        return
     expected = 2 if qtype == "mixed_charts" else 1
     if len(charts) != expected:
         raise ValueError(f"Task 1 {qtype} requires {expected} chart(s).")
@@ -117,7 +128,8 @@ def validate_writing_bank(items, *, allow_drafts):
         task = item.get("task_type")
         if not isinstance(task, str) or task not in TASK_LIMITS:
             raise ValueError("Unknown Writing task_type.")
-        if item.keys() != (TASK1_KEYS if task == "task1" else TASK2_KEYS):
+        keys = TASK2_KEYS if task == "task2" else MAP_KEYS if item.get("question_type") == "map" else TASK1_KEYS
+        if item.keys() != keys:
             raise ValueError("Invalid writing bank metadata keys.")
         for key in ["item_id", "topic", "author", "created_at", "prompt"]:
             if not _text(item[key]):

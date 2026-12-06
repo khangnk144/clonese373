@@ -8,12 +8,14 @@ _FOLD = str.maketrans({"‘": "'", "’": "'", "‛": "'", "“": '"', "”": '"
 
 
 def _fold(char: str) -> str:
-    return unicodedata.normalize("NFKC", char).translate(_FOLD)
+    # Case is folded too: models capitalise a quote that starts mid-sentence ("In my first year"
+    # for "...example, in my first year"). The stored quote is still the essay's own span.
+    return unicodedata.normalize("NFKC", char).translate(_FOLD).casefold()
 
 
 def align_quote(quote: str, essay: str) -> str | None:
     """The quote as it appears in the essay: exact, or the single span that matches after NFC
-    plus NFKC and curly-quote/dash folding (the stored quote stays verbatim). The essay is
+    plus NFKC, curly-quote/dash and case folding (the stored quote stays verbatim). The essay is
     already NFC (validate_essay), so offsets refer to it. None if absent or ambiguous, or if
     the match would start or end inside a multi-character expansion ("2 of" inside "½ of")."""
     quote = unicodedata.normalize("NFC", quote)

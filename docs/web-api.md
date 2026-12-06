@@ -92,6 +92,7 @@ interface TraceEvent { event: string; timestamp: number; [key: string]: unknown 
 | `GET /api/sessions/{key}/export` | – | raw Python `Session` JSON (download) | 404; 409 ambiguous |
 | `POST /api/sessions/import` | raw Python `Session` JSON, `Content-Type: application/json` | 201 `SessionView` | 400 invalid file; 409 session already exists |
 | `GET /api/sessions/{key}/trace` | – | `TraceEvent[]` for all run_ids, chronological | 404; 409 ambiguous |
+| `GET /api/sessions/{key}/lexis-candidates` | – | `{session_id, candidates: [{quote, turn_id, word, context, source}], improvements}` (Lexical Resource evidence for UC-06; owner only) | 404; 409 ambiguous |
 
 `{key}` is either the full `session_id` or a code such as `SP-26EB` / `26eb`
 (case-insensitive prefix match on `session_id`, at least 4 characters after `SP-`;
@@ -146,7 +147,7 @@ Cùng quy ước chung ở trên (giây Unix, JSON UTF-8, lỗi `{"detail": "<ti
 interface WritingItemView {   // GET /bank; cũng là attempt.bank_item. Không có key_features, topic_keywords, required_parts
   item_id: string; task_type: 'task1' | 'task2'; question_type: string; topic: string;
   target_band: [number, number]; prompt: string;      // prompt giữ nguyên xuống dòng
-  charts?: WritingChart[]; data_note?: string;        // chỉ Task 1
+  charts?: WritingFigureData[]; data_note?: string;   // chỉ Task 1: chart/table, process hoặc map (docs/uc02-writing.md)
   min_words: number; time_minutes: number; source: string; license: string;
   verification: 'pending_human_review' | 'approved' | null;
 }
@@ -176,6 +177,9 @@ interface WritingAttempt {    // model_dump của agent/writing/models.py::Writi
 | `POST /api/writing/attempts/{id}/retry` | – | 200 `{attempt, events}` | 400 bài đã chấm xong / chỉ mục; 404; 409 đang được chấm hoặc bị xóa giữa chừng; 502; 503 |
 | `GET /api/writing/attempts/{id}/trace` | – | `TraceEvent[]` của mọi `run_ids`, theo thời gian | 404 |
 | `DELETE /api/writing/attempts/{id}` | – | 204 | 404 |
+| `GET /api/writing/attempts/{id}/lexis-candidates` | – | `{attempt_id, candidates: [{original, suggestion, reason, word, context, source}]}` (chỉ chủ bài; nguồn thẻ từ vựng UC-06) | 404 |
+
+Khi bản ghi sổ điểm của bài đang `pending`/`rejected`, `assessment.overall_band` và `criteria[].band` là `null` kèm `assessment.band_review {band, band_source, label, band_hidden}` (cũng áp dụng cho `events`, trace, và UC-03/UC-07).
 
 `{id}` phải là `attempt_id` đầy đủ (32 ký tự hex); mọi giá trị khác là 404. `events` là sự kiện trace (chỉ metadata) của đúng request này; nhãn hiển thị của UC-02 nằm ở `web/src/services/writingEventLabels.ts` (rơi về bảng "Event labels" ở trên cho sự kiện chung), nên nhãn của UC-03 không đổi. `POST` và `retry` chạy đồng bộ, có thể mất vài chục giây.
 
@@ -183,3 +187,104 @@ interface WritingAttempt {    // model_dump của agent/writing/models.py::Writi
 
 `injection_detected` trong `flags` là phát hiện sơ bộ bằng regex, có dương tính giả: UI hiển thị trung tính, không coi là vi phạm.
 
+
+# Đăng nhập và dữ liệu cá nhân: `/api/auth/*`, `/api/me/*`
+
+Chi tiết vai trò, phiên và seed: [auth.md](auth.md). Khi `AUTH_REQUIRED=1` (mặc định), mọi `/api/*` trừ
+`GET /api/health`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/register` và audio nghe của kiểm tra đầu vào
+cần cookie `ielts_session`; thiếu/hết hạn trả `401 {"detail": "Vui lòng đăng nhập."}`. Giáo viên gọi route
+luyện tập nhận `403 {"detail": "Tài khoản giáo viên không làm bài luyện tập."}`. Tài nguyên của người khác
+trả `404` như tài nguyên không tồn tại.
+
+| Method | Path | Mô tả |
+|---|---|---|
+| POST | `/api/auth/login` | Body `{username, password}`. 200: đặt cookie (`HttpOnly`, `SameSite=Strict`, `Path=/`, `Secure` nếu `COOKIE_SECURE=1`) và trả `Me`. 401 sai thông tin (thông báo chung), 429 + `Retry-After` khi bị khóa tạm. |
+| POST | `/api/auth/register` | Học viên tự đăng ký. Body `{username, display_name, password}` (trường khác như `role` bị bỏ qua). 201: tạo học viên, xếp lớp ít người nhất, đặt cookie như login và trả `Me`. 409 tên đăng nhập đã có; 422 `{detail, field}` sai quy tắc; 429 quá 5 lần/10 phút/IP; 400 khi `AUTH_REQUIRED=0`. Quy tắc: [auth.md](auth.md#đăng-ký-tài-khoản). |
+| POST | `/api/auth/logout` | Thu hồi phiên, xóa cookie. Luôn 200 `{"ok": true}`. |
+| GET | `/api/auth/me` | `Me` của người đang đăng nhập; 401 nếu chưa. |
+| GET | `/api/me/records` | (Học viên) `{estimate_disclaimer, records[]}`; mỗi bản ghi có `visible_band` (null khi chờ duyệt/bị từ chối), `band_source`, `label`, `estimate_disclaimer`. |
+| DELETE | `/api/me/data` | (Học viên) Body `{"confirm": true}`. Trả `{deleted: {progress, srs_cards, writing_attempts, speaking_sessions, mock_exams, placement_attempts, owner_rows, audit_entries}}`; có thêm `warnings` nếu một kho lỗi. |
+
+```ts
+type Me = {
+  user_id: string; username: string; display_name: string;
+  role: 'learner' | 'teacher'; class_ids: string[];
+  classes: { class_id: string; name: string }[];
+  auth_required: boolean; // false khi chạy AUTH_REQUIRED=0
+};
+```
+
+Trong chế độ đăng nhập, `?learner_id=` của `/api/srs/*` và `/api/placement/*` chỉ được bỏ trống hoặc bằng
+chính mình; giá trị khác trả `403`. Chế độ `AUTH_REQUIRED=0` giữ nguyên hành vi cũ (mặc định `local`).
+
+# UC-07 Hội đồng chấm: `/api/panel/*`
+
+Cùng quy ước chung (giây Unix, JSON UTF-8, lỗi `{"detail": "<tiếng Việt>"}`). Thiết kế, luật lệch, quyền, trace: [`uc07-panel.md`](uc07-panel.md). Lượt chấm luôn được lưu **trước** khi gọi model. `GET /api/writing/bank` dùng để chọn đề. Giao diện (`web-v2`, màn hình trong `web/src/components/panel/`): mục "Writing – hội đồng chấm" trong nhóm "Luyện đề" của học viên, nút chấm lại bằng hội đồng trên kết quả UC-02 (gửi `from_attempt_id`), và hộp xem kết quả hội đồng từ thẻ duyệt của giáo viên (đọc `GET /api/panel/runs/{id}`).
+
+| Method & path | Body | 2xx | Lỗi |
+| --- | --- | --- | --- |
+| `POST /api/panel/runs` | `{item_id, essay}` hoặc `{from_attempt_id}` (dùng đề và bài của một bài UC-02; nếu kèm `item_id`/`essay` thì phải trùng) | 201 `{run, events}`; `run.status` ∈ `consensus` \| `moderated` \| `escalated_to_teacher` | 400 bài/đề không hợp lệ, thiếu tham số, hoặc chưa dựng chỉ mục descriptor; 404 `from_attempt_id` không có; 502 `{detail, run, events}` model/agent lỗi, lượt đã lưu (`run.status = 'failed'`); 503 chưa cấu hình model |
+| `GET /api/panel/runs/{id}` | – | `PanelRun` (chủ lượt chấm; giáo viên của lớp được đọc không che band) | 404 (cả khi không phải chủ) |
+| `GET /api/panel/runs/{id}/trace` | – | coordination trace (`TraceEvent[]`, chỉ metadata) theo thời gian | 404 |
+
+`{id}` là `run_id` đầy đủ (32 hex). `PanelRun` = `agent/panel/models.py::PanelRun`: `run_id`, `item_id`, `bank_item` (view người học), `bank_version`, `essay` (đã lưu; offset dẫn chứng tính trên chuỗi này, theo code point Python như UC-02), `from_attempt_id`, `status`, `created_at`, `checks`, `result: PanelResult | null`, `error`.
+`PanelResult`: `status` (`consensus` | `moderated` | `escalated_to_teacher` | `failed`), `examiners[2] {examiner_id 'A'|'B', model, prompt_version, input_sha256, user_input_sha256, overall_band, criteria_bands, off_topic_signal, usage, assessment (WritingAssessment không có essay)}`, `disagreement {overall_diff, max_criterion_diff, criterion_diffs, off_topic_disagreement, triggered, reasons}`, `moderator_called`, `moderator {decision, valid, rationale, escalate_reason, criteria, citations[{examiner, criterion, evidence_index, quote, start_char, end_char}], out_of_range, final_bands, final_overall, repairs, ...} | null`, `final_bands`/`final_overall` (null khi chuyển giáo viên), `final_source`, `escalation {code, detail} | null`, `provisional {label, examiner_a, examiner_b, moderator} | null`, `needs_teacher_review`, `flags`, `cost {calls, prompt_tokens, completion_tokens, estimated_usd, wall_ms, per_call}`, `disclaimer`, `error`.
+`POST` chạy đồng bộ (hai giám khảo song song rồi moderator nếu cần), có thể mất 1 đến 3 phút.
+
+# UC-09 Thi thử bốn kỹ năng: `/api/mock/*`
+
+Thiết kế, sơ đồ, trace, retention: [`uc09-mock-exam.md`](uc09-mock-exam.md). Tất cả cần đăng nhập học viên; đề của người khác trả 404.
+
+| Method & path | Body | 2xx | Lỗi |
+| --- | --- | --- | --- |
+| `POST /api/mock/papers/{n}` | – | 200 `MockExam` (n = 1–3) | 404/409 đề không tồn tại hoặc ngân hàng chưa đủ |
+| `GET /api/mock/{key}` | – | `MockExam` | 404 |
+| `POST /api/mock/{key}/reopen` | – | `MockExam` (đồng hồ chạy tiếp từ checkpoint) | 404 |
+| `PUT /api/mock/{key}` | `Checkpoint` | `MockExam`; `confirm_submit: true` nộp phần hiện tại | 400 thiếu `skill`/sai kiểu; 409 phần đã nộp (`skill` không khớp), `revision` cũ, đang tạm dừng, hoặc gộp `confirm_submit` với `timer_action`; 404 |
+| `POST /api/mock/{key}/retry` | – | `MockExam`; chấm lại phần `pending` ở nền | 404 |
+| `POST /api/mock/{key}/chat` | `{text}` ≤ 1000 ký tự | `MockExam` (trợ lý quy chế, không lộ đáp án) | 404 |
+| `GET /api/mock/{key}/trace` | – | dòng trace (metadata) theo thời gian | 404 |
+| `DELETE /api/mock/{key}` | – | 204; xoá đề, bài làm, trace | 404 |
+
+```ts
+type Checkpoint = { revision: number; skill: 'reading'|'listening'|'writing'|'speaking'; cursor: number;
+  answers: Record<string, string>; marks: Mark[]; audio_progress?: Record<string, number>;
+  confirm_submit?: boolean; timer_action?: 'pause' | 'resume' | null };
+type MockExam = { id: string; run_id: string; number: number; skill: Skill | 'done'; revision: number;
+  cursor: number; remaining: number; paused: boolean; questions: Question[]; answers: Record<string,string>;
+  marks: Mark[]; audio_progress: Record<string, number>; pending: string[];
+  pending_reasons: Record<string, 'timeout' | 'model_not_configured' | 'model_error'>;
+  scores: Record<string, number | null>;      // chỉ khi skill == 'done'; null = đang chờ giáo viên duyệt
+  score_status?: Record<string, { band_source: string; label: string }>;
+  overall: number | null; disclaimer: string;  // hiện nguyên văn cạnh điểm
+  draft_items: boolean;                        // true: UI hiện "Đề nháp — chưa được nhóm duyệt"
+  summary: Record<string, unknown>; compaction_count: number; messages: string[][] };
+```
+
+# UC-01 Kiểm tra đầu vào: bổ sung
+
+Hợp đồng đầy đủ: [`uc01-placement.md`](uc01-placement.md). Thay đổi gần đây (additive):
+- `SkillPlacement` thiếu band: `band_estimate: null`, `band_range: [0.0, 9.0]`, `confidence: "low"` (trước đây `[]`).
+- State và envelope có `draft_items: boolean` (pool có bài chưa duyệt; UI hiện huy hiệu nháp).
+- `POST /attempts/{id}/finalize` và `GET /attempts/{id}/result` ghi điểm vào sổ điểm (`uc01`, một bản ghi mỗi kỹ năng có band). Writing/Speaking đang chờ giáo viên duyệt được che: `band_estimate: null`, `band_source: "pending_review"`, `band_label: "Đang chờ giáo viên duyệt"` và `overall_estimate: null`.
+
+# UC-10 Báo cáo tiến bộ và duyệt điểm: `/api/teacher/*`, `/api/me/reports`, `/api/me/assistant`
+
+Cùng quy ước chung. Thiết kế, workflow, validator, audit, eval: [`uc10-reports.md`](uc10-reports.md). Quy tắc lỗi: học viên/bản ghi/báo cáo **của lớp khác** trả `404 {"detail": "Không tìm thấy."}` giống hệt bản ghi không tồn tại (và ghi audit `access_denied`); vai trò sai trả `403`; thiếu đăng nhập `401`.
+
+| Method & path | Vai trò | 2xx | Lỗi |
+| --- | --- | --- | --- |
+| `GET /api/teacher/classes` | giáo viên | `{classes[{class_id, name, pending_count, learners[{learner_id, display_name, pending_count, latest_report}]}]}` (chỉ lớp mình dạy) | 401, 403 |
+| `GET /api/teacher/reviews` | giáo viên | `{count, reviews[]}` hàng đợi duyệt: bản ghi, học viên, lý do, band AI, band lần trước, mã bài | 401, 403 |
+| `GET /api/teacher/reviews/{record_id}/submission` | giáo viên | `{record_id, uc, skill, task, available, note, parts[{title, prompt, kind: essay\|turns, text, word_count, turns[{part, question, answer}]}]}`: bài Writing hoặc câu trả lời Speaking gốc, chỉ xem; `available=false` kèm `note` khi bài đã xoá/hết hạn hoặc là điểm mẫu; ghi audit `view_attempt` (chỉ id) | 401, 403; 404 bản ghi không có hoặc của lớp khác |
+| `POST /api/teacher/reviews/{record_id}` `{decision: approve\|adjust\|reject, teacher_band?, note?}` | giáo viên | 200 `{record, old, new, reports_resumed[]}`; `adjust` cần `teacher_band` (bội 0.5, 0–9) và `note`; `reject` cần `note` | 400 thiếu/sai dữ liệu; 404 bản ghi không có hoặc của lớp khác; 409 không còn ở trạng thái chờ duyệt |
+| `GET /api/teacher/learners/{learner_id}/reports?week=YYYY-MM-DD` | giáo viên | `{learner, week_start, report \| null, records[], reports[]}` (`week` là ngày bất kỳ trong tuần; mặc định tuần hiện tại) | 400 `week` sai; 404 học viên lớp khác/không có |
+| `POST /api/teacher/learners/{learner_id}/reports` `{week?}` | giáo viên | 201 `{created: true, report}` (chạy workflow); 200 `{created: false, report}` nếu đã có (báo cáo đang chờ duyệt sẽ được tiếp tục) | 400 tuần sai/chưa tới; 404; 409 đang xử lý |
+| `POST /api/teacher/reports/{report_id}/publish` | giáo viên | 200 `{report, already_published}` | 404; 409 `{code: pending_review \| not_ready \| stale_report}` khi còn điểm chờ duyệt hoặc báo cáo chưa sẵn sàng |
+| `GET /api/teacher/audit?limit=` | giáo viên | `{entries[]}` của học viên trong lớp mình và hành động của chính giáo viên | – |
+| `POST /api/teacher/assistant` `{question}` | giáo viên | 200 `AssistantAnswer {answer, refused, code, reason, tool_calls[], model_calls, error}`; câu hỏi vượt quyền trả 200 với `refused: true` và được audit | 503 chưa cấu hình model |
+| `GET /api/me/reports` | học viên | `{reports[]}` chỉ báo cáo **đã xuất bản** của chính mình | 403 nếu là giáo viên |
+| `GET /api/me/reports/{report_id}` | học viên | báo cáo đã xuất bản của mình | 404 báo cáo của người khác hoặc chưa xuất bản |
+| `POST /api/me/assistant` `{question}` | học viên | như trên, chỉ dữ liệu của chính mình | 503 |
+
+`DELETE /api/me/data` xoá thêm các báo cáo của người gọi (khoá `reports` trong kết quả). Trong báo cáo gửi học viên không có trường `ai_band`/`teacher_band`: chỉ có `visible_band` kèm `band_source` và `label`.

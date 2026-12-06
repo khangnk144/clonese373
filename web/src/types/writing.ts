@@ -1,4 +1,4 @@
-import type { TraceEvent } from './index';
+import type { BandReview, TraceEvent } from './index';
 
 // UC-02 (mirrors agent/writing/models.py; the UI never derives bands, flags or offsets)
 export type WritingTaskType = 'task1' | 'task2';
@@ -21,6 +21,56 @@ export interface WritingChart {
   rows: (string | number)[][];
 }
 
+export interface WritingProcessStage {
+  id: string;
+  label: string;
+  caption: string;
+  group?: string | null;
+  /** Grid cell of a flow diagram (absent in cycles, which are laid out on a ring). */
+  col?: number;
+  row?: number;
+}
+
+/** Process diagram: `stages` is the process order; `cycle` closes the last stage back to the first. */
+export interface WritingProcessChart {
+  chart_type: 'process';
+  title: string;
+  cycle: boolean;
+  groups: { id: string; label: string }[];
+  stages: WritingProcessStage[];
+  edges: { from: string; to: string }[];
+}
+
+export type WritingMapGeometry =
+  | { shape: 'rect'; x: number; y: number; w: number; h: number }
+  | { shape: 'circle'; cx: number; cy: number; r: number }
+  | { shape: 'polygon'; points: [number, number][] }
+  | { shape: 'polyline'; points: [number, number][] };
+
+export type WritingMapFeatureType =
+  | 'building' | 'house' | 'road' | 'path' | 'railway' | 'river' | 'bridge' | 'sea' | 'lake'
+  | 'beach' | 'park' | 'trees' | 'car_park' | 'field' | 'area';
+
+export interface WritingMapFeature {
+  id: string;
+  type: WritingMapFeatureType;
+  label: string;
+  geometry: WritingMapGeometry;
+  label_at?: [number, number];
+}
+
+/** One map; north is always at the top of the canvas (units = canvas units). */
+export interface WritingMapChart {
+  chart_type: 'map';
+  title: string;
+  width: number;
+  height: number;
+  scale?: { metres: number; length: number };
+  features: WritingMapFeature[];
+}
+
+export type WritingFigureData = WritingChart | WritingProcessChart | WritingMapChart;
+
 /** GET /api/writing/bank (learner view, no key_features). */
 export interface WritingItemView {
   item_id: string;
@@ -29,7 +79,7 @@ export interface WritingItemView {
   topic: string;
   target_band?: [number, number] | null;
   prompt: string;
-  charts?: WritingChart[] | null;
+  charts?: WritingFigureData[] | null;
   data_note?: string | null;
   min_words: number;
   time_minutes: number;
@@ -47,7 +97,7 @@ export interface WritingEvidence {
 
 export interface WritingCriterion {
   criterion: WritingCriterionId;
-  band: number;
+  band: number | null; // null while the score awaits teacher review
   evidence: WritingEvidence[];
   descriptor_refs: string[];
   comment: string;
@@ -65,7 +115,8 @@ export interface WritingAssessment {
   item_id: string;
   word_count: number;
   criteria: WritingCriterion[];
-  overall_band: number;
+  overall_band: number | null; // null while the score awaits teacher review
+  band_review?: BandReview;
   corrections: WritingCorrection[];
   flags: WritingFlag[];
   plagiarism: { score: number; threshold: number; flagged: boolean; corpus_available: boolean };

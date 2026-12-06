@@ -3,12 +3,19 @@ import json
 from agent.graph import AgentError, duplicate_question
 from agent.provider import ModelError
 from agent.tools import compute_band
+from evals.attack_cases import eval_cases as attack_eval_cases
 from evals.fixtures import (
     SYNTHETIC_ANSWERS,
     ScriptedModel,
     complete_session,
     make_service,
 )
+from evals.mock_cases import MOCK_CASES
+from evals.panel_cases import PANEL_CASES
+from evals.placement_attack_cases import PLACEMENT_ATTACK_CASES
+from evals.placement_cases import PLACEMENT_CASES
+from evals.report_cases import REPORT_CASES
+from evals.speaking_metrics import SPEAKING_METRIC_CASES
 from evals.srs_cases import SRS_CASES
 from evals.writing_cases import WRITING_CASES
 
@@ -213,5 +220,12 @@ CASES = [
     ("16_trace_privacy_delete", trace_privacy_and_delete),
 ]
 
+CASES += SPEAKING_METRIC_CASES
 CASES += SRS_CASES
 CASES += WRITING_CASES
+CASES += PLACEMENT_CASES
+CASES += PLACEMENT_ATTACK_CASES
+CASES += MOCK_CASES
+CASES += PANEL_CASES
+CASES += attack_eval_cases()
+CASES += REPORT_CASES

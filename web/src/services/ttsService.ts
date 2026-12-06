@@ -15,7 +15,7 @@ export class TTSService {
     onError?: () => void
   ): void {
     if (!this.isSupported()) {
-      alert('Trình duyệt của bạn không hỗ trợ tính năng Web Speech Synthesis.');
+      alert('Trình duyệt của bạn không hỗ trợ đọc to văn bản.');
       if (onError) onError();
       return;
     }

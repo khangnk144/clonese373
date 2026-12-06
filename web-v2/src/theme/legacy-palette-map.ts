@@ -1,0 +1,28 @@
+// v1 hex (uppercase) -> v2 hex. Applied to generated CSS only; see vite-plugins/legacy-palette-remap-plugin.ts.
+// Both v1 pinks (#E04A86, #FF6FA5) map to one strawberry primary so buttons look the same on every screen.
+export const LEGACY_PALETTE_MAP: Record<string, string> = {
+  '#5B2B3F': '#45303F',
+  '#8B6275': '#75606F',
+  '#FFE0EC': '#F3E3E3',
+  '#E04A86': '#C73C78',
+  '#FF6FA5': '#C73C78',
+  '#FFF9FC': '#FFFCFA',
+  '#FFE6F0': '#F8E8EA',
+  '#FFF5F9': '#FFF7F2',
+  '#FFEBF3': '#FDE6EE',
+  '#FDE8EE': '#FDE6EE',
+  '#FFF0F6': '#FFF5F8',
+  '#FFF0F5': '#FFF5F8',
+  '#FFF0F2': '#FFF5F8',
+  '#FDF2F8': '#FFF5F8',
+  '#FFFDFE': '#FFFFFF',
+  '#FFB8D2': '#F5B3CB',
+  '#FFB8C6': '#F5B3CB',
+  '#FFCCD9': '#FAD0DF',
+  '#FFCCE1': '#FAD0DF',
+  '#C93874': '#A8305F',
+  '#B3264F': '#8C2A50',
+  '#FFD6E5': '#FBDCE7',
+  '#FFD6E7': '#FBDCE7',
+  '#FFA6C0': '#F1A8C2',
+};

@@ -49,3 +49,10 @@ def test_validate_draft_rejects_an_aligned_span_over_the_model_length_limits(tmp
     data["corrections"][0]["original"] = ligatures * 200
     with pytest.raises(ValueError, match="correction.original is too long"):
         tools.validate_draft(WritingDraft.model_validate(data), "ffi" * 200 + " abc def")
+
+
+def test_case_difference_maps_to_the_essay_span_unless_ambiguous():
+    essay = "For example, in my first year, I learned. Notes help."
+    assert align_quote("In my first year", essay) == "in my first year"
+    assert align_quote("notes help", essay) == "Notes help"
+    assert align_quote("SAW it", "I saw it. You Saw it.") is None  # two case-folded matches

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import type { SessionView } from './types';
 import { api, ApiError } from './services/api-client';
+import { AuthGate } from './components/auth/AuthGate';
 import { HeaderBar } from './components/HeaderBar';
 import { HomeScreen } from './components/HomeScreen';
 import { HomeOverview } from './components/HomeOverview';
@@ -36,7 +37,7 @@ function readActive(): string | null {
   }
 }
 
-export const App: React.FC = () => {
+const AppShell: React.FC = () => {
   const [screen, setScreen] = useState<Screen>('home');
   const [session, setSession] = useState<SessionView | null>(null);
   const [busy, setBusy] = useState(false); // an agent step is in flight
@@ -196,3 +197,10 @@ export const App: React.FC = () => {
     </div>
   );
 };
+
+/** Every screen sits behind the login gate; the API also enforces it (401). */
+export const App: React.FC = () => (
+  <AuthGate>
+    <AppShell />
+  </AuthGate>
+);

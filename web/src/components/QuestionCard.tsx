@@ -57,50 +57,50 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   const canSubmit = !disabled && draft.trim().length > 0 && draft.length <= MAX_ANSWER_CHARS;
 
   return (
-    <div className="stationery-card rounded-2xl p-5 bg-white border-2 border-[#FFCCD9] space-y-4 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#FFE0EC] pb-3">
+    <div className="rounded-2xl p-5 bg-white border border-[#F3E3E3] space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F3E3E3] pb-3">
         <div className="flex items-center gap-3">
-          <span className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs bg-[#E04A86] text-white shadow-xs">
+          <span className="w-8 h-8 rounded-full flex items-center justify-center font-semibold text-sm tabular-nums bg-[#C73C78] text-white">
             {number}
           </span>
-          <span className="text-xs font-bold text-[#5B2B3F]">Câu hỏi hiện tại · Part {part}</span>
+          <span className="text-sm font-semibold text-[#45303F]">Câu hỏi hiện tại · Part {part}</span>
         </div>
 
         <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={toggleSpeak}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+            className={`px-3 py-1.5 rounded-xl text-sm font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
               speaking
-                ? 'bg-[#E04A86] text-white animate-pulse'
-                : 'bg-[#FFF0F5] hover:bg-[#FFE0EC] text-[#E04A86] border border-[#FFCCD9]'
+                ? 'bg-[#C73C78] text-white'
+                : 'bg-white hover:bg-[#FFF5F8] text-[#C73C78] border border-[#F3E3E3]'
             }`}
-            title="Phát âm câu hỏi bằng giọng đọc tiếng Anh"
+            title="Nghe câu hỏi bằng giọng đọc tiếng Anh của trình duyệt"
           >
             {speaking ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-            <span>{speaking ? 'Đang đọc... (Dừng)' : 'Nghe câu hỏi'}</span>
+            <span>{speaking ? 'Dừng đọc' : 'Nghe câu hỏi'}</span>
           </button>
 
           {!hideQuestionText && (
           <button
             type="button"
             onClick={() => setShowTranscript(!showTranscript)}
-            className="px-2.5 py-1.5 rounded-xl bg-[#FFF9FC] hover:bg-[#FFE0EC] border border-[#FFE0EC] text-[#8B6275] hover:text-[#5B2B3F] text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer"
+            className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#FFF5F8] border border-[#F3E3E3] text-[#75606F] hover:text-[#45303F] text-sm font-medium flex items-center gap-1 transition-colors cursor-pointer"
           >
             {showTranscript ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-            <span>{showTranscript ? 'Ẩn transcript' : 'Hiện transcript'}</span>
+            <span>{showTranscript ? 'Ẩn chữ câu hỏi' : 'Hiện chữ câu hỏi'}</span>
           </button>
           )}
 
           <button
             type="button"
             onClick={() => setShowNotes(!showNotes)}
-            className={`px-2.5 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer ${
+            className={`px-2.5 py-1.5 rounded-xl text-sm font-medium flex items-center gap-1 transition-colors cursor-pointer ${
               showNotes || notes.trim()
-                ? 'bg-[#FFF3D6] text-[#A66300] border border-[#FFE499]'
-                : 'bg-[#FFF9FC] hover:bg-[#FFE0EC] border border-[#FFE0EC] text-[#8B6275]'
+                ? 'bg-[#FFF5F8] text-[#C73C78] border border-[#F5B3CB]'
+                : 'bg-white hover:bg-[#FFF5F8] border border-[#F3E3E3] text-[#75606F]'
             }`}
-            title="Ghi chú nháp chỉ lưu trên trình duyệt, không gửi cho agent"
+            title="Ghi chú nháp chỉ lưu trên trình duyệt, không gửi đi"
           >
             <PenTool className="w-3.5 h-3.5" />
             <span>Ghi chú / dàn ý</span>
@@ -109,45 +109,44 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
       </div>
 
       {hideQuestionText ? null : showTranscript ? (
-        <div className="bg-[#FFF9FC] border border-[#FFE6F0] rounded-xl p-3.5 text-xs sm:text-sm text-[#5B2B3F] font-semibold leading-relaxed whitespace-pre-line">
+        <div className="bg-[#FFFCFA] border border-[#F3E3E3] rounded-xl p-3.5 text-sm sm:text-base text-[#45303F] font-semibold leading-relaxed whitespace-pre-line">
           {highlight ? <span className="highlighter-text-pink">{question}</span> : question}
         </div>
       ) : (
-        <div className="bg-[#FFF9FC] border border-dashed border-[#FFCCD9] rounded-xl p-3.5 text-center text-xs text-[#8B6275] flex items-center justify-center gap-2">
-          <Volume2 className="w-4 h-4 text-[#FF6FA5]" />
+        <div className="bg-[#FFFCFA] border border-dashed border-[#F3E3E3] rounded-xl p-3.5 text-center text-sm text-[#75606F] flex items-center justify-center gap-2">
+          <Volume2 className="w-4 h-4 text-[#75606F]" />
           <span>
             Nội dung câu hỏi đang ẩn để luyện phản xạ nghe. Bấm <strong>"Nghe câu hỏi"</strong> hoặc{' '}
-            <strong>"Hiện transcript"</strong>.
+            <strong>"Hiện chữ câu hỏi"</strong>.
           </span>
         </div>
       )}
 
       {showNotes && (
-        <div className="bg-[#FFFDF7] border border-[#FFE499] rounded-xl p-3 space-y-1.5 animate-fade-in">
-          <div className="flex items-center justify-between text-[11px] text-[#A66300] font-bold">
+        <div className="bg-[#FFFCFA] border border-[#F3E3E3] rounded-xl p-3 space-y-1.5">
+          <div className="flex items-center justify-between text-xs text-[#75606F] font-semibold">
             <span className="flex items-center gap-1">
               <PenTool className="w-3 h-3" /> Ghi chú nháp (chỉ trên máy bạn, không gửi đi)
             </span>
-            <span className="font-mono text-[10px] text-gray-400">Draft Notepad</span>
           </div>
           <textarea
             rows={2}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Ghi chú nhanh các keyword, cấu trúc ngữ pháp bạn muốn dùng..."
-            className="w-full p-2.5 bg-white border border-[#FFE6A8] rounded-lg text-xs text-[#5B2B3F] placeholder:text-gray-400 focus:outline-none focus:ring-1 focus:ring-[#FFC46B] leading-relaxed"
+            className="w-full p-2.5 bg-white border border-[#F3E3E3] rounded-lg text-sm text-[#45303F] placeholder:text-[#75606F]/70 focus:outline-none focus:ring-2 focus:ring-[#C73C78]/30 leading-relaxed"
           />
         </div>
       )}
 
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-[11px]">
-          <label htmlFor="answer-input" className="font-bold text-[#8B6275] uppercase tracking-wider">
-            Câu trả lời của bạn bằng tiếng Anh:
+        <div className="flex items-center justify-between text-sm">
+          <label htmlFor="answer-input" className="font-semibold text-[#45303F]">
+            Câu trả lời của bạn bằng tiếng Anh
           </label>
-          <div className="flex items-center gap-2 font-mono">
-            <span className={`font-bold ${words >= 3 ? 'text-emerald-700' : 'text-[#8B6275]'}`}>{words} từ</span>
-            <span className="text-[10px] text-gray-400">
+          <div className="flex items-center gap-2 tabular-nums">
+            <span className={`font-medium ${words >= 3 ? 'text-emerald-700' : 'text-[#75606F]'}`}>{words} từ</span>
+            <span className="text-xs text-[#75606F]/70">
               {draft.length}/{MAX_ANSWER_CHARS}
             </span>
           </div>
@@ -161,22 +160,22 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           onChange={(e) => onDraftChange(e.target.value)}
           placeholder={
             part === 2
-              ? 'Trình bày trọn vẹn bài nói độc thoại Part 2 (khoảng 150-250 từ) theo các gợi ý trên cue card...'
+              ? 'Viết câu trả lời Part 2 bằng tiếng Anh (khoảng 150–250 từ), theo các gợi ý trên cue card...'
               : 'Nhập câu trả lời bằng tiếng Anh (2–4 câu phát triển ý tự nhiên)...'
           }
-          className="w-full p-3.5 bg-[#FFFDFE] border border-[#FFCCD9] focus:border-[#FF6FA5] disabled:opacity-60 rounded-xl text-xs sm:text-sm text-[#5B2B3F] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#FF6FA5]/30 leading-relaxed transition-all shadow-2xs"
+          className="w-full p-3.5 bg-white border border-[#F3E3E3] focus:border-[#C73C78] disabled:opacity-60 rounded-xl text-sm text-[#45303F] placeholder:text-[#75606F]/70 focus:outline-none focus:ring-2 focus:ring-[#C73C78]/30 leading-relaxed transition-colors"
         />
       </div>
 
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[11px] text-[#8B6275]">Gửi xong sẽ không sửa lại được câu trả lời này.</span>
+        <span className="text-xs text-[#75606F]">Gửi xong sẽ không sửa lại được câu trả lời này.</span>
         <button
           onClick={onSubmit}
           disabled={!canSubmit}
-          className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#FF6FA5] to-[#E04A86] hover:from-[#E04A86] hover:to-[#5B2B3F] disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold flex items-center gap-2 transition-all shadow-md active:scale-95 cursor-pointer"
+          className="px-6 py-2.5 rounded-xl bg-[#C73C78] hover:bg-[#A8305F] disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold flex items-center gap-2 transition-colors cursor-pointer"
         >
           <Send className="w-4 h-4" />
-          <span>Gửi câu trả lời ▸</span>
+          <span>Gửi câu trả lời</span>
         </button>
       </div>
     </div>

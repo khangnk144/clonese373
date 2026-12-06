@@ -1,0 +1,122 @@
+@import "tailwindcss";
+/* v1 screens are styled by Tailwind classes in ../web/src; scan them so those utilities get generated here. */
+@source "../../../web/src";
+
+/* "Strawberry milk · lavender · peach cream" palette. Contrast pairs are listed in design.md §2. */
+@theme {
+  --color-page: #FFFCFA;
+  --color-surface: #FFFFFF;
+  --color-cream-100: #FFF7F2;
+  --color-cream-200: #FCEDE4;
+  --color-line: #F3E3E3;
+
+  --color-blush-50: #FFF5F8;
+  --color-blush-100: #FDE6EE;
+  --color-blush-200: #FAD0DF;
+  --color-blush-300: #F5B3CB;
+  --color-blush-500: #E86A9A;
+  --color-blush-600: #C73C78;
+  --color-blush-700: #A8305F;
+
+  --color-lavender-50: #F8F5FE;
+  --color-lavender-100: #F1EBFC;
+  --color-lavender-200: #E2D6F8;
+  --color-lavender-300: #CDBAF0;
+  --color-lavender-600: #7356B5;
+
+  --color-peach-50: #FFF7F1;
+  --color-peach-100: #FFEDE2;
+  --color-peach-200: #FFDCC7;
+  --color-peach-700: #A04F2A;
+
+  --color-ink: #45303F;
+  --color-ink-soft: #75606F;
+  --color-butter: #FFEFD9;
+
+  --font-display: 'Baloo 2', 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Tailwind's built-in scales that v1 screens use, softened into the same pastel family so
+     success/warning/info colours stay distinguishable without clashing with the cream base. */
+  --color-rose-50: #FFF5F8;
+  --color-rose-100: #FDE6EE;
+  --color-rose-200: #FAD0DF;
+  --color-rose-300: #F5B3CB;
+  --color-rose-600: #C73C78;
+  --color-rose-700: #A8305F;
+  --color-rose-800: #8C2A50;
+  --color-rose-900: #6E2140;
+  --color-pink-200: #FAD0DF;
+  --color-pink-700: #A8305F;
+
+  --color-purple-100: #F1EBFC;
+  --color-purple-200: #E2D6F8;
+  --color-purple-700: #5E449A;
+  --color-indigo-600: #7356B5;
+  --color-indigo-700: #5E449A;
+
+  --color-blue-50: #F3F5FE;
+  --color-blue-100: #E6EBFC;
+  --color-blue-200: #CDD6F7;
+  --color-blue-600: #5D6CC4;
+  --color-blue-700: #4C5AAE;
+  --color-blue-800: #3E4A92;
+
+  --color-emerald-50: #EFFAF5;
+  --color-emerald-100: #DFF4EA;
+  --color-emerald-200: #C2E8D6;
+  --color-emerald-300: #9DD8BD;
+  --color-emerald-500: #5BB592;
+  --color-emerald-600: #3C8C70;
+  --color-emerald-700: #2E7A62;
+  --color-emerald-800: #25624F;
+  --color-emerald-900: #1D4D3E;
+
+  --color-amber-50: #FFF8EE;
+  --color-amber-100: #FFEFD9;
+  --color-amber-200: #FDDDB5;
+  --color-amber-300: #F8C68A;
+  --color-amber-500: #EBA24E;
+  --color-amber-600: #C47F2C;
+  --color-amber-700: #9C6220;
+  --color-amber-800: #7E4F1A;
+  --color-amber-900: #643F15;
+
+  --color-red-50: #FFF2F2;
+  --color-red-200: #F8CACA;
+  --color-red-500: #E0605F;
+  --color-red-600: #C94848;
+  --color-red-700: #AD3A3D;
+  --color-red-800: #8E3034;
+
+  --color-gray-100: #F7F2F4;
+  --color-gray-200: #EDE5E9;
+  --color-gray-300: #DDD2D7;
+  --color-gray-400: #A8989F;
+  --color-gray-500: #8D7C84;
+  --color-gray-600: #6F6068;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blush-600);
+    outline-offset: 2px;
+  }
+
+  /* Spinners stay animated: they are the only "still working" signal while an agent step runs. */
+  @media (prefers-reduced-motion: reduce) {
+    *:not(.animate-spin), *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

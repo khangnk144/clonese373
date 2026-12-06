@@ -23,25 +23,25 @@ interface ExamRoomProps {
 }
 
 const INTROS: Record<'1' | '2' | '3' | 'assessment', string> = {
-  '1': "Hi. I'm Pippi, your examiner for Part 1! Let's start with some familiar topics about yourself and your everyday life. Listen carefully, take your time, and speak naturally! 🌸",
-  '2': 'Welcome to Part 2! You will have exactly 1 minute to prepare your notes on the cue card, and then 1 to 2 minutes to talk about it. Plan your main points before typing! 🎀',
-  '3': "Now let's move to Part 3! We will discuss broader ideas and explore social perspectives connected to the topic. Elaborate your answers with explanations and examples! ✨",
-  assessment: 'Thank you! Your answers are with the examiner agent now. The assessment will appear when it is finished. 📝',
+  '1': "Hi. I'm Pippi, your examiner for Part 1! Let's start with some familiar topics about yourself and your everyday life. Listen carefully, take your time, and speak naturally!",
+  '2': 'Welcome to Part 2! You will have exactly 1 minute to prepare your notes on the cue card, and then 1 to 2 minutes to talk about it. Plan your main points before typing!',
+  '3': "Now let's move to Part 3! We will discuss broader ideas and explore social perspectives connected to the topic. Elaborate your answers with explanations and examples!",
+  assessment: 'Thank you! That is the end of the test. Your feedback will appear here once it is ready.',
 };
 
 const partKey = (part: Part): '1' | '2' | '3' | 'assessment' =>
   part === 'part1' ? '1' : part === 'part2_prepare' || part === 'part2' ? '2' : part === 'part3' ? '3' : 'assessment';
 
 const PART_TITLES: Record<string, string> = {
-  '1': 'Part 1 · Giới thiệu & Làm quen',
-  '2': 'Part 2 · Kể câu chuyện (Cue Card)',
-  '3': 'Part 3 · Thảo luận mở rộng & Đào sâu',
-  assessment: 'Đánh giá bài thi',
+  '1': 'Part 1 · Làm quen',
+  '2': 'Part 2 · Cue card',
+  '3': 'Part 3 · Thảo luận mở rộng',
+  assessment: 'Đang chấm bài',
 };
 
 const PENDING_NOTES: Record<string, string> = {
-  next_question: 'Câu trả lời của bạn đã được lưu nhưng agent chưa tạo được câu hỏi tiếp theo.',
-  assess: 'Câu trả lời của bạn đã được lưu nhưng agent chưa hoàn tất bước đánh giá.',
+  next_question: 'Câu trả lời của bạn đã được lưu nhưng chưa tạo được câu hỏi tiếp theo. Bấm "Thử lại".',
+  assess: 'Câu trả lời của bạn đã được lưu nhưng chưa chấm xong. Bấm "Thử lại".',
 };
 
 export const ExamRoom: React.FC<ExamRoomProps> = ({
@@ -206,36 +206,33 @@ export const ExamRoom: React.FC<ExamRoomProps> = ({
   const nonRetryError = error && error.status !== 502 ? error : null;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-8 space-y-6">
           {/* Toolbar */}
-          <div className="stationery-card rounded-2xl p-4 bg-white border border-[#FFE0EC] flex flex-wrap items-center justify-between gap-3 shadow-xs">
-            <span className="font-bold text-sm text-[#5B2B3F] flex items-center gap-1.5">
-              <span className="text-base">🌸</span>
-              <span>{PART_TITLES[key]}</span>
-            </span>
+          <div className="rounded-2xl px-4 py-3 bg-white border border-[#F3E3E3] flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-lg font-semibold text-[#45303F]">{PART_TITLES[key]}</h2>
             <div className="flex items-center gap-2 relative">
-              <label className="flex items-center gap-2 text-xs font-semibold text-[#5B2B3F] cursor-pointer select-none">
+              <label className="flex items-center gap-2 text-sm text-[#45303F] cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={highlight}
                   onChange={(e) => setHighlight(e.target.checked)}
-                  className="rounded border-[#FFB8D2] text-[#FF6FA5] focus:ring-[#FF6FA5] cursor-pointer"
+                  className="rounded border-[#F3E3E3] accent-[#C73C78] cursor-pointer"
                 />
-                <span>Highlight nội dung</span>
+                <span>Tô màu câu hỏi</span>
               </label>
               <button
                 type="button"
                 onClick={() => setShowTip(!showTip)}
-                className="text-[#8B6275] hover:text-[#5B2B3F] p-0.5 rounded-full"
-                title="Thông tin về Highlight"
+                className="text-[#75606F] hover:text-[#45303F] p-0.5 rounded-full"
+                title="Tô màu câu hỏi là gì?"
               >
-                <HelpCircle className="w-3.5 h-3.5" />
+                <HelpCircle className="w-4 h-4" />
               </button>
               {showTip && (
-                <div className="absolute right-0 top-8 z-30 w-64 p-3 bg-white border border-[#FFE0EC] rounded-xl shadow-md text-[11px] text-[#5B2B3F] space-y-1 animate-fade-in">
-                  <p className="font-bold text-[#E04A86]">Chế độ Highlight Pastel:</p>
+                <div className="absolute right-0 top-8 z-30 w-64 p-3 bg-white border border-[#F3E3E3] rounded-xl shadow-sm text-xs text-[#45303F] space-y-1">
+                  <p className="font-semibold">Tô màu câu hỏi</p>
                   <p>Tô nhẹ câu hỏi và cue card để bạn dễ rà soát dàn ý.</p>
                 </div>
               )}
@@ -243,25 +240,18 @@ export const ExamRoom: React.FC<ExamRoomProps> = ({
           </div>
 
           {/* Pippi */}
-          <div className="stationery-card-soft rounded-2xl p-4 sm:p-5 flex items-start gap-4 border border-[#FFE0EC]">
+          <div className="rounded-2xl p-4 flex items-start gap-3 border border-[#F3E3E3] bg-white">
             <div className="flex-shrink-0">
-              <PippiMascot mood={key === '2' || key === 'assessment' ? 'thinking' : 'speaking'} size={72} />
+              <PippiMascot mood={key === '2' || key === 'assessment' ? 'thinking' : 'speaking'} size={56} />
             </div>
             <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-xs text-[#E04A86] uppercase tracking-wider font-mono">
-                  Giám khảo Pippi
-                </span>
-                <span className="text-[10px] bg-white px-2 py-0.5 rounded-full border border-[#FFCCD9] text-[#8B6275]">
-                  Examiner Note
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-[#5B2B3F] leading-relaxed italic">"{INTROS[key]}"</p>
+              <span className="font-semibold text-sm text-[#45303F]">Giám khảo Pippi</span>
+              <p className="text-sm text-[#45303F] leading-relaxed">{INTROS[key]}</p>
             </div>
           </div>
 
           {blockedNotice && (
-            <div className="p-3 bg-[#FFFDF7] border border-[#FFE499] rounded-2xl text-xs text-[#A66300] flex items-start gap-2.5" role="note">
+            <div className="p-3 bg-[#FFFDF7] border border-[#FFE499] rounded-2xl text-sm text-[#A66300] flex items-start gap-2.5" role="note">
               <ShieldAlert className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
                 Yêu cầu xem trước câu hỏi sau đã bị chặn theo quy tắc của phiên thi. Hãy trả lời câu hỏi hiện tại.
@@ -290,26 +280,26 @@ export const ExamRoom: React.FC<ExamRoomProps> = ({
           )}
 
           {session.bank_verification === 'pending_human_review' && (
-            <p className="text-[11px] text-[#A66300] bg-[#FFFDF7] border border-[#FFE499] rounded-xl px-3 py-2">
+            <p className="text-xs text-[#A66300] bg-[#FFFDF7] border border-[#FFE499] rounded-xl px-3 py-2">
               Bộ đề nháp do AI biên soạn, đang chờ nhóm rà soát
             </p>
           )}
 
           {needsSync && !waiting && (
-            <div className="p-3 bg-[#FFFDF7] border border-[#FFE499] rounded-2xl text-xs text-[#A66300] flex items-center justify-between gap-3">
+            <div className="p-3 bg-[#FFFDF7] border border-[#FFE499] rounded-2xl text-sm text-[#A66300] flex items-center justify-between gap-3">
               <span>Chưa đồng bộ được trạng thái phiên với máy chủ. Hãy tải lại trước khi tiếp tục.</span>
               <button
                 onClick={() => void syncSession()}
-                className="px-3 py-1.5 rounded-xl bg-[#FF6FA5] hover:bg-[#E04A86] text-white font-bold flex items-center gap-1.5 cursor-pointer flex-shrink-0"
+                className="px-3 py-1.5 rounded-xl bg-[#C73C78] hover:bg-[#A8305F] text-white font-semibold flex items-center gap-1.5 cursor-pointer flex-shrink-0"
               >
-                <RefreshCw className="w-3.5 h-3.5" />
+                <RefreshCw className="w-4 h-4" />
                 <span>Tải lại phiên</span>
               </button>
             </div>
           )}
 
           {nonRetryError && !waiting && (
-            <div className="p-3 bg-[#FFF0F2] border border-[#FFB8C6] rounded-2xl text-xs text-red-800" role="alert">
+            <div className="p-3 bg-[#FFF0F2] border border-[#FFB8C6] rounded-2xl text-sm text-red-800" role="alert">
               {nonRetryError.detail}
             </div>
           )}
