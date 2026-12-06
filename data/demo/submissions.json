@@ -1,0 +1,89 @@
+{
+  "seed-ducthinh-19": {
+    "parts": [
+      {
+        "title": "Task 2",
+        "prompt": "Some employees prefer to buy lunch outside their workplace, even when healthy meals are available in the staff canteen.\n\nWhy is this the case? What could employers do to encourage staff to use the canteen?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+        "kind": "essay",
+        "text": "Nowadays many employee choose to buy lunch from outside restaurant although their company have a canteen with healthy food. There are some reasons for this and I think employers can do something to change it.\n\nFirstly, the main reason is that the food in canteen is boring. Every day the canteen make the same dishes, so workers feel tired and want to eat something different. In addition, many canteens are not cheap. For example, in my uncle company, one meal in canteen cost 50,000 dong but he can buy a bowl of pho outside only 35,000 dong. Another reason is the time. The canteen is usually crowded at noon and employee must wait in a long line, they have only one hour for lunch so they can not wait.\n\nTo solve this problem, employers should do some things. First, the company need to change the menu every week and ask the staff what they like to eat. If the food is more delicious, people will come to canteen more often. Second, the company can give discount or free soup for the staff who eat in the canteen. This way the price will be lower and it help the staff save money. Moreover, the canteen should open more counters in lunch time to reduce the waiting time.\n\nIn conclusion, employee buy lunch outside because the food is not various, the price is high and they have no enough time. If the employers do the solutions above, I believe more staff will use the canteen."
+      }
+    ]
+  },
+  "seed-khanhlinh-20": {
+    "parts": [
+      {
+        "title": "Task 2",
+        "prompt": "Some people believe that university students should spend more class time discussing and improving each other's written work, even if this leaves less time for teachers to introduce new material.\n\nTo what extent do you agree or disagree?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+        "kind": "essay",
+        "text": "I agree with this view only in part. Peer discussion of written work deserves a larger place in university classes, but I do not think it should displace the teacher's introduction of new material to the extent the statement implies.\n\nThe case for peer feedback is strong. Writing is a skill that improves through revision, and students rarely revise well on their own because they cannot see their own blind spots. When a classmate points out that an argument skips a step, the author sees the gap at once, and the reader learns by explaining it. In a second-year sociology seminar I attended, groups swapped draft essays every fortnight, and the quality of the final submissions rose visibly because errors of structure were caught before a teacher ever saw them. Peer reading also trains students to judge evidence critically, which is a core academic habit.\n\nHowever, the claim that this should come at the expense of teacher input is harder to defend. New concepts, especially technical ones, are usually introduced most efficiently by someone who already understands them. If classmates share the same misconception, discussion can reinforce it rather than correct it, and without an expert to intervene, the error may go unnoticed until assessment. Moreover, less confident students often defer to the strongest voice in the group, so the feedback they receive can be uneven.\n\nA balanced arrangement therefore seems preferable. Teachers could introduce material in shorter, more focused sessions and then reserve a fixed portion of each week for structured peer review, guided by a checklist that the teacher has written. This preserves the benefits of both approaches.\n\nIn conclusion, peer feedback should be expanded, but as a complement to teacher instruction rather than a substitute for it."
+      }
+    ]
+  },
+  "seed-thuytien-20": {
+    "parts": [
+      {
+        "title": "Part 1",
+        "kind": "turns",
+        "turns": [
+          {
+            "part": 1,
+            "question": "Where do you usually go when you want some time to yourself?",
+            "answer": "Usually I head to a small cafe near my university that nobody from my class seems to know about. It's tucked behind a bookshop, so it stays quiet even on weekends, and I can read or just let my mind wander for an hour or so."
+          },
+          {
+            "part": 1,
+            "question": "Do you prefer quiet places or lively places?",
+            "answer": "It depends on my mood, really. When I'm studying I need quiet, but after a long week I actually enjoy lively places, like the night market, because the noise makes me feel less stressed about deadlines."
+          },
+          {
+            "part": 1,
+            "question": "How often do you spend time outdoors?",
+            "answer": "Not as often as I'd like. During the semester it's maybe twice a week, mostly walking along the river after class, but in the holidays I try to go cycling every other day."
+          },
+          {
+            "part": 1,
+            "question": "Has the area where you live changed much in recent years?",
+            "answer": "Quite a lot, to be honest. A couple of new apartment blocks have gone up, and the old market was replaced by a shopping centre. It's more convenient now, but the street has lost some of its character."
+          }
+        ]
+      },
+      {
+        "title": "Part 2",
+        "kind": "turns",
+        "turns": [
+          {
+            "part": 2,
+            "question": "Describe a place you can visit when you want some peace and quiet.\nSay where this place is.\nExplain how you first found out about it.\nDescribe what it is like when you are there.\nExplain why you choose to go there.",
+            "answer": "I'd like to talk about a small pagoda garden in the hills, about twenty minutes from my home by motorbike. I first heard about it from my grandmother, who used to go there on the first day of each lunar month, and she took me along when I was about twelve. What I remember most is the smell of incense and a stone path under old pine trees. When I'm there, it feels as if the city has been switched off. There are only a few visitors, mostly elderly, and they speak so softly that even the sound of my own footsteps seems loud. I usually sit on a bench by the pond and watch the carp for a while without checking my phone. I choose to go there because it helps me reset. After exam weeks I'm often exhausted, and an hour there does more for me than a whole night's sleep. I also think it matters that it's free and nobody expects anything from you, which is quite rare in a big city."
+          }
+        ]
+      },
+      {
+        "title": "Part 3",
+        "kind": "turns",
+        "turns": [
+          {
+            "part": 3,
+            "question": "Why are quiet public spaces difficult to find in some communities?",
+            "answer": "Mainly because land is expensive, so developers tend to build housing or shops rather than parks. In crowded districts, whatever open space exists is also used for parking or street vendors, so nothing is left for people who just want to sit."
+          },
+          {
+            "part": 3,
+            "question": "How do the needs of children and older adults differ when it comes to public spaces?",
+            "answer": "Children need room to run and make noise, so playgrounds with some separation from the road are essential. Older people usually want shade, benches and flat paths, and they appreciate calm. The challenge is that if you put both in one small space, they can get in each other's way."
+          },
+          {
+            "part": 3,
+            "question": "Should local authorities give priority to green areas when space is limited?",
+            "answer": "I think they should, but not at all costs. Green areas improve air quality and mental health, which saves public money in the long run. That said, if a neighbourhood has no clinic or school, those might be more urgent, so authorities should look at what is missing locally first."
+          },
+          {
+            "part": 3,
+            "question": "How might public spaces change as more people work or study from home?",
+            "answer": "People who stay home all day will probably value nearby outdoor spaces more, so I expect small pocket parks and shared courtyards to become popular. We may also see public libraries and cafes redesigned with quiet zones for remote workers, since home isn't always a calm place to concentrate."
+          }
+        ]
+      }
+    ]
+  }
+}
