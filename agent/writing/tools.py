@@ -151,10 +151,12 @@ class WritingToolset:
             for item in criterion.evidence:
                 actual = align_quote(item.quote, essay)
                 if actual is None or not substantive(actual):
+                    # Naming the failing quote lets the repair turn fix it instead of resending it.
                     raise ValueError(
                         f"Evidence for {criterion.criterion} must be an exact substring of the "
                         "essay (copy characters verbatim; at least 3 non-space characters "
-                        "including a letter).")
+                        f"including a letter). Not found in the essay: {item.quote[:120]!r}. "
+                        "Copy that span character by character from the essay, or replace it.")
                 if len(actual) > MAX_QUOTE_CHARS:  # the aligned span can be longer than the quote
                     raise ValueError(f"Evidence for {criterion.criterion} is too long; quote at "
                                      f"most {MAX_QUOTE_CHARS} characters of the essay.")
@@ -177,7 +179,8 @@ class WritingToolset:
             actual = align_quote(correction.original, essay)
             if actual is None or not substantive(actual):
                 raise ValueError("Each correction.original must be an exact substring of the "
-                                 "essay (at least 3 non-space characters including a letter).")
+                                 "essay (at least 3 non-space characters including a letter). "
+                                 f"Not found in the essay: {correction.original[:120]!r}.")
             if len(actual) > MAX_ORIGINAL_CHARS:
                 raise ValueError(f"correction.original is too long; use at most "
                                  f"{MAX_ORIGINAL_CHARS} characters of the essay.")

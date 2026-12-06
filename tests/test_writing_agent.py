@@ -191,3 +191,11 @@ def test_ambiguous_or_missing_typography_match_is_rejected(tmp_path):
     data["criteria"][0]["evidence"] = [{"quote": "Never said this"}]
     with pytest.raises(ValueError, match="exact substring"):
         tools.validate_draft(WritingDraft.model_validate(data), "abc def")
+
+
+def test_repair_reason_names_the_quote_that_is_not_in_the_essay(tmp_path):
+    # Live models resend the same draft when the reason does not say which quote failed.
+    tools, data = prepared_tools(tmp_path)
+    data["criteria"][1]["evidence"] = [{"quote": "encourage confidence"}]
+    with pytest.raises(ValueError, match="Not found in the essay: 'encourage confidence'"):
+        tools.validate_draft(WritingDraft.model_validate(data), "It encourages confidence. abc def.")

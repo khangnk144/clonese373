@@ -26,18 +26,18 @@ export const AgentStatusPanel: React.FC<AgentStatusPanelProps> = ({
   if (!waiting && !errorDetail && !canRetry && lastEvents.length === 0) return null;
 
   return (
-    <div className="stationery-card rounded-2xl p-4 bg-white border border-[#FFE0EC] space-y-3 shadow-xs text-xs">
+    <div className="rounded-2xl p-4 bg-white border border-[#F3E3E3] space-y-3 text-sm">
       {waiting && (
         <div className="space-y-2" role="status">
-          <div className="flex items-center gap-2 font-bold text-[#E04A86]">
+          <div className="flex items-center gap-2 font-semibold text-[#C73C78]">
             <Loader2 className="w-4 h-4 animate-spin" />
-            <span>Agent đang xử lý, vui lòng chờ (đánh giá có thể mất vài chục giây)...</span>
+            <span>Đang xử lý, vui lòng chờ (chấm bài có thể mất vài chục giây)…</span>
           </div>
-          <ul className="space-y-1 text-[#8B6275] pl-1">
-            <li className="text-[10px] uppercase font-semibold tracking-wider">Các bước dự kiến</li>
+          <ul className="space-y-1 text-[#75606F] pl-1">
+            <li className="text-xs font-semibold">Các bước dự kiến</li>
             {expectedLabels.map((l) => (
               <li key={l} className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#FFB8D2]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#F5B3CB]" />
                 {l}
               </li>
             ))}
@@ -59,17 +59,17 @@ export const AgentStatusPanel: React.FC<AgentStatusPanelProps> = ({
       {!waiting && canRetry && (
         <button
           onClick={onRetry}
-          className="px-4 py-2 rounded-xl bg-[#FF6FA5] hover:bg-[#E04A86] text-white font-bold flex items-center gap-2 cursor-pointer"
+          className="px-4 py-2 rounded-xl bg-[#C73C78] hover:bg-[#A8305F] text-white font-semibold flex items-center gap-2 cursor-pointer"
         >
-          <RotateCw className="w-3.5 h-3.5" />
-          <span>Thử lại bước agent</span>
+          <RotateCw className="w-4 h-4" />
+          <span>Thử lại</span>
         </button>
       )}
 
       {!waiting && lastEvents.length > 0 && (
-        <details className="text-[#8B6275]">
-          <summary className="cursor-pointer font-semibold flex items-center gap-1.5 w-fit">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 inline" /> Các bước agent vừa chạy ({lastEvents.length})
+        <details className="text-[#75606F]">
+          <summary className="cursor-pointer font-medium flex items-center gap-1.5 w-fit">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 inline" /> Các bước vừa xử lý ({lastEvents.length})
           </summary>
           <ul className="mt-2 space-y-0.5 pl-5 list-disc">
             {lastEvents.map((e, i) => (

@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   Play,
+  Sprout,
+  Save,
   Download,
   Trash2,
   Upload,
@@ -24,6 +26,23 @@ interface HomeScreenProps {
 
 const errText = (e: unknown): string =>
   e instanceof ApiError ? e.detail : e instanceof Error ? e.message : 'Có lỗi không xác định.';
+
+const formatDateTime = (epochSeconds: number): string =>
+  new Date(epochSeconds * 1000).toLocaleString('vi-VN', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+
+const PART_LABELS: Record<string, string> = {
+  part1: 'Part 1',
+  part2_prepare: 'Part 2 · chuẩn bị',
+  part2: 'Part 2',
+  part3: 'Part 3',
+  assessment: 'đang chấm',
+};
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenSession, onDeleted }) => {
   const [bank, setBank] = useState<BankItemView[]>([]);
@@ -122,29 +141,29 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenSession, onDeleted
 
   const warnings: string[] = [];
   if (health && !health.descriptors_installed)
-    warnings.push('Chưa cài bộ band descriptors: máy chủ sẽ không tạo được phiên mới.');
+    warnings.push('Máy chủ chưa có bộ band descriptors nên chưa tạo được bài luyện mới. Hãy báo nhóm phụ trách.');
   if (health && !health.model_configured)
-    warnings.push('Chưa cấu hình model: agent không thể sinh câu hỏi Part 3 hoặc chấm bài.');
+    warnings.push('Máy chủ chưa kết nối mô hình AI nên chưa tạo được câu hỏi Part 3 và chưa chấm được bài.');
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8 animate-fade-in">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8 animate-fade-in">
       <input type="file" ref={fileInputRef} onChange={handleImport} accept=".json" className="hidden" />
 
       {/* Alerts */}
       {warnings.map((w) => (
-        <div key={w} className="p-4 bg-[#FFFDF7] border border-[#FFE499] rounded-2xl text-xs text-[#A66300] flex items-center gap-2.5">
+        <div key={w} className="p-4 bg-[#FFFDF7] border border-[#FFE499] rounded-2xl text-sm text-[#A66300] flex items-center gap-2.5">
           <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
           <span>{w}</span>
         </div>
       ))}
       {errorMessage && (
-        <div className="p-4 bg-[#FFF0F2] border border-[#FFB8C6] rounded-2xl text-xs text-red-800 flex items-center gap-2.5 animate-shake">
+        <div className="p-4 bg-[#FFF0F2] border border-[#FFB8C6] rounded-2xl text-sm text-red-800 flex items-center gap-2.5">
           <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
           <span>{errorMessage}</span>
         </div>
       )}
       {successMessage && (
-        <div className="p-4 bg-[#F2FBF5] border border-[#B3E8C3] rounded-2xl text-xs text-emerald-800 flex items-center gap-2.5">
+        <div className="p-4 bg-[#F2FBF5] border border-[#B3E8C3] rounded-2xl text-sm text-emerald-800 flex items-center gap-2.5">
           <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>{successMessage}</span>
         </div>
@@ -153,96 +172,93 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenSession, onDeleted
       {/* Session recovery */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-base sm:text-lg font-bold text-[#5B2B3F] flex items-center gap-2">
-            <span>💾</span>
-            <span>Quản lý & Khôi phục phiên làm bài</span>
-          </h2>
-          <span className="text-xs text-[#8B6275] flex items-center gap-1.5">
-            {busy && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-            Lưu trên máy chủ agent
+          <h2 className="font-display text-xl font-semibold text-[#45303F]">Phiên luyện tập của bạn</h2>
+          <span className="text-xs text-[#75606F] flex items-center gap-1.5">
+            {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+            Tự lưu trên máy chủ
           </span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {latestUnfinished ? (
-            <div className="lg:col-span-2 stationery-card rounded-2xl p-5 border-2 border-[#FFCCD9] bg-white relative overflow-hidden flex flex-col justify-between shadow-sm">
+            <div className="lg:col-span-2 rounded-2xl p-5 border border-[#F3E3E3] bg-white flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-xl bg-[#FFEBF3] text-[#E04A86] font-mono text-xs font-bold border border-[#FFCCD9]">
+                    <span className="px-2.5 py-1 rounded-full bg-[#FFF5F8] text-[#C73C78] text-xs font-semibold tabular-nums">
                       {latestUnfinished.code}
                     </span>
-                    <span className="text-xs font-bold text-[#5B2B3F]">
+                    <span className="text-sm font-semibold text-[#45303F]">
                       {MODE_LABELS[latestUnfinished.mode] ?? latestUnfinished.mode}
                     </span>
                   </div>
-                  <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                    Đang dang dở · {latestUnfinished.part}
+                  <span className="text-xs font-medium text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full">
+                    Chưa xong · {PART_LABELS[latestUnfinished.part] ?? latestUnfinished.part}
                   </span>
                 </div>
-                <div className="text-xs text-[#5B2B3F] space-y-1">
-                  <p className="font-semibold text-sm">Chủ đề: {latestUnfinished.topic}</p>
-                  <div className="flex flex-wrap gap-4 text-[#8B6275] pt-1">
+                <div className="text-sm text-[#45303F] space-y-1">
+                  <p className="font-semibold">Chủ đề: {latestUnfinished.topic}</p>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-[#75606F] pt-1">
                     <span>
                       Tiến độ:{' '}
-                      <strong className="text-[#5B2B3F]">
+                      <strong className="font-semibold tabular-nums text-[#45303F]">
                         {latestUnfinished.answered}/{latestUnfinished.total} câu
                       </strong>
                     </span>
                     <span>
                       Lưu lúc:{' '}
-                      <strong className="text-[#5B2B3F]">
-                        {new Date(latestUnfinished.updated_at * 1000).toLocaleString('vi-VN')}
+                      <strong className="font-semibold tabular-nums text-[#45303F]">
+                        {formatDateTime(latestUnfinished.updated_at)}
                       </strong>
                     </span>
                   </div>
                 </div>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-4 mt-3 border-t border-[#FFE0EC]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-4 mt-3 border-t border-[#F3E3E3]">
                 <button
                   onClick={() => handleOpen(latestUnfinished)}
                   disabled={busy}
-                  className="px-5 py-2.5 rounded-xl bg-[#FF6FA5] hover:bg-[#E04A86] disabled:opacity-50 text-white text-xs font-bold flex items-center gap-2 transition-all shadow-sm active:scale-95 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#C73C78] hover:bg-[#A8305F] disabled:opacity-50 text-white text-sm font-semibold flex items-center gap-2 transition-colors cursor-pointer"
                 >
-                  <Play className="w-3.5 h-3.5 fill-current" />
+                  <Play className="w-4 h-4" />
                   <span>Tiếp tục làm bài</span>
                 </button>
                 <div className="flex items-center gap-2">
                   <a
                     href={api.exportUrl(latestUnfinished.session_id)}
                     download
-                    className="px-3 py-2 rounded-xl bg-[#FFF5F9] hover:bg-[#FFE0EC] border border-[#FFCCD9] text-xs font-semibold text-[#5B2B3F] flex items-center gap-1.5 transition-colors"
+                    className="px-3 py-2 rounded-xl bg-white hover:bg-[#FFF5F8] border border-[#F3E3E3] text-sm font-medium text-[#45303F] flex items-center gap-1.5 transition-colors"
                     title="Tải tệp .json để sao lưu"
                   >
-                    <Download className="w-3.5 h-3.5 text-[#FF6FA5]" />
+                    <Download className="w-4 h-4 text-[#75606F]" />
                     <span>Tải về (.json)</span>
                   </a>
                   <button
                     onClick={() => handleDelete(latestUnfinished)}
                     disabled={busy}
-                    className="px-3 py-2 rounded-xl hover:bg-red-50 border border-transparent hover:border-red-200 text-xs font-semibold text-red-600 flex items-center gap-1.5 transition-colors"
+                    className="px-3 py-2 rounded-xl hover:bg-red-50 text-sm font-medium text-red-600 flex items-center gap-1.5 transition-colors"
                     title="Xóa phiên này"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-4 h-4" />
                     <span>Xóa</span>
                   </button>
                 </div>
               </div>
             </div>
           ) : (
-            <div className="lg:col-span-2 stationery-card rounded-2xl bg-white border border-[#FFE0EC] flex items-center justify-center text-center p-6 text-xs text-[#8B6275]">
-              <div className="space-y-1">
-                <span className="text-2xl">🌱</span>
-                <p className="font-semibold text-[#5B2B3F]">Chưa có bài thi dang dở</p>
-                <p>Hãy chọn một trong 4 chế độ bên dưới để bắt đầu phòng thi IELTS!</p>
+            <div className="lg:col-span-2 rounded-2xl bg-white border border-[#F3E3E3] flex items-center justify-center text-center p-6 text-sm text-[#75606F]">
+              <div className="space-y-1 flex flex-col items-center">
+                <Sprout className="w-6 h-6 text-[#C73C78]" aria-hidden="true" />
+                <p className="font-semibold text-[#45303F]">Chưa có bài luyện nào đang làm dở</p>
+                <p>Chọn bộ đề và một chế độ bên dưới để bắt đầu.</p>
               </div>
             </div>
           )}
 
-          <div className="stationery-card rounded-2xl p-5 bg-white border border-[#FFE0EC] space-y-4 flex flex-col justify-between shadow-sm">
+          <div className="rounded-2xl p-5 bg-white border border-[#F3E3E3] space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#8B6275] flex items-center gap-1.5">
-                <KeyRound className="w-4 h-4 text-[#FF6FA5]" />
+              <h3 className="text-sm font-semibold text-[#45303F] flex items-center gap-1.5">
+                <KeyRound className="w-4 h-4 text-[#75606F]" />
                 <span>Khôi phục bằng mã phiên</span>
               </h3>
               <form onSubmit={handleResumeByCode} className="flex gap-2">
@@ -251,31 +267,31 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenSession, onDeleted
                   value={resumeCode}
                   onChange={(e) => setResumeCode(e.target.value)}
                   placeholder="Mã phiên (SP-XXXX)"
-                  className="w-full px-3 py-2 rounded-xl bg-[#FFF9FC] border border-[#FFCCD9] text-xs font-mono font-bold text-[#5B2B3F] focus:outline-none focus:ring-2 focus:ring-[#FF6FA5] uppercase placeholder:font-sans placeholder:font-normal placeholder:text-gray-400"
+                  className="w-full px-3 py-2 rounded-xl bg-white border border-[#F3E3E3] text-sm font-semibold tabular-nums text-[#45303F] focus:outline-none focus:ring-2 focus:ring-[#C73C78] uppercase placeholder:normal-case placeholder:font-normal placeholder:text-[#75606F]/70"
                 />
                 <button
                   type="submit"
                   disabled={busy}
-                  className="px-3.5 py-2 rounded-xl bg-[#FF6FA5] hover:bg-[#E04A86] disabled:opacity-50 text-white text-xs font-bold shrink-0 transition-colors cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-[#C73C78] hover:bg-[#A8305F] disabled:opacity-50 text-white text-sm font-semibold shrink-0 transition-colors cursor-pointer"
                 >
                   Mở phiên
                 </button>
               </form>
             </div>
-            <div className="pt-3 border-t border-[#FFE0EC] flex items-center justify-between gap-2">
+            <div className="pt-3 border-t border-[#F3E3E3] flex items-center justify-between gap-2">
               <button
                 onClick={() => fileInputRef.current?.click()}
                 disabled={busy}
-                className="w-1/2 py-2 px-2.5 rounded-xl bg-[#FFF5F9] hover:bg-[#FFE0EC] border border-[#FFCCD9] text-[11px] font-semibold text-[#5B2B3F] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="flex-1 py-2 px-2.5 rounded-xl bg-white hover:bg-[#FFF5F8] border border-[#F3E3E3] text-sm font-medium text-[#45303F] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
-                <Upload className="w-3.5 h-3.5 text-[#FF6FA5]" />
-                <span>Nhập từ .json</span>
+                <Upload className="w-4 h-4 text-[#75606F]" />
+                <span className="whitespace-nowrap">Nhập .json</span>
               </button>
               <button
                 onClick={() => setShowHistory(true)}
-                className="w-1/2 py-2 px-2.5 rounded-xl bg-[#FFF5F9] hover:bg-[#FFE0EC] border border-[#FFCCD9] text-[11px] font-semibold text-[#5B2B3F] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="flex-1 py-2 px-2.5 rounded-xl bg-white hover:bg-[#FFF5F8] border border-[#F3E3E3] text-sm font-medium text-[#45303F] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
-                <History className="w-3.5 h-3.5 text-[#E04A86]" />
+                <History className="w-4 h-4 text-[#75606F]" />
                 <span>Lịch sử ({sessions.length})</span>
               </button>
             </div>
@@ -284,22 +300,22 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenSession, onDeleted
       </section>
 
       {/* Bank selection */}
-      <section className="stationery-card rounded-2xl p-4 bg-white border border-[#FFE0EC] space-y-3">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <section className="rounded-2xl p-4 bg-white border border-[#F3E3E3] space-y-3">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#FFEBF3] flex items-center justify-center text-[#E04A86]">
-              <BookOpen className="w-4 h-4" />
+            <div className="w-9 h-9 rounded-full bg-[#FFF5F8] flex items-center justify-center text-[#C73C78]">
+              <BookOpen className="w-4 h-4" aria-hidden="true" />
             </div>
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#5B2B3F]">Bộ đề luyện tập</h3>
-              <p className="text-[11px] text-[#8B6275]">Chọn chủ đề từ ngân hàng đề của máy chủ ({bank.length} bộ)</p>
+              <h3 className="text-sm font-semibold text-[#45303F]">Bộ đề luyện tập</h3>
+              <p className="text-xs text-[#75606F]">Chọn một chủ đề ({bank.length} bộ đề)</p>
             </div>
           </div>
           <select
             value={selectedItemId}
             onChange={(e) => setSelectedItemId(e.target.value)}
             disabled={bank.length === 0}
-            className="w-full sm:w-auto min-w-70 px-3.5 py-2 rounded-xl bg-[#FFF9FC] border border-[#FFCCD9] text-xs font-semibold text-[#5B2B3F] focus:outline-none focus:ring-2 focus:ring-[#FF6FA5] cursor-pointer"
+            className="w-full sm:w-auto min-w-70 px-3.5 py-2 rounded-xl bg-white border border-[#F3E3E3] text-sm font-medium text-[#45303F] focus:outline-none focus:ring-2 focus:ring-[#C73C78] cursor-pointer"
           >
             {bank.map((b) => (
               <option key={b.item_id} value={b.item_id}>
@@ -309,7 +325,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenSession, onDeleted
           </select>
         </div>
         {selectedItem?.verification === 'pending_human_review' && (
-          <p className="text-[11px] text-[#A66300] bg-[#FFFDF7] border border-[#FFE499] rounded-xl px-3 py-2">
+          <p className="text-xs text-[#A66300] bg-[#FFFDF7] border border-[#FFE499] rounded-xl px-3 py-2">
             Bộ đề nháp do AI biên soạn, đang chờ nhóm rà soát
           </p>
         )}
@@ -318,11 +334,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenSession, onDeleted
       {/* Modes */}
       <section className="space-y-4">
         <div>
-          <h2 className="text-base sm:text-lg font-bold text-[#5B2B3F] flex items-center gap-2">
-            <span>🎯</span>
-            <span>Chọn 1 trong 4 Chế độ luyện tập</span>
-          </h2>
-          <p className="text-xs text-[#8B6275]">Tùy chỉnh nhịp độ luyện tập linh hoạt theo quỹ thời gian của bạn</p>
+          <h2 className="font-display text-xl font-semibold text-[#45303F]">Chọn chế độ luyện tập</h2>
+          <p className="text-sm text-[#75606F]">Làm cả bài hoặc luyện riêng từng phần.</p>
         </div>
         <ModeCards disabled={busy || !selectedItemId} onStart={handleStart} />
       </section>

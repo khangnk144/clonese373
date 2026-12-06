@@ -25,7 +25,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task1",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_002",
@@ -53,7 +62,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task2",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_003",
@@ -81,7 +99,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task2",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_004",
@@ -109,7 +136,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task2",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_005",
@@ -137,7 +173,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task1",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_006",
@@ -165,7 +210,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task2",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_007",
@@ -193,7 +247,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task2",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_008",
@@ -221,7 +284,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task2",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_009",
@@ -249,7 +321,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task2",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_010",
@@ -277,7 +358,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task1",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_011",
@@ -305,7 +395,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task1",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_012",
@@ -333,7 +432,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task2",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_013",
@@ -361,7 +469,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task1",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_014",
@@ -389,7 +506,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task2",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_015",
@@ -417,7 +543,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task2",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_016",
@@ -445,7 +580,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task1",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_017",
@@ -473,7 +617,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task2",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_018",
@@ -501,7 +654,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task1",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_019",
@@ -529,7 +691,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task1",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_020",
@@ -557,7 +728,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task2",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_021",
@@ -585,7 +765,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task2",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_022",
@@ -613,7 +802,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task2",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_023",
@@ -641,7 +839,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task2",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_024",
@@ -669,7 +876,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task1",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_025",
@@ -697,7 +913,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task1",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_026",
@@ -725,7 +950,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task1",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_027",
@@ -753,7 +987,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task2",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_028",
@@ -781,7 +1024,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task1",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_029",
@@ -809,7 +1061,16 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task1",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     },
     {
         "essay_id": "kaggle_030",
@@ -837,6 +1098,15 @@
             "Grammatical_Range_Accuracy": null,
             "Overall": null
         },
-        "human_notes": ""
+        "human_notes": "",
+        "task_type": "task1",
+        "source_dataset": "Kaggle: IELTS Writing Scored Essays Dataset (Ibrahim Mazlum, 2023) — nhận diện từ cột/nội dung, chưa đối chiếu từng dòng",
+        "source_url": "https://www.kaggle.com/datasets/mazlumi/ielts-writing-scored-essays-dataset",
+        "license": "unknown — trang Kaggle không nêu giấy phép",
+        "label_source": "unknown — trang Kaggle không nêu ai chấm hay chấm bằng cách nào; chỉ có điểm Overall",
+        "label_status": "external_unverified",
+        "task_type_note": "task_type do nhóm suy ra từ đề bài (từ khóa graph/chart/table/diagram/process), không phải nhãn gốc",
+        "rater": null,
+        "label_url": null
     }
 ]

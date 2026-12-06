@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "note": "Danh mục nguồn bài mẫu cho kho phát hiện đạo văn UC-02 (check_plagiarism). Chạy: python scripts/bootstrap_writing_corpus.py. Kho thật được ghi vào runtime/corpus/writing_samples.json (không đưa vào git). Chỉ thêm bài có giấy phép cho phép dùng lại và có URL; KHÔNG dùng nội dung Cambridge hoặc nội dung thương mại; KHÔNG tự bịa nguồn.",
+  "self_written": "data/corpus/self_written_samples.json",
+  "allowed_licenses": ["CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "CC-BY-3.0", "CC-BY-SA-3.0", "public-domain"],
+  "sources": [],
+  "_template_do_not_use": {
+    "doc_id": "pub-t2-0001",
+    "task_type": "task2",
+    "url": "https://example.org/PLACEHOLDER-điền-URL-thật",
+    "license": "CC-BY-4.0",
+    "attribution": "Tác giả, tên trang (điền khi thêm nguồn thật)",
+    "added_by": "tên thành viên nhóm",
+    "added_at": "YYYY-MM-DD"
+  }
+}

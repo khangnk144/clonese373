@@ -12,26 +12,13 @@ export type UsecaseId =
 
 export type SkillName = 'listening' | 'reading' | 'writing' | 'speaking';
 
-// UC-01
-export interface SkillPlacement {
-  skill: SkillName;
-  band_estimate: number;
-  band_range: [number, number];
-  confidence: 'low' | 'medium' | 'high';
-  evidence: string;
-}
-
-export interface PlacementResult {
-  skills: SkillPlacement[];
-  overall_estimate: number;
-  items_answered: number;
-  path: string[]; // e.g. ["mid", "high", "high"]
-  recommended_focus: string[];
-  disclaimer: string;
-}
+// UC-01 types live in ./placement (re-exported here so existing imports keep working)
+export * from './placement';
 
 // UC-02 types live in ./writing (re-exported here so existing imports keep working)
 export * from './writing';
+import type { BandReview, TraceEvent } from './index';
+import type { WritingAssessment, WritingCriterionId, WritingTaskType } from './writing';
 
 // UC-06
 export interface SRSCard {
@@ -96,6 +83,138 @@ export interface CoordinationTraceEvent {
   action: string;
   details: string;
   timestamp: string;
+}
+
+// UC-07 (mirrors agent/panel/models.py; the UI never derives bands, the diff or the final)
+export type PanelStatus = 'consensus' | 'moderated' | 'escalated_to_teacher' | 'failed';
+export type PanelEscalationCode =
+  | 'moderator_requested'
+  | 'off_topic_disagreement'
+  | 'moderator_invalid'
+  | 'possible_manipulation';
+
+export interface PanelUsage {
+  calls: number;
+  prompt_tokens: number | null;
+  completion_tokens: number | null;
+  cost_usd: number | null;
+  latency_ms: number;
+}
+
+export interface PanelExaminerResult {
+  examiner_id: 'A' | 'B';
+  role: string;
+  model: string;
+  prompt_version: string;
+  input_sha256: string;
+  user_input_sha256: string;
+  run_id: string;
+  overall_band: number | null; // null while the score awaits teacher review
+  criteria_bands: Record<string, number>;
+  off_topic_signal: boolean;
+  usage: PanelUsage;
+  /** WritingAssessment without `essay`: evidence offsets refer to PanelRun.essay. */
+  assessment: Omit<WritingAssessment, 'essay'>;
+}
+
+export interface PanelDisagreement {
+  overall_diff: number;
+  max_criterion_diff: number;
+  criterion_diffs: Record<string, number>;
+  off_topic_disagreement: boolean;
+  triggered: boolean;
+  reasons: string[];
+}
+
+export interface PanelModeratorCriterion {
+  criterion: WritingCriterionId;
+  band: number;
+  out_of_range_justification: string | null;
+}
+
+export interface PanelCitation {
+  examiner: 'A' | 'B';
+  criterion: WritingCriterionId;
+  evidence_index: number;
+  quote: string;
+  start_char: number;
+  end_char: number;
+}
+
+export interface PanelModeratorOutput {
+  decision: 'resolved' | 'escalate_to_teacher';
+  valid: boolean;
+  rationale: string | null;
+  escalate_reason: string | null;
+  criteria: PanelModeratorCriterion[];
+  citations: PanelCitation[];
+  out_of_range: string[];
+  final_bands: Record<string, number> | null;
+  final_overall: number | null;
+  repairs: number;
+  model: string;
+  prompt_version: string;
+  run_id: string;
+  usage: PanelUsage;
+  validation_error: string | null;
+}
+
+export interface PanelProvisionalScores {
+  overall_band: number;
+  criteria: Record<string, number>;
+}
+
+export interface PanelResult {
+  run_id: string;
+  item_id: string;
+  task_type: WritingTaskType;
+  status: PanelStatus;
+  examiners: PanelExaminerResult[];
+  disagreement: PanelDisagreement | null;
+  moderator_called: boolean;
+  moderator: PanelModeratorOutput | null;
+  final_bands: Record<string, number> | null;
+  final_overall: number | null;
+  final_source: 'consensus_mean' | 'moderator' | null;
+  band_review?: BandReview;
+  escalation: { code: PanelEscalationCode; detail: string } | null;
+  provisional: {
+    label: string;
+    examiner_a: PanelProvisionalScores;
+    examiner_b: PanelProvisionalScores;
+    moderator: PanelProvisionalScores | null;
+  } | null;
+  needs_teacher_review: boolean;
+  flags: string[];
+  cost: {
+    calls: number;
+    prompt_tokens: number | null;
+    completion_tokens: number | null;
+    estimated_usd: number | null;
+    wall_ms: number;
+    per_call: Record<string, PanelUsage>;
+  } | null;
+  disclaimer: string;
+  error: string | null;
+}
+
+export interface PanelRun {
+  run_id: string;
+  item_id: string;
+  bank_item: Record<string, unknown>;
+  bank_version: string;
+  essay: string;
+  from_attempt_id: string | null;
+  status: 'pending' | PanelStatus;
+  created_at: number;
+  checks: Record<string, unknown> | null;
+  result: PanelResult | null;
+  error: string | null;
+}
+
+export interface PanelRunResult {
+  run: PanelRun;
+  events: TraceEvent[];
 }
 
 // UC-09

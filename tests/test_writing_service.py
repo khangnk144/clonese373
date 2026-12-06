@@ -58,8 +58,8 @@ def test_completed_result_carries_provenance_and_versions(tmp_path):
     assert result["run_id"] == attempt.run_ids[-1] and result["descriptor_version"] == "testonly"
     assert result["prompt_version"].startswith("writing-")
     assert result["bank_provenance"] == {
-        "item_id": essays.T1_ITEM, "version": attempt.bank_version, "source": "llm_generated",
-        "verification": "pending_human_review"}
+        "item_id": essays.T1_ITEM, "version": attempt.bank_version, "source": "llm_generated_verified",
+        "verification": "approved"}
     assert result["disclaimer"].startswith("Điểm ước lượng")
     assert [c["criterion"] for c in result["criteria"]][0] == "task_achievement"
     assert service.store.get(attempt.attempt_id).assessment == result

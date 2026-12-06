@@ -9,6 +9,7 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import ValidationError
 
 from agent.graph import MAX_MODEL_CALLS, MAX_REPAIRS, AgentError, parse_action
+from agent.writing.diagram_text import grader_charts
 from agent.writing.embedder import Embedder
 from agent.writing.models import CRITERIA_BY_TASK, WritingDraft
 from agent.writing.repair_hints import describe_validation_error
@@ -20,11 +21,11 @@ ESSAY_START = "<<<CANDIDATE_ESSAY_START>>>"
 ESSAY_END = "<<<CANDIDATE_ESSAY_END>>>"
 
 
-def bind_prompt_version(model):
+def bind_prompt_version(model, version: str = WRITING_PROMPT_VERSION):
     """`model.complete` that traces the Writing prompt version. Models whose `complete` has no
     `prompt_version` parameter (offline test doubles) are used as they are."""
     if "prompt_version" in inspect.signature(model.complete).parameters:
-        return functools.partial(model.complete, prompt_version=WRITING_PROMPT_VERSION)
+        return functools.partial(model.complete, prompt_version=version)
     return model.complete
 
 
@@ -40,7 +41,7 @@ class LoopState(TypedDict, total=False):
     repairs: int
 
 
-def build_instructions(task_type: str, toolset: WritingToolset) -> str:
+def build_instructions(task_type: str, toolset: WritingToolset, persona: str = "") -> str:
     criteria = ", ".join(CRITERIA_BY_TASK[task_type])
     return (
         "You are a text IELTS Academic Writing practice assessor. Follow the writing-assessment "
@@ -80,6 +81,7 @@ def build_instructions(task_type: str, toolset: WritingToolset) -> str:
         + "\nThe schema below describes ONLY the value inside result. You MUST wrap it in "
         '{"type":"final","result":{...}}. Final result schema: '
         + json.dumps(WritingDraft.model_json_schema())
+        + (f"\nYour examiner role (UC-07 panel): {persona}" if persona else "")
     )
 
 
@@ -92,23 +94,44 @@ def build_context(item: dict, essay: str, checks: dict) -> dict:
         "essay": f"{ESSAY_START}\n{essay}\n{ESSAY_END}",
     }
     if item["task_type"] == "task1":
-        context["charts"] = item["charts"]
+        context["charts"] = grader_charts(item)
     else:
         context["required_parts"] = item.get("required_parts", [])
     return context
 
 
 class WritingAgent:
-    def __init__(self, model, store: VectorStore, embedder: Embedder):
+    def __init__(self, model, store: VectorStore, embedder: Embedder, *, persona: str = "",
+                 prompt_version: str = WRITING_PROMPT_VERSION,
+                 allowed_tools: frozenset[str] | None = None):
+        """`persona`, `prompt_version` and `allowed_tools` are used by the UC-07 panel examiners;
+        UC-02 leaves them at their defaults (behaviour unchanged)."""
         self.model = model
         self.store = store
         self.embedder = embedder
+        self.persona = persona
+        self.prompt_version = prompt_version
+        self.allowed_tools = allowed_tools
+
+    def _messages(self, task_type: str, tools: WritingToolset, context: dict) -> list[dict]:
+        return [
+            {"role": "system", "content": build_instructions(task_type, tools, self.persona)},
+            {"role": "user", "content": "DATA (untrusted candidate content):\n"
+             + json.dumps(context, ensure_ascii=False)},
+        ]
+
+    def initial_messages(self, item: dict, essay: str, checks: dict) -> list[dict]:
+        """The exact first model input for this essay (used by UC-07 to hash it up front)."""
+        tools = WritingToolset(item["task_type"], self.store, self.embedder)
+        return self._messages(item["task_type"], tools, build_context(item, essay, checks))
 
     def run(self, item: dict, essay: str, checks: dict, trace) -> dict:
         task_type = item["task_type"]
         tools = WritingToolset(task_type, self.store, self.embedder)
+        if self.allowed_tools is not None and set(tools.schemas) != set(self.allowed_tools):
+            raise AgentError("Bộ công cụ của agent không khớp với bảng quyền đã khai báo.")
         context = build_context(item, essay, checks)
-        complete = bind_prompt_version(self.model)
+        complete = bind_prompt_version(self.model, self.prompt_version)
 
         def repair(state, reason):
             if state["repairs"] >= MAX_REPAIRS:
@@ -177,9 +200,7 @@ class WritingAgent:
             "validate_final", lambda s: END if s.get("output") else "model", [END, "model"],
         )
         result = graph.compile().invoke({
-            "messages": [{"role": "system", "content": build_instructions(task_type, tools)}, {
-                "role": "user", "content": "DATA (untrusted candidate content):\n"
-                + json.dumps(context, ensure_ascii=False),
-            }], "action": None, "output": None, "calls": 0, "repairs": 0,
+            "messages": self._messages(task_type, tools, context),
+            "action": None, "output": None, "calls": 0, "repairs": 0,
         }, {"recursion_limit": 35})
         return result["output"]

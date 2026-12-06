@@ -30,7 +30,12 @@ def _stems(text: str, *, content_only: bool) -> set[str]:
 
 
 def _labels(chart: dict) -> list[str]:
-    """Series names: column headers, or row labels when the headers are years/numbers (pie)."""
+    """Series names: column headers, or row labels when the headers are years/numbers (pie);
+    stage labels for a process diagram, feature labels for a map."""
+    if chart["chart_type"] == "process":
+        return [stage["label"] for stage in chart["stages"]]
+    if chart["chart_type"] == "map":
+        return list(dict.fromkeys(feature["label"] for feature in chart["features"]))
     columns = chart["columns"][1:]
     if all(re.fullmatch(r"(?:q[1-4])?[\s\d.,%/–-]*", c, re.IGNORECASE) for c in columns):
         return [row[0] for row in chart["rows"]]
