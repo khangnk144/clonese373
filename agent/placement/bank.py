@@ -96,9 +96,8 @@ def _group_of(stim: dict, question_id: str) -> dict | None:
 
 
 def _item(skill: str, stim: dict, q: dict, level: str, group: dict | None) -> dict:
-    instruction = q.get("task_instruction") or (group or {}).get("instruction")
     return {"item_id": q["question_id"], "skill": skill, "question_type": q["question_type"],
-            "prompt": " ".join(filter(None, (instruction, q["question_text"]))),
+            "prompt": q["question_text"],
             "options": q.get("options"), "word_limit": q.get("word_limit"),
             "answer_key": q.get("answer_key"), "accepted_answers": q.get("accepted_answers", []),
             "difficulty": level, "stimulus_id": stim["item_id"]}
