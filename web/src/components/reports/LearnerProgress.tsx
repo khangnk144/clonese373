@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Loader2, Trash2 } from 'lucide-react';
 import { PippiMascot } from '../PippiMascot';
+import { AccountSummaryCard } from '../AccountSummaryCard';
 import { ApiError } from '../../services/api-client';
 import { authApi } from '../../services/auth-api';
 import type { MyRecord } from '../../services/auth-api';
@@ -14,7 +15,7 @@ import { formatDate, formatTime, SKILL_NAMES, taskLabel } from './report-labels'
 const CONFIRM_PHRASE = 'XOA DU LIEU';
 
 /** Learner screen of UC-10 ("Tiến bộ của tôi"): published weekly reports, own live scores, own data. */
-export const LearnerProgress: React.FC = () => {
+export const LearnerProgress: React.FC<{ onNavigateToPractice: () => void }> = ({ onNavigateToPractice }) => {
   const [reports, setReports] = useState<ReportSummary[]>([]);
   const [detail, setDetail] = useState<StoredReport | null>(null);
   const [records, setRecords] = useState<MyRecord[]>([]);
@@ -77,68 +78,86 @@ export const LearnerProgress: React.FC = () => {
 
   const sorted = [...records].sort((a, b) => b.created_at - a.created_at);
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
-      <header className="space-y-1.5">
-        <h1 className="font-display text-2xl font-bold text-[#45303F]">Tiến bộ của tôi</h1>
-        <p className="text-sm text-[#75606F]">Báo cáo tuần chỉ hiện sau khi giáo viên đã duyệt và xuất bản.</p>
-        <Disclaimer text={disclaimer} />
+    <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
+      <header className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_220px] sm:items-start">
+        <div className="space-y-1.5">
+          <h1 className="font-display text-2xl font-bold text-[#45303F]">Tiến bộ của tôi</h1>
+          <p className="text-sm text-[#75606F]">Báo cáo tuần chỉ hiện sau khi giáo viên đã duyệt và xuất bản.</p>
+          <Disclaimer text={disclaimer} />
+        </div>
+        <AccountSummaryCard
+          description="Hệ thống và củng cố từ vựng đã học"
+          actionLabel="Ôn tập"
+          onActionClick={onNavigateToPractice}
+        />
       </header>
       <ErrorNote message={error} />
       {deleted && <p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">{deleted}</p>}
 
-      <section className="space-y-2">
-        <h2 className="font-display text-lg font-semibold text-[#45303F]">Báo cáo tuần đã xuất bản</h2>
-        {reports.length === 0 ? (
-          <div className="flex items-center gap-3 rounded-2xl border border-[#F3E3E3] bg-white p-5">
-            <PippiMascot mood="thinking" size={56} />
-            <p className="text-sm text-[#75606F]">
-              Chưa có báo cáo tuần nào. Khi giáo viên duyệt điểm và xuất bản, báo cáo sẽ hiện ở đây.
-            </p>
-          </div>
-        ) : (
-          <ul className="flex flex-wrap gap-2">
-            {reports.map((r) => (
-              <li key={r.report_id}>
-                <button type="button" onClick={() => open(r.report_id)}
-                  className={`cursor-pointer rounded-xl border px-3 py-2 text-sm font-semibold ${detail?.report_id === r.report_id ? 'border-[#C73C78] bg-[#FFF5F8]' : 'border-[#F3E3E3] bg-white hover:bg-[#FFF5F8]'} text-[#45303F]`}>
-                  Tuần {formatDate(r.week_start)}
-                  {r.overall !== null && <span className="ml-2 tabular-nums">{r.overall.toFixed(1)}</span>}
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-        {detail?.report && <ReportView report={detail.report} />}
-      </section>
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1fr)]">
+        <section aria-labelledby="learner-scores-title" className="min-w-0 space-y-3 rounded-2xl border border-[#F3E3E3] bg-white p-5">
+          <h2 id="learner-scores-title" className="font-display text-lg font-semibold text-[#45303F]">Điểm của tôi</h2>
+          {sorted.length === 0 ? (
+            <p className="text-sm text-[#75606F]">Chưa có bài nào được chấm.</p>
+          ) : (
+            <ul className="divide-y divide-[#F3E3E3]">
+              {sorted.map((r) => (
+                <li key={r.record_id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm text-[#45303F]">
+                  <span>
+                    <span className="font-semibold">{SKILL_NAMES[r.skill]}</span>
+                    {r.task ? ` · ${taskLabel(r.task)}` : ''}
+                    <span className="block text-xs text-[#75606F]">{formatTime(r.created_at)}</span>
+                  </span>
+                  <span className="flex flex-col items-end gap-1">
+                    <BandChip band={r.visible_band} source={r.band_source} />
+                    {r.review_status === 'pending' && (
+                      <span className="text-xs text-[#75606F]">Điểm sẽ hiện sau khi giáo viên duyệt.</span>
+                    )}
+                    {r.teacher_note && <span className="max-w-xs text-right text-xs text-[#75606F]">Giáo viên: {r.teacher_note}</span>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
 
-      <section className="space-y-2">
-        <h2 className="font-display text-lg font-semibold text-[#45303F]">Điểm của tôi</h2>
-        {sorted.length === 0 ? (
-          <p className="rounded-2xl border border-[#F3E3E3] bg-white p-5 text-sm text-[#75606F]">Chưa có bài nào được chấm.</p>
-        ) : (
-          <ul className="divide-y divide-[#F3E3E3] rounded-2xl border border-[#F3E3E3] bg-white px-5">
-            {sorted.map((r) => (
-              <li key={r.record_id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm text-[#45303F]">
-                <span>
-                  <span className="font-semibold">{SKILL_NAMES[r.skill]}</span>
-                  {r.task ? ` · ${taskLabel(r.task)}` : ''}
-                  <span className="block text-xs text-[#75606F]">{formatTime(r.created_at)}</span>
-                </span>
-                <span className="flex flex-col items-end gap-1">
-                  <BandChip band={r.visible_band} source={r.band_source} />
-                  {r.review_status === 'pending' && (
-                    <span className="text-xs text-[#75606F]">Điểm sẽ hiện sau khi giáo viên duyệt.</span>
-                  )}
-                  {r.teacher_note && <span className="max-w-xs text-right text-xs text-[#75606F]">Giáo viên: {r.teacher_note}</span>}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+        <AssistantBox
+          ask={reportsApi.askMe}
+          placeholder="Ví dụ: Tuần này điểm Writing của tôi thế nào?"
+          suggestions={[
+            'Tóm tắt điểm của tôi tuần này',
+            'Kỹ năng nào nên ưu tiên luyện?',
+            'Gợi ý mục tiêu học tập tuần tới',
+          ]}
+        />
 
-      <AssistantBox ask={reportsApi.askMe} placeholder="Ví dụ: Tuần này điểm Writing của tôi thế nào?"
-        hint="Trợ lý chỉ trả lời về dữ liệu của chính bạn. Hỏi về học viên khác sẽ bị từ chối." />
+        <section aria-labelledby="learner-progress-title" className="min-w-0 space-y-3 rounded-2xl border border-[#F3E3E3] bg-white p-5">
+          <h2 id="learner-progress-title" className="font-display text-lg font-semibold text-[#45303F]">Báo cáo tiến độ</h2>
+          {reports.length === 0 ? (
+            <div className="flex items-center gap-3">
+              <PippiMascot mood="thinking" size={56} />
+              <p className="text-sm text-[#75606F]">
+                Chưa có báo cáo tuần nào. Khi giáo viên duyệt điểm và xuất bản, báo cáo sẽ hiện ở đây.
+              </p>
+            </div>
+          ) : (
+            <>
+              <ul className="flex flex-wrap gap-2">
+                {reports.map((r) => (
+                  <li key={r.report_id}>
+                    <button type="button" onClick={() => open(r.report_id)}
+                      className={`cursor-pointer rounded-xl border px-3 py-2 text-sm font-semibold ${detail?.report_id === r.report_id ? 'border-[#C73C78] bg-[#FFF5F8]' : 'border-[#F3E3E3] bg-white hover:bg-[#FFF5F8]'} text-[#45303F]`}>
+                      Tuần {formatDate(r.week_start)}
+                      {r.overall !== null && <span className="ml-2 tabular-nums">{r.overall.toFixed(1)}</span>}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              {detail?.report && <ReportView report={detail.report} />}
+            </>
+          )}
+        </section>
+      </div>
 
       <section className="space-y-2 rounded-2xl border border-[#F3E3E3] bg-white p-5">
         <h2 className="font-display text-lg font-semibold text-[#45303F]">Xoá dữ liệu của tôi</h2>

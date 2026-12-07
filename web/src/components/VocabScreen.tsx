@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import type { SrsAddedCard, SrsCard, SrsNext, SrsReviewResult, SrsStats } from '../types';
 import { api, ApiError } from '../services/api-client';
+import { AccountSummaryCard } from './AccountSummaryCard';
 import { SrsTracePanel } from './SrsTracePanel';
 import { SrsTopicPicker } from './SrsTopicPicker';
 
@@ -20,7 +21,7 @@ const LABEL: Record<SrsReviewResult['label'], { text: string; cls: string }> = {
 
 const message = (e: unknown) => (e instanceof ApiError || e instanceof Error ? e.message : 'Có lỗi xảy ra.');
 
-export const VocabScreen: React.FC = () => {
+export const VocabScreen: React.FC<{ onNavigateToProgress: () => void }> = ({ onNavigateToProgress }) => {
   const [tab, setTab] = useState<Tab>('review');
   // Đang tạo thẻ hàng loạt: chuyển tab sẽ huỷ giao diện và làm mất trạng thái từng từ.
   const [locked, setLocked] = useState(false);
@@ -41,15 +42,24 @@ export const VocabScreen: React.FC = () => {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-5">
       <div className="rounded-3xl border border-[#FFE0EC] bg-gradient-to-r from-[#FFF5F9] via-[#FFEBF3] to-[#FFF0F5] p-6">
-        <span className="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-white/80 border border-[#FFCCD9] text-[#E04A86]">
-          📚 Ôn từ vựng lặp ngắt quãng
-        </span>
-        <h1 className="mt-2 text-2xl font-extrabold text-[#5B2B3F]">
-          Ôn từ vựng với <span className="text-[#E04A86]">SM-2</span>
-        </h1>
-        <p className="text-sm text-[#8B6275]">
-          Lịch ôn do máy chủ tính bằng thuật toán SM-2 (không do LLM tính). Thẻ lưu bền vững qua các lần mở app.
-        </p>
+        <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_220px] sm:items-start">
+          <div>
+            <span className="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-white/80 border border-[#FFCCD9] text-[#E04A86]">
+              📚 Ôn từ vựng lặp ngắt quãng
+            </span>
+            <h1 className="mt-2 text-2xl font-extrabold text-[#5B2B3F]">
+              Ôn từ vựng với <span className="text-[#E04A86]">SM-2</span>
+            </h1>
+            <p className="text-sm text-[#8B6275]">
+              Lịch ôn do máy chủ tính bằng thuật toán SM-2 (không do LLM tính). Thẻ lưu bền vững qua các lần mở app.
+            </p>
+          </div>
+          <AccountSummaryCard
+            description="Theo dõi kết quả và hoạt động học tập của bạn."
+            actionLabel="Thống kê kết quả"
+            onActionClick={onNavigateToProgress}
+          />
+        </div>
         {stats && (
           <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
             {[

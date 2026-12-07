@@ -32,9 +32,8 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
     home: 'Trang chủ',
     'uc03-speaking': 'Speaking Mock Test',
     'uc01-placement': 'Kiểm Tra Trình Độ',
-    'uc02-writing': 'Chấm Writing Task 1 & 2',
+    'uc02-writing': 'Writing',
     'uc06-srs': 'Ôn Luyện Từ Vựng',
-    'uc07-panel': 'Hội Đồng Giám Khảo',
     'uc09-longtest': 'Thi Toàn Diện',
     'uc10-reports': 'Báo Cáo & Nhận Xét',
   };

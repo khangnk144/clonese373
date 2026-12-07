@@ -45,10 +45,10 @@ export const USECASES_NAV: {
   {
     id: 'uc02-writing',
     code: 'UC-02',
-    label: 'Chấm Writing Task 1 & 2',
+    label: 'Writing',
     icon: '✍️',
-    badge: 'Chi tiết',
-    desc: 'Chấm điểm 4 tiêu chí chuẩn IELTS kèm gợi ý sửa lỗi',
+    badge: '2 chế độ',
+    desc: 'Luyện Writing Task 1 & 2 hoặc chấm với hội đồng',
     tagColor: 'bg-[#EBF5FF] text-blue-700 border-blue-200',
   },
   {
@@ -59,15 +59,6 @@ export const USECASES_NAV: {
     badge: '3 Phần',
     desc: 'Phỏng vấn trực tiếp với giám khảo ảo qua 3 phần thi',
     tagColor: 'bg-[#FFE0EC] text-[#E04A86] border-[#FFCCD9]',
-  },
-  {
-    id: 'uc07-panel',
-    code: 'UC-07',
-    label: 'Hội Đồng Giám Khảo',
-    icon: '⚖️',
-    badge: 'Khách quan',
-    desc: 'Chấm chéo 2 giám khảo độc lập đảm bảo độ tin cậy',
-    tagColor: 'bg-[#FFFBEB] text-amber-700 border-amber-200',
   },
   {
     id: 'uc09-longtest',

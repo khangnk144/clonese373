@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { AlertTriangle, Loader2, RotateCw } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, Loader2, RotateCw } from 'lucide-react';
 import type { TraceEvent } from '../../types';
 import type { WritingAttempt, WritingAttemptResult, WritingItemView } from '../../types/usecases';
 import { api, ApiError } from '../../services/api-client';
@@ -14,7 +14,19 @@ import { WritingTracePanel } from '../writing/WritingTracePanel';
 const errorText = (e: unknown): string =>
   e instanceof ApiError ? e.detail : 'Có lỗi không xác định. Hãy thử lại.';
 
-export const UC02WritingGrader: React.FC = () => {
+interface UC02WritingGraderProps {
+  embedded?: boolean;
+  initialItem?: WritingItemView;
+  onBackToCatalog?: () => void;
+  onDraftChange?: (hasDraft: boolean) => void;
+}
+
+export const UC02WritingGrader: React.FC<UC02WritingGraderProps> = ({
+  embedded = false,
+  initialItem,
+  onBackToCatalog,
+  onDraftChange,
+}) => {
   const [items, setItems] = useState<WritingItemView[] | null>(null);
   const [loadError, setLoadError] = useState('');
   const [filters, setFilters] = useState<PickerFilters>({ task: 'task1', question: '' });
@@ -29,6 +41,12 @@ export const UC02WritingGrader: React.FC = () => {
 
   const loadBank = useCallback(() => {
     setLoadError('');
+    if (initialItem) {
+      setItems([initialItem]);
+      setFilters({ task: initialItem.task_type, question: initialItem.question_type });
+      setSelectedId(initialItem.item_id);
+      return;
+    }
     api
       .writingBank()
       .then((rows) => {
@@ -36,7 +54,7 @@ export const UC02WritingGrader: React.FC = () => {
         setSelectedId((cur) => cur ?? rows.find((r) => r.task_type === 'task1')?.item_id ?? rows[0]?.item_id ?? null);
       })
       .catch((e) => setLoadError(errorText(e)));
-  }, []);
+  }, [initialItem]);
 
   useEffect(loadBank, [loadBank]);
 
@@ -57,7 +75,13 @@ export const UC02WritingGrader: React.FC = () => {
   const switchTo = (id: string | null) => {
     setSelectedId(id);
     setEssay('');
+    onDraftChange?.(false);
     clearResult();
+  };
+
+  const updateEssay = (value: string) => {
+    setEssay(value);
+    onDraftChange?.(!!value.trim());
   };
 
   const selectItem = (id: string) => {
@@ -108,19 +132,38 @@ export const UC02WritingGrader: React.FC = () => {
   const submit = () => {
     if (!item) return;
     clearResult();
+    onDraftChange?.(false);
     void run(() => api.writingSubmit(item.item_id, essay));
   };
   const retry = () => failed && void run(() => api.writingRetry(failed.attempt_id));
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-      <div className="space-y-1">
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#45303F]">Luyện Writing</h1>
-        <p className="text-sm sm:text-base text-[#75606F]">
-          AI chấm bài theo 4 tiêu chí của band descriptors và trích nguyên văn câu trong bài làm dẫn chứng. Điểm chỉ là
-          ước lượng để luyện tập.
-        </p>
-      </div>
+    <div className={embedded ? 'space-y-6' : 'max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6'}>
+      {!embedded && (
+        <div className="space-y-1">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#45303F]">Luyện Writing</h1>
+          <p className="text-sm sm:text-base text-[#75606F]">
+            AI chấm bài theo 4 tiêu chí của band descriptors và trích nguyên văn câu trong bài làm dẫn chứng. Điểm chỉ là
+            ước lượng để luyện tập.
+          </p>
+        </div>
+      )}
+
+      {embedded && onBackToCatalog && (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={() => {
+              if (onDraftChange || confirmDiscard()) onBackToCatalog();
+            }}
+            disabled={busy}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#F3E3E3] bg-white px-3 py-2 text-sm font-semibold text-[#45303F] hover:bg-[#FFF5F8] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Chọn dạng đề khác
+          </button>
+        </div>
+      )}
 
       {loadError && (
         <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-sm text-rose-800 flex items-center justify-between gap-3">
@@ -136,7 +179,7 @@ export const UC02WritingGrader: React.FC = () => {
         </p>
       )}
 
-      {items && (
+      {items && !embedded && (
         <WritingItemPicker
           items={items}
           filters={filters}
@@ -155,14 +198,14 @@ export const UC02WritingGrader: React.FC = () => {
               type="button"
               onClick={() => {
                 clearResult();
-                setEssay('');
+                updateEssay('');
               }}
               className="px-4 py-2 rounded-xl border border-[#F3E3E3] bg-white text-sm font-semibold text-[#C73C78] hover:bg-[#FFF5F8]"
             >
               Viết bài mới cho đề này
             </button>
           ) : (
-            <WritingEditor essay={essay} onChange={setEssay} minWords={item.min_words} submitting={busy} onSubmit={submit} />
+            <WritingEditor essay={essay} onChange={updateEssay} minWords={item.min_words} submitting={busy} onSubmit={submit} />
           )}
         </div>
       )}

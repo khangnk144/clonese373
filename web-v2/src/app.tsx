@@ -8,8 +8,7 @@ import { ResultsScreen } from '@legacy/components/ResultsScreen';
 import { AuthGate, useAuth } from '@legacy/components/auth/AuthGate';
 import { VocabStudio } from './components/vocab/vocab-studio';
 import { UC01PlacementTest } from '@legacy/components/usecases/UC01PlacementTest';
-import { UC02WritingGrader } from '@legacy/components/usecases/UC02WritingGrader';
-import { UC07DualExaminerPanel } from '@legacy/components/usecases/UC07DualExaminerPanel';
+import { WritingPracticePage } from '@legacy/components/usecases/WritingPracticePage';
 import { UC09LongMockTest } from '@legacy/components/usecases/UC09LongMockTest';
 import { UC10TeacherReports } from '@legacy/components/usecases/UC10TeacherReports';
 import { useNav } from './navigation/use-nav';
@@ -144,7 +143,7 @@ const AppShell: React.FC = () => {
         }}
       />
 
-      {currentUsecase !== 'home' && (
+      {currentUsecase !== 'home' && currentUsecase !== 'uc09-longtest' && (
         <PageContextBar
           currentUsecase={currentUsecase}
           busy={busy}
@@ -174,15 +173,14 @@ const AppShell: React.FC = () => {
         )}
 
         {currentUsecase === 'uc01-placement' && <UC01PlacementTest />}
-        {currentUsecase === 'uc02-writing' && <UC02WritingGrader />}
-        {currentUsecase === 'uc06-srs' && <VocabStudio />}
-        {currentUsecase === 'uc07-panel' && <UC07DualExaminerPanel />}
+        {currentUsecase === 'uc02-writing' && <WritingPracticePage />}
+        {currentUsecase === 'uc06-srs' && <VocabStudio onNavigateToProgress={() => handleSelectUsecase('uc10-reports')} />}
         {currentUsecase === 'uc09-longtest' && <UC09LongMockTest />}
         {/* Same screen id for both roles (labelled per role in the nav); UC10TeacherReports picks the teacher or learner view from useAuth(). */}
-        {currentUsecase === 'uc10-reports' && <UC10TeacherReports />}
+        {currentUsecase === 'uc10-reports' && <UC10TeacherReports onNavigateToPractice={() => handleSelectUsecase('uc06-srs')} />}
       </main>
 
-      <SiteFooter />
+      <SiteFooter busy={busy} onNavigate={handleSelectUsecase} />
     </div>
   );
 };

@@ -6,7 +6,6 @@ export type UsecaseId =
   | 'uc01-placement'
   | 'uc02-writing'
   | 'uc06-srs'
-  | 'uc07-panel'
   | 'uc09-longtest'
   | 'uc10-reports';
 
