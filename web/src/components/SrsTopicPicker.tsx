@@ -4,9 +4,9 @@ import { api, ApiError } from '../services/api-client';
 import { SrsTracePanel } from './SrsTracePanel';
 
 const primary =
-  'px-5 py-2.5 rounded-2xl bg-gradient-to-br from-[#FF6FA5] to-[#E04A86] text-white text-sm font-bold shadow-sm hover:opacity-95 active:scale-95 transition disabled:opacity-60';
+  'px-5 py-2.5 rounded-xl bg-[#C73C78] text-white text-sm font-semibold hover:bg-[#A8305F] transition-colors disabled:opacity-60';
 const input =
-  'w-full rounded-xl border border-[#FFCCD9] bg-[#FFFDFE] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#FFCCE1] focus:border-[#FF6FA5]';
+  'w-full rounded-xl border border-[#F3E3E3] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#FAD0DF] focus:border-[#C73C78]';
 
 const PRESETS = ['Environment', 'Technology', 'Education', 'Health', 'Work', 'Urbanisation', 'Globalisation', 'Crime'];
 
@@ -94,7 +94,7 @@ export const SrsTopicPicker: React.FC<{ onChanged: () => void; onBusyChange: (bu
 
   return (
     <div className="space-y-4">
-      <label className="block text-sm font-semibold text-[#5B2B3F]">
+      <label className="block text-sm font-semibold text-[#45303F]">
         Chủ đề
         <input
           className={`${input} mt-1`}
@@ -113,8 +113,8 @@ export const SrsTopicPicker: React.FC<{ onChanged: () => void; onBusyChange: (bu
             onClick={() => setTopic(p)}
             className={`px-3 py-1 rounded-full text-xs font-semibold border transition ${
               topic === p
-                ? 'bg-[#FFE0EC] border-[#FF6FA5] text-[#E04A86]'
-                : 'bg-white border-[#FFE0EC] text-[#8B6275] hover:bg-[#FFF0F5]'
+                ? 'bg-[#FFF5F8] border-[#FAD0DF] text-[#C73C78]'
+                : 'bg-white border-[#F3E3E3] text-[#45303F] hover:bg-[#FFF5F8]'
             }`}
           >
             {p}
@@ -128,15 +128,15 @@ export const SrsTopicPicker: React.FC<{ onChanged: () => void; onBusyChange: (bu
 
       {result && (
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#8B6275]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#75606F]">
             <span>
-              Gợi ý cho chủ đề «{result.topic}» — chọn từ muốn thêm
+              Gợi ý cho chủ đề «{result.topic}», chọn từ muốn thêm
             </span>
             <span className="flex gap-3">
               <button
                 type="button"
                 disabled={busy}
-                className="text-[#E04A86] hover:underline disabled:opacity-60"
+                className="text-[#C73C78] hover:underline disabled:opacity-60"
                 onClick={() => setSelected(new Set(selectable.map((s) => s.word)))}
               >
                 Chọn tất cả
@@ -144,7 +144,7 @@ export const SrsTopicPicker: React.FC<{ onChanged: () => void; onBusyChange: (bu
               <button
                 type="button"
                 disabled={busy}
-                className="text-[#E04A86] hover:underline disabled:opacity-60"
+                className="text-[#C73C78] hover:underline disabled:opacity-60"
                 onClick={() => setSelected(new Set())}
               >
                 Bỏ chọn
@@ -156,32 +156,32 @@ export const SrsTopicPicker: React.FC<{ onChanged: () => void; onBusyChange: (bu
               const st = status[s.word];
               const locked = s.already_added || st?.state === 'added' || st?.state === 'duplicate';
               return (
-                <li key={s.word} className="rounded-2xl border border-[#FFE0EC] bg-[#FFFDFE] px-4 py-3">
+                <li key={s.word} className="rounded-xl border border-[#F3E3E3] bg-white px-4 py-3">
                   <label className="flex items-start gap-3 cursor-pointer">
                     <input
                       type="checkbox"
-                      className="mt-1"
+                      className="mt-1 accent-[#C73C78]"
                       disabled={busy || locked}
                       checked={selected.has(s.word) && !locked}
                       onChange={() => toggle(s.word)}
                     />
                     <span className="min-w-0 text-sm">
-                      <span className="font-bold text-[#5B2B3F]">{s.word}</span>{' '}
-                      <span className="text-xs text-[#8B6275]">({s.part_of_speech})</span>
+                      <span className="font-bold text-[#45303F]">{s.word}</span>{' '}
+                      <span className="text-xs text-[#75606F]">({s.part_of_speech})</span>
                       {s.already_added && (
-                        <span className="ml-2 text-xs font-semibold text-[#8F4E00] bg-[#FFF3D6] rounded-full px-2 py-0.5">
+                        <span className="ml-2 text-xs font-semibold text-amber-800 bg-amber-100 rounded-full px-2 py-0.5">
                           đã có
                         </span>
                       )}
                       {st && (
                         <span
-                          className={`ml-2 text-xs font-semibold ${st.state === 'error' ? 'text-red-700' : 'text-[#2E7D32]'}`}
+                          className={`ml-2 text-xs font-semibold ${st.state === 'error' ? 'text-red-700' : 'text-emerald-700'}`}
                         >
                           {STATUS_TEXT[st.state]}
                           {st.text ? `: ${st.text}` : ''}
                         </span>
                       )}
-                      <span className="block text-xs text-[#8B6275] mt-0.5">{s.why_vi}</span>
+                      <span className="block text-xs text-[#75606F] mt-0.5">{s.why_vi}</span>
                     </span>
                   </label>
                 </li>
