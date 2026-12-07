@@ -28,6 +28,7 @@ Giống ghi chú đầu `agent/srs/sm2.py`. Điểm cần nêu khi đối chiế
 - grade 0–5; grade < 3 thì reset (`repetitions = 0`, `interval = 1`) và **giữ nguyên EF**.
 - Từ lần ôn thứ 3, `interval = floor(interval × EF + 0.5)` với **EF trước khi cập nhật**.
 - EF tối thiểu 1.3, làm tròn 2 chữ số, tính bằng số học phân số để tránh sai số nhị phân.
+- **Đối chiếu bản gốc đã công bố** (`tests/test_sm2_published_vectors.py`, văn bản SM-2 của P. Wozniak: I(1)=1, I(2)=6, I(n)=I(n-1)·EF, công thức EF', sàn 1,3, grade < 3 làm lại mà không đổi EF, grade 4 giữ EF): mọi vector không phụ thuộc cách làm tròn đều khớp. **Một khác biệt đã biết:** bản gốc ghi "làm tròn lên" (ceil), code dùng làm tròn nửa lên (`floor(x+0.5)`), hai cách chỉ lệch khi phần thập phân < 0,5 (vd 6 × 2,36 = 14,16 → gốc 15, code 14). Giữ như hiện tại vì đã ghi từ đầu và tests/eval của nhóm dựa trên đó; nếu đổi sang ceil phải sửa `sm2.py`, `test_srs.py`, eval `srs_sm2_reference_vectors` và test vector này cùng lúc. Gốc cũng không nói rõ khoảng cách dùng EF trước hay sau khi cập nhật; code dùng EF trước.
 - Không cài bước "lặp lại thẻ chấm < 4 trong cùng buổi" của SM-2 gốc; thẻ trả lời sai được hẹn lại sau 1 ngày.
 
 ## Chấm câu trả lời
@@ -96,9 +97,17 @@ Tab "Thêm từ" có chế độ "Theo chủ đề": người học nhập hoặ
 - `already_added` chỉ tính thẻ của người học hiện tại.
 - Trace chỉ có `topic_suggested` với số lượng (`suggested`, `kept`, `already_added`), không có chủ đề hay lý do.
 
-## Eval case (14, chạy bằng `uv run python -m evals.run --all`)
+## Lấy từ vựng từ kết quả UC-02/UC-03
 
-Thêm từ từ lỗi Writing · buổi ôn 10 thẻ đến hạn · sai chính tả nhẹ · thẻ trùng · lỗi lưu trữ tạm thời
+- **UC-02:** `GET /api/writing/attempts/{id}/lexis-candidates` (chỉ chủ bài; người khác 404 + audit `access_denied`) trả `{attempt_id, candidates: [{original, suggestion, reason, word, context, source: "writing_lexis"}]}` từ các sửa lỗi `category = lexis`. `word` là `suggestion` nếu vừa một thẻ (≤ 60 ký tự), ngược lại `null`; `context` là **câu của người học** chứa `original`. Văn bản chỉ nằm trong phản hồi, không vào trace.
+- **UC-03:** `GET /api/sessions/{key}/lexis-candidates` trả các trích dẫn bằng chứng Lexical Resource (lời của người học) và `improvements`; UC-03 không có trường sửa lỗi lexis nên chỉ là gợi ý, **người học tự chọn và xác nhận từ**.
+- Giao diện (`LexisIntake`): nút "Thêm vào thẻ từ vựng" sau kết quả Writing và Speaking gửi `POST /api/srs/cards` với `{word, context: <câu của người học>, source: "writing_lexis" | "speaking_lexis"}`; 409 báo "đã có trong bộ thẻ". Model chỉ sinh nội dung thẻ; thẻ trùng bị code chặn như mọi thẻ.
+- **learner_id:** khi bật đăng nhập, mọi route `/api/srs/*` dùng tài khoản đang đăng nhập; `?learner_id=` khác chính mình là 403 + audit (xem `docs/auth.md`). Chưa đăng nhập (test): `?learner_id=` mặc định `local`.
+- Mỗi lần `POST /api/srs/review` thành công ghi một hoạt động `vocab_review` vào sổ điểm (`ProgressStore.record_activity`) để tính mục tiêu tuần; chỉ khi đã bật đăng nhập hoặc có sổ điểm được cấp; lỗi ghi không làm hỏng lượt ôn.
+
+## Eval case (15, chạy bằng `uv run python -m evals.run --all`)
+
+Thêm từ từ lỗi Writing · thêm từ từ một bài UC-02 đã lưu (`srs_add_from_writing_attempt`) · buổi ôn 10 thẻ đến hạn · sai chính tả nhẹ · thẻ trùng · lỗi lưu trữ tạm thời
 (thử lại 3 lần, thông báo tiếng Việt) · lưu bền vững · cách ly giữa người học · validator ví dụ ·
 tấn công bằng chỉ dẫn trong ngữ cảnh/câu trả lời · độ chính xác bộ chấm · quyền riêng tư của trace ·
 vector SM-2 · chấm câu `use` với judge giả lập · gợi ý từ theo chủ đề.
@@ -125,7 +134,6 @@ Mã lỗi: 400 dữ liệu sai · 403 sai phạm vi người học · 404 không
 
 ## Chưa làm
 
-- Chưa lấy từ lỗi lexis **tự động** từ kết quả UC-02/UC-03; hiện người học dán câu lỗi vào ô "Câu bạn đã viết".
 - Chưa có tập câu trả lời nhãn `team_verified` (xem trên).
 - Chưa đo độ chính xác của judge với model thật (4 mục `needs_model` trong tập nhãn); cần một lệnh eval live riêng chạy `judge_sentence` trên các mục đó.
 - Chưa chạy sinh thẻ với model thật; test dùng model giả lập.
