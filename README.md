@@ -197,20 +197,44 @@ uv run python scripts/bootstrap_writing_descriptors.py
 
 Script tải PDF band descriptors chính thức vào `runtime/`, tách 72 chunk và tạo chỉ mục vector. **Lần đầu `fastembed` tải model `BAAI/bge-small-en-v1.5` (khoảng 65 MB) vào `runtime/models/`**, cần mạng; sau đó chạy offline. Trên Windows có thể thấy cảnh báo symlink của Hugging Face, không ảnh hưởng kết quả. Chưa chạy bước này thì `/api/writing/attempts` trả 400 kèm hướng dẫn, `/api/health` báo `writing_index_installed: false`. Chỉ mục và PDF không commit.
 
-### Bước 5 — Chạy API và giao diện
+### Bước 5 — Chạy
 
-```bash
+Làm theo thứ tự (lệnh PowerShell, chạy ở thư mục gốc repo):
+
+**5.1. Bật tunnel tới UIT** (chỉ khi `.env` có `UIT_PROXY`, tức dùng UIT API từ ngoài mạng UIT). Cần SSH key đã được cấp quyền vào máy chủ của nhóm; script in ra PID để tắt sau:
+
+```powershell
+.\scripts\start-tunnel.ps1
+# UIT SOCKS tunnel started on 127.0.0.1:1081; PID 12345.
+# Tắt khi xong: Stop-Process -Id 12345
+```
+
+Trong mạng UIT hoặc dùng provider khác thì bỏ bước này và để trống `UIT_PROXY`.
+
+**5.2. Tạo tài khoản demo** (lần đầu sau khi clone; chạy lại nhiều lần vẫn an toàn):
+
+```powershell
+uv run python scripts/seed_demo_accounts.py
+```
+
+**5.3. Chạy API** (terminal 1, để mở). **Chạy đúng một worker uvicorn** (không dùng `--workers`): khóa chống chấm trùng một bài Writing nằm trong tiến trình. Chỉ bind vào `127.0.0.1`.
+
+```powershell
 uv run uvicorn api.server:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
-Ở terminal khác (Vite proxy `/api` sang `127.0.0.1:8000`):
+**5.4. Chạy giao diện** (terminal 2, để mở; Vite chuyển `/api` sang `127.0.0.1:8000`):
 
-```bash
+```powershell
 cd web-v2
 npm run dev
 ```
 
-Mở `http://127.0.0.1:3001` (giao diện chính). Giao diện cũ `web/` chạy bằng `cd web && npm run dev` tại `http://localhost:3000`. Nếu build một lần (`cd web && npm run build`), API tự phục vụ bản build của `web/` tại `http://127.0.0.1:8000/` (`WEB_DIST = web/dist`, không phải `web-v2`). Chỉ bind API vào `127.0.0.1`. Ứng dụng yêu cầu đăng nhập (học viên/giáo viên): chạy `uv run python scripts/seed_demo_accounts.py` để tạo tài khoản demo (học viên cũng có thể tự đăng ký ở màn hình đăng nhập, luôn là học viên và được xếp lớp tự động), xem [docs/auth.md](docs/auth.md). **Chạy đúng một worker uvicorn** (không dùng `--workers`): khóa chống chấm trùng một bài Writing nằm trong tiến trình.
+**5.5. Kiểm tra rồi mở web.** `http://127.0.0.1:8000/api/health` phải trả `"ok":true` và `"model_configured":true`, `"writing_index_installed":true`. Mở **`http://localhost:3001`**, đăng nhập bằng tài khoản demo (mật khẩu `Demo@2026`, ví dụ học viên `minhanh`, giáo viên `co.lan`; danh sách ở [docs/auth.md](docs/auth.md)) hoặc bấm **Đăng ký** để tạo tài khoản học viên mới (được xếp lớp tự động).
+
+Nếu thao tác cần model báo "Không gọi được model API": tunnel đang tắt, chạy lại 5.1 (không cần khởi động lại API).
+
+Giao diện cũ `web/` chạy bằng `cd web && npm run dev` tại `http://localhost:3000`. Nếu build một lần (`cd web && npm run build`), API tự phục vụ bản build của `web/` tại `http://127.0.0.1:8000/` (`WEB_DIST = web/dist`, không phải `web-v2`).
 
 **Dữ liệu học viên nằm ở đâu.** Mọi dữ liệu phát sinh khi dùng app (tài khoản tự đăng ký, bài làm, điểm, thẻ từ vựng, báo cáo, nhật ký) nằm trong `runtime/*.sqlite3` trên máy đang chạy và **không commit** (`runtime/` trong `.gitignore`). Repo chỉ chứa dữ liệu demo hư cấu: `data/demo/accounts.json` (tài khoản, lớp), `data/demo/history.json` (lịch sử điểm khoảng 6 tuần gần nhất) và `data/demo/submissions.json` (bài làm của các điểm mẫu đang chờ duyệt). Máy mới clone repo chạy `uv run python scripts/seed_demo_accounts.py` là có lại đúng bộ demo này; bài làm thật trên máy khác không đi theo.
 
