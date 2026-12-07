@@ -172,10 +172,14 @@ const AppShell: React.FC = () => {
           <ResultsScreen session={session} onNewPractice={handleNewPractice} />
         )}
 
-        {currentUsecase === 'uc01-placement' && <UC01PlacementTest />}
+        {currentUsecase === 'uc01-placement' && (
+          <UC01PlacementTest fullscreenOnStart zoomControls resizablePassage />
+        )}
         {currentUsecase === 'uc02-writing' && <WritingPracticePage />}
         {currentUsecase === 'uc06-srs' && <VocabStudio onNavigateToProgress={() => handleSelectUsecase('uc10-reports')} />}
-        {currentUsecase === 'uc09-longtest' && <UC09LongMockTest />}
+        {currentUsecase === 'uc09-longtest' && (
+          <UC09LongMockTest onNavigateHome={() => handleSelectUsecase('home')} />
+        )}
         {/* Same screen id for both roles (labelled per role in the nav); UC10TeacherReports picks the teacher or learner view from useAuth(). */}
         {currentUsecase === 'uc10-reports' && <UC10TeacherReports onNavigateToPractice={() => handleSelectUsecase('uc06-srs')} />}
       </main>

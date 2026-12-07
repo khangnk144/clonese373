@@ -46,7 +46,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <p className="mt-1 text-ink-soft">
             {teacher
               ? 'Xem báo cáo tuần của lớp và duyệt các điểm Writing/Speaking do AI chấm.'
-              : 'Hôm nay mình luyện gì nhé?'}
+              : 'Cùng bắt đầu buổi luyện tập hôm nay nhé!'}
           </p>
         </div>
       </section>
