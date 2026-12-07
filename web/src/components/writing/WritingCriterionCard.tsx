@@ -13,8 +13,8 @@ interface Props {
 /** The criterion name is a button that highlights this criterion's quotes inside the essay. The disclaimer sits next to the band. */
 export const WritingCriterionCard: React.FC<Props> = ({ criterion: c, disclaimer, active, onSelect }) => (
   <div
-    className={`text-left p-5 rounded-2xl border space-y-3 transition-colors ${
-      active ? 'bg-[#FFEBF3] border-[#FF6FA5]' : 'bg-[#FFF9FC] border-[#FFE6F0] hover:border-[#FFB8D2]'
+    className={`text-left p-4 sm:p-5 rounded-2xl border space-y-3 transition-colors ${
+      active ? 'bg-[#FFF5F8] border-[#C73C78]' : 'bg-white border-[#F3E3E3] hover:border-[#C73C78]/50'
     }`}
   >
     <div className="flex items-start justify-between gap-2">
@@ -23,34 +23,40 @@ export const WritingCriterionCard: React.FC<Props> = ({ criterion: c, disclaimer
         onClick={onSelect}
         aria-pressed={active}
         aria-label={`Tô sáng dẫn chứng của ${CRITERION_NAMES[c.criterion]}`}
-        className="text-left font-extrabold text-sm text-[#5B2B3F] cursor-pointer underline-offset-2 hover:underline"
+        className="text-left font-semibold text-sm text-[#45303F] cursor-pointer underline-offset-2 hover:underline"
       >
         {CRITERION_NAMES[c.criterion]}
       </button>
       <span className="text-right shrink-0">
-        <span className="block text-lg font-mono font-extrabold text-[#E04A86]">Band {c.band}</span>
-        <span className="block text-[10px] text-[#8B6275]">Ước lượng</span>
+        {c.band !== null ? (
+          <>
+            <span className="block text-lg font-bold tabular-nums text-[#C73C78]">Band {c.band}</span>
+            <span className="block text-xs text-[#75606F]">AI ước lượng</span>
+          </>
+        ) : (
+          <span className="block text-xs text-amber-900">Chờ giáo viên duyệt</span>
+        )}
       </span>
     </div>
-    <p className="text-xs text-[#5B2B3F] leading-relaxed">{c.comment}</p>
+    <p className="text-sm text-[#45303F] leading-relaxed">{c.comment}</p>
     <div>
-      <div className="text-[10px] font-bold text-[#E04A86] uppercase mb-1">
-        Dẫn chứng ({c.evidence.length}) {active ? '- đang tô sáng trong bài' : '- bấm tên tiêu chí để tô sáng trong bài'}
+      <div className="text-xs font-semibold text-[#75606F] mb-1">
+        Dẫn chứng ({c.evidence.length}){active ? ', đang tô sáng trong bài' : ', bấm tên tiêu chí để tô sáng trong bài'}
       </div>
       <ul className="space-y-1">
         {c.evidence.map((e, i) => (
-          <li key={i} className="text-xs italic text-[#5B2B3F] font-serif">
+          <li key={i} className="text-sm italic text-[#45303F]">
             "{e.quote}"
           </li>
         ))}
       </ul>
     </div>
-    <div className="text-[10px] font-mono text-[#8B6275] flex items-start gap-1 break-all">
-      <BookOpen className="w-3 h-3 text-[#E04A86] shrink-0 mt-0.5" />
+    <div className="text-xs text-[#75606F] flex items-start gap-1 break-words">
+      <BookOpen className="w-3.5 h-3.5 shrink-0 mt-0.5" />
       <span>Band descriptors: {c.descriptor_refs.join(', ')}</span>
     </div>
-    <p className="text-[10px] text-[#8B6275] flex items-start gap-1">
-      <AlertTriangle className="w-3 h-3 text-amber-500 shrink-0 mt-0.5" /> {disclaimer}
+    <p className="text-xs text-[#75606F] flex items-start gap-1">
+      <AlertTriangle className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" /> {disclaimer}
     </p>
   </div>
 );

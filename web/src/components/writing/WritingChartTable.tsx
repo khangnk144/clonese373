@@ -1,32 +1,38 @@
 import React from 'react';
 import type { WritingChart } from '../../types/usecases';
 
-/** Task 1 charts are shown as plain tables; for pie charts each column is a year and each row a slice. */
+/** Data table for a Task 1 chart (also the figure itself for "table" prompts); pie charts list one slice per row. */
 export const WritingChartTable: React.FC<{ chart: WritingChart }> = ({ chart }) => (
-  <div className="rounded-2xl border border-[#FFE0EC] bg-white overflow-hidden">
-    <div className="px-4 py-2 bg-[#FFF9FC] border-b border-[#FFE0EC]">
-      <div className="text-xs font-bold text-[#5B2B3F]">{chart.title}</div>
-      <div className="text-[11px] text-[#8B6275]">Đơn vị: {chart.unit}</div>
-    </div>
+  <div className="rounded-2xl border border-[#EADDE3] bg-white overflow-hidden">
     <div className="overflow-x-auto">
-      <table className="w-full text-xs text-left">
+      <table className="w-full text-sm text-left border-collapse">
+        <caption className="px-4 py-3 text-center bg-[#FFF9FC] border-b border-[#EADDE3]">
+          <span className="block text-sm font-bold text-[#3F2A35] leading-snug">{chart.title}</span>
+          <span className="block text-xs font-normal text-[#75606F]">Đơn vị: {chart.unit}</span>
+        </caption>
         <thead>
-          <tr className="text-[#8B6275] border-b border-[#FFE0EC]">
-            {chart.columns.map((c) => (
-              <th key={c} className="px-4 py-2 font-bold">
+          <tr className="text-[#3F2A35] border-b-2 border-[#8B6275]/40">
+            {chart.columns.map((c, j) => (
+              <th key={c} scope="col" className={`px-4 py-2 font-bold ${j === 0 ? '' : 'text-right'}`}>
                 {c}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#FFE0EC]/60">
+        <tbody>
           {chart.rows.map((row, i) => (
-            <tr key={i}>
-              {row.map((cell, j) => (
-                <td key={j} className={`px-4 py-2 ${j === 0 ? 'font-bold text-[#5B2B3F]' : 'font-mono'}`}>
-                  {cell}
-                </td>
-              ))}
+            <tr key={i} className={i % 2 ? 'bg-[#FFF9FC]' : ''}>
+              {row.map((cell, j) =>
+                j === 0 ? (
+                  <th key={j} scope="row" className="px-4 py-2 font-semibold text-[#3F2A35]">
+                    {cell}
+                  </th>
+                ) : (
+                  <td key={j} className="px-4 py-2 text-right tabular-nums text-[#3F2A35]">
+                    {cell}
+                  </td>
+                ),
+              )}
             </tr>
           ))}
         </tbody>

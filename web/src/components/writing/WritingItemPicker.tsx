@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
+import { Check } from 'lucide-react';
 import type { WritingItemView, WritingTaskType } from '../../types/usecases';
-import { TASK_TYPE_NAMES, questionTypeName, verificationLabel } from '../../services/writingLabels';
+import { TASK_TYPE_NAMES, questionTypeName } from '../../services/writingLabels';
 
 export interface PickerFilters {
   task: WritingTaskType;
@@ -17,7 +18,7 @@ interface Props {
 }
 
 const selectClass =
-  'px-3 py-1.5 rounded-xl border border-[#FFE0EC] bg-[#FFFDFE] text-xs text-[#5B2B3F] focus:outline-none focus:border-[#FF6FA5]';
+  'px-3 py-2 rounded-xl border border-[#F3E3E3] bg-white text-sm text-[#45303F] focus:outline-none focus:border-[#C73C78]';
 
 export const WritingItemPicker: React.FC<Props> = ({ items, filters, onFilters, selectedId, onSelect, disabled }) => {
   const byTask = useMemo(() => items.filter((i) => i.task_type === filters.task), [items, filters.task]);
@@ -25,9 +26,9 @@ export const WritingItemPicker: React.FC<Props> = ({ items, filters, onFilters, 
   const visible = byTask.filter((i) => !filters.question || i.question_type === filters.question);
 
   return (
-    <div className="bg-white border border-[#FFE0EC] rounded-3xl p-4 shadow-sm space-y-3">
+    <div className="bg-white border border-[#F3E3E3] rounded-2xl p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-bold text-[#8B6275] uppercase tracking-wide">Chọn đề:</span>
+        <span className="text-sm font-semibold text-[#45303F]">Chọn đề</span>
         <select
           aria-label="Loại bài"
           disabled={disabled}
@@ -55,11 +56,11 @@ export const WritingItemPicker: React.FC<Props> = ({ items, filters, onFilters, 
             </option>
           ))}
         </select>
-        <span className="text-[11px] text-[#8B6275]">{visible.length} đề</span>
+        <span className="text-sm text-[#75606F] tabular-nums">{visible.length} đề</span>
       </div>
 
       {visible.length === 0 ? (
-        <p className="text-xs text-[#8B6275]">Không có đề phù hợp với bộ lọc.</p>
+        <p className="text-sm text-[#75606F]">Không có đề phù hợp với bộ lọc.</p>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
           {visible.map((item) => (
@@ -68,16 +69,18 @@ export const WritingItemPicker: React.FC<Props> = ({ items, filters, onFilters, 
               type="button"
               disabled={disabled}
               onClick={() => onSelect(item.item_id)}
-              className={`p-2.5 rounded-xl border text-left transition-all disabled:opacity-60 ${
+              aria-pressed={selectedId === item.item_id}
+              className={`px-3 py-2.5 rounded-xl border text-left transition-colors disabled:opacity-60 flex items-start gap-2 ${
                 selectedId === item.item_id
-                  ? 'bg-[#FFEBF3] border-[#FF6FA5] text-[#5B2B3F] font-bold shadow-xs'
-                  : 'bg-[#FFF9FC] hover:bg-[#FFE0EC]/40 border-[#FFE0EC] text-[#8B6275]'
+                  ? 'bg-[#FFF5F8] border-[#C73C78]'
+                  : 'bg-white hover:bg-[#FFF5F8] border-[#F3E3E3]'
               }`}
             >
-              <div className="text-[11px] font-bold truncate">{item.topic}</div>
-              <div className="text-[10px] text-[#8B6275] truncate mt-0.5">
-                {questionTypeName(item.question_type)} · {verificationLabel(item)}
-              </div>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold text-[#45303F] truncate">{item.topic}</span>
+                <span className="block text-xs text-[#75606F] truncate mt-0.5">{questionTypeName(item.question_type)}</span>
+              </span>
+              {selectedId === item.item_id && <Check className="w-4 h-4 text-[#C73C78] shrink-0 mt-0.5" aria-hidden="true" />}
             </button>
           ))}
         </div>
