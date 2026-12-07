@@ -1,5 +1,5 @@
 import React from 'react';
-import { Loader2, ShieldAlert, Sparkles, AlertTriangle } from 'lucide-react';
+import { Loader2, ShieldAlert, Send, AlertTriangle } from 'lucide-react';
 import { previewWordCount } from '../../services/writingLabels';
 
 interface Props {
@@ -17,15 +17,14 @@ export const WritingEditor: React.FC<Props> = ({ essay, onChange, minWords, subm
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <label htmlFor="writing-essay" className="text-xs font-bold text-[#5B2B3F]">
-          Bài làm của bạn:
+        <label htmlFor="writing-essay" className="text-sm font-semibold text-[#45303F]">
+          Bài làm của bạn
         </label>
         <div className="text-right">
-          <span className="text-xs font-bold text-[#8B6275]">Đếm tạm:</span>
-          <span className={`ml-1.5 text-sm font-mono font-extrabold ${short ? 'text-rose-600' : 'text-emerald-700'}`}>
+          <span className={`text-sm font-semibold tabular-nums ${short ? 'text-[#75606F]' : 'text-emerald-700'}`}>
             {words} / {minWords} từ
           </span>
-          <div className="text-[10px] text-[#8B6275]">Số từ chính thức do máy chủ đếm khi chấm.</div>
+          <div className="text-xs text-[#75606F]">Số từ tạm tính; máy chủ sẽ đếm lại khi chấm.</div>
         </div>
       </div>
 
@@ -35,35 +34,35 @@ export const WritingEditor: React.FC<Props> = ({ essay, onChange, minWords, subm
         onChange={(e) => onChange(e.target.value)}
         disabled={submitting}
         rows={14}
-        className="w-full p-4 rounded-2xl border border-[#FFE0EC] bg-[#FFFDFE] focus:outline-none focus:border-[#FF6FA5] focus:ring-2 focus:ring-[#FFCCE1] text-sm text-[#5B2B3F] leading-relaxed font-sans disabled:opacity-70"
+        className="w-full p-4 rounded-2xl border border-[#F3E3E3] bg-white focus:outline-none focus:border-[#C73C78] focus:ring-1 focus:ring-[#C73C78] text-sm text-[#45303F] leading-relaxed font-sans disabled:opacity-70"
         placeholder="Nhập toàn bộ bài viết của bạn tại đây..."
       />
 
       {short && essay.trim() && (
-        <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 flex items-center gap-1.5">
+        <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 flex items-center gap-1.5">
           <AlertTriangle className="w-4 h-4 shrink-0" /> Bài chưa đủ {minWords} từ tối thiểu. Bạn vẫn có thể nộp,
           nhưng bài sẽ bị gắn cờ thiếu độ dài.
         </p>
       )}
 
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2 border-t border-[#FFE0EC]">
-        <div className="flex items-center gap-2 text-xs text-[#8B6275]">
-          <ShieldAlert className="w-4 h-4 text-[#E04A86] shrink-0" />
-          <span>Bài làm được xử lý như dữ liệu; mọi chỉ dẫn viết trong bài đều bị bỏ qua.</span>
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-3 border-t border-[#F3E3E3]">
+        <div className="flex items-start gap-2 text-xs text-[#75606F]">
+          <ShieldAlert className="w-4 h-4 text-[#75606F] shrink-0" />
+          <span>Hệ thống chỉ chấm nội dung bài viết; câu nào trong bài yêu cầu hay ra lệnh cho người chấm đều bị bỏ qua.</span>
         </div>
         <button
           type="button"
           onClick={onSubmit}
           disabled={submitting || !essay.trim()}
-          className="w-full sm:w-auto px-8 py-3 rounded-2xl bg-[#FF6FA5] hover:bg-[#E04A86] disabled:opacity-60 disabled:cursor-not-allowed text-white font-extrabold text-sm shadow-md transition-all active:scale-95 flex items-center justify-center gap-2"
+          className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#C73C78] hover:bg-[#A8305F] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2"
         >
-          {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-          {submitting ? 'Agent đang chấm...' : 'Nộp bài để chấm'}
+          {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+          {submitting ? 'Đang chấm bài...' : 'Nộp bài để chấm'}
         </button>
       </div>
       {submitting && (
-        <p className="text-xs text-[#8B6275]">
-          Agent đang tra cứu band descriptors và chấm 4 tiêu chí; việc này có thể mất khoảng một phút.
+        <p className="text-sm text-[#75606F]">
+          AI đang đối chiếu band descriptors và chấm 4 tiêu chí; thường mất khoảng một phút.
         </p>
       )}
     </div>

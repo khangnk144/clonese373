@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "note": "Which bank items make up each UC-09 mock paper. See docs/bank/question-types.md section 'Paper manifest'.",
+  "papers": [
+    {
+      "number": 1,
+      "status": "ready",
+      "reading": [
+        "rd-green-roofs-11",
+        "rd-wayfinding-12",
+        "rd-silk-13"
+      ],
+      "listening": [
+        "ls-cooking-class",
+        "ls-river-volunteers",
+        "ls-campus-bikes",
+        "ls-urban-heat"
+      ],
+      "writing": {
+        "task1": "wt1-da-nang-study-spaces",
+        "task2": "wt2-university-peer-feedback"
+      },
+      "speaking": "sp-riverside"
+    },
+    {
+      "number": 2,
+      "status": "ready",
+      "reading": [
+        "rd-oc-eo-trade-14",
+        "rd-seaweed-bioplastic-16",
+        "rd-bilingual-brain-15"
+      ],
+      "listening": [
+        "ls-language-course",
+        "ls-library-reopening",
+        "ls-metro-project",
+        "ls-lotus-biomimicry"
+      ],
+      "writing": {
+        "task1": "wt1-marlow-bay-waterfront-change",
+        "task2": "wt2-walking-tour-photo-stops"
+      },
+      "speaking": "sp-transport"
+    },
+    {
+      "number": 3,
+      "status": "ready",
+      "reading": [
+        "rd-gig-economy-17",
+        "rd-honeybee-dance-18",
+        "rd-typhoon-forecasting-19"
+      ],
+      "listening": [
+        "ls-sports-centre",
+        "ls-farm-stay",
+        "ls-canteen-waste",
+        "ls-bamboo-building"
+      ],
+      "writing": {
+        "task1": "wt1-cassava-starch-production",
+        "task2": "wt2-unused-shared-desk-bookings"
+      },
+      "speaking": "sp-learning"
+    }
+  ]
+}

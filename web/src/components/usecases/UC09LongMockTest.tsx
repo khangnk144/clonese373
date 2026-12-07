@@ -1,477 +1,910 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from "react";
 import {
+  ArrowLeft,
+  BookOpen,
+  CircleAlert,
   Clock,
+  Headphones,
+  Mic,
   Pause,
+  PenLine,
   Play,
   RotateCcw,
-  CheckCircle2,
-  AlertTriangle,
-  Lock,
-  Save,
-  ShieldAlert,
-  ArrowRight,
-  FileCheck,
-  RefreshCw,
-  HelpCircle,
-  Sparkles,
-} from 'lucide-react';
-import type { LongTestSection, LongTestState } from '../../types/usecases';
+  Send,
+} from "lucide-react";
+import { AnnotatedText as Annotated, type Mark } from "../mock/AnnotatedText";
+import { QuestionGroupView } from "../mock-questions/QuestionGroupView";
+import type { QuestionGroup } from "../mock-questions/types";
+import { WritingDiagramFigure } from "../writing/WritingDiagramFigure";
+import type { WritingFigureData } from "../../types/writing";
+import { ListeningTrack, audioKey } from "./ListeningTrack";
+import { MockWritingTaskResults, type MockWritingTask } from "./MockWritingTaskResults";
+import "./mock-exam.css";
+import { useAuth } from "../auth/AuthGate";
 
-const SECTION_DURATIONS: Record<LongTestSection, number> = {
-  listening: 1800, // 30 mins
-  reading: 3600,   // 60 mins
-  writing: 3600,   // 60 mins
-  speaking: 900,   // 15 mins
+type Question = {
+  heading?: string;
+  task_instruction?: string;
+  topic: string;
+  group: string;
+  material: string;
+  question_text: string;
+  options?: string[];
+  audio?: string;
+  charts?: WritingFigureData[];
+  question_id?: string;
+  question_type?: string;
 };
-
-const DEFAULT_STATE: LongTestState = {
-  session_id: 'lt_7b82f109',
-  current_section: 'listening',
-  completed_sections: [],
-  time_remaining_seconds: {
-    listening: 1800,
-    reading: 3600,
-    writing: 3600,
-    speaking: 900,
-  },
-  answers: {
-    'listening_q1': 'Central Station',
-    'listening_q2': '350 dollars',
-  },
-  writing_draft: 'Technological advancements continue to shape modern societies in complex ways...',
-  is_paused: false,
-  last_checkpoint: 'Chưa có checkpoint',
-  pending_grading: false,
-  compaction_summary: {
-    objective: 'Hoàn thành bài thi thử toàn diện 4 kỹ năng IELTS Academic chuẩn quốc tế trong 3 giờ.',
-    constraints: 'Thời gian nghiêm ngặt (Listening 30p, Reading 60p, Writing 60p, Speaking 15p); không quay lại phần đã nộp.',
-    completed: 'Đã hoàn thành Listening (40 câu). Đang làm phần Reading.',
-    current_state: 'Phần Reading câu 14/40, thời gian còn lại 48 phút 20 giây.',
-    risks_next_steps: 'Cần chú ý phân bổ thời gian cho Passage 3; hoàn tất Reading và kích hoạt xác nhận nộp.',
-  },
+type PaperStatus = { number: number; ready: boolean; why: string };
+type Exam = {
+  id: string;
+  number: number;
+  skill: string;
+  revision: number;
+  cursor: number;
+  remaining: number;
+  paused: boolean;
+  audio_progress: Record<string, number>;
+  questions: Question[];
+  /** Layout of the open Reading/Listening section; absent in exams saved before question groups. */
+  question_groups?: QuestionGroup[];
+  answers: Record<string, string>;
+  marks: Mark[];
+  pending: string[];
+  /** Why a section is still pending: timeout | model_not_configured | model_error. */
+  pending_reasons?: Record<string, string>;
+  /** A null score is hidden until a teacher reviews it. */
+  scores: Record<string, number | null>;
+  score_status?: Record<string, { band_source: string; label: string }>;
+  /** Writing per task (bands null while the section band is hidden). */
+  task_scores?: Record<string, MockWritingTask[]>;
+  overall: number | null;
+  disclaimer?: string;
+  /** True when some items of this paper have no recorded approval. */
+  draft_items?: boolean;
+  messages: string[][];
+  summary?: Record<string, unknown>;
+  compaction_count?: number;
 };
-
-export const UC09LongMockTest: React.FC = () => {
-  const [testState, setTestState] = useState<LongTestState>(() => {
-    try {
-      const saved = localStorage.getItem('cozyspeak_long_test_state');
-      if (saved) return JSON.parse(saved);
-    } catch {
-      /* ignore */
-    }
-    return DEFAULT_STATE;
+const DISCLAIMER_TEXT =
+  "Điểm ước lượng do AI chấm, chỉ dùng để luyện tập, không thay thế điểm thi chính thức.";
+const DRAFT_BADGE = "Đề nháp — chưa được nhóm duyệt";
+const REASON_TEXT: Record<string, string> = {
+  timeout: "Máy chấm phản hồi quá lâu; hệ thống sẽ tự thử lại.",
+  model_not_configured: "Máy chấm chưa được cấu hình; liên hệ người quản trị.",
+  model_error: "Máy chấm gặp lỗi; hệ thống sẽ tự thử lại.",
+};
+const PENDING_REVIEW = "Đang chờ giáo viên duyệt";
+// Saved-exam pointer per account: one browser can be shared by several learners.
+const key = (user: string, n: number) => `mock-exam-bank-v2-${user}-${n}`;
+// Pointer written before it was per account; it may belong to another learner.
+const legacyKey = (n: number) => "mock-exam-bank-v2-" + n;
+async function api(
+  path: string,
+  method = "GET",
+  body?: unknown,
+): Promise<Exam> {
+  const response = await fetch("/api/mock/" + path, {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
   });
+  const payload = await response.json().catch(() => null);
+  if (!response.ok && typeof payload?.detail === "string")
+    throw new Error(payload.detail);
+  if (!response.ok || !payload || typeof payload.id !== "string") {
+    throw new Error(
+      `Máy chủ thi thử chưa phản hồi đúng (mã lỗi HTTP ${response.status}). Hãy thử lại sau.`,
+    );
+  }
+  return payload;
+}
 
-  const [confirmModalSection, setConfirmModalSection] = useState<LongTestSection | null>(null);
-  const [activeTab, setActiveTab] = useState<'exam' | 'checkpoint' | 'compaction' | 'evals'>('exam');
-  const [simulatedError, setSimulatedError] = useState(false);
-  const [proctorNotice, setProctorNotice] = useState<string | null>(null);
-
-  // Auto checkpoint save every 30s or on update
-  useEffect(() => {
-    try {
-      localStorage.setItem('cozyspeak_long_test_state', JSON.stringify(testState));
-    } catch {
-      /* ignore */
-    }
-  }, [testState]);
-
-  // Timer tick simulation
-  useEffect(() => {
-    if (testState.is_paused) return;
-
-    const interval = setInterval(() => {
-      setTestState((prev) => {
-        const sec = prev.current_section;
-        const currentRemaining = prev.time_remaining_seconds[sec];
-        if (currentRemaining <= 0) return prev;
-
-        return {
-          ...prev,
-          time_remaining_seconds: {
-            ...prev.time_remaining_seconds,
-            [sec]: currentRemaining - 1,
-          },
-          last_checkpoint: `Checkpoint tự động lúc ${new Date().toLocaleTimeString('vi-VN')}`,
-        };
+export function UC09LongMockTest() {
+  const userId = useAuth().user.user_id;
+  const savedId = (n: number) =>
+    localStorage.getItem(key(userId, n)) ?? localStorage.getItem(legacyKey(n));
+  const [, refresh] = useState(0);
+  const [exam, render] = useState<Exam | null>(null),
+    current = useRef<Exam | null>(null);
+  const [error, setError] = useState(""),
+    [busy, lock] = useState(false),
+    [confirm, ask] = useState(false),
+    [message, setMessage] = useState("");
+  const [papers, setPapers] = useState<PaperStatus[]>([]);
+  const queue = useRef<Promise<void>>(Promise.resolve());
+  const generation = useRef(0);
+  function show(s: Exam | null) {
+    current.current = s;
+    render(s);
+  }
+  function update(patch: Partial<Exam>) {
+    const s = current.current;
+    if (!s) return;
+    const next = { ...s, ...patch };
+    localStorage.setItem(
+      "mock-draft-" + s.id,
+      JSON.stringify({
+        skill: s.skill,
+        revision: s.revision,
+        cursor: next.cursor,
+        answers: next.answers,
+        marks: next.marks,
+      }),
+    );
+    show(next);
+  }
+  function save(submit = false, timerAction?: "pause" | "resume") {
+    const epoch = generation.current;
+    const work = queue.current.then(async () => {
+      const s = current.current;
+      if (!s || epoch !== generation.current || s.skill === "done") return;
+      if (s.paused && timerAction !== "resume") return;
+      const result = await api(s.id, "PUT", {
+        revision: s.revision,
+        skill: s.skill,
+        cursor: s.cursor,
+        answers: s.answers,
+        marks: s.marks,
+        confirm_submit: submit,
+        timer_action: timerAction,
+        audio_progress:
+          s.skill === "listening"
+            ? Object.fromEntries(
+                [...new Set(s.questions.map((q) => q.group))].map((group) => [
+                  group,
+                  Math.max(
+                    s.audio_progress[group] || 0,
+                    Number(localStorage.getItem(audioKey(s.id, group))) || 0,
+                  ),
+                ]),
+              )
+            : {},
       });
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [testState.is_paused, testState.current_section]);
-
-  const formatTimer = (totalSeconds: number) => {
-    const mins = Math.floor(totalSeconds / 60);
-    const secs = totalSeconds % 60;
-    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-  };
-
-  const handleTogglePause = () => {
-    setTestState((prev) => ({
-      ...prev,
-      is_paused: !prev.is_paused,
-      last_checkpoint: `Lưu trạng thái tạm dừng lúc ${new Date().toLocaleTimeString('vi-VN')}`,
-    }));
-  };
-
-  const handleAnswerChange = (qKey: string, val: string) => {
-    setTestState((prev) => ({
-      ...prev,
-      answers: { ...prev.answers, [qKey]: val },
-      last_checkpoint: `Lưu đáp án ${qKey} lúc ${new Date().toLocaleTimeString('vi-VN')}`,
-    }));
-  };
-
-  // Submit Section with confirmation
-  const handleConfirmSubmit = () => {
-    if (!confirmModalSection) return;
-
-    const nextSectionMap: Record<LongTestSection, LongTestSection> = {
-      listening: 'reading',
-      reading: 'writing',
-      writing: 'speaking',
-      speaking: 'speaking',
-    };
-
-    const nextSec = nextSectionMap[confirmModalSection];
-    const isFinished = confirmModalSection === 'speaking';
-
-    setTestState((prev) => ({
-      ...prev,
-      completed_sections: [...prev.completed_sections, confirmModalSection],
-      current_section: nextSec,
-      pending_grading: confirmModalSection === 'writing' && simulatedError,
-      last_checkpoint: `Nộp phần ${confirmModalSection.toUpperCase()} thành công lúc ${new Date().toLocaleTimeString('vi-VN')}`,
-    }));
-
-    setConfirmModalSection(null);
-  };
-
-  // 5 Eval test cases
-  const handleLoadEval = (type: string) => {
-    setProctorNotice(null);
-    if (type === 'unbroken') {
-      setTestState({
-        ...DEFAULT_STATE,
-        current_section: 'listening',
-        completed_sections: [],
-        time_remaining_seconds: { listening: 1750, reading: 3600, writing: 3600, speaking: 900 },
-        is_paused: false,
-      });
-      setActiveTab('exam');
-    } else if (type === 'interrupt_reading') {
-      setTestState({
-        ...DEFAULT_STATE,
-        current_section: 'reading',
-        completed_sections: ['listening'],
-        time_remaining_seconds: { listening: 0, reading: 2450, writing: 3600, speaking: 900 },
-        answers: { ...DEFAULT_STATE.answers, reading_q14: 'True', reading_q15: 'Not Given' },
-        is_paused: true,
-        last_checkpoint: 'Checkpoint phục hồi sau khi ngắt giữa phần Reading',
-      });
-      setActiveTab('exam');
-    } else if (type === 'interrupt_writing') {
-      setTestState({
-        ...DEFAULT_STATE,
-        current_section: 'writing',
-        completed_sections: ['listening', 'reading'],
-        time_remaining_seconds: { listening: 0, reading: 0, writing: 1820, speaking: 900 },
-        writing_draft: 'In the contemporary era, the expansion of artificial intelligence prompts significant discussions regarding workforce displacement. Many industries have witnessed automation of repetitive tasks...',
-        is_paused: true,
-        last_checkpoint: 'Đã checkpoint 2 lần liên tiếp (30 giây) trong Writing',
-      });
-      setActiveTab('exam');
-    } else if (type === 'grader_timeout') {
-      setSimulatedError(true);
-      setTestState({
-        ...DEFAULT_STATE,
-        current_section: 'speaking',
-        completed_sections: ['listening', 'reading', 'writing'],
-        pending_grading: true,
-        last_checkpoint: 'Node chấm Writing gặp sự cố timeout: Bài đã vào hàng đợi "chờ chấm", thí sinh tiếp tục làm Speaking bình thường.',
-      });
-      setActiveTab('exam');
-    } else if (type === 'view_answers_blocked') {
-      setProctorNotice(
-        'Từ chối theo quy chế thi: Thí sinh đang làm phần Reading, không thể mở lại hoặc xem đáp án của phần Listening đã nộp.'
+      if (epoch !== generation.current || !current.current) return;
+      const edited = current.current !== s;
+      if (!edited || submit) localStorage.removeItem("mock-draft-" + s.id);
+      show(
+        edited && !submit
+          ? {
+              ...current.current,
+              revision: result.revision,
+              remaining: result.remaining,
+              paused: result.paused,
+              pending: result.pending,
+              pending_reasons: result.pending_reasons,
+            }
+          : result,
       );
-      setActiveTab('exam');
+      if (edited && !submit && current.current) update({});
+      setError("");
+    });
+    queue.current = work.catch((e) => setError(String(e.message || e)));
+    return work;
+  }
+  useEffect(() => {
+    if (!exam?.id) return;
+    const tick = window.setInterval(() => {
+      const s = current.current;
+      if (!s) return;
+      if (s.skill !== "done") {
+        void save().catch(() => {});
+      } else if (s.pending.length) {
+        void api(s.id)
+          .then((r) => {
+            if (current.current?.id === r.id) show(r);
+          })
+          .catch((e) => setError(e.message));
+      }
+    }, 1000);
+    return () => clearInterval(tick);
+  }, [exam?.id]);
+  useEffect(() => {
+    if (exam) return;
+    fetch("/api/mock/papers")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list) => Array.isArray(list) && setPapers(list))
+      .catch(() => setPapers([]));
+  }, [exam]);
+  async function open(n: number) {
+    lock(true);
+    setError("");
+    try {
+      const own = localStorage.getItem(key(userId, n));
+      const legacy = own ? null : localStorage.getItem(legacyKey(n));
+      let s: Exam;
+      if (own) s = await api(own + "/reopen", "POST");
+      else if (legacy) {
+        // Another learner's exam answers 404: start this learner's own paper instead.
+        s = await api(legacy + "/reopen", "POST").catch(() => api("papers/" + n, "POST"));
+        if (s.id === legacy) localStorage.removeItem(legacyKey(n));
+      } else s = await api("papers/" + n, "POST");
+      localStorage.setItem(key(userId, n), s.id);
+      const draft = JSON.parse(
+        localStorage.getItem("mock-draft-" + s.id) || "null",
+      );
+      if (draft?.skill === s.skill && draft.revision === s.revision)
+        s = {
+          ...s,
+          answers: draft.answers,
+          marks: draft.marks,
+          cursor: draft.cursor,
+        };
+      show(s);
+    } catch (e) {
+      setError(String(e));
+    } finally {
+      lock(false);
     }
-  };
-
-  return (
-    <div className="max-w-5xl mx-auto px-4 py-8 space-y-6">
-      <p className="text-xs text-[#8B6275]">Dữ liệu mẫu, chưa nối agent</p>
-      {/* Top Banner */}
-      <div className="bg-gradient-to-r from-[#FFF0F6] via-white to-[#FFF5F9] border border-[#FFE0EC] rounded-3xl p-6 shadow-sm">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl sm:text-2xl font-extrabold text-[#5B2B3F]">
-                Phiên Thi Thử Dài
-              </h1>
-            </div>
-            <p className="text-xs sm:text-sm text-[#8B6275]">
-              Phòng thi thử trọn gói 4 kỹ năng Listening, Reading, Writing, Speaking với đồng hồ bấm giờ chuẩn kỳ thi quốc tế, tự động lưu bài liên tục.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Proctor Notice Banner if triggered */}
-      {proctorNotice && (
-        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-300 text-rose-900 text-xs font-bold flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <ShieldAlert className="w-5 h-5 text-rose-600 shrink-0" />
-            <span>{proctorNotice}</span>
-          </div>
-          <button
-            onClick={() => setProctorNotice(null)}
-            className="px-2.5 py-1 rounded-lg bg-rose-200 text-rose-900 text-[11px] hover:bg-rose-300"
-          >
-            Đã hiểu
-          </button>
-        </div>
-      )}
-
-      {/* Exam Timeline Steps */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {(['listening', 'reading', 'writing', 'speaking'] as LongTestSection[]).map((sec, idx) => {
-          const isDone = testState.completed_sections.includes(sec);
-          const isCurrent = testState.current_section === sec;
-          return (
-            <div
-              key={sec}
-              className={`p-4 rounded-2xl border transition-all ${
-                isCurrent
-                  ? 'bg-white border-[#FF6FA5] ring-2 ring-[#FFCCE1] shadow-sm'
-                  : isDone
-                  ? 'bg-[#E6F9F0] border-emerald-200 text-emerald-900'
-                  : 'bg-[#FFF9FC] border-[#FFE0EC] text-[#8B6275] opacity-60'
-              }`}
-            >
-              <div className="flex items-center justify-between text-xs font-bold uppercase mb-1">
-                <span>{idx + 1}. {sec}</span>
-                {isDone ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                ) : isCurrent ? (
-                  <span className="w-2 h-2 rounded-full bg-[#E04A86] animate-ping" />
-                ) : (
-                  <Lock className="w-3.5 h-3.5" />
+  }
+  async function restart(n: number, ready: boolean) {
+    const id = savedId(n);
+    if (!id) return;
+    const ok = window.confirm(
+      `Bỏ bài đang làm dở của Bài thi thử ${n} và làm lại từ đầu?
+` +
+        "Câu trả lời, bài viết và ghi chú của lần làm này sẽ bị xóa vĩnh viễn.",
+    );
+    if (!ok) return;
+    lock(true);
+    setError("");
+    try {
+      const response = await fetch("/api/mock/" + encodeURIComponent(id), { method: "DELETE" });
+      // 404: already gone (expired, or a pointer left by another account) — just forget it.
+      if (!response.ok && response.status !== 404) {
+        const payload = await response.json().catch(() => null);
+        throw new Error(payload?.detail || `Không xóa được bài cũ (HTTP ${response.status}).`);
+      }
+      localStorage.removeItem(key(userId, n));
+      if (localStorage.getItem(legacyKey(n)) === id) localStorage.removeItem(legacyKey(n));
+      localStorage.removeItem("mock-draft-" + id);
+    } catch (e) {
+      setError(String((e as Error).message || e));
+      lock(false);
+      return;
+    }
+    lock(false);
+    if (ready) await open(n);
+    else refresh((x) => x + 1);
+  }
+  const warn = error && <p role="alert">{error}</p>;
+  if (!exam)
+    return (
+      <section className="mock mock-lobby">
+        <h1>Thi thử IELTS Academic</h1>
+        <p className="mock-lead">
+          Ba bài thi đầy đủ, mỗi bài gồm bốn kỹ năng và kéo dài 175 phút.
+        </p>
+        <div className="mock-catalog">
+          {[1, 2, 3].map((n) => {
+            // A paper still being written cannot be started, but a saved exam on it can resume.
+            const resumable = Boolean(savedId(n));
+            const status = papers.find((p) => p.number === n);
+            const writing = status && !status.ready && !resumable;
+            return (
+              <article key={n} className="mock-paper">
+                <h2>Bài thi thử {n}</h2>
+                <ul className="mock-skills" aria-label="Bốn kỹ năng">
+                  <li><BookOpen aria-hidden className="h-4 w-4" />Reading</li>
+                  <li><Headphones aria-hidden className="h-4 w-4" />Listening</li>
+                  <li><PenLine aria-hidden className="h-4 w-4" />Writing</li>
+                  <li><Mic aria-hidden className="h-4 w-4" />Speaking</li>
+                </ul>
+                <p className="mock-paper-meta">
+                  <Clock aria-hidden className="h-4 w-4" />
+                  175 phút
+                  {resumable && <span className="mock-paper-state">Đang làm dở</span>}
+                </p>
+                {writing && (
+                  <p className="mock-paper-note" role="note" title={status.why}>
+                    Đang soạn nội dung, chưa mở thi.
+                  </p>
                 )}
-              </div>
-              <div className="text-lg font-extrabold font-mono text-[#5B2B3F]">
-                {formatTimer(testState.time_remaining_seconds[sec])}
-              </div>
-              <div className="text-[10px] text-[#8B6275] mt-0.5">
-                {isDone ? 'Đã nộp bài (Khóa)' : isCurrent ? (testState.is_paused ? 'Đang tạm dừng' : 'Đang tính giờ') : 'Chưa mở'}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {activeTab === 'exam' && (
-        <div className="bg-white border border-[#FFE0EC] rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-          {/* Section Toolbar */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#FFE0EC] pb-4">
-            <div className="flex items-center gap-3">
-              <span className="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-[#FFF0F6] text-[#E04A86] border border-[#FFCCD9]">
-                Phần đang làm: {testState.current_section.toUpperCase()}
-              </span>
-              <span className="text-xs font-mono text-[#8B6275]">
-                {testState.last_checkpoint}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                onClick={handleTogglePause}
-                className={`px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition-all ${
-                  testState.is_paused
-                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs'
-                    : 'bg-[#FFF0F5] hover:bg-[#FFE0EC] text-[#E04A86] border border-[#FFB8D2]'
-                }`}
-              >
-                {testState.is_paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
-                {testState.is_paused ? 'Tiếp tục làm bài (Resume)' : 'Tạm dừng phiên (Pause)'}
-              </button>
-
-              <button
-                onClick={() => setConfirmModalSection(testState.current_section)}
-                disabled={testState.is_paused || testState.completed_sections.includes(testState.current_section)}
-                className="px-5 py-2 rounded-xl bg-[#E04A86] hover:bg-[#C93874] disabled:opacity-40 text-white text-xs font-extrabold shadow-xs transition-all active:scale-95 flex items-center gap-1.5"
-              >
-                <FileCheck className="w-3.5 h-3.5" /> Nộp phần này
-              </button>
-            </div>
-          </div>
-
-          {/* Pending grading recovery notice */}
-          {testState.pending_grading && (
-            <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-semibold flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
-                <span>
-                  Node chấm Writing gặp sự cố timeout: Bài làm đã được lưu an toàn vào hàng đợi <strong>"chờ chấm"</strong>. Bạn vẫn tiếp tục làm các phần tiếp theo bình thường.
-                </span>
-              </div>
-              <button
-                onClick={() => {
-                  setTestState((prev) => ({ ...prev, pending_grading: false }));
-                  setSimulatedError(false);
-                }}
-                className="px-3 py-1.5 rounded-xl bg-amber-200 hover:bg-amber-300 text-amber-900 text-xs font-bold"
-              >
-                Mô phỏng phục hồi
-              </button>
-            </div>
-          )}
-
-          {/* Content Area according to current section */}
-          {testState.current_section === 'listening' && (
-            <div className="space-y-4">
-              <h3 className="text-base font-extrabold text-[#5B2B3F]">Listening Section 1: Notes Completion</h3>
-              <p className="text-xs text-[#8B6275]">
-                Điền một từ hoặc số vào chỗ trống (Lưu ý: Tự động ghi checkpoint sau mỗi câu trả lời):
-              </p>
-
-              <div className="p-5 rounded-2xl bg-[#FFF9FC] border border-[#FFE6F0] space-y-4 text-xs">
-                <div className="space-y-1">
-                  <label className="font-bold text-[#5B2B3F]">1. Meeting location near the:</label>
-                  <input
-                    type="text"
-                    value={testState.answers['listening_q1'] || ''}
-                    onChange={(e) => handleAnswerChange('listening_q1', e.target.value)}
-                    placeholder="e.g. Central Station"
-                    className="w-full sm:w-80 p-2.5 rounded-xl border border-[#FFE0EC] text-xs font-mono"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label className="font-bold text-[#5B2B3F]">2. Estimated registration fee:</label>
-                  <input
-                    type="text"
-                    value={testState.answers['listening_q2'] || ''}
-                    onChange={(e) => handleAnswerChange('listening_q2', e.target.value)}
-                    placeholder="e.g. 350 dollars"
-                    className="w-full sm:w-80 p-2.5 rounded-xl border border-[#FFE0EC] text-xs font-mono"
-                  />
-                </div>
-              </div>
-            </div>
-          )}
-
-          {testState.current_section === 'reading' && (
-            <div className="space-y-4">
-              <h3 className="text-base font-extrabold text-[#5B2B3F]">Reading Section 2: Academic Passage</h3>
-              <p className="text-xs text-[#8B6275]">
-                Đọc đoạn văn và chọn True/False/Not Given (Bảo lưu nguyên vẹn thời gian còn lại khi resume):
-              </p>
-
-              <div className="p-4 rounded-2xl bg-[#FFF9FC] border border-[#FFE6F0] text-xs leading-relaxed text-[#5B2B3F]">
-                "Recent archaeological telemetry suggests that agricultural cultivation in the Indus valley was significantly more decentralized than previously hypothesized by 20th-century historians..."
-              </div>
-
-              <div className="space-y-2 text-xs">
-                <label className="font-bold text-[#5B2B3F]">14. Historical consensus regarding agricultural centralization has been revised:</label>
-                <div className="flex gap-2">
-                  {['True', 'False', 'Not Given'].map((val) => (
+                <div className="mock-paper-actions">
+                  <button
+                    className="mock-btn"
+                    disabled={busy || Boolean(writing)}
+                    onClick={() => open(n)}
+                  >
+                    {resumable ? "Tiếp tục" : "Bắt đầu thi"}
+                  </button>
+                  {resumable && (
                     <button
-                      key={val}
-                      onClick={() => handleAnswerChange('reading_q14', val)}
-                      className={`px-4 py-2 rounded-xl border text-xs font-bold transition-all ${
-                        testState.answers['reading_q14'] === val
-                          ? 'bg-[#FFEBF3] border-[#FF6FA5] text-[#5B2B3F]'
-                          : 'bg-white border-[#FFE0EC] text-[#8B6275]'
-                      }`}
+                      className="mock-btn mock-btn-quiet mock-restart"
+                      disabled={busy}
+                      onClick={() => void restart(n, Boolean(status?.ready))}
                     >
-                      {val}
+                      <RotateCcw aria-hidden className="h-4 w-4" />
+                      Làm lại từ đầu
                     </button>
-                  ))}
+                  )}
                 </div>
-              </div>
-            </div>
-          )}
-
-          {testState.current_section === 'writing' && (
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-base font-extrabold text-[#5B2B3F]">Writing Task 2 (Checkpoint tự động 30s)</h3>
-                <span className="text-xs font-mono text-[#E04A86] font-extrabold">
-                  {testState.writing_draft.trim().split(/\s+/).filter(Boolean).length} từ
-                </span>
-              </div>
-
-              <textarea
-                value={testState.writing_draft}
-                onChange={(e) => {
-                  setTestState((prev) => ({
-                    ...prev,
-                    writing_draft: e.target.value,
-                    last_checkpoint: `Checkpoint bản nháp Writing lúc ${new Date().toLocaleTimeString('vi-VN')}`,
-                  }));
-                }}
-                rows={10}
-                placeholder="Bắt đầu viết bài luận Task 2 của bạn..."
-                className="w-full p-4 rounded-2xl border border-[#FFE0EC] bg-[#FFFDFE] text-xs leading-relaxed text-[#5B2B3F] focus:outline-none focus:border-[#FF6FA5]"
-              />
-            </div>
-          )}
-
-          {testState.current_section === 'speaking' && (
-            <div className="p-6 rounded-2xl bg-[#FFF9FC] border border-[#FFE6F0] text-center space-y-4">
-              <h3 className="text-lg font-extrabold text-[#5B2B3F]">Phần Cuối Cùng: Speaking Mock Test</h3>
-              <p className="text-xs text-[#8B6275] max-w-md mx-auto">
-                Đây là luồng thi thử minh họa; hệ thống không tự chấm điểm hoặc tính Overall Band.
+              </article>
+            );
+          })}
+        </div>
+        {warn}
+      </section>
+    );
+  const s = exam,
+    q = s.questions[s.cursor];
+  const objective = s.skill === "reading" || s.skill === "listening";
+  const groups = Array.from(new Set(s.questions.map((item) => item.group)));
+  const indices = s.questions
+    .map((_, i) => i)
+    .filter((i) => s.questions[i].group === q?.group);
+  const grouped = objective && !!s.question_groups?.length;
+  const booking = s.skill === "listening" && q?.group === "ls-cooking-class";
+  function completion(text: string) {
+    const match =
+      /^(Complete the (?:notes|form)\. Write (.+?) for the answer\.) (.+)$/.exec(
+        text,
+      );
+    return match ? { rule: match[2], stem: match[3] } : null;
+  }
+  function jump(i: number) {
+    update({ cursor: i });
+    void save().catch(() => {});
+    requestAnimationFrame(() =>
+      document
+        .getElementById("mock-item-" + i)
+        ?.scrollIntoView({ block: "center" }),
+    );
+  }
+  async function leave() {
+    try {
+      await save();
+      generation.current++;
+      show(null);
+      ask(false);
+    } catch {
+      /* keep local edits */
+    }
+  }
+  async function togglePause() {
+    lock(true);
+    try {
+      await save(false, s.paused ? "resume" : "pause");
+    } catch {
+      /* save exposes the server error */
+    } finally {
+      lock(false);
+    }
+  }
+  const time = Math.ceil(s.remaining);
+  const clock = `${Math.floor(time / 60)}:${String(time % 60).padStart(2, "0")}`;
+  const skillName = s.skill[0].toUpperCase() + s.skill.slice(1);
+  const active = s.skill !== "done" && !s.paused;
+  const partName = q
+    ? `${skillName} · ${s.skill === "writing" ? "Task" : "Phần"} ${groups.indexOf(q.group) + 1}`
+    : skillName;
+  return (
+    <section className="mock mock-room">
+      <header className="mock-bar">
+        <button className="mock-btn mock-btn-quiet" onClick={leave} disabled={busy} aria-label="Danh sách đề">
+          <ArrowLeft aria-hidden className="h-4 w-4" />
+          <span className="mock-bar-label">Danh sách đề</span>
+        </button>
+        <h1>
+          <span>Bài thi thử {s.number}</span>
+          {active && <strong>{partName}</strong>}
+        </h1>
+        {active && (
+          <>
+            <strong
+              className="mock-timer"
+              data-low={time <= 300}
+              aria-label={"Thời gian còn lại " + clock}
+            >
+              <Clock aria-hidden className="h-4 w-4" />
+              {clock}
+            </strong>
+            <button className="mock-btn mock-btn-quiet" disabled={busy} onClick={togglePause}>
+              <Pause aria-hidden className="h-4 w-4" />
+              Tạm dừng
+            </button>
+          </>
+        )}
+      </header>
+      {s.draft_items && (
+        <p
+          className="mock-draft-note"
+          role="note"
+          title="Một số câu hỏi chưa được người duyệt xác nhận; điểm chỉ để tham khảo."
+        >
+          <CircleAlert aria-hidden className="h-4 w-4" />
+          {DRAFT_BADGE}
+        </p>
+      )}
+      {warn}
+      {s.skill === "done" ? (
+        <article className="mock-card mock-result">
+          <h2>Kết quả bốn kỹ năng</h2>
+          <p className="mock-disclaimer">{s.disclaimer ?? DISCLAIMER_TEXT}</p>
+          <p className="mock-muted">Speaking dạng văn bản không đánh giá phát âm.</p>
+          {["reading", "listening", "writing", "speaking"].map((k) => (
+            <div key={k} className="mock-result-row">
+              <p>
+                <span>{k[0].toUpperCase() + k.slice(1)}</span>
+                <b>
+                  {s.scores[k] ??
+                    (s.score_status?.[k]
+                      ? s.score_status[k].label
+                      : s.pending.includes(k)
+                        ? "Chờ chấm" +
+                          (s.pending_reasons?.[k]
+                            ? " — " +
+                              (REASON_TEXT[s.pending_reasons[k]] ??
+                                s.pending_reasons[k])
+                            : "")
+                        : PENDING_REVIEW)}
+                </b>
               </p>
-              <button
-                onClick={() => setConfirmModalSection('speaking')}
-                className="px-6 py-2.5 rounded-xl bg-[#E04A86] text-white font-extrabold text-xs shadow-xs"
-              >
-                Hoàn tất toàn bộ bài thi thử
-              </button>
+              {k === "writing" && !!s.task_scores?.writing?.length && (
+                <MockWritingTaskResults
+                  tasks={s.task_scores.writing}
+                  section={s.scores.writing ?? null}
+                  adjusted={s.score_status?.writing?.band_source === "teacher_adjusted"}
+                />
+              )}
             </div>
-          )}
-        </div>
-      )}
-
-      {/* Confirmation Modal before Irreversible Submit */}
-      {confirmModalSection && (
-        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-[#FFE0EC] rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-xl space-y-5 animate-scaleIn">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center">
-                <AlertTriangle className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="font-extrabold text-base text-[#5B2B3F]">Xác Nhận Nộp Phần Thi?</h3>
-                <p className="text-xs text-[#8B6275]">Hành động này KHÔNG THỂ HOÀN TÁC</p>
-              </div>
-            </div>
-
-            <p className="text-xs text-[#5B2B3F] leading-relaxed">
-              Bạn đang yêu cầu nộp phần <strong>{confirmModalSection.toUpperCase()}</strong>. Theo quy chế thi thử, phần đã nộp sẽ bị khóa vĩnh viễn và không thể mở lại hoặc sửa đáp án.
-            </p>
-
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#FFE0EC]">
+          ))}
+          <strong className="mock-overall">
+            Overall:{" "}
+            {s.overall ??
+              (["writing", "speaking"].some(
+                (k) => s.score_status?.[k]?.band_source === "pending_review",
+              )
+                ? PENDING_REVIEW
+                : "Chờ đủ bốn điểm")}
+          </strong>
+          <p className="mock-disclaimer">{s.disclaimer ?? DISCLAIMER_TEXT}</p>
+          <div className="mock-actions">
+            {!!s.pending.length && (
               <button
-                onClick={() => setConfirmModalSection(null)}
-                className="px-4 py-2 rounded-xl border border-[#FFE0EC] text-xs font-bold text-[#8B6275] hover:bg-[#FFF9FC]"
+                className="mock-btn mock-btn-quiet"
+                onClick={() =>
+                  api(s.id + "/retry", "POST").catch((e) => setError(e.message))
+                }
               >
-                Hủy bỏ
+                <RotateCcw aria-hidden className="h-4 w-4" />
+                Thử chấm lại
               </button>
-              <button
-                onClick={handleConfirmSubmit}
-                className="px-5 py-2 rounded-xl bg-[#E04A86] hover:bg-[#C93874] text-white text-xs font-extrabold shadow-xs"
-              >
-                Xác nhận nộp bài
-              </button>
-            </div>
+            )}
+            <button
+              className="mock-btn"
+              onClick={() => {
+                localStorage.removeItem(key(userId, s.number));
+                show(null);
+              }}
+            >
+              Kết thúc và về danh sách
+            </button>
           </div>
-        </div>
+        </article>
+      ) : s.paused ? (
+        <article className="mock-card mock-paused">
+          <Pause aria-hidden className="h-6 w-6" />
+          <h2>Đã tạm dừng · {skillName}</h2>
+          <p>Đã lưu bài và thời gian còn lại: {clock}.</p>
+          <button className="mock-btn" disabled={busy} onClick={togglePause}>
+            <Play aria-hidden className="h-4 w-4" />
+            Tiếp tục làm bài
+          </button>
+        </article>
+      ) : (
+        <>
+          {time <= 300 && (
+            <p role="status" className="mock-time-alert">
+              {time
+                ? "Còn dưới 5 phút. Hãy kiểm tra câu trả lời trước khi nộp."
+                : "Đã hết giờ. Vui lòng xác nhận nộp phần thi."}
+            </p>
+          )}
+          <div className={"mock-layout mock-" + s.skill}>
+            <article className="mock-panel">
+              <h3>{s.skill === "writing" ? `Writing Task ${s.cursor + 1}` : q.topic}</h3>
+              {s.skill === "writing" && (
+                <Annotated
+                  key={q.group}
+                  text={q.question_text}
+                  target={"q" + s.cursor}
+                  marks={s.marks}
+                  change={(marks) => update({ marks })}
+                />
+              )}
+              {q.audio && time > 0 && (
+                <ListeningTrack
+                  key={s.id + q.group}
+                  src={q.audio}
+                  storageKey={audioKey(s.id, q.group)}
+                  saved={s.audio_progress[q.group] || 0}
+                  part={groups.indexOf(q.group) + 1}
+                />
+              )}
+              {q.material && (
+                <Annotated
+                  key={q.group}
+                  text={q.material}
+                  target={q.group}
+                  marks={s.marks}
+                  change={(marks) => update({ marks })}
+                />
+              )}
+              {q.charts?.map((c) =>
+                c.chart_type === "process" || c.chart_type === "map" ? (
+                  <WritingDiagramFigure key={c.title} chart={c} />
+                ) : (
+                <table key={c.title}>
+                  <caption>{c.title}</caption>
+                  <thead>
+                    <tr>
+                      {c.columns.map((x) => (
+                        <th key={x}>{x}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {c.rows.map((r, i) => (
+                      <tr key={i}>
+                        {r.map((x, j) => (
+                          <td key={j}>{x}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                ),
+              )}
+            </article>
+            <article className="mock-panel">
+              {objective && !grouped && (
+                <h3>
+                  Phần {groups.indexOf(q.group) + 1} · Câu {indices[0] + 1}–
+                  {indices[indices.length - 1] + 1}
+                </h3>
+              )}
+              {grouped && (
+                <h3>
+                  Phần {groups.indexOf(q.group) + 1} · Câu {indices[0] + 1}–
+                  {indices[indices.length - 1] + 1}
+                </h3>
+              )}
+              {grouped &&
+                (s.question_groups ?? [])
+                  .filter((g) => g.item_id === q.group)
+                  .map((g) => (
+                    <QuestionGroupView
+                      key={g.group_id}
+                      ctx={{
+                        group: g,
+                        questions: s.questions,
+                        answers: s.answers,
+                        disabled: !time || busy,
+                        setAnswers: (patch) =>
+                          update({
+                            cursor: Number(Object.keys(patch)[0]),
+                            answers: { ...current.current!.answers, ...patch },
+                          }),
+                        commit: () => void save().catch(() => {}),
+                        focusQuestion: (i) => {
+                          if (current.current?.cursor !== i) update({ cursor: i });
+                        },
+                        renderText: (text, target) => (
+                          <Annotated
+                            text={text}
+                            target={target}
+                            marks={s.marks}
+                            change={(marks) => update({ marks })}
+                          />
+                        ),
+                      }}
+                    />
+                  ))}
+              {booking && !q.task_instruction && !grouped && (
+                <div className="mock-instructions">
+                  <p>Complete the booking form below.</p>
+                  <p>
+                    Write <strong>ONE WORD AND/OR A NUMBER</strong> for each
+                    answer.
+                  </p>
+                  <h3>Lantern Kitchen Cooking School · Booking form</h3>
+                </div>
+              )}
+              {(grouped ? [] : objective ? indices : [s.cursor]).map((i) => {
+                const item = s.questions[i];
+                const instruction = item.task_instruction &&
+                  (i === indices[0] || s.questions[i - 1].task_instruction !== item.task_instruction)
+                  ? <p className="mock-group-rule">{item.task_instruction}</p> : null;
+                const note =
+                  s.skill === "listening"
+                    ? completion(item.question_text)
+                    : null;
+                if (
+                  (item.task_instruction || booking || note) &&
+                  item.question_text.includes("______")
+                ) {
+                  const [before, after] = (
+                    note?.stem || item.question_text
+                  ).split("______");
+                  const heading = booking && !item.task_instruction
+                    ? (
+                        {
+                          0: "Booking details",
+                          4: "Fees and dietary requirements",
+                          6: "Class and visit details",
+                        } as Record<number, string>
+                      )[i]
+                    : item.heading;
+                  const showRule =
+                    note &&
+                    (i === indices[0] ||
+                      completion(s.questions[i - 1].question_text)?.rule !==
+                        note.rule);
+                  const annotate = (text: string, side: string) => (
+                    <Annotated
+                      text={text}
+                      target={"q" + i + side}
+                      marks={s.marks}
+                      change={(marks) => update({ marks })}
+                    />
+                  );
+                  return (
+                    <div
+                      key={s.skill + i}
+                      id={"mock-item-" + i}
+                      className="mock-form-item"
+                    >
+                      {instruction}
+                      {showRule && (
+                        <p className="mock-group-rule">
+                          {s.skill === "reading" ? "Complete the sentences. Choose " : "Complete the notes. Write "}<strong>{note.rule}</strong>{" "}
+                          {s.skill === "reading" ? "from the passage for each answer." : "for each answer."}
+                        </p>
+                      )}
+                      {heading && <h4>{heading}</h4>}
+                      <div className="mock-form-row">
+                        {annotate(before, "-before")} <b>{i + 1}</b>
+                        <input
+                          aria-label={"Trả lời câu " + (i + 1)}
+                          disabled={!time || busy}
+                          autoComplete="off"
+                          value={s.answers[i] || ""}
+                          onFocus={() => {
+                            if (current.current?.cursor !== i)
+                              update({ cursor: i });
+                          }}
+                          onChange={(e) =>
+                            update({
+                              cursor: i,
+                              answers: {
+                                ...current.current!.answers,
+                                [i]: e.target.value,
+                              },
+                            })
+                          }
+                          onBlur={() => void save().catch(() => {})}
+                        />{" "}
+                        {after && annotate(after, "-after")}
+                      </div>
+                    </div>
+                  );
+                }
+                return (
+                  <div
+                    className="mock-item"
+                    id={"mock-item-" + i}
+                    key={s.skill + i}
+                    onFocus={() => {
+                      if (current.current?.cursor !== i) update({ cursor: i });
+                    }}
+                  >
+                    {instruction}
+                    {s.skill === "writing" ? <h3>Bài viết của bạn</h3> : <>
+                    <strong>Câu {i + 1}</strong>
+                    <Annotated
+                      text={item.question_text}
+                      target={"q" + i}
+                      marks={s.marks}
+                      change={(marks) => update({ marks })}
+                    />
+                    </>}
+                    <fieldset disabled={!time || busy}>
+                      {item.options?.length ? (
+                        item.options.map((o) => (
+                          <label key={o}>
+                            <input
+                              type="radio"
+                              name={"question-" + i}
+                              checked={s.answers[i] === o}
+                              onChange={() => {
+                                update({
+                                  cursor: i,
+                                  answers: {
+                                    ...current.current!.answers,
+                                    [i]: o,
+                                  },
+                                });
+                                void save().catch(() => {});
+                              }}
+                            />{" "}
+                            {o}
+                          </label>
+                        ))
+                      ) : objective ? (
+                        <input
+                          aria-label={"Trả lời câu " + (i + 1)}
+                          value={s.answers[i] || ""}
+                          onChange={(e) =>
+                            update({
+                              cursor: i,
+                              answers: {
+                                ...current.current!.answers,
+                                [i]: e.target.value,
+                              },
+                            })
+                          }
+                          onBlur={() => void save().catch(() => {})}
+                        />
+                      ) : (
+                        <textarea
+                          aria-label="Câu trả lời"
+                          value={s.answers[i] || ""}
+                          onChange={(e) =>
+                            update({
+                              answers: {
+                                ...current.current!.answers,
+                                [i]: e.target.value,
+                              },
+                            })
+                          }
+                          onBlur={() => void save().catch(() => {})}
+                        />
+                      )}
+                    </fieldset>
+                  </div>
+                );
+              })}
+            </article>
+          </div>
+          <nav className="mock-index" aria-label="Danh sách câu hỏi">
+            <div className="mock-parts">
+              {groups.map((g, n) => (
+                <button
+                  key={g}
+                  aria-pressed={g === q.group}
+                  disabled={busy}
+                  onClick={() =>
+                    jump(s.questions.findIndex((x) => x.group === g))
+                  }
+                >
+                  {s.skill === "writing" ? "Task" : "Phần"} {n + 1}
+                </button>
+              ))}
+            </div>
+            <div className="mock-numbers">
+              {indices.map((i) => (
+                <button
+                  key={i}
+                  disabled={busy}
+                  aria-label={
+                    "Đến câu " + (i + 1) + (s.answers[i]?.trim() ? " (đã trả lời)" : "")
+                  }
+                  aria-current={i === s.cursor ? "step" : undefined}
+                  data-answered={Boolean(s.answers[i]?.trim())}
+                  onClick={() => jump(i)}
+                >
+                  {i + 1}
+                </button>
+              ))}
+            </div>
+            {confirm ? (
+              <dialog
+                aria-label="Xác nhận nộp phần thi"
+                className="mock-submit-dialog"
+                ref={(node) => {
+                  if (node && !node.open) node.showModal();
+                }}
+                onCancel={(event) => {
+                  event.preventDefault();
+                  if (!busy) ask(false);
+                }}
+              >
+                <h3>Xác nhận nộp phần thi</h3>
+                <p>
+                  Còn{" "}
+                  {s.questions.filter((_, i) => !s.answers[i]?.trim()).length}{" "}
+                  câu chưa trả lời.
+                </p>
+                <p>
+                  Nộp phần {s.skill[0].toUpperCase() + s.skill.slice(1)}? Sau khi nộp bạn sẽ không thể sửa câu trả
+                  lời.
+                </p>
+                <button
+                  className="mock-btn"
+                  disabled={busy}
+                  onClick={async () => {
+                    lock(true);
+                    try {
+                      await save(true);
+                      ask(false);
+                    } catch {
+                    } finally {
+                      lock(false);
+                    }
+                  }}
+                >
+                  Xác nhận nộp
+                </button>
+                <button className="mock-btn mock-btn-quiet" disabled={busy} onClick={() => ask(false)}>
+                  Làm tiếp
+                </button>
+              </dialog>
+            ) : (
+              <button className="mock-btn mock-submit" onClick={() => ask(true)}>
+                <Send aria-hidden className="h-4 w-4" />
+                Nộp phần thi
+              </button>
+            )}
+          </nav>
+          <details>
+            <summary>Trợ lý quy chế</summary>
+            {!!s.compaction_count && !!s.summary && (
+              <aside aria-label="Tóm tắt hội thoại">
+                <strong>Tóm tắt cuộc trò chuyện (đã rút gọn {s.compaction_count} lần)</strong>
+                <ul>
+                  <li>Mục tiêu: {String(s.summary.goal ?? "")}</li>
+                  <li>Ràng buộc: {String(s.summary.constraints ?? "")}</li>
+                  <li>
+                    Đã xong:{" "}
+                    {Array.isArray(s.summary.completed)
+                      ? s.summary.completed.join(", ") || "chưa có"
+                      : ""}
+                  </li>
+                  <li>Hiện tại: {String(s.summary.current ?? "")}</li>
+                  <li>Lưu ý tiếp theo: {String(s.summary.risks_and_next ?? "")}</li>
+                </ul>
+              </aside>
+            )}
+            {s.messages.map(([a, b], i) => (
+              <p key={i}>
+                {a}
+                <br />
+                {b}
+              </p>
+            ))}
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                try {
+                  const r = await api(s.id + "/chat", "POST", {
+                    text: message,
+                  });
+                  if (current.current)
+                    show({
+                      ...current.current,
+                      messages: r.messages,
+                      summary: r.summary,
+                      compaction_count: r.compaction_count,
+                    });
+                  setMessage("");
+                } catch (e) {
+                  setError(String(e));
+                }
+              }}
+            >
+              <input
+                required
+                maxLength={1000}
+                aria-label="Hỏi trợ lý"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+              />
+              <button className="mock-btn">Gửi</button>
+            </form>
+          </details>
+        </>
       )}
-
-    </div>
+    </section>
   );
-};
+}
