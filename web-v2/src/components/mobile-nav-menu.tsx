@@ -10,6 +10,7 @@ interface MobileNavMenuProps {
   currentUsecase: UsecaseId;
   busy: boolean;
   onSelect: (id: UsecaseId) => void;
+  onOpenAccount?: () => void;
   /** Show at every width (Speaking exam mode), not only below lg. */
   allWidths?: boolean;
 }
@@ -20,7 +21,7 @@ const rowState = (active: boolean) => (active ? 'bg-blush-50 text-blush-600' : '
 
 // Below lg (or always, in exam mode): hamburger → full-width panel under the 64px row; multi-item groups are accordions.
 // No wrapper is positioned, so `absolute top-full` anchors the panel to the sticky header (keeps its z-30 layer).
-export const MobileNavMenu: React.FC<MobileNavMenuProps> = ({ currentUsecase, busy, onSelect, allWidths = false }) => {
+export const MobileNavMenu: React.FC<MobileNavMenuProps> = ({ currentUsecase, busy, onSelect, onOpenAccount, allWidths = false }) => {
   const { groups, groupOfItem } = useNav();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -172,7 +173,7 @@ export const MobileNavMenu: React.FC<MobileNavMenuProps> = ({ currentUsecase, bu
             );
           })}
         </ul>
-        <AccountBadge variant="panel" busy={busy} onBeforeLogout={() => setOpen(false)} />
+        <AccountBadge variant="panel" busy={busy} onBeforeLogout={() => setOpen(false)} onOpenAccount={onOpenAccount} />
       </div>
     </nav>
   );

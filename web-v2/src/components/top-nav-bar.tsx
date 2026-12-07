@@ -16,6 +16,7 @@ interface TopNavBarProps {
   /** An agent step is in flight: navigation is locked (same as v1). */
   busy: boolean;
   onSelect: (id: UsecaseId) => void;
+  onOpenAccount?: () => void;
   /** Set only while a Speaking exam is open: its controls replace the CTA in the sticky row. */
   examSession: SessionView | null;
   onExit: () => void;
@@ -26,6 +27,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
   currentUsecase,
   busy,
   onSelect,
+  onOpenAccount,
   examSession,
   onExit,
   onRefresh,
@@ -116,8 +118,8 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
               </button>
             )
           )}
-          {!compact && <AccountBadge variant="bar" busy={busy} />}
-          <MobileNavMenu currentUsecase={currentUsecase} busy={busy} onSelect={onSelect} allWidths={compact} />
+          {!compact && <AccountBadge variant="bar" busy={busy} onOpenAccount={onOpenAccount} />}
+          <MobileNavMenu currentUsecase={currentUsecase} busy={busy} onSelect={onSelect} onOpenAccount={onOpenAccount} allWidths={compact} />
         </div>
       </div>
     </header>
