@@ -22,14 +22,20 @@ interface AccountBadgeProps {
   variant: 'bar' | 'panel';
   /** Called after the click, before the sign-out request (e.g. to close a menu). */
   onBeforeLogout?: () => void;
+  /** Opens the account profile & results page when clicking the avatar/name. */
+  onOpenAccount?: () => void;
 }
 
 // The only place that shows who is signed in and offers "Đăng xuất". Account data never leaves AuthGate's context.
-export const AccountBadge: React.FC<AccountBadgeProps> = ({ busy, variant, onBeforeLogout }) => {
+export const AccountBadge: React.FC<AccountBadgeProps> = ({ busy, variant, onBeforeLogout, onOpenAccount }) => {
   const { user, role, logout } = useAuth();
   const signOut = () => {
     onBeforeLogout?.();
     void logout();
+  };
+  const openProfile = () => {
+    onBeforeLogout?.();
+    onOpenAccount?.();
   };
   const button = (
     <button
@@ -46,26 +52,41 @@ export const AccountBadge: React.FC<AccountBadgeProps> = ({ busy, variant, onBef
   if (variant === 'panel') {
     return (
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 border-t border-line px-4 py-3 sm:px-6">
-        <span className="min-w-0 flex-1 truncate text-sm font-bold text-ink">{user.display_name}</span>
-        <RoleChip role={role} />
+        <button
+          type="button"
+          onClick={openProfile}
+          disabled={busy}
+          className={`flex min-w-0 flex-1 items-center gap-2 rounded-lg text-left hover:text-blush-700 disabled:cursor-not-allowed disabled:opacity-60 ${NAV_FOCUS_RING}`}
+        >
+          <span className="min-w-0 truncate text-sm font-bold text-ink">{user.display_name}</span>
+          <RoleChip role={role} />
+        </button>
         {button}
       </div>
     );
   }
 
-  // Bar: initial avatar, name over role, icon-only sign-out (named for screen readers and on hover).
+  // Bar: initial avatar + name over role (clickable to open account results), icon-only sign-out.
   const initial = user.display_name.trim().split(/\s+/).pop()?.charAt(0).toUpperCase() ?? '?';
   return (
-    <div className="hidden items-center gap-2.5 border-l border-line pl-3 lg:flex">
-      <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blush-50 text-sm font-semibold text-blush-700">
-        {initial}
-      </span>
-      <span className="min-w-0 leading-tight">
-        <span title={user.display_name} className="block max-w-[9rem] truncate text-sm font-medium text-ink xl:max-w-[11rem]">
-          {user.display_name}
+    <div className="hidden items-center gap-2 border-l border-line pl-3 lg:flex">
+      <button
+        type="button"
+        onClick={openProfile}
+        disabled={busy}
+        title="Xem hồ sơ & kết quả luyện thi"
+        className={`flex items-center gap-2.5 rounded-xl px-1.5 py-1 text-left transition-colors hover:bg-cream-100 disabled:cursor-not-allowed disabled:opacity-60 ${NAV_FOCUS_RING}`}
+      >
+        <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blush-50 text-sm font-semibold text-blush-700">
+          {initial}
         </span>
-        <span className="block text-xs text-ink-soft">{ROLE_LABEL[role]}</span>
-      </span>
+        <span className="min-w-0 leading-tight">
+          <span title={user.display_name} className="block max-w-[9rem] truncate text-sm font-medium text-ink xl:max-w-[11rem]">
+            {user.display_name}
+          </span>
+          <span className="block text-xs text-ink-soft">{ROLE_LABEL[role]}</span>
+        </span>
+      </button>
       <button
         type="button"
         onClick={signOut}
