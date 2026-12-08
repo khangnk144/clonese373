@@ -14,7 +14,7 @@ import httpx
 import pymupdf
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = "https://ielts.org/cdn/ielts-guides/ielts-speaking-band-descriptors.pdf"
+SOURCE = "https://web.archive.org/web/20261203041729id_/https://ielts.org/cdn/ielts-guides/ielts-speaking-band-descriptors.pdf"
 CRITERIA = [
     "fluency_coherence", "lexical_resource", "grammatical_range_accuracy", "pronunciation",
 ]
