@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart3, BrainCircuit, Clock3, Mic, PenTool, Scale, Target } from 'lucide-react';
+import { BarChart3, BrainCircuit, Clock3, Mic, PenTool, Target } from 'lucide-react';
 import { PippiMascot } from './PippiMascot';
 
 const FEATURES = [
@@ -14,19 +14,14 @@ const FEATURES = [
     icon: Target,
   },
   {
-    title: 'Chấm Writing Task 1 & 2',
-    description: 'Xem nhận xét và dẫn chứng cho bài viết IELTS.',
+    title: 'Luyện Writing',
+    description: 'Luyện Task 1 & 2 hoặc chọn chế độ hội đồng chấm.',
     icon: PenTool,
   },
   {
     title: 'Ôn Luyện Từ Vựng',
     description: 'Ôn lại từ vựng học thuật qua các thẻ ghi nhớ.',
     icon: BrainCircuit,
-  },
-  {
-    title: 'Hội Đồng Giám Khảo',
-    description: 'Tham khảo góc nhìn từ nhiều giám khảo.',
-    icon: Scale,
   },
   {
     title: 'Thi Toàn Diện',

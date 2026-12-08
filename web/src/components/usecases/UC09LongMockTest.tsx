@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  ArrowDown,
   ArrowLeft,
   BookOpen,
+  ChevronRight,
   CircleAlert,
   Clock,
   Headphones,
@@ -15,12 +17,15 @@ import {
 import { AnnotatedText as Annotated, type Mark } from "../mock/AnnotatedText";
 import { QuestionGroupView } from "../mock-questions/QuestionGroupView";
 import type { QuestionGroup } from "../mock-questions/types";
+import { PippiMascot } from "../PippiMascot";
 import { WritingDiagramFigure } from "../writing/WritingDiagramFigure";
 import type { WritingFigureData } from "../../types/writing";
 import { ListeningTrack, audioKey } from "./ListeningTrack";
 import { MockWritingTaskResults, type MockWritingTask } from "./MockWritingTaskResults";
 import "./mock-exam.css";
 import { useAuth } from "../auth/AuthGate";
+
+const mockBanner = new URL("../../assets/mock-banner.png", import.meta.url).href;
 
 type Question = {
   heading?: string;
@@ -100,7 +105,7 @@ async function api(
   return payload;
 }
 
-export function UC09LongMockTest() {
+export function UC09LongMockTest({ onNavigateHome }: { onNavigateHome?: () => void } = {}) {
   const userId = useAuth().user.user_id;
   const savedId = (n: number) =>
     localStorage.getItem(key(userId, n)) ?? localStorage.getItem(legacyKey(n));
@@ -271,11 +276,65 @@ export function UC09LongMockTest() {
   if (!exam)
     return (
       <section className="mock mock-lobby">
-        <h1>Thi thử IELTS Academic</h1>
-        <p className="mock-lead">
-          Ba bài thi đầy đủ, mỗi bài gồm bốn kỹ năng và kéo dài 175 phút.
-        </p>
-        <div className="mock-catalog">
+        <img
+          className="mock-lobby-banner"
+          src={mockBanner}
+          alt="Không gian học tập cho kỳ thi thử IELTS"
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="mock-lobby-content">
+          <nav className="mock-lobby-breadcrumb" aria-label="Vị trí trang">
+            <ol>
+              <li>
+                {onNavigateHome ? (
+                  <a
+                    className="mock-lobby-home-link"
+                    href="/"
+                    onClick={(event) => {
+                      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                      event.preventDefault();
+                      onNavigateHome();
+                    }}
+                  >
+                    Trang chủ
+                  </a>
+                ) : (
+                  "Trang chủ"
+                )}
+              </li>
+              <li aria-hidden="true"><ChevronRight className="h-4 w-4" /></li>
+              <li aria-current="page">Thi thử 4 kỹ năng</li>
+            </ol>
+          </nav>
+          <section className="mock-lobby-hero">
+            <div className="mock-lobby-intro">
+              <span className="mock-lobby-kicker">
+                <BookOpen aria-hidden className="h-4 w-4" />
+                Thư viện đề thi
+              </span>
+              <h1>Thi thử IELTS Academic</h1>
+              <p className="mock-lead">
+                Luyện trọn bộ bốn kỹ năng theo format IELTS Academic. Chọn một đề để bắt đầu hành trình của bạn.
+              </p>
+              <div className="mock-lobby-stats" aria-label="Thông tin bài thi">
+                <span><BookOpen aria-hidden className="h-4 w-4" />4 kỹ năng</span>
+                <span><Clock aria-hidden className="h-4 w-4" />175 phút</span>
+                <span><Play aria-hidden className="h-4 w-4" />3 đề thi</span>
+              </div>
+              <a className="mock-btn mock-lobby-cta" href="#mock-catalog">
+                Chọn đề thi <ArrowDown aria-hidden className="h-4 w-4" />
+              </a>
+            </div>
+            <div className="mock-lobby-art" aria-hidden="true">
+              <PippiMascot mood="thinking" size={180} />
+            </div>
+          </section>
+          <div className="mock-catalog-heading">
+            <h2>Chọn bài thi thử</h2>
+            <p>Ba đề thi đầy đủ, mỗi đề gồm bốn kỹ năng và kéo dài 175 phút.</p>
+          </div>
+          <div id="mock-catalog" className="mock-catalog">
           {[1, 2, 3].map((n) => {
             // A paper still being written cannot be started, but a saved exam on it can resume.
             const resumable = Boolean(savedId(n));
@@ -322,6 +381,7 @@ export function UC09LongMockTest() {
               </article>
             );
           })}
+          </div>
         </div>
         {warn}
       </section>

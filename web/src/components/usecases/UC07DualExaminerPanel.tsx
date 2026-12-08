@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AlertTriangle, ChevronDown, Loader2, Scale } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ChevronDown, Loader2, Scale } from 'lucide-react';
 import type { TraceEvent } from '../../types';
 import type { PanelRun, PanelRunResult, WritingItemView } from '../../types/usecases';
 import { api, ApiError } from '../../services/api-client';
@@ -14,8 +14,20 @@ import { UC07StaticExamples } from './UC07StaticExamples';
 const errorText = (e: unknown): string =>
   e instanceof ApiError ? e.detail : 'Có lỗi không xác định. Hãy thử lại.';
 
+interface UC07DualExaminerPanelProps {
+  embedded?: boolean;
+  initialItem?: WritingItemView;
+  onBackToCatalog?: () => void;
+  onDraftChange?: (hasDraft: boolean) => void;
+}
+
 /** UC-07: Writing graded by two independent examiners and, past the threshold, a moderator. */
-export const UC07DualExaminerPanel: React.FC = () => {
+export const UC07DualExaminerPanel: React.FC<UC07DualExaminerPanelProps> = ({
+  embedded = false,
+  initialItem,
+  onBackToCatalog,
+  onDraftChange,
+}) => {
   const [items, setItems] = useState<WritingItemView[] | null>(null);
   const [loadError, setLoadError] = useState('');
   const [filters, setFilters] = useState<PickerFilters>({ task: 'task2', question: '' });
@@ -30,6 +42,12 @@ export const UC07DualExaminerPanel: React.FC = () => {
 
   const loadBank = useCallback(() => {
     setLoadError('');
+    if (initialItem) {
+      setItems([initialItem]);
+      setFilters({ task: initialItem.task_type, question: initialItem.question_type });
+      setSelectedId(initialItem.item_id);
+      return;
+    }
     api
       .writingBank()
       .then((rows) => {
@@ -37,7 +55,7 @@ export const UC07DualExaminerPanel: React.FC = () => {
         setSelectedId((cur) => cur ?? rows.find((r) => r.task_type === 'task2')?.item_id ?? rows[0]?.item_id ?? null);
       })
       .catch((e) => setLoadError(errorText(e)));
-  }, []);
+  }, [initialItem]);
   useEffect(loadBank, [loadBank]);
   useEffect(() => () => window.clearInterval(timer.current), []);
 
@@ -54,7 +72,12 @@ export const UC07DualExaminerPanel: React.FC = () => {
   const switchTo = (id: string | null) => {
     setSelectedId(id);
     setEssay('');
+    onDraftChange?.(false);
     clearResult();
+  };
+  const updateEssay = (value: string) => {
+    setEssay(value);
+    onDraftChange?.(!!value.trim());
   };
   const confirmDiscard = () =>
     !essay.trim() || !!outcome || window.confirm('Bài đang viết sẽ mất khi đổi đề. Bạn vẫn muốn đổi đề?');
@@ -74,6 +97,7 @@ export const UC07DualExaminerPanel: React.FC = () => {
   const submit = async () => {
     if (!item || busy) return;
     clearResult();
+    onDraftChange?.(false);
     setBusy(true);
     setElapsed(0);
     timer.current = window.setInterval(() => setElapsed((s) => s + 1), 1000);
@@ -97,13 +121,31 @@ export const UC07DualExaminerPanel: React.FC = () => {
   }, [outcome, failed]);
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-      <div className="space-y-1">
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#45303F]">Hội đồng chấm</h1>
-        <p className="text-sm sm:text-base text-[#75606F]">
-          Hai giám khảo AI chấm độc lập cùng một bài Writing. Khi điểm lệch nhiều, moderator xem cả hai bản chấm và chốt điểm; nếu vẫn thiếu cơ sở, bài được chuyển giáo viên. Điểm chỉ là ước lượng để luyện tập, không thay thế điểm thi chính thức.
-        </p>
-      </div>
+    <div className={embedded ? 'space-y-6' : 'max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6'}>
+      {!embedded && (
+        <div className="space-y-1">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#45303F]">Hội đồng chấm</h1>
+          <p className="text-sm sm:text-base text-[#75606F]">
+            Hai giám khảo AI chấm độc lập cùng một bài Writing. Khi điểm lệch nhiều, moderator xem cả hai bản chấm và chốt điểm; nếu vẫn thiếu cơ sở, bài được chuyển giáo viên. Điểm chỉ là ước lượng để luyện tập, không thay thế điểm thi chính thức.
+          </p>
+        </div>
+      )}
+
+      {embedded && onBackToCatalog && (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={() => {
+              if (onDraftChange || confirmDiscard()) onBackToCatalog();
+            }}
+            disabled={busy}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#F3E3E3] bg-white px-3 py-2 text-sm font-semibold text-[#45303F] hover:bg-[#FFF5F8] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Chọn dạng đề khác
+          </button>
+        </div>
+      )}
 
       {loadError && (
         <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-sm text-rose-800 flex items-center justify-between gap-3">
@@ -118,7 +160,7 @@ export const UC07DualExaminerPanel: React.FC = () => {
           <Loader2 className="w-4 h-4 animate-spin" /> Đang tải kho đề...
         </p>
       )}
-      {items && (
+      {items && !embedded && (
         <WritingItemPicker
           items={items}
           filters={filters}
@@ -137,7 +179,7 @@ export const UC07DualExaminerPanel: React.FC = () => {
               type="button"
               onClick={() => {
                 clearResult();
-                setEssay('');
+                updateEssay('');
               }}
               className="px-4 py-2 rounded-xl border border-[#F3E3E3] bg-white text-sm font-semibold text-[#C73C78] hover:bg-[#FFF5F8]"
             >
@@ -158,7 +200,7 @@ export const UC07DualExaminerPanel: React.FC = () => {
               <textarea
                 id="panel-essay"
                 value={essay}
-                onChange={(e) => setEssay(e.target.value)}
+                onChange={(e) => updateEssay(e.target.value)}
                 disabled={busy}
                 rows={14}
                 placeholder="Nhập hoặc dán bài viết tại đây..."

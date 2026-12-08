@@ -59,6 +59,7 @@ export const FOCUS_ADVICE: Record<PlacementSkill, string> = {
 export const QUESTION_INSTRUCTION = {
   multiple_choice: 'Choose the correct answer.',
   true_false_not_given: 'Choose TRUE, FALSE or NOT GIVEN.',
+  yes_no_not_given: 'Choose YES, NO or NOT GIVEN.',
   short_answer: 'Write your answer using the word limit shown.',
 } as const;
 

@@ -7,6 +7,7 @@ interface Props {
   starting: boolean;
   cancelling: boolean;
   error: UiError | null;
+  fullscreenError?: string | null;
   hasActiveAttempt: boolean;
   onStart: () => void;
   onResume: () => void;
@@ -27,7 +28,16 @@ const SKILLS = [
   { icon: Mic, name: 'Speaking', text: 'Part 1, 4–6 câu hỏi, trả lời bằng văn bản (không cần micro).' },
 ];
 
-export const PlacementIntro: React.FC<Props> = ({ starting, cancelling, error, hasActiveAttempt, onStart, onResume, onStartNew }) => {
+export const PlacementIntro: React.FC<Props> = ({
+  starting,
+  cancelling,
+  error,
+  fullscreenError,
+  hasActiveAttempt,
+  onStart,
+  onResume,
+  onStartNew,
+}) => {
   const [confirmNew, setConfirmNew] = useState(false);
   const busy = starting || cancelling;
 
@@ -80,6 +90,11 @@ export const PlacementIntro: React.FC<Props> = ({ starting, cancelling, error, h
             </div>
           )}
           <div role="status" aria-live="polite">
+            {fullscreenError && (
+              <p className="uc01-inline-error" role="alert">
+                {fullscreenError}
+              </p>
+            )}
             {error && (
               <p className="uc01-inline-error" role="alert">
                 <span>{error.message}</span>

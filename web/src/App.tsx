@@ -9,8 +9,8 @@ import { ExamRoom } from './components/ExamRoom';
 import { ResultsScreen } from './components/ResultsScreen';
 import { AppSidebar } from './components/AppSidebar';
 import { UC01PlacementTest } from './components/usecases/UC01PlacementTest';
-import { UC02WritingGrader } from './components/usecases/UC02WritingGrader';
-import { VocabScreen } from './components/VocabScreen';import { UC07DualExaminerPanel } from './components/usecases/UC07DualExaminerPanel';
+import { WritingPracticePage } from './components/usecases/WritingPracticePage';
+import { VocabScreen } from './components/VocabScreen';
 import { UC09LongMockTest } from './components/usecases/UC09LongMockTest';
 import { UC10TeacherReports } from './components/usecases/UC10TeacherReports';
 import type { UsecaseId } from './types/usecases';
@@ -183,11 +183,10 @@ const AppShell: React.FC = () => {
           )}
 
           {currentUsecase === 'uc01-placement' && <UC01PlacementTest />}
-          {currentUsecase === 'uc02-writing' && <UC02WritingGrader />}
-          {currentUsecase === 'uc06-srs' && <VocabScreen />}
-          {currentUsecase === 'uc07-panel' && <UC07DualExaminerPanel />}
+          {currentUsecase === 'uc02-writing' && <WritingPracticePage />}
+          {currentUsecase === 'uc06-srs' && <VocabScreen onNavigateToProgress={() => handleSelectUsecase('uc10-reports')} />}
           {currentUsecase === 'uc09-longtest' && <UC09LongMockTest />}
-          {currentUsecase === 'uc10-reports' && <UC10TeacherReports />}
+          {currentUsecase === 'uc10-reports' && <UC10TeacherReports onNavigateToPractice={() => handleSelectUsecase('uc06-srs')} />}
         </main>
 
         <footer className="border-t border-[#FFE0EC] bg-white/70 py-3 px-2 text-center text-[11px] text-[#8B6275] whitespace-nowrap">
