@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { LogOut } from 'lucide-react';
 import { useAuth } from '@legacy/components/auth/AuthGate';
 import type { Role } from '@legacy/services/auth-api';
 import { NAV_FOCUS_RING } from '../navigation/nav-top-item-styles';
+import { loadProfileMedia, PROFILE_MEDIA_EVENT, type ProfileMedia } from './profile-media';
 
 export const ROLE_LABEL: Record<Role, string> = { learner: 'Học viên', teacher: 'Giáo viên' };
 
@@ -29,6 +30,17 @@ interface AccountBadgeProps {
 // The only place that shows who is signed in and offers "Đăng xuất". Account data never leaves AuthGate's context.
 export const AccountBadge: React.FC<AccountBadgeProps> = ({ busy, variant, onBeforeLogout, onOpenAccount }) => {
   const { user, role, logout } = useAuth();
+  const [avatarUrl, setAvatarUrl] = useState<string | undefined>(() => loadProfileMedia(user.user_id).avatarUrl);
+
+  useEffect(() => {
+    setAvatarUrl(loadProfileMedia(user.user_id).avatarUrl);
+    const onMedia = (e: Event) => {
+      const detail = (e as CustomEvent<{ userId: string; media: ProfileMedia }>).detail;
+      if (detail?.userId === user.user_id) setAvatarUrl(detail.media.avatarUrl);
+    };
+    window.addEventListener(PROFILE_MEDIA_EVENT, onMedia);
+    return () => window.removeEventListener(PROFILE_MEDIA_EVENT, onMedia);
+  }, [user.user_id]);
   const signOut = () => {
     onBeforeLogout?.();
     void logout();
@@ -77,8 +89,12 @@ export const AccountBadge: React.FC<AccountBadgeProps> = ({ busy, variant, onBef
         title="Xem hồ sơ & kết quả luyện thi"
         className={`flex items-center gap-2.5 rounded-xl px-1.5 py-1 text-left transition-colors hover:bg-cream-100 disabled:cursor-not-allowed disabled:opacity-60 ${NAV_FOCUS_RING}`}
       >
-        <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blush-50 text-sm font-semibold text-blush-700">
-          {initial}
+        <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-blush-50 text-sm font-semibold text-blush-700">
+          {avatarUrl ? (
+            <img src={avatarUrl} alt="" className="h-full w-full object-cover" />
+          ) : (
+            initial
+          )}
         </span>
         <span className="min-w-0 leading-tight">
           <span title={user.display_name} className="block max-w-[9rem] truncate text-sm font-medium text-ink xl:max-w-[11rem]">

@@ -16,12 +16,35 @@ import type { PlacementState } from '../../types/placement';
 type Dialog = 'exit' | 'submit' | 'skip' | 'timeup' | null;
 const EMPTY: ObjectiveDraft = { choice: null, text: '' };
 
-export const PlacementRoom: React.FC<{ session: PlacementSession; state: PlacementState }> = ({ session, state }) => {
+export const PlacementRoom: React.FC<{
+  session: PlacementSession;
+  state: PlacementState;
+  zoomPercent?: number;
+  onZoomChange?: (percent: number) => void;
+  showZoomControls?: boolean;
+  fullscreenError?: string | null;
+  isFullscreen?: boolean;
+  onToggleFullscreen?: () => void;
+  showFullscreenControl?: boolean;
+  resizablePassage?: boolean;
+}> = ({
+  session,
+  state,
+  zoomPercent = 100,
+  onZoomChange,
+  showZoomControls = false,
+  fullscreenError,
+  isFullscreen = false,
+  onToggleFullscreen,
+  showFullscreenControl = false,
+  resizablePassage = false,
+}) => {
   const { pending, error, transition } = session;
   const [dialog, setDialog] = useState<Dialog>(null);
   const [objective, setObjective] = useState<{ id: string; draft: ObjectiveDraft }>({ id: '', draft: EMPTY });
   const [speaking, setSpeaking] = useState({ id: '', text: '' });
   const [writing, setWriting] = useState('');
+  const [passageWidth, setPassageWidth] = useState(55);
   const progress = useMonotonicProgress(state);
 
   const phase = state.phase;
@@ -56,6 +79,9 @@ export const PlacementRoom: React.FC<{ session: PlacementSession; state: Placeme
         onDraft={(d) => setObjective({ id: item.item_id, draft: d })}
         onCta={sendObjective}
         onEndSection={() => setDialog('submit')}
+        splitRatio={passageWidth}
+        onSplitRatioChange={setPassageWidth}
+        resizablePassage={resizablePassage}
       />
     );
     cta = {
@@ -147,6 +173,13 @@ export const PlacementRoom: React.FC<{ session: PlacementSession; state: Placeme
         deadlineMs={session.deadlineMs}
         onExit={() => setDialog('exit')}
         onTimeUp={() => setDialog((d) => d ?? 'timeup')}
+        zoomPercent={zoomPercent}
+        onZoomChange={onZoomChange}
+        showZoomControls={showZoomControls}
+        fullscreenError={fullscreenError}
+        isFullscreen={isFullscreen}
+        onToggleFullscreen={onToggleFullscreen}
+        showFullscreenControl={showFullscreenControl}
         focusKey={transition ? 'transition' : (item?.item_id ?? phase)}
         split={!transition && phase === 'reading' && item?.stimulus?.kind === 'passage' && !!item.stimulus.text}
         status={

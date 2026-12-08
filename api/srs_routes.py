@@ -65,6 +65,11 @@ class ReviewBody(BaseModel):
     answer: str = Field(max_length=500)
 
 
+class FlashcardReviewBody(BaseModel):
+    card_id: str = Field(min_length=1, max_length=40)
+    rating: Literal["easy", "medium", "hard", "known"]
+
+
 def build_router(store: SrsStore, model_factory, clock=None, trace_dir: Path | None = None):
     router = APIRouter(prefix="/api/srs", dependencies=[Depends(learner_principal)])
     clock = clock or time.time
@@ -214,5 +219,16 @@ def build_router(store: SrsStore, model_factory, clock=None, trace_dir: Path | N
             return {**result, "run_id": trace.run_id}
 
         return guarded(run, trace)
+
+    @router.post("/flashcards/review")
+    def flashcard_review(body: FlashcardReviewBody, request: Request, learner_id: str = LEARNER,
+                         on: str | None = None):
+        def run():
+            card = store.record_flashcard_review(
+                learner_id, body.card_id, body.rating, parse_day(on) or today())
+            note_review(request, learner_id)
+            return {"card": card}
+
+        return guarded(run)
 
     return router

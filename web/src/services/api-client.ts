@@ -141,6 +141,8 @@ export const api = {
   srsNext: () => request<SrsNext>('/api/srs/review/next'),
   srsReview: (card_id: string, kind: 'fill' | 'use', answer: string) =>
     request<SrsReviewResult>('/api/srs/review', jsonPost({ card_id, kind, answer })),
+  srsFlashcardReview: (card_id: string, rating: 'easy' | 'medium' | 'hard' | 'known') =>
+    request<{ card: SrsCard }>('/api/srs/flashcards/review', jsonPost({ card_id, rating })),
   srsSuggestTopic: (topic: string) =>
     request<SrsTopicResult>('/api/srs/topic/suggest', jsonPost({ topic })),
   srsTrace: (runId: string) => request<TraceEvent[]>(`/api/srs/trace/${key(runId)}`),

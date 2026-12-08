@@ -105,7 +105,7 @@ async function api(
   return payload;
 }
 
-export function UC09LongMockTest() {
+export function UC09LongMockTest({ onNavigateHome }: { onNavigateHome?: () => void } = {}) {
   const userId = useAuth().user.user_id;
   const savedId = (n: number) =>
     localStorage.getItem(key(userId, n)) ?? localStorage.getItem(legacyKey(n));
@@ -286,7 +286,23 @@ export function UC09LongMockTest() {
         <div className="mock-lobby-content">
           <nav className="mock-lobby-breadcrumb" aria-label="Vị trí trang">
             <ol>
-              <li>Trang chủ</li>
+              <li>
+                {onNavigateHome ? (
+                  <a
+                    className="mock-lobby-home-link"
+                    href="/"
+                    onClick={(event) => {
+                      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                      event.preventDefault();
+                      onNavigateHome();
+                    }}
+                  >
+                    Trang chủ
+                  </a>
+                ) : (
+                  "Trang chủ"
+                )}
+              </li>
               <li aria-hidden="true"><ChevronRight className="h-4 w-4" /></li>
               <li aria-current="page">Thi thử 4 kỹ năng</li>
             </ol>

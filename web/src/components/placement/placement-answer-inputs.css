@@ -8,7 +8,7 @@
   background: #fdfcff;
   color: var(--exam-text);
   font: inherit;
-  font-size: 16px;
+  font-size: calc(16px * var(--uc01-font-scale, 1));
   line-height: 1.7;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
@@ -59,7 +59,7 @@
   border-radius: 999px;
   background: var(--exam-ok-bg);
   color: var(--exam-ok);
-  font-size: 14px;
+  font-size: calc(14px * var(--uc01-font-scale, 1));
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -71,7 +71,7 @@
   min-height: 1.5em;
   margin-top: -10px;
   color: var(--exam-warning);
-  font-size: 14px;
+  font-size: calc(14px * var(--uc01-font-scale, 1));
   font-weight: 500;
 }
 
@@ -97,7 +97,7 @@
   padding: 14px 20px;
   border-radius: 4px 20px 20px 20px;
   background: var(--exam-accent-soft);
-  font-size: 17px;
+  font-size: calc(17px * var(--uc01-font-scale, 1));
   line-height: 1.6;
   font-weight: 500;
 }
@@ -178,7 +178,7 @@
   box-shadow: 0 1px 4px rgba(48, 43, 58, 0.35);
 }
 .uc01-audio-time {
-  font-size: 13px;
+  font-size: calc(13px * var(--uc01-font-scale, 1));
   font-weight: 600;
   color: var(--exam-muted);
   font-variant-numeric: tabular-nums;
@@ -186,7 +186,7 @@
 .uc01-audio-hint {
   grid-column: 1 / -1;
   color: var(--exam-muted);
-  font-size: 14px;
+  font-size: calc(14px * var(--uc01-font-scale, 1));
   text-align: center;
 }
 .uc01-audio-error {
@@ -197,7 +197,7 @@
   align-items: center;
   justify-content: center;
   color: var(--exam-warning);
-  font-size: 14px;
+  font-size: calc(14px * var(--uc01-font-scale, 1));
   font-weight: 500;
 }
 
@@ -207,6 +207,6 @@
 @media (max-width: 768px) {
   .uc01-textarea-writing { min-height: 240px; }
   .uc01-audio { padding-right: 14px; gap: 10px; }
-  .uc01-bubble { font-size: 16px; padding: 12px 16px; }
+  .uc01-bubble { font-size: calc(16px * var(--uc01-font-scale, 1)); padding: 12px 16px; }
   .uc01-avatar { width: 40px; height: 40px; }
 }
