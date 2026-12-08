@@ -18,8 +18,8 @@ def test_paper_clock_and_durable_pause(tmp_path, number):
         view = store.save(view["id"], Checkpoint(**(fields | kwargs)))
 
     for skill, minutes, groups in [
-        ("reading", 60, 3),
         ("listening", 40, 4),
+        ("reading", 60, 3),
         ("writing", 60, 2),
         ("speaking", 15, 3),
     ]:

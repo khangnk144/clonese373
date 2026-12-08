@@ -98,8 +98,10 @@ def test_expired_session_is_refused(env):
 def test_unauthenticated_requests_get_401_except_open_routes(env):
     client = env.client()
     assert client.get("/api/health").status_code == 200
-    for method, path in (("get", "/api/bank"), ("get", "/api/sessions"),
-                         ("get", "/api/writing/bank"), ("get", "/api/srs/cards"),
+    assert client.get("/api/bank").status_code == 200
+    assert client.get("/api/writing/bank").status_code == 200
+    assert client.get("/api/mock/papers").status_code == 200
+    for method, path in (("get", "/api/sessions"), ("get", "/api/srs/cards"),
                          ("post", "/api/mock/papers/1"), ("get", "/api/auth/me"),
                          ("get", "/api/placement/attempts/" + "a" * 32),
                          ("delete", "/api/me/data"), ("get", "/api/me/records")):
@@ -213,7 +215,7 @@ def test_mock_exam_is_private_to_its_owner(env):
         assert other.request(method.upper(), path).status_code == 404, path
     chat = other.post(f"/api/mock/{exam_id}/chat", json={"text": "hi"})
     assert chat.status_code == 404
-    checkpoint = {"revision": 0, "skill": "reading", "cursor": 0, "answers": {}, "marks": []}
+    checkpoint = {"revision": 0, "skill": "listening", "cursor": 0, "answers": {}, "marks": []}
     assert other.put(f"/api/mock/{exam_id}", json=checkpoint).status_code == 404
     assert owner.put(f"/api/mock/{exam_id}", json=checkpoint).status_code == 200
     assert "access_denied" in env.actions(actor_id="l-quocbao")
@@ -286,6 +288,20 @@ def test_my_records_hide_bands_that_are_pending_or_rejected(env):
     assert adjusted["visible_band"] == 5.5 and adjusted["band_source"] == "teacher_adjusted"
     assert env.client("quocbao").get("/api/me/records").json()["records"] == []
     assert "view_records" in env.actions(actor_id="l-minhanh")
+
+
+def test_anonymous_placement_requires_login_before_result_and_claims_on_login(env):
+    anon = env.client()
+    started = anon.post("/api/placement/attempts", json={"request_id": "req-anon-1234"})
+    assert started.status_code == 201
+    attempt_id = started.json()["attempt_id"]
+    assert anon.get(f"/api/placement/attempts/{attempt_id}").status_code == 200
+    assert anon.post(f"/api/placement/attempts/{attempt_id}/finalize").status_code == 401
+    assert anon.get(f"/api/placement/attempts/{attempt_id}/result").status_code == 401
+    # Log in with the same client (keeping the guest placement cookie) -> ownership is claimed.
+    assert anon.post("/api/auth/login", json={"username": "minhanh", "password": "Demo@2026"}).status_code == 200
+    assert anon.get(f"/api/placement/attempts/{attempt_id}/result").status_code == 200
+    assert env.auth.owner_of("placement_attempt", attempt_id) == "l-minhanh"
 
 
 def test_delete_my_data_removes_only_the_callers_data(env):

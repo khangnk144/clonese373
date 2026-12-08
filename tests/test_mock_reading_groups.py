@@ -19,8 +19,15 @@ PAPER_ONE_GROUPS = [
 ]
 
 
+def _enter_reading(store, view):
+    cp = SimpleNamespace(revision=view["revision"], cursor=0, answers={}, marks=[],
+                         audio_progress={}, confirm_submit=True, timer_action=None)
+    return store.save(view["id"], cp)
+
+
 def test_paper_one_view_has_forty_questions_and_numbered_groups(tmp_path):
-    view = ExamStore(tmp_path / "mock.db").create(1)
+    store = ExamStore(tmp_path / "mock.db")
+    view = _enter_reading(store, store.create(1))
     assert len(view["questions"]) == 40
     got = [(g["type"], g["first"] + 1, g["last"] + 1) for g in view["question_groups"]]
     assert got == PAPER_ONE_GROUPS
@@ -33,7 +40,7 @@ def test_paper_one_view_has_forty_questions_and_numbered_groups(tmp_path):
 def test_saved_exam_without_groups_still_reopens_and_normalises_legacy_instructions(tmp_path):
     """Exams saved before question groups carry no `groups`; they render through the old path."""
     store = ExamStore(tmp_path / "mock.db")
-    key = store.create(1)["id"]
+    key = _enter_reading(store, store.create(1))["id"]
     with sqlite3.connect(store.path) as db:
         paper = json.loads(db.execute("SELECT paper FROM exams").fetchone()[0])
         paper.pop("groups")
@@ -65,7 +72,7 @@ def test_reading_paper_is_three_passages_totalling_forty_questions(tmp_path, num
 @pytest.mark.parametrize("correct", [0, 13, 20, 40])
 def test_reading_band_is_linear_in_the_actual_question_count(tmp_path, correct):
     store = ExamStore(tmp_path / "mock.db")
-    view = store.create(1)
+    view = _enter_reading(store, store.create(1))
     # Every key (letter, label, option text or typed words) must score through the real scorer.
     keys = [q["answer_key"] for q in build_paper(1)["reading"]]
     n = len(keys)

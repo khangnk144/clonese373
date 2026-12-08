@@ -106,7 +106,8 @@ async function api(
 }
 
 export function UC09LongMockTest({ onNavigateHome }: { onNavigateHome?: () => void } = {}) {
-  const userId = useAuth().user.user_id;
+  const { user, isAuthenticated, promptLogin } = useAuth();
+  const userId = user?.user_id ?? "";
   const savedId = (n: number) =>
     localStorage.getItem(key(userId, n)) ?? localStorage.getItem(legacyKey(n));
   const [, refresh] = useState(0);
@@ -344,8 +345,8 @@ export function UC09LongMockTest({ onNavigateHome }: { onNavigateHome?: () => vo
               <article key={n} className="mock-paper">
                 <h2>Bài thi thử {n}</h2>
                 <ul className="mock-skills" aria-label="Bốn kỹ năng">
-                  <li><BookOpen aria-hidden className="h-4 w-4" />Reading</li>
                   <li><Headphones aria-hidden className="h-4 w-4" />Listening</li>
+                  <li><BookOpen aria-hidden className="h-4 w-4" />Reading</li>
                   <li><PenLine aria-hidden className="h-4 w-4" />Writing</li>
                   <li><Mic aria-hidden className="h-4 w-4" />Speaking</li>
                 </ul>
@@ -363,7 +364,13 @@ export function UC09LongMockTest({ onNavigateHome }: { onNavigateHome?: () => vo
                   <button
                     className="mock-btn"
                     disabled={busy || Boolean(writing)}
-                    onClick={() => open(n)}
+                    onClick={() => {
+                      if (!isAuthenticated) {
+                        promptLogin("Vui lòng đăng nhập hoặc đăng ký tài khoản để bắt đầu làm bài thi thử.");
+                        return;
+                      }
+                      void open(n);
+                    }}
                   >
                     {resumable ? "Tiếp tục" : "Bắt đầu thi"}
                   </button>
@@ -482,7 +489,7 @@ export function UC09LongMockTest({ onNavigateHome }: { onNavigateHome?: () => vo
           <h2>Kết quả bốn kỹ năng</h2>
           <p className="mock-disclaimer">{s.disclaimer ?? DISCLAIMER_TEXT}</p>
           <p className="mock-muted">Speaking dạng văn bản không đánh giá phát âm.</p>
-          {["reading", "listening", "writing", "speaking"].map((k) => (
+          {["listening", "reading", "writing", "speaking"].map((k) => (
             <div key={k} className="mock-result-row">
               <p>
                 <span>{k[0].toUpperCase() + k.slice(1)}</span>
