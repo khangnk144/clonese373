@@ -45,12 +45,13 @@ export function loadProfileMedia(userId: string): ProfileMedia {
   return {};
 }
 
-export function saveProfileMedia(userId: string, media: ProfileMedia): void {
+export function saveProfileMedia(userId: string, media: ProfileMedia): boolean {
   try {
     window.localStorage.setItem(storageKey(userId), JSON.stringify(media));
     window.dispatchEvent(new CustomEvent(PROFILE_MEDIA_EVENT, { detail: { userId, media } }));
+    return true;
   } catch {
-    // ignore quota errors
+    return false;
   }
 }
 

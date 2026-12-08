@@ -65,8 +65,12 @@ export const AccountProfilePage: React.FC<AccountProfilePageProps> = ({ onNaviga
 
   const updateMedia = (patch: Partial<ProfileMedia>) => {
     const next = { ...media, ...patch };
+    if (!saveProfileMedia(user.user_id, next)) {
+      setError('Bộ nhớ trình duyệt đã đầy, hãy chọn ảnh có dung lượng nhỏ hơn.');
+      return;
+    }
+    setError(null);
     setMedia(next);
-    saveProfileMedia(user.user_id, next);
   };
 
   const handleAvatarFile = async (e: React.ChangeEvent<HTMLInputElement>) => {

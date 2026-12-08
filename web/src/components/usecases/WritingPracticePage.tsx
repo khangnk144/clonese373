@@ -28,7 +28,7 @@ export const WritingPracticePage: React.FC<{ resetKey?: number }> = ({ resetKey 
   const [hasPanelDraft, setHasPanelDraft] = useState(false);
 
   useEffect(() => {
-    if (resetKey === 0) return;
+    if (resetKey === 0 || selectedItemId === null) return;
     if (
       (hasWritingDraft || hasPanelDraft) &&
       !window.confirm('Bài đang viết sẽ mất khi quay lại. Bạn vẫn muốn quay lại trang trước?')
