@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { Award, BarChart3, BookOpen, CheckCircle2, Clock, FileCheck2, Loader2, Sparkles } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Award, BarChart3, BookOpen, Camera, CheckCircle2, Clock, FileCheck2, Image as ImageIcon, Loader2, RefreshCw, Sparkles, X } from 'lucide-react';
 import { useAuth } from '@legacy/components/auth/AuthGate';
 import { authApi } from '@legacy/services/auth-api';
 import type { BandSource, MyRecord } from '@legacy/services/auth-api';
@@ -8,6 +8,7 @@ import type { SrsStats } from '@legacy/types';
 import type { UsecaseId } from '@legacy/types/usecases';
 import { formatTime, SKILL_NAMES, taskLabel } from '@legacy/components/reports/report-labels';
 import { ROLE_LABEL, RoleChip } from './account-badge';
+import { COVER_PRESETS, loadProfileMedia, resizeImageToDataUrl, saveProfileMedia, type ProfileMedia } from './profile-media';
 
 type ProfileTab = 'results' | 'stats';
 type UcFilter = 'all' | 'uc01' | 'uc09' | 'uc02' | 'uc07' | 'uc03';
@@ -51,34 +52,85 @@ export const AccountProfilePage: React.FC<AccountProfilePageProps> = ({ onNaviga
   const [disclaimer, setDisclaimer] = useState<string>('');
   const [srs, setSrs] = useState<SrsStats | null>(null);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [media, setMedia] = useState<ProfileMedia>(() => loadProfileMedia(user.user_id));
+  const [showCoverPicker, setShowCoverPicker] = useState(false);
+  const avatarInputRef = useRef<HTMLInputElement>(null);
+  const coverInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (role !== 'learner') return;
-    let alive = true;
-    setLoading(true);
-    Promise.all([
-      authApi.myRecords(),
-      api.srsStats().catch(() => null),
-    ])
-      .then(([mine, srsStats]) => {
-        if (!alive) return;
-        setRecords(mine.records);
-        setDisclaimer(mine.estimate_disclaimer);
-        setSrs(srsStats);
-        setError(null);
-      })
-      .catch((err) => {
-        if (!alive) return;
-        setError(err instanceof ApiError ? err.detail : 'Không tải được dữ liệu kết quả.');
-      })
-      .finally(() => {
-        if (alive) setLoading(false);
-      });
-    return () => {
-      alive = false;
+    setMedia(loadProfileMedia(user.user_id));
+  }, [user.user_id]);
+
+  const updateMedia = (patch: Partial<ProfileMedia>) => {
+    const next = { ...media, ...patch };
+    if (!saveProfileMedia(user.user_id, next)) {
+      setError('Bộ nhớ trình duyệt đã đầy, hãy chọn ảnh có dung lượng nhỏ hơn.');
+      return;
+    }
+    setError(null);
+    setMedia(next);
+  };
+
+  const handleAvatarFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const dataUrl = await resizeImageToDataUrl(file, 320, 320);
+      updateMedia({ avatarUrl: dataUrl });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Không tải được ảnh đại diện.');
+    }
+  };
+
+  const handleCoverFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const dataUrl = await resizeImageToDataUrl(file, 1400, 480);
+      updateMedia({ coverUrl: dataUrl });
+      setShowCoverPicker(false);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Không tải được ảnh nền.');
+    }
+  };
+
+  const fetchProfileData = useCallback(
+    (silent = false) => {
+      if (silent) setRefreshing(true);
+      else setLoading(true);
+      return Promise.all([
+        authApi.myRecords(),
+        role === 'learner' ? api.srsStats().catch(() => null) : Promise.resolve(null),
+      ])
+        .then(([mine, srsStats]) => {
+          setRecords(mine.records);
+          setDisclaimer(mine.estimate_disclaimer);
+          setSrs(srsStats);
+          setError(null);
+        })
+        .catch((err) => {
+          setError(err instanceof ApiError ? err.detail : 'Không tải được dữ liệu kết quả.');
+        })
+        .finally(() => {
+          setLoading(false);
+          setRefreshing(false);
+        });
+    },
+    [role],
+  );
+
+  useEffect(() => {
+    void fetchProfileData(false);
+    const onFocus = () => {
+      void fetchProfileData(true);
     };
-  }, [role]);
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
+  }, [fetchProfileData]);
 
   const sorted = useMemo(
     () => [...records].sort((a, b) => b.created_at - a.created_at),
@@ -114,18 +166,128 @@ export const AccountProfilePage: React.FC<AccountProfilePageProps> = ({ onNaviga
   }, [sorted]);
 
   const initial = user.display_name.trim().split(/\s+/).pop()?.charAt(0).toUpperCase() ?? '?';
+  const activePreset = COVER_PRESETS.find((p) => p.id === media.coverPreset) ?? COVER_PRESETS[0];
+  const srsReviewed = srs ? (srs.reviewed ?? Math.max(0, srs.total - srs.new)) : 0;
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      {/* Study4-style profile header: cover banner + centered avatar + name */}
+      <input
+        ref={avatarInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={(e) => void handleAvatarFile(e)}
+      />
+      <input
+        ref={coverInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={(e) => void handleCoverFile(e)}
+      />
+
+      {/* Study4-style profile header: customizable cover banner + avatar + name */}
       <section className="overflow-hidden rounded-3xl border border-line bg-surface shadow-sm">
         <div
-          aria-hidden="true"
-          className="h-32 w-full bg-gradient-to-r from-blush-200 via-lavender-100 to-peach-100 sm:h-40"
-        />
+          className={`relative h-32 w-full sm:h-40 ${media.coverUrl ? 'bg-cover bg-center' : activePreset.className}`}
+          style={media.coverUrl ? { backgroundImage: `url("${media.coverUrl}")` } : undefined}
+        >
+          <div className="absolute right-3 top-3 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowCoverPicker((v) => !v)}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/60 bg-white/85 px-3 py-1.5 text-xs font-semibold text-ink shadow-sm backdrop-blur transition-colors hover:bg-white"
+            >
+              <ImageIcon className="h-3.5 w-3.5 text-blush-600" aria-hidden="true" />
+              Đổi ảnh nền
+            </button>
+          </div>
+          {showCoverPicker && (
+            <div className="absolute right-3 top-12 z-20 w-64 rounded-2xl border border-line bg-surface p-3 shadow-lg">
+              <div className="mb-2 flex items-center justify-between">
+                <span className="text-xs font-bold text-ink">Chọn ảnh nền</span>
+                <button
+                  type="button"
+                  onClick={() => setShowCoverPicker(false)}
+                  aria-label="Đóng"
+                  className="rounded-lg p-1 text-ink-soft hover:bg-page"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {COVER_PRESETS.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => {
+                      updateMedia({ coverUrl: undefined, coverPreset: p.id });
+                      setShowCoverPicker(false);
+                    }}
+                    className={`rounded-lg border px-2 py-1.5 text-left text-xs font-medium ${
+                      !media.coverUrl && activePreset.id === p.id
+                        ? 'border-blush-600 ring-1 ring-blush-600'
+                        : 'border-line'
+                    }`}
+                  >
+                    <span className={`mb-1 block h-4 w-full rounded ${p.className}`} />
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+              <div className="mt-2.5 flex gap-1.5 border-t border-line pt-2.5">
+                <button
+                  type="button"
+                  onClick={() => coverInputRef.current?.click()}
+                  className="flex-1 rounded-lg bg-blush-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-blush-700"
+                >
+                  Tải ảnh lên
+                </button>
+                {media.coverUrl && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      updateMedia({ coverUrl: undefined });
+                      setShowCoverPicker(false);
+                    }}
+                    className="rounded-lg border border-line px-2.5 py-1.5 text-xs font-semibold text-ink-soft hover:bg-page"
+                  >
+                    Mặc định
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
         <div className="px-6 pb-6 text-center">
-          <div className="-mt-12 inline-flex h-24 w-24 items-center justify-center rounded-full border-4 border-surface bg-blush-600 font-display text-3xl font-extrabold text-white shadow-md">
-            {initial}
+          <div className="relative -mt-12 inline-block">
+            <div className="inline-flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-surface bg-blush-600 font-display text-3xl font-extrabold text-white shadow-md">
+              {media.avatarUrl ? (
+                <img src={media.avatarUrl} alt={user.display_name} className="h-full w-full object-cover" />
+              ) : (
+                initial
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => avatarInputRef.current?.click()}
+              title="Đổi ảnh đại diện"
+              aria-label="Đổi ảnh đại diện"
+              className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full border-2 border-surface bg-surface text-ink shadow hover:bg-blush-50 hover:text-blush-700"
+            >
+              <Camera className="h-4 w-4" aria-hidden="true" />
+            </button>
+            {media.avatarUrl && (
+              <button
+                type="button"
+                onClick={() => updateMedia({ avatarUrl: undefined })}
+                title="Xoá ảnh đại diện"
+                aria-label="Xoá ảnh đại diện"
+                className="absolute -right-1 top-0 flex h-6 w-6 items-center justify-center rounded-full border border-line bg-surface text-ink-soft shadow-sm hover:text-red-600"
+              >
+                <X className="h-3 w-3" aria-hidden="true" />
+              </button>
+            )}
           </div>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
             <h1 className="font-display text-2xl font-bold text-ink">{user.display_name}</h1>
@@ -136,32 +298,31 @@ export const AccountProfilePage: React.FC<AccountProfilePageProps> = ({ onNaviga
             {user.classes.length > 0 && ` · Lớp: ${user.classes.map((c) => c.name).join(', ')}`}
           </p>
 
-          {role === 'learner' && (
-            <div className="mt-6 flex justify-center gap-6 border-t border-line pt-3">
-              <button
-                type="button"
-                onClick={() => setTab('results')}
-                className={`border-b-2 pb-2 text-sm font-semibold transition-colors ${
-                  tab === 'results'
-                    ? 'border-blush-600 text-blush-700'
-                    : 'border-transparent text-ink-soft hover:text-ink'
-                }`}
-              >
-                Kết quả luyện thi
-              </button>
-              <button
-                type="button"
-                onClick={() => setTab('stats')}
-                className={`border-b-2 pb-2 text-sm font-semibold transition-colors ${
-                  tab === 'stats'
-                    ? 'border-blush-600 text-blush-700'
-                    : 'border-transparent text-ink-soft hover:text-ink'
-                }`}
-              >
-                Thống kê kỹ năng
-              </button>
-            </div>
-          )}
+          {/* Study4-style profile tabs */}
+          <div className="mt-6 flex justify-center gap-6 border-t border-line pt-3">
+            <button
+              type="button"
+              onClick={() => setTab('results')}
+              className={`border-b-2 pb-2 text-sm font-semibold transition-colors ${
+                tab === 'results'
+                  ? 'border-blush-600 text-blush-700'
+                  : 'border-transparent text-ink-soft hover:text-ink'
+              }`}
+            >
+              Kết quả luyện thi
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('stats')}
+              className={`border-b-2 pb-2 text-sm font-semibold transition-colors ${
+                tab === 'stats'
+                  ? 'border-blush-600 text-blush-700'
+                  : 'border-transparent text-ink-soft hover:text-ink'
+              }`}
+            >
+              Thống kê kỹ năng
+            </button>
+          </div>
         </div>
       </section>
 
@@ -216,11 +377,16 @@ export const AccountProfilePage: React.FC<AccountProfilePageProps> = ({ onNaviga
             <div className="rounded-2xl border border-line bg-surface p-4">
               <div className="flex items-center gap-2 text-xs font-semibold text-ink-soft">
                 <BookOpen className="h-4 w-4 text-blush-600" aria-hidden="true" />
-                Từ vựng đã thuộc
+                Từ vựng đã ôn tập
               </div>
               <p className="mt-1.5 font-display text-2xl font-bold text-ink">
-                {srs ? `${srs.mature}/${srs.total}` : '—'}
+                {srs ? `${srsReviewed}/${srs.total}` : '—'}
               </p>
+              {srs && (
+                <p className="mt-0.5 text-xs text-ink-soft">
+                  Đã thuộc: {srs.mature} · Hôm nay: {srs.reviews_today}
+                </p>
+              )}
             </div>
           </div>
 
@@ -243,14 +409,25 @@ export const AccountProfilePage: React.FC<AccountProfilePageProps> = ({ onNaviga
                     <p className="mt-0.5 text-xs text-ink-soft">{disclaimer}</p>
                   )}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('uc10-reports')}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-page px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-blush-50"
-                >
-                  <Sparkles className="h-3.5 w-3.5 text-blush-600" aria-hidden="true" />
-                  Báo cáo tiến bộ tuần
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => void fetchProfileData(true)}
+                    disabled={refreshing}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-line bg-page px-3 py-1.5 text-xs font-semibold text-ink hover:bg-blush-50 disabled:opacity-60"
+                  >
+                    <RefreshCw className={`h-3.5 w-3.5 text-blush-600 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
+                    Làm mới
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('uc10-reports')}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-line bg-page px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-blush-50"
+                  >
+                    <Sparkles className="h-3.5 w-3.5 text-blush-600" aria-hidden="true" />
+                    Báo cáo tiến bộ tuần
+                  </button>
+                </div>
               </div>
 
               {/* Filter pills */}

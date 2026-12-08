@@ -15,9 +15,10 @@ type WritingPromptGroup = {
 const errorText = (error: unknown): string =>
   error instanceof ApiError ? error.detail : 'Có lỗi không xác định. Hãy thử lại.';
 
-export const WritingPracticePage: React.FC = () => {
-  const [mode, setMode] = useState<'writing' | 'panel'>('writing');
-  const [panelVisited, setPanelVisited] = useState(false);
+export const WritingPracticePage: React.FC<{ resetKey?: number }> = ({ resetKey = 0 }) => {
+  const [mode, setMode] = useState<'writing' | 'panel'>('panel');
+  const [panelVisited, setPanelVisited] = useState(true);
+  const [taskFilter, setTaskFilter] = useState<'all' | WritingTaskType>('all');
   const [items, setItems] = useState<WritingItemView[] | null>(null);
   const [loadError, setLoadError] = useState('');
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
@@ -25,6 +26,20 @@ export const WritingPracticePage: React.FC = () => {
   const [lastSelectedByGroup, setLastSelectedByGroup] = useState<Record<string, string>>({});
   const [hasWritingDraft, setHasWritingDraft] = useState(false);
   const [hasPanelDraft, setHasPanelDraft] = useState(false);
+
+  useEffect(() => {
+    if (resetKey === 0 || selectedItemId === null) return;
+    if (
+      (hasWritingDraft || hasPanelDraft) &&
+      !window.confirm('Bài đang viết sẽ mất khi quay lại. Bạn vẫn muốn quay lại trang trước?')
+    ) {
+      return;
+    }
+    setSelectedItemId(null);
+    setHasWritingDraft(false);
+    setHasPanelDraft(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resetKey]);
 
   useEffect(() => {
     let active = true;
@@ -54,6 +69,20 @@ export const WritingPracticePage: React.FC = () => {
       return a.taskType === 'task1' ? -1 : 1;
     });
   }, [items]);
+
+  const visibleGroups = useMemo(
+    () => (taskFilter === 'all' ? groups : groups.filter((g) => g.taskType === taskFilter)),
+    [groups, taskFilter],
+  );
+
+  const taskCounts = useMemo(
+    () => ({
+      all: groups.length,
+      task1: groups.filter((g) => g.taskType === 'task1').length,
+      task2: groups.filter((g) => g.taskType === 'task2').length,
+    }),
+    [groups],
+  );
 
   const selectedItem = items?.find((item) => item.item_id === selectedItemId) ?? null;
 
@@ -97,28 +126,30 @@ export const WritingPracticePage: React.FC = () => {
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Chế độ luyện Writing">
-        <button
-          type="button"
-          aria-pressed={mode === 'writing'}
-          onClick={() => chooseMode('writing')}
-          className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
-            mode === 'writing' ? 'bg-[#C73C78] text-white' : 'bg-white border border-[#F3E3E3] text-[#45303F] hover:bg-[#FFF5F8]'
-          }`}
-        >
-          Writing
-        </button>
-        <button
-          type="button"
-          aria-pressed={mode === 'panel'}
-          onClick={() => chooseMode('panel')}
-          className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
-            mode === 'panel' ? 'bg-[#C73C78] text-white' : 'bg-white border border-[#F3E3E3] text-[#45303F] hover:bg-[#FFF5F8]'
-          }`}
-        >
-          Hội đồng chấm
-        </button>
-      </div>
+      {!selectedItem && (
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Chế độ luyện Writing">
+          <button
+            type="button"
+            aria-pressed={mode === 'panel'}
+            onClick={() => chooseMode('panel')}
+            className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
+              mode === 'panel' ? 'bg-[#C73C78] text-white' : 'bg-white border border-[#F3E3E3] text-[#45303F] hover:bg-[#FFF5F8]'
+            }`}
+          >
+            Hội đồng chấm
+          </button>
+          <button
+            type="button"
+            aria-pressed={mode === 'writing'}
+            onClick={() => chooseMode('writing')}
+            className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
+              mode === 'writing' ? 'bg-[#C73C78] text-white' : 'bg-white border border-[#F3E3E3] text-[#45303F] hover:bg-[#FFF5F8]'
+            }`}
+          >
+            Một giám khảo
+          </button>
+        </div>
+      )}
 
       {!items && !loadError && (
         <p className="text-sm text-[#75606F] flex items-center gap-2">
@@ -138,14 +169,40 @@ export const WritingPracticePage: React.FC = () => {
 
       {items && items.length > 0 && !selectedItem && (
         <section className="space-y-4" aria-labelledby="writing-prompt-catalog-title">
-          <div>
-            <h2 id="writing-prompt-catalog-title" className="text-lg font-bold text-[#45303F]">
-              Chọn dạng đề
-            </h2>
-            <p className="mt-1 text-sm text-[#75606F]">Mỗi lần chọn, hệ thống sẽ mở một đề mới trong dạng đã chọn.</p>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="writing-prompt-catalog-title" className="text-lg font-bold text-[#45303F]">
+                Chọn dạng đề
+              </h2>
+              <p className="mt-1 text-sm text-[#75606F]">Mỗi lần chọn, hệ thống sẽ mở một đề mới trong dạng đã chọn.</p>
+            </div>
+            <div className="inline-flex rounded-xl border border-[#F3E3E3] bg-white p-1 text-xs font-semibold" role="tablist" aria-label="Lọc theo Task">
+              {(
+                [
+                  ['all', `Tất cả (${taskCounts.all})`],
+                  ['task1', `Task 1 (${taskCounts.task1})`],
+                  ['task2', `Task 2 (${taskCounts.task2})`],
+                ] as const
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={taskFilter === id}
+                  onClick={() => setTaskFilter(id)}
+                  className={`rounded-lg px-3.5 py-1.5 transition-colors ${
+                    taskFilter === id
+                      ? 'bg-[#C73C78] text-white'
+                      : 'text-[#75606F] hover:text-[#45303F]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {groups.map((group, index) => (
+            {visibleGroups.map((group, index) => (
               <button
                 key={`${group.taskType}:${group.questionType}`}
                 type="button"
@@ -180,11 +237,16 @@ export const WritingPracticePage: React.FC = () => {
 
       {selectedItem && (
         <>
-          <div className="rounded-2xl border border-[#F3E3E3] bg-white px-4 py-3">
-            <span className="text-xs font-semibold uppercase tracking-wide text-[#8B9A93]">Đề mới</span>
-            <p className="mt-1 text-sm font-semibold text-[#45303F]">
-              {TASK_TYPE_NAMES[selectedItem.task_type]} · {questionTypeName(selectedItem.question_type)} · {selectedItem.topic}
-            </p>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#F3E3E3] bg-white px-4 py-3">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wide text-[#8B9A93]">Đề mới</span>
+              <p className="mt-1 text-sm font-semibold text-[#45303F]">
+                {TASK_TYPE_NAMES[selectedItem.task_type]} · {questionTypeName(selectedItem.question_type)} · {selectedItem.topic}
+              </p>
+            </div>
+            <span className="rounded-full bg-[#FFF5F8] px-3 py-1 text-xs font-semibold text-[#C73C78]">
+              {mode === 'panel' ? 'Hội đồng chấm' : 'Một giám khảo'}
+            </span>
           </div>
           <div hidden={mode !== 'writing'}>
             <UC02WritingGrader
