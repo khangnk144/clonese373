@@ -24,7 +24,7 @@ function latestBandPerSkill(records: MyRecord[]): SkillBand[] {
   return SKILL_ORDER.flatMap((skill) => (latest.has(skill) ? [{ skill, band: latest.get(skill) as number }] : []));
 }
 
-export function useTodayDashboard(role: Role, userId: string): TodayData {
+export function useTodayDashboard(role: Role | null, userId: string): TodayData {
   const [data, setData] = useState<TodayData>({
     mockInProgress: [],
     dueCards: null,
@@ -33,6 +33,7 @@ export function useTodayDashboard(role: Role, userId: string): TodayData {
   });
 
   useEffect(() => {
+    if (!role || !userId) return;
     let alive = true;
     const patch = (p: Partial<TodayData>) => alive && setData((d) => ({ ...d, ...p }));
     if (role === 'teacher') {
