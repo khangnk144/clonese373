@@ -6,7 +6,7 @@ import logging
 from types import SimpleNamespace
 from typing import Literal
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, Field, StrictBool, StrictInt
 
@@ -14,7 +14,20 @@ from agent.auth.models import Principal
 from agent.placement.bank import AUDIO_ROUTE, BankUnavailable, audio_file
 from agent.placement.request_checks import MESSAGES, PlacementError
 from agent.progress.hooks import mask_placement, record_placement
-from api.auth import audit, auth_on, learner_principal, register_owner
+from api.auth import (
+    LEARNER_PATTERN,
+    LOGIN_REQUIRED,
+    TEACHER_NO_PRACTICE,
+    _resolve,
+    audit,
+    auth_on,
+    clear_placement_guest_cookie,
+    learner_principal,
+    new_placement_guest_id,
+    placement_guest_id,
+    register_owner,
+    set_placement_guest_cookie,
+)
 from api.lookup import HEX32, read_trace
 from api.srs_routes import LEARNER
 
@@ -108,56 +121,113 @@ def build_router(service_factory):
             return JSONResponse({"detail": "Không tìm thấy tệp audio."}, status_code=404)
         return FileResponse(path, media_type="audio/mpeg")
 
+    def placement_actor(request: Request, learner_id: str | None = Query(None, pattern=LEARNER_PATTERN),
+                        allow_new_guest: bool = False) -> tuple[Principal | None, str, bool]:
+        if not auth_on(request):
+            return None, learner_id or "local", False
+        principal = _resolve(request)
+        if principal is not None:
+            if principal.role != "learner":
+                raise HTTPException(status_code=403, detail=TEACHER_NO_PRACTICE)
+            if learner_id is not None and learner_id != principal.user_id:
+                audit(request, principal, "access_denied", target_learner_id=learner_id,
+                      resource_kind="learner_scope", resource_id=learner_id, outcome="denied",
+                      reason="learner_id_mismatch")
+                raise HTTPException(status_code=403, detail="Bạn chỉ được truy cập dữ liệu của chính mình.")
+            return principal, principal.user_id, False
+        guest = placement_guest_id(request)
+        if guest is not None:
+            if learner_id is not None and learner_id != guest:
+                raise HTTPException(status_code=403, detail="Bạn chỉ được truy cập dữ liệu của chính mình.")
+            return None, guest, False
+        if allow_new_guest:
+            if learner_id is not None:
+                raise HTTPException(status_code=403, detail="Bạn chỉ được truy cập dữ liệu của chính mình.")
+            return None, new_placement_guest_id(), True
+        raise HTTPException(status_code=401, detail=LOGIN_REQUIRED)
+
+    def claim_guest_attempt(request: Request, principal: Principal, attempt_id: str) -> bool:
+        if not auth_on(request) or not HEX32.fullmatch(attempt_id):
+            return False
+        guest = placement_guest_id(request)
+        if not guest:
+            return False
+        svc = service_factory()
+        row = svc.store.get(attempt_id)
+        if row and row["learner_id"] == guest:
+            if svc.store.transfer_owner(attempt_id, guest, principal.user_id):
+                register_owner(request, "placement_attempt", attempt_id, principal)
+                return True
+        return False
+
     @router.post("/attempts")
-    def start(body: StartBody, request: Request, learner_id: str = LEARNER,
-              principal: Principal = Depends(learner_principal)):
+    def start(body: StartBody, request: Request,
+              learner_id: str | None = Query(None, pattern=LEARNER_PATTERN)):
+        principal, actor_id, is_new_guest = placement_actor(request, learner_id, allow_new_guest=True)
+
         def begin(svc):
-            status, payload = svc.start(learner_id, body.request_id)
+            status, payload = svc.start(actor_id, body.request_id)
             if status in (200, 201) and isinstance(payload, dict) and payload.get("attempt_id"):
-                register_owner(request, "placement_attempt", payload["attempt_id"], principal)
-            return JSONResponse(payload, status_code=status)
+                if principal is not None:
+                    register_owner(request, "placement_attempt", payload["attempt_id"], principal)
+            res = JSONResponse(payload, status_code=status)
+            if is_new_guest and status in (200, 201):
+                set_placement_guest_cookie(res, actor_id)
+            return res
 
         return call(begin)
 
     @router.get("/attempts/{attempt_id}")
-    def get_state(attempt_id: str, request: Request, learner_id: str = LEARNER,
-                  principal: Principal = Depends(learner_principal)):
-        return call(lambda svc: svc.get(learner_id, attempt_id), attempt_id, request, principal)
+    def get_state(attempt_id: str, request: Request,
+                  learner_id: str | None = Query(None, pattern=LEARNER_PATTERN)):
+        principal, actor_id, _ = placement_actor(request, learner_id)
+        return call(lambda svc: svc.get(actor_id, attempt_id), attempt_id, request, principal)
 
     @router.post("/attempts/{attempt_id}/answer")
-    def answer(attempt_id: str, body: AnswerBody, request: Request, learner_id: str = LEARNER,
-               principal: Principal = Depends(learner_principal)):
+    def answer(attempt_id: str, body: AnswerBody, request: Request,
+               learner_id: str | None = Query(None, pattern=LEARNER_PATTERN)):
+        principal, actor_id, _ = placement_actor(request, learner_id)
         data = body.model_dump(exclude_none=True)
-        return call(lambda svc: respond(svc.answer(learner_id, attempt_id, data)), attempt_id,
+        return call(lambda svc: respond(svc.answer(actor_id, attempt_id, data)), attempt_id,
                     request, principal)
 
     @router.post("/attempts/{attempt_id}/sections/{skill}/submit")
     def submit(attempt_id: str, skill: Literal["reading", "listening", "writing", "speaking"],
-               body: SubmitBody, request: Request, learner_id: str = LEARNER,
-               principal: Principal = Depends(learner_principal)):
+               body: SubmitBody, request: Request,
+               learner_id: str | None = Query(None, pattern=LEARNER_PATTERN)):
+        principal, actor_id, _ = placement_actor(request, learner_id)
         data = body.model_dump(exclude_none=True)
-        return call(lambda svc: respond(svc.submit(learner_id, attempt_id, skill, data)),
+        return call(lambda svc: respond(svc.submit(actor_id, attempt_id, skill, data)),
                     attempt_id, request, principal)
 
     @router.post("/attempts/{attempt_id}/finalize")
-    def finalize(attempt_id: str, request: Request, learner_id: str = LEARNER,
-                 principal: Principal = Depends(learner_principal)):
+    def finalize(attempt_id: str, request: Request, response: Response,
+                 learner_id: str = LEARNER, principal: Principal = Depends(learner_principal)):
+        claimed = claim_guest_attempt(request, principal, attempt_id)
         out = call(lambda svc: svc.finalize(learner_id, attempt_id), attempt_id, request,
                    principal)
-        return graded(request, principal, attempt_id, out)
+        res = graded(request, principal, attempt_id, out)
+        if claimed:
+            clear_placement_guest_cookie(res if isinstance(res, Response) else response)
+        return res
 
     @router.get("/attempts/{attempt_id}/result")
-    def result(attempt_id: str, request: Request, learner_id: str = LEARNER,
-               principal: Principal = Depends(learner_principal)):
+    def result(attempt_id: str, request: Request, response: Response,
+               learner_id: str = LEARNER, principal: Principal = Depends(learner_principal)):
+        claimed = claim_guest_attempt(request, principal, attempt_id)
         out = call(lambda svc: svc.result(learner_id, attempt_id), attempt_id, request,
                    principal)
-        return graded(request, principal, attempt_id, out)
+        res = graded(request, principal, attempt_id, out)
+        if claimed:
+            clear_placement_guest_cookie(res if isinstance(res, Response) else response)
+        return res
 
     @router.post("/attempts/{attempt_id}/cancel")
-    def cancel(attempt_id: str, body: CancelBody, request: Request, learner_id: str = LEARNER,
-               principal: Principal = Depends(learner_principal)):
+    def cancel(attempt_id: str, body: CancelBody, request: Request,
+               learner_id: str | None = Query(None, pattern=LEARNER_PATTERN)):
+        principal, actor_id, _ = placement_actor(request, learner_id)
         data = body.model_dump(exclude_none=True)
-        return call(lambda svc: respond(svc.cancel(learner_id, attempt_id, data)), attempt_id,
+        return call(lambda svc: respond(svc.cancel(actor_id, attempt_id, data)), attempt_id,
                     request, principal)
 
     @router.get("/attempts/{attempt_id}/trace")

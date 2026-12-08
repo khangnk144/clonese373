@@ -54,18 +54,19 @@ export const AccountProfilePage: React.FC<AccountProfilePageProps> = ({ onNaviga
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [media, setMedia] = useState<ProfileMedia>(() => loadProfileMedia(user.user_id));
+  const userId = user?.user_id ?? '';
+  const [media, setMedia] = useState<ProfileMedia>(() => loadProfileMedia(userId));
   const [showCoverPicker, setShowCoverPicker] = useState(false);
   const avatarInputRef = useRef<HTMLInputElement>(null);
   const coverInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setMedia(loadProfileMedia(user.user_id));
-  }, [user.user_id]);
+    setMedia(loadProfileMedia(userId));
+  }, [userId]);
 
   const updateMedia = (patch: Partial<ProfileMedia>) => {
     const next = { ...media, ...patch };
-    if (!saveProfileMedia(user.user_id, next)) {
+    if (!userId || !saveProfileMedia(userId, next)) {
       setError('Bộ nhớ trình duyệt đã đầy, hãy chọn ảnh có dung lượng nhỏ hơn.');
       return;
     }
@@ -164,6 +165,8 @@ export const AccountProfilePage: React.FC<AccountProfilePageProps> = ({ onNaviga
       return { skill, count: items.length, latest, best };
     });
   }, [sorted]);
+
+  if (!user || !role) return null;
 
   const initial = user.display_name.trim().split(/\s+/).pop()?.charAt(0).toUpperCase() ?? '?';
   const activePreset = COVER_PRESETS.find((p) => p.id === media.coverPreset) ?? COVER_PRESETS[0];

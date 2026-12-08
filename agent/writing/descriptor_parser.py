@@ -2,7 +2,7 @@
 
 from agent.writing.retrieval import CRITERIA
 
-SOURCE = "https://ielts.org/cdn/ielts-guides/ielts-writing-band-descriptors.pdf"
+SOURCE = "https://web.archive.org/web/20261026111044id_/https://ielts.org/cdn/ielts-guides/ielts-writing-band-descriptors.pdf"
 # 1-based PDF pages holding each task's descriptor tables.
 TASK_PAGES = {"writing_task1": range(3, 6), "writing_task2": range(7, 10)}
 BANDS = range(1, 10)

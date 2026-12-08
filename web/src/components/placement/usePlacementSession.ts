@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ApiError } from '../../services/api-client';
+import { useAuth } from '../auth/AuthGate';
 import { activeAttemptIdOf, bankReportOf, placementApi } from '../../services/placementApi';
 import type {
   PlacementAnswerInput,
@@ -19,6 +20,7 @@ export type { PlacementScreen } from './placementScreen';
 
 /** Owns all server-driven UC-01 state. Every busy label comes from a real in-flight request. */
 export function usePlacementSession() {
+  const { isAuthenticated, promptLogin } = useAuth();
   const [state, setState] = useState<PlacementState | null>(null);
   const [bankError, setBankError] = useState<PlacementBankReport | null>(null);
   const [conflictId, setConflictId] = useState<string | null>(null);
@@ -52,14 +54,14 @@ export function usePlacementSession() {
   const resyncRef = useRef<(message: string) => void>(() => {});
   const { pending, error, setError, run } = usePlacementRequest((m) => resyncRef.current(m));
 
-  const fin = usePlacementFinalize(state, inRoom, run, setError);
+  const fin = usePlacementFinalize(state, inRoom, run, setError, isAuthenticated, promptLogin);
   const { envelope, setEnvelope, clear: clearFinalize } = fin;
 
   // Completed attempts carry a result: fetch it before applying so the screen never lands on an empty exam.
   const readAttempt = useCallback(async (id: string) => {
     const s = await placementApi.get(id);
-    return { s, env: s.phase === 'completed' ? await placementApi.result(id) : null };
-  }, []);
+    return { s, env: s.phase === 'completed' && isAuthenticated ? await placementApi.result(id) : null };
+  }, [isAuthenticated]);
 
   resyncRef.current = (message) => {
     const id = stateRef.current?.attempt_id;

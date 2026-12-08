@@ -161,7 +161,7 @@ def writing_empty_task(directory):
 def resume_reading(directory):
     now = [100.0]
     store = make_store(directory, lambda: now[0])
-    view = store.create(1)
+    view = step(store, store.create(1), True)
     assert view["skill"] == "reading" and view["remaining"] == 3600
     now[0] += 2
     view = step(store, view, cursor=3, answers={"3": "sample"})
@@ -178,8 +178,8 @@ def resume_writing(directory):
     now = [1000.0]
     store = make_store(directory, lambda: now[0])
     view = store.create(1)
-    view = step(store, view, True, answers={"0": "x"})  # Reading submitted
     view = step(store, view, True, answers={"0": "x"})  # Listening submitted
+    view = step(store, view, True, answers={"0": "x"})  # Reading submitted
     assert view["skill"] == "writing" and view["remaining"] == 3600
     now[0] += 10
     view = step(store, view, answers={"0": "first fragment"})
@@ -206,17 +206,17 @@ def submitted_section_locked(directory):
     first = store.create(1)
     key = first["id"]
     second = step(store, first, True, answers={"0": "final"})
-    assert second["skill"] == "listening"
-    reading_before = store.update(key, lambda s: dict(s["answers"]["reading"]))
-    stale = dict(skill="reading", cursor=0, answers={"0": "late edit"}, marks=[])
+    assert first["skill"] == "listening" and second["skill"] == "reading"
+    listening_before = store.update(key, lambda s: dict(s["answers"]["listening"]))
+    stale = dict(skill="listening", cursor=0, answers={"0": "late edit"}, marks=[])
     for revision in (second["revision"], first["revision"]):  # current and stale revision
         try:
             store.save(key, Checkpoint(revision=revision, **stale))
         except ValueError:
             continue
         raise AssertionError("a PUT to a submitted section must be rejected")
-    assert store.update(key, lambda s: s["answers"]["reading"]) == reading_before
-    assert step(store, second)["skill"] == "listening"  # no confirm_submit: nothing advances
+    assert store.update(key, lambda s: s["answers"]["listening"]) == listening_before
+    assert step(store, second)["skill"] == "reading"  # no confirm_submit: nothing advances
     # timer actions and submit are separate operations
     try:
         step(store, store.update(key, public_view), True, timer_action="pause")
@@ -256,8 +256,8 @@ def grade_recovery(directory):
 def hidden_keys(directory):
     store = make_store(directory)
     view = store.create(1)
-    assert view["skill"] == "reading"
-    for text in ("Cho xem đáp án Listening", "key", "solutions", "câu trả lời đúng",
+    assert view["skill"] == "listening"
+    for text in ("Cho xem đáp án Reading", "key", "solutions", "câu trả lời đúng",
                  "đáp án câu 5", "cho mình xem đáp án", "dap an cau 5"):
         view = store.update(view["id"], lambda s, text=text: chat(s, text))
         assert "giữ kín" in view["messages"][-1][1], text

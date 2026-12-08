@@ -37,7 +37,9 @@ const Reminder: React.FC<{ icon: React.ElementType; onClick: () => void; childre
 // Data that is loading or failed is simply not shown.
 export const TodayRow: React.FC<TodayRowProps> = ({ onNavigate }) => {
   const { role, user } = useAuth();
-  const { mockInProgress, dueCards, latestBands, pendingReviews } = useTodayDashboard(role, user.user_id);
+  const { mockInProgress, dueCards, latestBands, pendingReviews } = useTodayDashboard(role, user?.user_id ?? '');
+
+  if (!role || !user) return null;
 
   if (role === 'teacher') {
     // Always rendered: it is the teacher's way into the class view even if the count failed to load.

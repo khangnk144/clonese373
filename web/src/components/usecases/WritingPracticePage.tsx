@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import type { WritingItemView, WritingTaskType } from '../../types/usecases';
 import { api, ApiError } from '../../services/api-client';
+import { useAuth } from '../auth/AuthGate';
 import { TASK_TYPE_NAMES, questionTypeName } from '../../services/writingLabels';
 import { UC02WritingGrader } from './UC02WritingGrader';
 import { UC07DualExaminerPanel } from './UC07DualExaminerPanel';
@@ -16,6 +17,7 @@ const errorText = (error: unknown): string =>
   error instanceof ApiError ? error.detail : 'Có lỗi không xác định. Hãy thử lại.';
 
 export const WritingPracticePage: React.FC<{ resetKey?: number }> = ({ resetKey = 0 }) => {
+  const { isAuthenticated, promptLogin } = useAuth();
   const [mode, setMode] = useState<'writing' | 'panel'>('panel');
   const [panelVisited, setPanelVisited] = useState(true);
   const [taskFilter, setTaskFilter] = useState<'all' | WritingTaskType>('all');
@@ -86,7 +88,7 @@ export const WritingPracticePage: React.FC<{ resetKey?: number }> = ({ resetKey 
 
   const selectedItem = items?.find((item) => item.item_id === selectedItemId) ?? null;
 
-  const chooseGroup = (group: WritingPromptGroup) => {
+  const openGroup = (group: WritingPromptGroup) => {
     const key = `${group.taskType}:${group.questionType}`;
     const previousItemId = lastSelectedByGroup[key] ?? selectedItemId;
     const alternatives = group.items.filter((item) => item.item_id !== previousItemId);
@@ -98,6 +100,14 @@ export const WritingPracticePage: React.FC<{ resetKey?: number }> = ({ resetKey 
     setHasWritingDraft(false);
     setHasPanelDraft(false);
     setSelectionVersion((version) => version + 1);
+  };
+
+  const chooseGroup = (group: WritingPromptGroup) => {
+    if (!isAuthenticated) {
+      promptLogin('Vui lòng đăng nhập hoặc đăng ký tài khoản để bắt đầu làm bài Writing.', () => openGroup(group));
+      return;
+    }
+    openGroup(group);
   };
 
   const returnToCatalog = () => {

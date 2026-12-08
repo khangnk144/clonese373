@@ -30,7 +30,7 @@ from agent.trace import Trace
 log = logging.getLogger(__name__)
 
 LEGACY_ORDER = ("listening", "reading", "writing", "speaking")
-SKILLS = ("reading", "listening", "writing", "speaking")
+SKILLS = ("listening", "reading", "writing", "speaking")
 MINUTES = {"reading": 60, "listening": 40, "writing": 60, "speaking": 15}
 # A published paper has exactly 40 Reading and 40 Listening questions (agent/mock_manifest.py);
 # older saved exams may have 39. The band is 9 * correct / actual question count (linear, see save).

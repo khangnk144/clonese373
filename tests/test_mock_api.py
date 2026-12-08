@@ -102,19 +102,19 @@ def test_checkpoint_needs_an_explicit_skill(env):
 def test_put_to_a_submitted_section_is_rejected(env):
     view = env.start()
     second = env.submit(view, {"0": "final"})
-    assert second["skill"] == "listening"
-    stale_skill = env.put(second, answers={"0": "late"}, skill="reading")
+    assert second["skill"] == "reading"
+    stale_skill = env.put(second, answers={"0": "late"}, skill="listening")
     assert stale_skill.status_code == 409
-    stale_revision = env.put(view, answers={"0": "late"}, skill="listening")
+    stale_revision = env.put(view, answers={"0": "late"}, skill="reading")
     assert stale_revision.status_code == 409
     again = env.client.get(f"/api/mock/{view['id']}").json()
-    assert again["skill"] == "listening" and again["revision"] == second["revision"]
+    assert again["skill"] == "reading" and again["revision"] == second["revision"]
 
 
 def test_submit_needs_confirm_and_never_with_a_timer_action(env):
     view = env.start()
     plain = env.put(view, answers={"0": "x"})
-    assert plain.status_code == 200 and plain.json()["skill"] == "reading"
+    assert plain.status_code == 200 and plain.json()["skill"] == "listening"
     both = env.put(plain.json(), True, timer_action="pause")
     assert both.status_code == 409
 

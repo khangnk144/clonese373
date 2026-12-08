@@ -13,6 +13,7 @@ export const AccountSummaryCard: React.FC<AccountSummaryCardProps> = ({
   onActionClick,
 }) => {
   const { user } = useAuth();
+  if (!user) return null;
   const accountInitial = (user.display_name || user.username).trim().charAt(0).toUpperCase();
 
   return (

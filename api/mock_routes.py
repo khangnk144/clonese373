@@ -23,7 +23,7 @@ def build_mock_router(model_factory, exam_store_factory=ExamStore, gradebook=Non
     still waiting for a teacher; without it nothing changes. `writing` is the Writing task grader
     (agent.mock_writing.MockWritingGrader). The background recovery loop is started by create_app
     (`mock_recovery`), not by this router."""
-    router = APIRouter(prefix="/api/mock", dependencies=[Depends(learner_principal)])
+    router = APIRouter(prefix="/api/mock")
 
     def on_scored(exam_id, skill, band, tasks=None):
         if gradebook:

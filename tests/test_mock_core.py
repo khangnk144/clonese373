@@ -75,7 +75,7 @@ def test_all_three_real_papers_can_be_started(store):
     assert [p["ready"] for p in store.catalog()] == [True, True, True]
     for number in (2, 3):
         view = store.create(number)
-        assert view["skill"] == "reading" and len(view["questions"]) == 40
+        assert view["skill"] == "listening" and len(view["questions"]) == 40
 
 
 @pytest.mark.parametrize("number", [2, 3])
@@ -94,14 +94,14 @@ def test_unfinished_papers_cannot_be_started(tmp_path, number):
 def test_put_to_a_submitted_section_is_rejected_even_with_the_current_revision(store):
     first = store.create(1)
     second = store.save(first["id"], cp(first, True, answers={"0": "final"}))
-    assert second["skill"] == "listening"
-    stale = Checkpoint(revision=second["revision"], skill="reading", cursor=0,
+    assert second["skill"] == "reading"
+    stale = Checkpoint(revision=second["revision"], skill="listening", cursor=0,
                        answers={"0": "late edit"}, marks=[])
     with pytest.raises(ValueError, match="đã nộp"):
         store.save(first["id"], stale)
     with pytest.raises(ValueError):
         store.save(first["id"], stale.model_copy(update={"revision": first["revision"]}))
-    assert store.update(first["id"], lambda s: s["answers"]["reading"]) == {"0": "final"}
+    assert store.update(first["id"], lambda s: s["answers"]["listening"]) == {"0": "final"}
 
 
 def test_checkpoint_requires_an_explicit_skill():
@@ -114,7 +114,7 @@ def test_checkpoint_requires_an_explicit_skill():
 def test_submit_needs_confirm_and_is_separate_from_pause(store):
     view = store.create(1)
     view = store.save(view["id"], cp(view, answers={"0": "x"}))
-    assert view["skill"] == "reading" and view["revision"] == 1  # a plain PUT never submits
+    assert view["skill"] == "listening" and view["revision"] == 1  # a plain PUT never submits
     with pytest.raises(ValueError, match="hai thao tác"):
         store.save(view["id"], cp(view, True, timer_action="pause"))
     paused = store.save(view["id"], cp(view, timer_action="pause"))
@@ -123,7 +123,7 @@ def test_submit_needs_confirm_and_is_separate_from_pause(store):
     running = store.save(view["id"], cp(paused, timer_action="resume"))
     with pytest.raises(ValueError, match="đang chạy"):
         store.save(view["id"], cp(running, timer_action="resume"))
-    assert store.save(view["id"], cp(running, True))["skill"] == "listening"
+    assert store.save(view["id"], cp(running, True))["skill"] == "reading"
 
 
 def test_pause_and_resume_keep_the_clock_and_the_draft(tmp_path):
@@ -154,7 +154,7 @@ def test_trace_has_the_lifecycle_events_and_no_learner_text(store):
     raw = store.trace_for(view["run_id"]).path.read_text(encoding="utf-8")
     assert "secret essay" not in raw
     saved = next(e for e in events(store, view) if e["event"] == "checkpoint_saved")
-    assert saved["skill"] == "reading" and saved["revision"] == 1 and saved["answered"] == 1
+    assert saved["skill"] == "listening" and saved["revision"] == 1 and saved["answered"] == 1
 
 
 def test_rejected_requests_leave_no_trace_events(store):
