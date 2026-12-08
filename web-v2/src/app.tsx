@@ -16,6 +16,7 @@ import { TopNavBar } from './components/top-nav-bar';
 import { PageContextBar } from './components/page-context-bar';
 import { HomePage } from './components/home-page';
 import { SiteFooter } from './components/site-footer';
+import { AccountProfilePage } from './components/account-profile-page';
 
 type Screen = 'home' | 'exam' | 'results';
 
@@ -48,13 +49,14 @@ const AppShell: React.FC = () => {
   const [busy, setBusy] = useState(false); // an agent step is in flight
   const [draftDirty, setDraftDirty] = useState(false); // unsent answer text in the exam room
   const [currentUsecase, setCurrentUsecase] = useState<UsecaseId>('home');
+  const [showAccount, setShowAccount] = useState(false);
   // Id of the session currently shown (null on home). Late responses for any other id are dropped.
   const activeIdRef = useRef<string | null>(null);
 
   // A new tab should start at the top, not at the previous tab's scroll offset.
   useEffect(() => {
     window.scrollTo({ top: 0 });
-  }, [currentUsecase]);
+  }, [currentUsecase, showAccount]);
 
   const show = useCallback((s: SessionView) => {
     setSession(s);
@@ -67,6 +69,7 @@ const AppShell: React.FC = () => {
     (s: SessionView) => {
       activeIdRef.current = s.session_id;
       setDraftDirty(false);
+      setShowAccount(false);
       setCurrentUsecase('uc03-speaking');
       show(s);
     },
@@ -108,11 +111,21 @@ const AppShell: React.FC = () => {
 
   const handleSelectUsecase = (usecase: UsecaseId) => {
     if (busy || !nav.canOpen(usecase)) return; // a role only reaches its own screens
-    if (usecase !== currentUsecase && currentUsecase === 'uc03-speaking' && screen === 'exam' && draftDirty) {
+    if (!showAccount && usecase !== currentUsecase && currentUsecase === 'uc03-speaking' && screen === 'exam' && draftDirty) {
       if (!window.confirm('Câu trả lời chưa gửi sẽ mất. Bạn vẫn muốn chuyển trang?')) return;
       setDraftDirty(false);
     }
+    setShowAccount(false);
     setCurrentUsecase(usecase);
+  };
+
+  const handleOpenAccount = () => {
+    if (busy) return;
+    if (!showAccount && currentUsecase === 'uc03-speaking' && screen === 'exam' && draftDirty) {
+      if (!window.confirm('Câu trả lời chưa gửi sẽ mất. Bạn vẫn muốn chuyển trang?')) return;
+      setDraftDirty(false);
+    }
+    setShowAccount(true);
   };
 
   const handleDeleted = (deletedId: string) => {
@@ -136,6 +149,7 @@ const AppShell: React.FC = () => {
         currentUsecase={currentUsecase}
         busy={busy}
         onSelect={handleSelectUsecase}
+        onOpenAccount={handleOpenAccount}
         examSession={currentUsecase === 'uc03-speaking' && screen === 'exam' ? session : null}
         onExit={goHome}
         onRefresh={async () => {
@@ -143,7 +157,7 @@ const AppShell: React.FC = () => {
         }}
       />
 
-      {currentUsecase !== 'home' && currentUsecase !== 'uc09-longtest' && (
+      {!showAccount && currentUsecase !== 'home' && currentUsecase !== 'uc09-longtest' && (
         <PageContextBar
           currentUsecase={currentUsecase}
           busy={busy}
@@ -152,36 +166,42 @@ const AppShell: React.FC = () => {
       )}
 
       {/* legacy-screen scopes the readability overrides in legacy-compat.css to the reused v1 screens. */}
-      <main className={`min-w-0 flex-1 ${currentUsecase === 'home' ? '' : 'legacy-screen'}`}>
-        {currentUsecase === 'home' && <HomePage onNavigate={handleSelectUsecase} />}
+      <main className={`min-w-0 flex-1 ${showAccount || currentUsecase === 'home' ? '' : 'legacy-screen'}`}>
+        {showAccount ? (
+          <AccountProfilePage onNavigate={handleSelectUsecase} />
+        ) : (
+          <>
+            {currentUsecase === 'home' && <HomePage onNavigate={handleSelectUsecase} />}
 
-        {currentUsecase === 'uc03-speaking' && screen === 'home' && (
-          <HomeScreen onOpenSession={openSession} onDeleted={handleDeleted} />
-        )}
+            {currentUsecase === 'uc03-speaking' && screen === 'home' && (
+              <HomeScreen onOpenSession={openSession} onDeleted={handleDeleted} />
+            )}
 
-        {currentUsecase === 'uc03-speaking' && screen === 'exam' && session && (
-          <ExamRoom
-            session={session}
-            onSessionChange={updateSession}
-            onBusyChange={setBusy}
-            onDraftDirtyChange={setDraftDirty}
-          />
-        )}
+            {currentUsecase === 'uc03-speaking' && screen === 'exam' && session && (
+              <ExamRoom
+                session={session}
+                onSessionChange={updateSession}
+                onBusyChange={setBusy}
+                onDraftDirtyChange={setDraftDirty}
+              />
+            )}
 
-        {currentUsecase === 'uc03-speaking' && screen === 'results' && session && (
-          <ResultsScreen session={session} onNewPractice={handleNewPractice} />
-        )}
+            {currentUsecase === 'uc03-speaking' && screen === 'results' && session && (
+              <ResultsScreen session={session} onNewPractice={handleNewPractice} />
+            )}
 
-        {currentUsecase === 'uc01-placement' && (
-          <UC01PlacementTest fullscreenOnStart zoomControls resizablePassage />
+            {currentUsecase === 'uc01-placement' && (
+              <UC01PlacementTest fullscreenOnStart zoomControls resizablePassage />
+            )}
+            {currentUsecase === 'uc02-writing' && <WritingPracticePage />}
+            {currentUsecase === 'uc06-srs' && <VocabStudio onNavigateToProgress={() => handleSelectUsecase('uc10-reports')} />}
+            {currentUsecase === 'uc09-longtest' && (
+              <UC09LongMockTest onNavigateHome={() => handleSelectUsecase('home')} />
+            )}
+            {/* Same screen id for both roles (labelled per role in the nav); UC10TeacherReports picks the teacher or learner view from useAuth(). */}
+            {currentUsecase === 'uc10-reports' && <UC10TeacherReports onNavigateToPractice={() => handleSelectUsecase('uc06-srs')} />}
+          </>
         )}
-        {currentUsecase === 'uc02-writing' && <WritingPracticePage />}
-        {currentUsecase === 'uc06-srs' && <VocabStudio onNavigateToProgress={() => handleSelectUsecase('uc10-reports')} />}
-        {currentUsecase === 'uc09-longtest' && (
-          <UC09LongMockTest onNavigateHome={() => handleSelectUsecase('home')} />
-        )}
-        {/* Same screen id for both roles (labelled per role in the nav); UC10TeacherReports picks the teacher or learner view from useAuth(). */}
-        {currentUsecase === 'uc10-reports' && <UC10TeacherReports onNavigateToPractice={() => handleSelectUsecase('uc06-srs')} />}
       </main>
 
       <SiteFooter busy={busy} onNavigate={handleSelectUsecase} />
