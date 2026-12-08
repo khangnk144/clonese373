@@ -54,7 +54,7 @@ export const FlashcardDeckPage: React.FC<FlashcardDeckPageProps> = ({ onChanged,
   const activePacks: FlashcardPack[] = source === 'topic' ? TOPIC_PACKS : EXAM_PACKS;
   const activePack = activePacks.find((p) => p.id === selectedPackId) ?? activePacks[0];
 
-  const addPresetWord = async (item: PresetWord) => {
+  const addPresetWord = async (item: PresetWord, throwOnError = false) => {
     setAddingWord(item.word);
     setError(null);
     setNotice(null);
@@ -75,7 +75,9 @@ export const FlashcardDeckPage: React.FC<FlashcardDeckPageProps> = ({ onChanged,
         load();
         setNotice(`Từ «${item.word}» đã có trong thư viện của bạn.`);
       } else {
-        setError(errorText(e));
+        const msg = errorText(e);
+        setError(msg);
+        if (throwOnError) throw new Error(msg);
       }
     } finally {
       setAddingWord(null);
@@ -149,13 +151,16 @@ export const FlashcardDeckPage: React.FC<FlashcardDeckPageProps> = ({ onChanged,
         }}
         isSavedWord={isSavedWord}
         onSaveWord={async (card) => {
-          await addPresetWord({
-            word: card.word,
-            meaning: card.meaning,
-            example: card.example,
-            collocations: card.collocations,
-            forms: [],
-          });
+          await addPresetWord(
+            {
+              word: card.word,
+              meaning: card.meaning,
+              example: card.example,
+              collocations: card.collocations,
+              forms: [],
+            },
+            true,
+          );
         }}
       />
     );
