@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronsRight, Frown, Meh, Smile, X } from 'lucide-react';
+import { BookmarkPlus, Check, ChevronsRight, Frown, Meh, Smile, X } from 'lucide-react';
+import { api } from '@legacy/services/api-client';
 import type { SrsCard } from '@legacy/types';
 import { PippiMascot } from '@legacy/components/PippiMascot';
 import { FlipCard } from './flip-card';
@@ -10,6 +11,9 @@ interface FlashcardPracticeProps {
   shuffled: boolean;
   onExit: () => void;
   onGoToExercise: () => void;
+  onReviewed?: () => void;
+  isSavedWord?: (word: string) => boolean;
+  onSaveWord?: (card: SrsCard) => Promise<void>;
 }
 
 const RATINGS: { rating: Rating; label: string; key: string; icon: React.ElementType; color: string }[] = [
@@ -24,9 +28,18 @@ const isTextField = (t: EventTarget | null): boolean =>
 const isClickable = (t: EventTarget | null): boolean =>
   t instanceof HTMLElement && ['BUTTON', 'A'].includes(t.tagName);
 
-export const FlashcardPractice: React.FC<FlashcardPracticeProps> = ({ cards, shuffled, onExit, onGoToExercise }) => {
+export const FlashcardPractice: React.FC<FlashcardPracticeProps> = ({
+  cards,
+  shuffled,
+  onExit,
+  onGoToExercise,
+  onReviewed,
+  isSavedWord,
+  onSaveWord,
+}) => {
   const [state, setState] = useState<PracticeState>(() => startPractice(cards, shuffled));
   const [flipped, setFlipped] = useState(false);
+  const [savingWord, setSavingWord] = useState(false);
   const finished = isFinished(state);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -37,12 +50,22 @@ export const FlashcardPractice: React.FC<FlashcardPracticeProps> = ({ cards, shu
     rootRef.current?.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
   }, []);
 
-  const rate = useCallback((rating: Rating) => {
-    // Drop focus from the button that was just pressed so Space/Enter do not re-trigger it on the next card.
-    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-    setState((s) => rateCurrent(s, rating));
-    setFlipped(false);
-  }, []);
+  const rate = useCallback(
+    (rating: Rating) => {
+      // Drop focus from the button that was just pressed so Space/Enter do not re-trigger it on the next card.
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      const ratedCard = state.queue[0];
+      if (ratedCard && !ratedCard.card_id.startsWith('preset-')) {
+        void api
+          .srsFlashcardReview(ratedCard.card_id, rating)
+          .then(() => onReviewed?.())
+          .catch(() => undefined);
+      }
+      setState((s) => rateCurrent(s, rating));
+      setFlipped(false);
+    },
+    [state.queue, onReviewed],
+  );
 
   const restart = () => {
     setState(startPractice(cards, shuffled));
@@ -104,7 +127,7 @@ export const FlashcardPractice: React.FC<FlashcardPracticeProps> = ({ cards, shu
   return (
     <div ref={rootRef} className="scroll-mt-32 space-y-4 lg:scroll-mt-24">
       <p role="note" className="rounded-xl border border-line bg-blush-50 px-4 py-3 text-sm text-ink-soft">
-        Luyện nhanh bằng flashcards — không thay đổi lịch ôn. Muốn agent chấm và xếp lịch SM-2, hãy làm phần Bài tập.
+        Lượt ôn tập thẻ trong thư viện cá nhân sẽ được ghi nhận vào tài khoản. Muốn agent chấm đặt câu và xếp lịch SM-2, hãy làm phần Bài tập.
       </p>
       <div className="flex items-center gap-3">
         <span className="text-sm font-semibold tabular-nums text-ink" aria-live="polite">Thẻ {position}/{state.total}</span>
@@ -126,6 +149,29 @@ export const FlashcardPractice: React.FC<FlashcardPracticeProps> = ({ cards, shu
       {/* New key per rating: the next card mounts fresh and unflipped, so it never animates back from the
           flipped side (which would flash the next card's definition). */}
       <FlipCard key={pressCount} card={current} flipped={flipped} onFlip={() => setFlipped((f) => !f)} />
+      {current.card_id.startsWith('preset-') && onSaveWord && (
+        <div className="flex justify-end">
+          {isSavedWord?.(current.word) ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+              <Check className="h-3.5 w-3.5" aria-hidden="true" />
+              Đã lưu vào thư viện
+            </span>
+          ) : (
+            <button
+              type="button"
+              disabled={savingWord}
+              onClick={() => {
+                setSavingWord(true);
+                void onSaveWord(current).finally(() => setSavingWord(false));
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full border border-blush-200 bg-blush-50 px-3.5 py-1 text-xs font-semibold text-blush-700 hover:bg-blush-100 disabled:opacity-60"
+            >
+              <BookmarkPlus className="h-3.5 w-3.5" aria-hidden="true" />
+              {savingWord ? 'Đang lưu…' : 'Thêm vào thư viện của tôi'}
+            </button>
+          )}
+        </div>
+      )}
       <div className="grid grid-cols-4 gap-2 rounded-2xl border border-line bg-surface p-2">
         {RATINGS.map(({ rating, label, key, icon: Icon, color }) => (
           <button

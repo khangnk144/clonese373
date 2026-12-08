@@ -152,6 +152,7 @@ export interface SrsStats {
   total: number;
   due: number;
   new: number;
+  reviewed?: number;
   mature: number;
   reviews_total: number;
   reviews_today: number;
@@ -223,4 +224,6 @@ export interface SrsAddCardInput {
   source?: 'manual' | 'topic' | 'writing_lexis' | 'speaking_lexis';
   meaning?: string;
   example?: string;
+  collocations?: string[];
+  forms?: string[];
 }

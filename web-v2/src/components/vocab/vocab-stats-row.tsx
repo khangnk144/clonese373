@@ -3,10 +3,11 @@ import type { SrsStats } from '@legacy/types';
 
 export const VocabStatsRow: React.FC<{ stats: SrsStats | null }> = ({ stats }) => {
   if (!stats) return null;
+  const reviewed = stats.reviewed ?? Math.max(0, stats.total - stats.new);
   const items: [string, number][] = [
     ['Đến hạn', stats.due],
     ['Tổng thẻ', stats.total],
-    ['Thẻ mới', stats.new],
+    ['Đã ôn tập', reviewed],
     ['Đã thuộc', stats.mature],
   ];
   return (

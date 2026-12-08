@@ -202,6 +202,33 @@ class SrsStore:
 
         return self._run(work)
 
+    def record_flashcard_review(self, learner_id: str, card_id: str, rating: str, on: date) -> dict:
+        """Mark a card as reviewed in flashcard mode without altering its SM-2 interval/due_date."""
+        quality_map = {"easy": 5, "medium": 4, "hard": 2, "known": 5}
+        quality = quality_map.get(rating, 4)
+
+        def work(db):
+            row = db.execute(
+                "SELECT * FROM srs_cards WHERE card_id=? AND learner_id=?",
+                (card_id, learner_id),
+            ).fetchone()
+            if not row:
+                raise CardNotFound("Không tìm thấy thẻ này của bạn.")
+            db.execute(
+                "UPDATE srs_cards SET last_reviewed=? WHERE card_id=?",
+                (on.isoformat(), card_id),
+            )
+            db.execute(
+                "INSERT INTO srs_reviews (card_id, learner_id, reviewed_on, quality, "
+                "interval_after, ease_after, created_at) VALUES (?,?,?,?,?,?,?)",
+                (card_id, learner_id, on.isoformat(), quality, row["interval"], row["ease"],
+                 time.time()),
+            )
+            return self._card(db.execute(
+                "SELECT * FROM srs_cards WHERE card_id=?", (card_id,)).fetchone())
+
+        return self._run(work)
+
     def list_cards(self, learner_id: str) -> list[dict]:
         def work(db):
             rows = db.execute("SELECT * FROM srs_cards WHERE learner_id=? "
@@ -240,6 +267,8 @@ class SrsStore:
                            learner_id, iso),
                 "new": one("SELECT COUNT(*) FROM srs_cards WHERE learner_id=? AND repetitions=0 "
                            "AND last_reviewed IS NULL", learner_id),
+                "reviewed": one("SELECT COUNT(*) FROM srs_cards WHERE learner_id=? "
+                                "AND last_reviewed IS NOT NULL", learner_id),
                 "mature": one("SELECT COUNT(*) FROM srs_cards WHERE learner_id=? "
                               "AND interval>=21", learner_id),
                 "reviews_total": one("SELECT COUNT(*) FROM srs_reviews WHERE learner_id=?",

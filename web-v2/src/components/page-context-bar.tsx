@@ -8,12 +8,18 @@ interface PageContextBarProps {
   /** An agent step is in flight: navigation is locked. */
   busy: boolean;
   onNavigateHome: () => void;
+  onNavigateGroup?: () => void;
 }
 
 const FOCUS_RING =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush-600 focus-visible:ring-offset-1';
 
-export const PageContextBar: React.FC<PageContextBarProps> = ({ currentUsecase, busy, onNavigateHome }) => {
+export const PageContextBar: React.FC<PageContextBarProps> = ({
+  currentUsecase,
+  busy,
+  onNavigateHome,
+  onNavigateGroup,
+}) => {
   const nav = useNav();
   const group = nav.groupOfItem(currentUsecase);
 
@@ -37,7 +43,20 @@ export const PageContextBar: React.FC<PageContextBarProps> = ({ currentUsecase, 
                 <li aria-hidden="true" className="text-ink-soft">
                   <ChevronRight className="h-3.5 w-3.5" />
                 </li>
-                <li className="text-ink-soft">{group.label}</li>
+                <li>
+                  {onNavigateGroup ? (
+                    <button
+                      type="button"
+                      onClick={onNavigateGroup}
+                      disabled={busy}
+                      className={`rounded text-ink-soft hover:text-ink disabled:cursor-not-allowed disabled:opacity-60 ${FOCUS_RING}`}
+                    >
+                      {group.label}
+                    </button>
+                  ) : (
+                    <span className="text-ink-soft">{group.label}</span>
+                  )}
+                </li>
               </>
             )}
             <li aria-hidden="true" className="text-ink-soft">
