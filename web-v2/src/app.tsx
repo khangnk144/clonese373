@@ -12,6 +12,7 @@ import { WritingPracticePage } from '@legacy/components/usecases/WritingPractice
 import { UC09LongMockTest } from '@legacy/components/usecases/UC09LongMockTest';
 import { UC10TeacherReports } from '@legacy/components/usecases/UC10TeacherReports';
 import { useNav } from './navigation/use-nav';
+import { buildNav } from './navigation/nav-items';
 import { TopNavBar } from './components/top-nav-bar';
 import { PageContextBar } from './components/page-context-bar';
 import { HomePage } from './components/home-page';
@@ -41,9 +42,9 @@ function readActive(userId: string): string | null {
 }
 
 const AppShell: React.FC = () => {
-  const { user } = useAuth();
+  const { user, isAuthenticated, promptLogin } = useAuth();
   const nav = useNav();
-  const userId = user.user_id;
+  const userId = user?.user_id ?? '';
   const [screen, setScreen] = useState<Screen>('home');
   const [session, setSession] = useState<SessionView | null>(null);
   const [busy, setBusy] = useState(false); // an agent step is in flight
@@ -88,6 +89,7 @@ const AppShell: React.FC = () => {
 
   // Reopen the remembered session after reload (server is the source of truth).
   useEffect(() => {
+    if (!isAuthenticated || !userId) return;
     const id = readActive(userId);
     if (!id) return;
     api
@@ -98,7 +100,16 @@ const AppShell: React.FC = () => {
       .catch((e) => {
         if (e instanceof ApiError && e.status === 404) rememberActive(userId, null);
       });
-  }, [openSession, userId]);
+  }, [isAuthenticated, openSession, userId]);
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      if (showAccount) setShowAccount(false);
+      if (currentUsecase === 'uc06-srs' || currentUsecase === 'uc10-reports') {
+        setCurrentUsecase('home');
+      }
+    }
+  }, [isAuthenticated, showAccount, currentUsecase]);
 
   // "Thoát" in the exam room: back to the Speaking session list.
   const goHome = () => {
@@ -112,6 +123,15 @@ const AppShell: React.FC = () => {
 
   const handleSelectUsecase = (usecase: UsecaseId) => {
     if (busy || !nav.canOpen(usecase)) return; // a role only reaches its own screens
+    if (!isAuthenticated && (usecase === 'uc06-srs' || usecase === 'uc10-reports')) {
+      promptLogin('Vui lòng đăng nhập hoặc đăng ký tài khoản để sử dụng tính năng này.', (loggedInUser) => {
+        if (buildNav(loggedInUser.role).canOpen(usecase)) {
+          setShowAccount(false);
+          setCurrentUsecase(usecase);
+        }
+      });
+      return;
+    }
     if (!showAccount && usecase !== currentUsecase && currentUsecase === 'uc03-speaking' && screen === 'exam' && draftDirty) {
       if (!window.confirm('Câu trả lời chưa gửi sẽ mất. Bạn vẫn muốn chuyển trang?')) return;
       setDraftDirty(false);
@@ -214,9 +234,9 @@ const AppShell: React.FC = () => {
   );
 };
 
-/** Every screen sits behind the login gate; navigation follows the signed-in role (see nav-items.ts). */
+/** Public browsing for Home & Placement; exam/practice/progress require login (see nav-items.ts). */
 export const App: React.FC = () => (
-  <AuthGate>
+  <AuthGate allowAnonymous>
     <AppShell />
   </AuthGate>
 );

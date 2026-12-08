@@ -83,6 +83,14 @@ class PlacementStore:
             return [row[0] for row in db.execute(
                 "SELECT id FROM placement_attempts WHERE learner_id=?", (learner_id,))]
 
+    def transfer_owner(self, attempt_id: str, from_learner_id: str, to_learner_id: str) -> bool:
+        with self.connect() as db:
+            cur = db.execute(
+                "UPDATE placement_attempts SET learner_id=?, updated_at=? WHERE id=? AND learner_id=?",
+                (to_learner_id, time.time(), attempt_id, from_learner_id),
+            )
+            return cur.rowcount > 0
+
     def delete(self, attempt_id: str):
         with self.connect() as db:
             db.execute("DELETE FROM placement_attempts WHERE id=?", (attempt_id,))

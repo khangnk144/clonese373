@@ -8,16 +8,19 @@ import type { RunRequest, UiError } from './usePlacementRequest';
 export const hasResult = (e: PlacementResultEnvelope | null): e is PlacementResultEnvelope =>
   !!e && !!e.result && (e.status === 'ready' || e.status === 'incomplete');
 
-/** Calls finalize once per attempt when the server reports phase "finalizing"; retry is manual. */
+/** Calls finalize once per attempt when the server reports phase "finalizing"; requires auth first. */
 export function usePlacementFinalize(
   state: PlacementState | null,
   inRoom: boolean,
   run: RunRequest,
   setError: (e: UiError | null) => void,
+  isAuthenticated: boolean,
+  promptLogin: (notice?: string | null) => void,
 ) {
   const [envelope, setEnvelope] = useState<PlacementResultEnvelope | null>(null);
   const [failed, setFailed] = useState<PlacementResultEnvelope | null>(null);
   const requestedFor = useRef('');
+  const promptedFor = useRef('');
 
   const finalize = useCallback(
     (id: string) => {
@@ -42,20 +45,40 @@ export function usePlacementFinalize(
   );
 
   useEffect(() => {
-    if (state?.phase !== 'finalizing' || !inRoom || requestedFor.current === state.attempt_id) return;
+    if (state?.phase !== 'finalizing' || !inRoom) return;
+    if (!isAuthenticated) {
+      const msg = 'Bạn đã hoàn thành bài kiểm tra đầu vào! Vui lòng đăng nhập hoặc đăng ký tài khoản để xem điểm.';
+      setError({
+        message: msg,
+        retry: () => promptLogin(msg),
+      });
+      if (promptedFor.current !== state.attempt_id) {
+        promptedFor.current = state.attempt_id;
+        promptLogin(msg);
+      }
+      return;
+    }
+    if (requestedFor.current === state.attempt_id) return;
     requestedFor.current = state.attempt_id;
+    setError(null);
     finalize(state.attempt_id);
-  }, [state, inRoom, finalize]);
+  }, [state, inRoom, isAuthenticated, promptLogin, finalize, setError]);
 
   const clear = useCallback(() => {
     setEnvelope(null);
     setFailed(null);
     requestedFor.current = '';
+    promptedFor.current = '';
   }, []);
 
   const retry = useCallback(() => {
-    if (state) finalize(state.attempt_id);
-  }, [state, finalize]);
+    if (!state) return;
+    if (!isAuthenticated) {
+      promptLogin('Vui lòng đăng nhập hoặc đăng ký tài khoản để xem điểm.');
+      return;
+    }
+    finalize(state.attempt_id);
+  }, [state, isAuthenticated, promptLogin, finalize]);
 
   return { envelope, setEnvelope, failed, retry, clear };
 }

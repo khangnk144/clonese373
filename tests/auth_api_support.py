@@ -35,11 +35,17 @@ class FakePlacement:
 
     def __init__(self):
         self.attempts = {}
-        self.store = SimpleNamespace(get=self._row)
+        self.store = SimpleNamespace(get=self._row, transfer_owner=self._transfer)
 
     def _row(self, attempt_id):
         owner = self.attempts.get(attempt_id)
         return {"attempt_id": attempt_id, "learner_id": owner} if owner else None
+
+    def _transfer(self, attempt_id, from_learner_id, to_learner_id):
+        if self.attempts.get(attempt_id) != from_learner_id:
+            return False
+        self.attempts[attempt_id] = to_learner_id
+        return True
 
     def start(self, learner_id, request_id):
         attempt_id = uuid.uuid4().hex
@@ -50,6 +56,9 @@ class FakePlacement:
         if self.attempts.get(attempt_id) != learner_id:
             raise PlacementError(404, "attempt_not_found")
         return {"attempt_id": attempt_id}
+
+    def result(self, learner_id, attempt_id):
+        return self.get(learner_id, attempt_id)
 
     def delete(self, learner_id, attempt_id):
         self.get(learner_id, attempt_id)

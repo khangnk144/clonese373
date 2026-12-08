@@ -1,5 +1,5 @@
 import React, { useId, useRef, useState } from 'react';
-import { ArrowRight, CheckCircle2, Loader2, Lock, LogIn } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Loader2, Lock, LogIn, X } from 'lucide-react';
 import { ApiError } from '../../services/api-client';
 import { authApi } from '../../services/auth-api';
 import type { AuthUser } from '../../services/auth-api';
@@ -9,6 +9,9 @@ interface LoginScreenProps {
   onLoggedIn: (user: AuthUser) => void;
   /** Shown above the form, e.g. "Phiên đăng nhập đã hết hạn." */
   notice?: string | null;
+  /** When true, renders just the card (for modal overlays) instead of a full-screen wrapper. */
+  embedded?: boolean;
+  onClose?: () => void;
 }
 
 type Problem = { kind: 'error' | 'locked'; message: string };
@@ -16,7 +19,7 @@ type Problem = { kind: 'error' | 'locked'; message: string };
 const FIELD =
   'w-full rounded-xl border border-[#FFCCD9] bg-[#FFF9FC] px-3.5 py-2.5 text-sm text-[#5B2B3F] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#FF6FA5] disabled:opacity-60';
 
-export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoggedIn, notice }) => {
+export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoggedIn, notice, embedded = false, onClose }) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -56,9 +59,18 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoggedIn, notice }) 
     }
   };
 
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-[#FFF5F9] px-4 py-10 text-[#5B2B3F]">
-      <div className="w-full max-w-sm rounded-3xl border border-[#FFCCD9] bg-white p-7 shadow-sm">
+  const card = (
+    <div className="relative w-full max-w-sm rounded-3xl border border-[#FFCCD9] bg-white p-7 text-[#5B2B3F] shadow-sm">
+      {onClose && (
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Đóng"
+          className="absolute right-4 top-4 rounded-full p-1.5 text-[#8B6275] transition-colors hover:bg-[#FFF5F9] hover:text-[#5B2B3F]"
+        >
+          <X className="h-4 w-4" aria-hidden="true" />
+        </button>
+      )}
         <div className="flex flex-col items-center text-center">
           <span aria-hidden="true" className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FFEBF3] text-2xl">
             🎀
@@ -195,6 +207,13 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoggedIn, notice }) 
           </p>
         )}
       </div>
+  );
+
+  if (embedded) return card;
+
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-[#FFF5F9] px-4 py-10 text-[#5B2B3F]">
+      {card}
     </main>
   );
 };

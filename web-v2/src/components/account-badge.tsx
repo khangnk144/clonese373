@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { LogOut } from 'lucide-react';
+import { LogIn, LogOut } from 'lucide-react';
 import { useAuth } from '@legacy/components/auth/AuthGate';
 import type { Role } from '@legacy/services/auth-api';
 import { NAV_FOCUS_RING } from '../navigation/nav-top-item-styles';
@@ -29,10 +29,16 @@ interface AccountBadgeProps {
 
 // The only place that shows who is signed in and offers "Đăng xuất". Account data never leaves AuthGate's context.
 export const AccountBadge: React.FC<AccountBadgeProps> = ({ busy, variant, onBeforeLogout, onOpenAccount }) => {
-  const { user, role, logout } = useAuth();
-  const [avatarUrl, setAvatarUrl] = useState<string | undefined>(() => loadProfileMedia(user.user_id).avatarUrl);
+  const { user, role, logout, promptLogin } = useAuth();
+  const [avatarUrl, setAvatarUrl] = useState<string | undefined>(() =>
+    user ? loadProfileMedia(user.user_id).avatarUrl : undefined
+  );
 
   useEffect(() => {
+    if (!user) {
+      setAvatarUrl(undefined);
+      return;
+    }
     setAvatarUrl(loadProfileMedia(user.user_id).avatarUrl);
     const onMedia = (e: Event) => {
       const detail = (e as CustomEvent<{ userId: string; media: ProfileMedia }>).detail;
@@ -40,7 +46,32 @@ export const AccountBadge: React.FC<AccountBadgeProps> = ({ busy, variant, onBef
     };
     window.addEventListener(PROFILE_MEDIA_EVENT, onMedia);
     return () => window.removeEventListener(PROFILE_MEDIA_EVENT, onMedia);
-  }, [user.user_id]);
+  }, [user]);
+
+  if (!user || !role) {
+    const loginBtn = (
+      <button
+        type="button"
+        onClick={() => {
+          onBeforeLogout?.();
+          promptLogin();
+        }}
+        disabled={busy}
+        className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border border-blush-200 bg-blush-50 px-3.5 py-1.5 text-sm font-semibold text-blush-700 transition-colors hover:bg-blush-100 disabled:cursor-not-allowed disabled:opacity-60 ${NAV_FOCUS_RING}`}
+      >
+        <LogIn className="h-4 w-4" aria-hidden="true" />
+        Đăng nhập
+      </button>
+    );
+    if (variant === 'panel') {
+      return (
+        <div className="mx-auto flex max-w-6xl items-center justify-end border-t border-line px-4 py-3 sm:px-6">
+          {loginBtn}
+        </div>
+      );
+    }
+    return <div className="hidden items-center border-l border-line pl-3 lg:flex">{loginBtn}</div>;
+  }
   const signOut = () => {
     onBeforeLogout?.();
     void logout();

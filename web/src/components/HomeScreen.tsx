@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import type { BankItemView, HealthStatus, Mode, SessionSummary, SessionView } from '../types';
 import { api, ApiError } from '../services/api-client';
+import { useAuth } from './auth/AuthGate';
 import { MODE_LABELS } from '../services/sessionDownloads';
 import { ModeCards } from './ModeCards';
 import { HistoryModal } from './HistoryModal';
@@ -45,6 +46,7 @@ const PART_LABELS: Record<string, string> = {
 };
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenSession, onDeleted }) => {
+  const { isAuthenticated, promptLogin } = useAuth();
   const [bank, setBank] = useState<BankItemView[]>([]);
   const [sessions, setSessions] = useState<SessionSummary[]>([]);
   const [health, setHealth] = useState<HealthStatus | null>(null);
@@ -73,8 +75,12 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenSession, onDeleted
         setSelectedItemId((cur) => cur || items[0]?.item_id || '');
       })
       .catch((e) => setErrorMessage(errText(e)));
-    void refreshSessions();
-  }, [refreshSessions]);
+    if (isAuthenticated) {
+      void refreshSessions();
+    } else {
+      setSessions([]);
+    }
+  }, [isAuthenticated, refreshSessions]);
 
   const selectedItem = bank.find((b) => b.item_id === selectedItemId);
   const latestUnfinished = sessions.find((s) => !s.completed);
@@ -92,11 +98,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenSession, onDeleted
     }
   };
 
-  const handleStart = (mode: Mode) =>
-    run(async () => {
+  const handleStart = (mode: Mode) => {
+    if (!isAuthenticated) {
+      promptLogin('Vui lòng đăng nhập hoặc đăng ký tài khoản để bắt đầu luyện Speaking.');
+      return;
+    }
+    void run(async () => {
       if (!selectedItemId) throw new Error('Chưa chọn bộ đề.');
       onOpenSession(await api.createSession(selectedItemId, mode));
     });
+  };
 
   const handleOpen = (s: SessionSummary) =>
     run(async () => {
@@ -106,6 +117,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenSession, onDeleted
 
   const handleResumeByCode = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isAuthenticated) {
+      promptLogin('Vui lòng đăng nhập hoặc đăng ký tài khoản để mở lại phiên Speaking.');
+      return;
+    }
     const code = resumeCode.trim();
     if (!code) {
       setErrorMessage('Vui lòng nhập mã phiên (ví dụ: SP-8F2A)');
@@ -118,6 +133,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ onOpenSession, onDeleted
     const file = e.target.files?.[0];
     if (fileInputRef.current) fileInputRef.current.value = '';
     if (!file) return;
+    if (!isAuthenticated) {
+      promptLogin('Vui lòng đăng nhập hoặc đăng ký tài khoản để nhập phiên Speaking.');
+      return;
+    }
     void run(async () => {
       const raw = await file.text();
       try {

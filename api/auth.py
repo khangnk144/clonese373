@@ -5,6 +5,8 @@ the built-in local learner and ownership checks pass, so pre-login behaviour is 
 
 import logging
 import os
+import re
+import secrets
 
 from fastapi import Depends, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
@@ -15,6 +17,11 @@ from agent.placement.bank import AUDIO_ROUTE
 log = logging.getLogger("uvicorn.error")
 
 COOKIE_NAME = "ielts_session"
+PLACEMENT_GUEST_COOKIE = "ielts_placement_guest"
+GUEST_PATTERN = re.compile(r"^guest_[0-9a-f]{24}$")
+PLACEMENT_GUEST_ATTEMPT_PATH = re.compile(
+    r"^/api/placement/attempts/[^/]+(?:/(?:answer|cancel|sections/(?:reading|listening|writing|speaking)/submit))?$"
+)
 SESSION_MAX_AGE = 12 * 3600
 LOGIN_REQUIRED = "Vui lòng đăng nhập."
 TEACHER_NO_PRACTICE = "Tài khoản giáo viên không làm bài luyện tập."
@@ -45,6 +52,23 @@ def clear_session_cookie(response) -> None:
     response.delete_cookie(COOKIE_NAME, **cookie_options())
 
 
+def placement_guest_id(request: Request) -> str | None:
+    raw = request.cookies.get(PLACEMENT_GUEST_COOKIE)
+    return raw if raw and GUEST_PATTERN.fullmatch(raw) else None
+
+
+def new_placement_guest_id() -> str:
+    return f"guest_{secrets.token_hex(12)}"
+
+
+def set_placement_guest_cookie(response, guest_id: str) -> None:
+    response.set_cookie(PLACEMENT_GUEST_COOKIE, guest_id, max_age=7 * 86400, **cookie_options())
+
+
+def clear_placement_guest_cookie(response) -> None:
+    response.delete_cookie(PLACEMENT_GUEST_COOKIE, **cookie_options())
+
+
 def _resolve(request: Request) -> Principal | None:
     if hasattr(request.state, "principal"):
         return request.state.principal
@@ -56,6 +80,12 @@ def _resolve(request: Request) -> Principal | None:
 def is_open_path(request: Request) -> bool:
     path = request.url.path
     if path in OPEN_PATHS:
+        return True
+    if request.method in ("GET", "HEAD") and path in ("/api/bank", "/api/writing/bank", "/api/mock/papers"):
+        return True
+    if path == "/api/placement/attempts" and request.method == "POST":
+        return True
+    if placement_guest_id(request) is not None and PLACEMENT_GUEST_ATTEMPT_PATH.fullmatch(path):
         return True
     return path.startswith(AUDIO_ROUTE) and request.method in ("GET", "HEAD")
 

@@ -60,6 +60,10 @@ def test_the_view_text_contains_none_of_the_reading_answer_texts_outside_the_pas
 
 def test_multi_matching_and_completion_answers_survive_pause_reopen_and_submit(store, clock):
     view = store.create(1)
+    assert view["skill"] == "listening"
+    assert all(g["item_id"].startswith("ls-") for g in view["question_groups"])
+    view = store.save(view["id"], cp(view, True))  # submit Listening -> Reading
+    assert view["skill"] == "reading"
     answers = {"0": "iv", "10": "C", "11": "A", "12": "waterproof membrane", "13": "plovers",
                "21": "gestures", "27": "False"}  # "gestures" is wrong: a box question wants the letter
     clock[0] += 30
@@ -73,9 +77,8 @@ def test_multi_matching_and_completion_answers_survive_pause_reopen_and_submit(s
     view = store.save(view["id"], cp(restored, timer_action="resume"))
     assert view["answers"] == answers
     view = store.save(view["id"], cp(view, True))  # submit Reading
-    assert view["skill"] == "listening"
+    assert view["skill"] == "writing"
     assert view["answers"] == {}  # the submitted part's answers are not shown again
-    assert all(g["item_id"].startswith("ls-") for g in view["question_groups"])
     score = store.update(view["id"], lambda s: s["scores"]["reading"])
     # correct: 0 (iv), 10+11 (A and C, order-free), 12, 13 and 27 = 6 of 40 -> 9*6/40 = 1.35 -> 1.5
     assert score == 1.5
@@ -85,12 +88,14 @@ def test_multi_matching_and_completion_answers_survive_pause_reopen_and_submit(s
 
 def test_choose_two_letters_in_the_other_order_still_score(store):
     view = store.create(1)
+    view = store.save(view["id"], cp(view, True))
     view = store.save(view["id"], cp(view, True, answers={"10": "C", "11": "A"}))
     assert store.update(view["id"], lambda s: s["scores"]["reading"]) == 0.5  # 2 of 40
 
 
 def test_old_exam_with_plain_question_types_scores_unchanged(store):
-    key = store.create(1)["id"]
+    view = store.create(1)
+    key = store.save(view["id"], cp(view, True))["id"]
     legacy = [
         {"question_type": "multiple_choice", "answer_key": "B. x", "options": ["A. y", "B. x"],
          "question_text": "Pick one.", "group": "g", "topic": "t", "material": "m"},
