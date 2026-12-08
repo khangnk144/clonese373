@@ -50,6 +50,7 @@ const AppShell: React.FC = () => {
   const [draftDirty, setDraftDirty] = useState(false); // unsent answer text in the exam room
   const [currentUsecase, setCurrentUsecase] = useState<UsecaseId>('home');
   const [showAccount, setShowAccount] = useState(false);
+  const [writingResetKey, setWritingResetKey] = useState(0);
   // Id of the session currently shown (null on home). Late responses for any other id are dropped.
   const activeIdRef = useRef<string | null>(null);
 
@@ -115,6 +116,9 @@ const AppShell: React.FC = () => {
       if (!window.confirm('Câu trả lời chưa gửi sẽ mất. Bạn vẫn muốn chuyển trang?')) return;
       setDraftDirty(false);
     }
+    if (!showAccount && usecase === 'uc02-writing' && currentUsecase === 'uc02-writing') {
+      setWritingResetKey((k) => k + 1);
+    }
     setShowAccount(false);
     setCurrentUsecase(usecase);
   };
@@ -162,6 +166,7 @@ const AppShell: React.FC = () => {
           currentUsecase={currentUsecase}
           busy={busy}
           onNavigateHome={() => handleSelectUsecase('home')}
+          onNavigateGroup={() => handleSelectUsecase(currentUsecase)}
         />
       )}
 
@@ -193,7 +198,7 @@ const AppShell: React.FC = () => {
             {currentUsecase === 'uc01-placement' && (
               <UC01PlacementTest fullscreenOnStart zoomControls resizablePassage />
             )}
-            {currentUsecase === 'uc02-writing' && <WritingPracticePage />}
+            {currentUsecase === 'uc02-writing' && <WritingPracticePage resetKey={writingResetKey} />}
             {currentUsecase === 'uc06-srs' && <VocabStudio onNavigateToProgress={() => handleSelectUsecase('uc10-reports')} />}
             {currentUsecase === 'uc09-longtest' && (
               <UC09LongMockTest onNavigateHome={() => handleSelectUsecase('home')} />
