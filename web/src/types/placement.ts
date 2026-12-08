@@ -7,6 +7,7 @@ export type SectionState = 'not_started' | 'in_progress' | 'completed' | 'skippe
 export type PlacementQuestionType =
   | 'multiple_choice'
   | 'true_false_not_given'
+  | 'yes_no_not_given'
   | 'short_answer'
   | 'writing_short_task2'
   | 'speaking_part1';
