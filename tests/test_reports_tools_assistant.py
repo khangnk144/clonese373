@@ -265,3 +265,17 @@ def test_teacher_audit_shows_own_scope_only(env):
         "target_name"] == "Nguyễn Minh Anh"
     assert check_scope("điểm lớp tôi", env.principal("t-ha"), env.auth).allowed
     assert NOW
+
+
+@pytest.mark.parametrize("question", [
+    "Kỹ năng nào nên ưu tiên luyện?",  # "tiên" is also the given name of Lê Thủy Tiên
+    "Làm sao để đảm bảo đủ từ?",  # "bảo": Trần Quốc Bảo
+])
+def test_common_words_that_match_a_given_name_are_not_refused(env, question):
+    assert check_scope(question, env.principal("l-minhanh"), env.auth).allowed
+
+
+@pytest.mark.parametrize("question", ["Tiên được mấy điểm?", "điểm của tiên tuần này"])
+def test_a_given_name_used_as_a_name_is_still_refused(env, question):
+    verdict = check_scope(question, env.principal("l-minhanh"), env.auth)
+    assert not verdict.allowed and verdict.target_learner_id == "l-thuytien"

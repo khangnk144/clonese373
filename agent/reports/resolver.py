@@ -77,6 +77,7 @@ def resolve(text: str, auth, *, names_only: bool = False) -> Resolution:
     """Entities named in `text`. `names_only` skips the given-name-with-title rule (used to
     check an answer for names that must not appear)."""
     original, folded = _words(text), fold(_words(text))
+    cased = " ".join(re.findall(r"[\w.\-]+", text))
     out = Resolution(injection=bool(INJECTION.search(folded)),
                      all_scope=bool(ALL_SCOPE.search(folded)),
                      other_scope=bool(OTHER_SCOPE.search(folded)))
@@ -88,7 +89,10 @@ def resolve(text: str, auth, *, names_only: bool = False) -> Resolution:
         hit = (_phrase(full, folded) or (len(words) > 2 and _phrase(last_two, folded))
                or _phrase(fold(user.username), folded))
         if not hit and not names_only:
-            if given != given_raw and _phrase(given_raw, original):  # has diacritics: "Hà"
+            # A bare given name with diacritics counts only when written as a name ("Tiên")
+            # or owned ("của tiên"): lowercase it is often a common word ("ưu tiên").
+            if given != given_raw and (_phrase(words[-1], cased)
+                                       or _phrase(f"của {given_raw}", original)):
                 hit = True
             else:
                 titles = {"teacher": TEACHER_TITLES + ANY_TITLES,
