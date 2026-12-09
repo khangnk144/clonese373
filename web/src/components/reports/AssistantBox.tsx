@@ -3,6 +3,7 @@ import { ArrowUp, Loader2, Plus } from 'lucide-react';
 import { ApiError } from '../../services/api-client';
 import type { AssistantAnswer } from '../../types/reports';
 import { PippiMascot } from '../PippiMascot';
+import { AnswerText } from './AnswerText';
 import { ErrorNote } from './BandChip';
 
 interface Props {
@@ -133,7 +134,7 @@ export const AssistantBox: React.FC<Props> = ({
                         : 'border-[#F3E3E3] bg-white text-[#45303F]'
                     }`}
                   >
-                    <p>{answer.answer}</p>
+                    <AnswerText text={answer.answer} />
                     {answer.refused && (
                       <p className="mt-2 text-xs">Yêu cầu bị từ chối và đã ghi vào nhật ký truy cập.</p>
                     )}
