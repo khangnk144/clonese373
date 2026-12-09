@@ -36,6 +36,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
     'uc06-srs': 'Ôn Luyện Từ Vựng',
     'uc09-longtest': 'Thi Toàn Diện',
     'uc10-reports': 'Báo Cáo & Nhận Xét',
+    'ops-dashboard': 'Vận Hành',
   };
 
   const handleCopyCode = () => {

@@ -7,7 +7,8 @@ export type UsecaseId =
   | 'uc02-writing'
   | 'uc06-srs'
   | 'uc09-longtest'
-  | 'uc10-reports';
+  | 'uc10-reports'
+  | 'ops-dashboard';
 
 export type SkillName = 'listening' | 'reading' | 'writing' | 'speaking';
 

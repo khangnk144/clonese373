@@ -58,6 +58,7 @@ from api.auth import (
     register_owner,
 )
 from api.auth_routes import build_router as build_auth_router
+from api.dashboard_routes import build_router as build_dashboard_router
 from api.lookup import Ambiguous, Busy, NotFound, read_trace, resolve_session_id
 from api.me_routes import build_router as build_me_router
 from api.panel_routes import ConfigError as PanelConfigError
@@ -343,6 +344,7 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
 
     srs_store = srs_store or SrsStore()
     app.include_router(build_auth_router())
+    app.include_router(build_dashboard_router(trace_dir))
     app.include_router(build_srs_router(
         srs_store, srs_model_factory or default_srs_model, clock, trace_dir))
     

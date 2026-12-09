@@ -11,6 +11,7 @@ import { UC01PlacementTest } from '@legacy/components/usecases/UC01PlacementTest
 import { WritingPracticePage } from '@legacy/components/usecases/WritingPracticePage';
 import { UC09LongMockTest } from '@legacy/components/usecases/UC09LongMockTest';
 import { UC10TeacherReports } from '@legacy/components/usecases/UC10TeacherReports';
+import { OpsDashboard } from '@legacy/components/dashboard/OpsDashboard';
 import { useNav } from './navigation/use-nav';
 import { buildNav } from './navigation/nav-items';
 import { TopNavBar } from './components/top-nav-bar';
@@ -105,7 +106,7 @@ const AppShell: React.FC = () => {
   useEffect(() => {
     if (!isAuthenticated) {
       if (showAccount) setShowAccount(false);
-      if (currentUsecase === 'uc06-srs' || currentUsecase === 'uc10-reports') {
+      if (currentUsecase === 'uc06-srs' || currentUsecase === 'uc10-reports' || currentUsecase === 'ops-dashboard') {
         setCurrentUsecase('home');
       }
     }
@@ -219,6 +220,7 @@ const AppShell: React.FC = () => {
               <UC01PlacementTest fullscreenOnStart zoomControls resizablePassage />
             )}
             {currentUsecase === 'uc02-writing' && <WritingPracticePage resetKey={writingResetKey} />}
+            {currentUsecase === 'ops-dashboard' && <OpsDashboard />}
             {currentUsecase === 'uc06-srs' && <VocabStudio onNavigateToProgress={() => handleSelectUsecase('uc10-reports')} />}
             {currentUsecase === 'uc09-longtest' && (
               <UC09LongMockTest onNavigateHome={() => handleSelectUsecase('home')} />

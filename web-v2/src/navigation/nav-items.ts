@@ -1,4 +1,4 @@
-import { BarChart3, BrainCircuit, Clock3, Home, Mic, PenTool, Target } from 'lucide-react';
+import { Activity, BarChart3, BrainCircuit, Clock3, Home, Mic, PenTool, Target } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { Role } from '@legacy/services/auth-api';
 import type { UsecaseId } from '@legacy/types/usecases';
@@ -47,6 +47,7 @@ const SPEAKING = item('uc03-speaking', 'Speaking', Mic, LEARNER_OR_GUEST, '3 ph�
 const VOCAB = item('uc06-srs', 'Từ vựng', BrainCircuit, LEARNER, 'Flashcard');
 const MY_PROGRESS = item('uc10-reports', 'Tiến bộ của tôi', BarChart3, LEARNER, 'Điểm & mục tiêu tuần');
 const REPORTS = item('uc10-reports', 'Báo cáo & duyệt điểm', BarChart3, TEACHER, 'Lớp được phân công');
+const OPS = item('ops-dashboard', 'Vận hành', Activity, TEACHER, '5 chỉ số của agent');
 
 // Single source for top nav (+ dropdowns), mobile menu, home cards, footer and breadcrumb. Order = learner journey.
 // Learners practise; teachers review (accounts and roles come from the login, see docs/auth.md).
@@ -58,6 +59,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   { id: 'review', label: 'Ôn tập', tone: 'blush', items: [VOCAB] },
   { id: 'progress', label: 'Tiến bộ của tôi', tone: 'lavender', items: [MY_PROGRESS] },
   { id: 'teacher', label: 'Báo cáo & duyệt điểm', tone: 'lavender', items: [REPORTS] },
+  { id: 'ops', label: 'Vận hành', tone: 'lavender', items: [OPS] },
 ];
 
 export interface SiteSection {
