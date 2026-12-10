@@ -67,6 +67,7 @@ from api.placement_routes import build_router as build_placement_router
 from api.progress_hooks import find_record, make_panel_hooks, record_safely
 from api.report_routes import build_router as build_report_router
 from api.session_import import load_upload
+from api.speech_routes import build_router as build_speech_router
 from api.srs_routes import build_router as build_srs_router
 from api.views import bank_view, session_code, session_summary, session_view
 from api.writing_routes import ConfigError as WritingConfigError
@@ -103,7 +104,7 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
                exam_store_factory=None,
                panel_service_factory=None, panel_store=None, mock_recovery_interval=60.0,
                report_store=None, report_service_factory=None, report_model_factory=None,
-               mock_writing_grader=None):
+               mock_writing_grader=None, speech_transcriber_factory=None):
     """`service_factory`/`store`/`trace_dir`/`clock` let tests inject offline doubles; the
     store given here must be the one the factory's service writes to. `mock_writing_grader`
     replaces the UC-09 Writing grader (agent.mock_writing.MockWritingGrader).
@@ -344,6 +345,7 @@ def create_app(service_factory=None, store=None, trace_dir: Path | None = None, 
 
     srs_store = srs_store or SrsStore()
     app.include_router(build_auth_router())
+    app.include_router(build_speech_router(speech_transcriber_factory))
     app.include_router(build_dashboard_router(trace_dir))
     app.include_router(build_srs_router(
         srs_store, srs_model_factory or default_srs_model, clock, trace_dir))
