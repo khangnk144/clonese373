@@ -160,6 +160,7 @@ Sao chép `.env.example` thành `.env` (PowerShell: `Copy-Item .env.example .env
 | `WRITING_MODEL_TIMEOUT_SECONDS` | Tuỳ chọn, chỉ UC-02 (mặc định 300): timeout của UC-02 là `max(MODEL_TIMEOUT_SECONDS, giá trị này)`, vì lần sinh kết quả cuối của Writing mất 60–120 giây. Các UC khác giữ nguyên. |
 | `WRITING_MODEL_MAX_TOKENS` | Tuỳ chọn, chỉ UC-02 (mặc định 8192, số nguyên dương): giới hạn token đầu ra là `max(MODEL_MAX_TOKENS, giá trị này)`; 3000 làm câu trả lời cuối bị cắt (`finish_reason=length`) ở bài lạc đề/chép mẫu. |
 | `WRITING_MODEL_CONTEXT_TOKENS` | Tuỳ chọn, chỉ UC-02 (mặc định 32768): ngữ cảnh của server UIT, **đã gồm prompt**. Mỗi lượt gọi gửi `max_tokens = min(WRITING_MODEL_MAX_TOKENS hiệu lực, giá trị này − ước lượng token prompt)`; không còn ít nhất 1024 thì báo lỗi rõ thay vì gửi. |
+| `ASR_ENABLED`, `ASR_BASE_URL`, `ASR_MODEL`, `ASR_LANGUAGE`, `ASR_TIMEOUT_SECONDS`, `ASR_MAX_AUDIO_BYTES` | Tuỳ chọn, nút ghi âm Speaking (dùng chung `OPENAI_API_KEY`; mặc định cùng host với `OPENAI_BASE_URL`, model `whisper-1`). `ASR_ENABLED=0` để tắt. Chi tiết: [`docs/web-api.md`](docs/web-api.md). |
 | `INPUT_USD_PER_MILLION`, `OUTPUT_USD_PER_MILLION` | Tuỳ chọn, để trace ước tính chi phí; để trống nếu không biết giá. |
 
 Ví dụ theo provider:
