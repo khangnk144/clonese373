@@ -1,7 +1,9 @@
 {
   "description": "Tập câu trả lời có nhãn để đo độ chính xác bộ chấm UC-06 (kiểu fill và use). Nhãn: correct, minor_typo (sai chính tả nhẹ, đúng từ nhưng sai dạng, hoặc dùng gượng), wrong. Mục có needs_model=true cần model xét nghĩa; bộ chấm quy tắc không phân biệt được nên không tính vào độ chính xác offline.",
-  "label_status": "llm_proposed",
-  "label_method": "Nhãn do LLM đề xuất theo tiêu chí ghi trong docs/uc06-vocab-srs.md; CHƯA được nhóm kiểm tra. Chỉ đổi sang team_verified sau khi các thành viên rà soát từng dòng.",
+  "label_status": "team_verified",
+  "label_method": "Nhãn do LLM đề xuất theo tiêu chí ghi trong docs/uc06-vocab-srs.md, sau đó nhóm rà soát từng dòng và xác nhận (team_verified).",
+  "verified_by": "Nhóm 38",
+  "verified_at": "2026-12-11",
   "cards": [
     {
       "word": "mitigate",
@@ -72,504 +74,504 @@
       "kind": "fill",
       "answer": "mitigate",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "mitigate",
       "kind": "fill",
       "answer": "Mitigate",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "mitigate",
       "kind": "fill",
       "answer": " mitigate. ",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "mitigate",
       "kind": "fill",
       "answer": "mitigat",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "mitigate",
       "kind": "fill",
       "answer": "mitigatte",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "mitigate",
       "kind": "fill",
       "answer": "mitigete",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "mitigate",
       "kind": "fill",
       "answer": "mitigates",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "mitigate",
       "kind": "fill",
       "answer": "reduce",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "mitigate",
       "kind": "fill",
       "answer": "migrate",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "sustainable",
       "kind": "fill",
       "answer": "sustainable",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "sustainable",
       "kind": "fill",
       "answer": "sustainible",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "sustainable",
       "kind": "fill",
       "answer": "sustanable",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "sustainable",
       "kind": "fill",
       "answer": "sustainabel",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "sustainable",
       "kind": "fill",
       "answer": "sustaining",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "sustainable",
       "kind": "fill",
       "answer": "renewable",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "significant",
       "kind": "fill",
       "answer": "significant",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "significant",
       "kind": "fill",
       "answer": "signifficant",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "significant",
       "kind": "fill",
       "answer": "significent",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "significant",
       "kind": "fill",
       "answer": "significantly",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "significant",
       "kind": "fill",
       "answer": "important",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "impact",
       "kind": "fill",
       "answer": "impact",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "impact",
       "kind": "fill",
       "answer": "impac",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "impact",
       "kind": "fill",
       "answer": "inpact",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "impact",
       "kind": "fill",
       "answer": "impacts",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "impact",
       "kind": "fill",
       "answer": "effect",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "impact",
       "kind": "fill",
       "answer": "im",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "reduce",
       "kind": "fill",
       "answer": "reduce",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "reduce",
       "kind": "fill",
       "answer": "reduse",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "reduce",
       "kind": "fill",
       "answer": "redcue",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "reduce",
       "kind": "fill",
       "answer": "decrease",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "reduce",
       "kind": "fill",
       "answer": "produce",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "fluctuate",
       "kind": "fill",
       "answer": "fluctuate",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "fluctuate",
       "kind": "fill",
       "answer": "flucuate",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "fluctuate",
       "kind": "fill",
       "answer": "fluctuat",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "fluctuate",
       "kind": "fill",
       "answer": "fluctuates",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "fluctuate",
       "kind": "fill",
       "answer": "vary",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "adequate",
       "kind": "fill",
       "answer": "adequate",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "adequate",
       "kind": "fill",
       "answer": "adaquate",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "adequate",
       "kind": "fill",
       "answer": "adequete",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "adequate",
       "kind": "fill",
       "answer": "enough",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "adequate",
       "kind": "fill",
       "answer": "inadequate",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "substantial",
       "kind": "fill",
       "answer": "substantial",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "substantial",
       "kind": "fill",
       "answer": "substancial",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "substantial",
       "kind": "fill",
       "answer": "substantail",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "substantial",
       "kind": "fill",
       "answer": "large",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "carry out",
       "kind": "fill",
       "answer": "carry out",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "carry out",
       "kind": "fill",
       "answer": "carryout",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "carry out",
       "kind": "fill",
       "answer": "conduct",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "carry out",
       "kind": "fill",
       "answer": "carry on",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "undertake",
       "kind": "fill",
       "answer": "undertook",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "undertake",
       "kind": "fill",
       "answer": "undertake",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "undertake",
       "kind": "fill",
       "answer": "undertaken",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "undertake",
       "kind": "fill",
       "answer": "start",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "mitigate",
       "kind": "use",
       "answer": "Governments must mitigate the damage of floods quickly.",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "reduce",
       "kind": "use",
       "answer": "Governments must reduce plastic waste.",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "sustainable",
       "kind": "use",
       "answer": "Cities need sustainable transport systems for the future.",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "impact",
       "kind": "use",
       "answer": "Social media has a strong impact on teenagers every day.",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "carry out",
       "kind": "use",
       "answer": "Scientists will carry out another experiment next week.",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "undertake",
       "kind": "use",
       "answer": "She undertook a difficult journey across the desert.",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "fluctuate",
       "kind": "use",
       "answer": "Tomato prices fluctuate depending on the season.",
       "label": "correct",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "mitigate",
       "kind": "use",
       "answer": "mitigate mitigate mitigate mitigate mitigate",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "reduce",
       "kind": "use",
       "answer": "reduce reduce reduce reduce reduce reduce",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "impact",
       "kind": "use",
       "answer": "impact impact impact good bad nice",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "significant",
       "kind": "use",
       "answer": "This is very very very very significant",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "adequate",
       "kind": "use",
       "answer": "Adequate adequate.",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "substantial",
       "kind": "use",
       "answer": "A substantial gap.",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "mitigate",
       "kind": "use",
       "answer": "Planting trees can help mitigate the effects of urban heat.",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "sustainable",
       "kind": "use",
       "answer": "Cities need sustainable transport to cut emissions",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "reduce",
       "kind": "use",
       "answer": "We should lower the waste in the oceans every day.",
       "label": "wrong",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "significant",
       "kind": "use",
       "answer": "There was a signifficant change in the results.",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "adequate",
       "kind": "use",
       "answer": "Rural clinics need adequte equipment and trained staff.",
       "label": "minor_typo",
-      "label_status": "llm_proposed"
+      "label_status": "team_verified"
     },
     {
       "word": "mitigate",
       "kind": "use",
       "answer": "I mitigate my breakfast every single morning.",
       "label": "wrong",
-      "label_status": "llm_proposed",
+      "label_status": "team_verified",
       "needs_model": true
     },
     {
@@ -577,7 +579,7 @@
       "kind": "use",
       "answer": "The mountain fluctuates beautifully in my bedroom.",
       "label": "wrong",
-      "label_status": "llm_proposed",
+      "label_status": "team_verified",
       "needs_model": true
     },
     {
@@ -585,7 +587,7 @@
       "kind": "use",
       "answer": "I bought a substantial yesterday at the market.",
       "label": "wrong",
-      "label_status": "llm_proposed",
+      "label_status": "team_verified",
       "needs_model": true
     },
     {
@@ -593,7 +595,7 @@
       "kind": "use",
       "answer": "The new law impacts to small business very strong.",
       "label": "minor_typo",
-      "label_status": "llm_proposed",
+      "label_status": "team_verified",
       "needs_model": true
     }
   ]
