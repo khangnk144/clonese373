@@ -18,6 +18,7 @@ from evals.placement_cases import PLACEMENT_CASES
 from evals.report_cases import REPORT_CASES
 from evals.speaking_metrics import SPEAKING_METRIC_CASES
 from evals.srs_cases import SRS_CASES
+from evals.trajectory import ASSESSMENT_TRAJECTORY, assert_trajectory, run_with
 from evals.writing_cases import WRITING_CASES
 
 
@@ -45,6 +46,7 @@ def full_session(directory):
     tools = {e["tool"] for e in events if e["event"] == "tool_completed"}
     assert {"load_skill", "retrieve_descriptors", "compute_band", "save_attempt"} <= tools
     assert any(e["event"] == "skill_loaded" for e in events)
+    assert_trajectory(run_with(events, "compute_band"), ASSESSMENT_TRAJECTORY)
 
 
 def short_answers(directory):

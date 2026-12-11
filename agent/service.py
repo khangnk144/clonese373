@@ -4,7 +4,7 @@ from uuid import uuid4
 
 from agent.adaptive import extract_points, question_plan
 from agent.bank import bank_version, bank_via_mcp, session_item
-from agent.config import DISCLAIMER, TEXT_LIMITATION
+from agent.config import DISCLAIMER, PROMPT_VERSION, TEXT_LIMITATION
 from agent.graph import SpeakingAgent
 from agent.models import Answer, Session, SpeakingAssessment
 from agent.storage import Store
@@ -36,6 +36,7 @@ class SpeakingService:
 
     def trace(self, session=None, callback=None):
         trace = Trace(self.trace_dir, callback)
+        trace.defaults = {"prompt_version": PROMPT_VERSION}
         trace.emit("run_started", use_case="UC03",
                    data_version=session.bank_version if session else "speaking-bank-v2")
         if session:

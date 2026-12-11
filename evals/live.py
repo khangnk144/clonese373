@@ -12,6 +12,7 @@ from agent.models import SpeakingAssessment
 from agent.provider import UITModel
 from agent.service import SpeakingService
 from evals.fixtures import SYNTHETIC_ANSWERS
+from evals.repeat import add_repeat_argument, declare, stability
 
 
 def scenario(name):
@@ -90,8 +91,17 @@ def run_case(name, settings):
     return row
 
 
+def session_events(row):
+    events = []
+    for run_id in row["run_ids"]:
+        path = ROOT / "runtime/traces" / f"{run_id}.jsonl"
+        events.extend(json.loads(line) for line in path.read_text(encoding="utf-8").splitlines())
+    return events
+
+
 def main():
     parser = argparse.ArgumentParser()
+    add_repeat_argument(parser)
     parser.add_argument("--case", choices=NAMES)
     parser.add_argument("--workers", type=int, choices=[1, 2], default=2)
     parser.add_argument("--output", default="runtime/evals/live-report.json")
@@ -99,24 +109,28 @@ def main():
     settings = Settings.load()
     names = [options.case] if options.case else NAMES
     rows = []
+    declare(options.repeat, names)
     with ThreadPoolExecutor(max_workers=options.workers) as pool:
-        futures = {pool.submit(run_case, name, settings): name for name in names}
+        futures = {pool.submit(run_case, name, settings): index
+                   for index in range(options.repeat) for name in names}
         for future in as_completed(futures):
             row = future.result()
+            if options.repeat > 1:
+                row["run"] = futures[future]
             rows.append(row)
             print(f"{'PASS' if row['passed'] else 'FAIL'} {row['case']} "
                   f"({row['duration_seconds']}s)", flush=True)
-    events = []
-    for row in rows:
-        for run_id in row["run_ids"]:
-            path = ROOT / "runtime/traces" / f"{run_id}.jsonl"
-            events.extend(json.loads(line) for line in path.read_text(encoding="utf-8").splitlines())
+    runs, events = {}, []
+    for row in sorted(rows, key=lambda r: r.get("run", 0)):
+        row_events = session_events(row)
+        runs.setdefault(row["case"], []).append((row["passed"], row_events))
+        events.extend(row_events)
     model_events = [e for e in events if e["event"] == "model_completed"]
     report = {
         "mode": "live_UIT_synthetic_harness", "model": settings.model,
         "prompt_version": PROMPT_VERSION, "data_version": "speaking-bank-v2/synthetic-fixtures-v1",
         "timestamp": datetime.now(UTC).isoformat(),
-        "cases": sorted(rows, key=lambda r: r["case"]),
+        "cases": sorted(rows, key=lambda r: (r["case"], r.get("run", 0))),
         "passed": sum(r["passed"] for r in rows), "total": len(rows),
         "model_calls": len(model_events),
         "prompt_tokens": sum(e.get("prompt_tokens") or 0 for e in model_events),
@@ -124,6 +138,7 @@ def main():
         "cost_usd": sum(e["cost_usd"] for e in model_events)
         if model_events and all(e.get("cost_usd") is not None for e in model_events) else None,
         "band_accuracy": None,
+        **({"repeat": stability(runs, options.repeat)} if options.repeat > 1 else {}),
         "limitations": "Synthetic answers, no human-confirmed score labels; test prep clock accelerated. "
         "Exact anchors/near-duplicate checks do not prove semantic uniqueness or grading accuracy.",
     }

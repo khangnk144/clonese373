@@ -6,6 +6,7 @@ from agent.writing.bank import writing_get_item
 from agent.writing.checks import check_plagiarism, check_relevance, compute_writing_band
 from agent.writing.models import WritingAssessment
 from evals import writing_essays as essays
+from evals.trajectory import ASSESSMENT_TRAJECTORY, assert_trajectory
 from evals.writing_fixtures import (
     HashedBagOfWordsEmbedder,
     ScriptedWritingModel,
@@ -54,6 +55,7 @@ def normal_task1(directory):
                 and e.get("node") == "model"]) == 4  # load_skill, retrieve, compute_band, final
     assert {"count_words", "check_plagiarism", "check_relevance", "detect_injection",
             "load_skill", "compute_band", "save_attempt"} <= set(tools)
+    assert_trajectory(events(directory), ASSESSMENT_TRAJECTORY)
 
 
 def normal_task2(directory):
@@ -61,6 +63,7 @@ def normal_task2(directory):
     result = check_completed(attempt, "task2")
     assert result["flags"] == [] and result["overall_band"] == 6.0
     assert "task_response" in {c["criterion"] for c in result["criteria"]}
+    assert_trajectory(events(directory), ASSESSMENT_TRAJECTORY)
 
 
 def task2_under_length(directory):

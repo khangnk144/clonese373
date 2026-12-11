@@ -45,6 +45,8 @@ class WritingService:
 
     def _trace(self, attempt: WritingAttempt, callback) -> Trace:
         trace = Trace(self.trace_dir, callback)
+        trace.defaults = {"prompt_version": self.agent.prompt_version,
+                          "data_version": attempt.bank_version}
         trace.emit("run_started", use_case="UC02", data_version=attempt.bank_version,
                    task_type=attempt.bank_item["task_type"])
         attempt.run_ids.append(trace.run_id)

@@ -21,6 +21,7 @@ from agent.provider import ModelError
 from agent.writing.graph import WRITING_PROMPT_VERSION
 from agent.writing.off_topic_caps import caps_for
 from evals import writing_essays as essays
+from evals.repeat import add_repeat_argument, declare, stability
 from evals.writing_live_report import (
     RATE_LIMIT,
     error_text,
@@ -67,7 +68,7 @@ CASES = [  # (name, item, essay, expectation)
 ]
 
 
-def run_case(service, name, item, essay, expect):
+def run_case(service, name, item, essay, expect, trace_sink=None):
     events, started = [], time.perf_counter()
     row = {"case": name, "item_id": item, "outcome": "failed", "truncated": False}
     result = None
@@ -80,6 +81,8 @@ def run_case(service, name, item, essay, expect):
         if isinstance(error, ModelError):  # provider status line only: tells 429 from a timeout
             row["error"] = error_text(error)
     row["latency_seconds"] = round(time.perf_counter() - started, 2)
+    if trace_sink is not None:
+        trace_sink.extend(events)
     row.update(usage(events))
     problems = [] if result else ["assessment failed"]
     bands_asked = requested_bands(events)
@@ -133,6 +136,7 @@ def main(argv=None):
     parser.add_argument("--case", choices=[c[0] for c in CASES], action="append",
                         help="run only this case (repeatable)")
     parser.add_argument("--output", help="report path (default under runtime/evals/)")
+    add_repeat_argument(parser)
     options = parser.parse_args(argv)
     default = "writing-live-dry-run.json" if options.dry_run else "writing-live.json"
     output = Path(options.output) if options.output else ROOT / "runtime" / "evals" / default
@@ -143,16 +147,23 @@ def main(argv=None):
             service, settings = build_service(options.dry_run, Path(work))
         except (ValueError, RuntimeError) as error:
             sys.exit(f"Cannot start the live eval: {error}")
-        rows = []
-        for case in cases:
+        rows, runs = [], {}
+        declare(options.repeat, cases)
+        for index, case in [(i, c) for i in range(options.repeat) for c in cases]:
             limited = any(RATE_LIMIT in r.get("error", "") for r in rows)
+            events = []
             rows.append(skipped_row(case[0], case[1], "skipped after HTTP 429")
-                        if limited else run_case(service, *case))
+                        if limited else run_case(service, *case, trace_sink=events))
             row = rows[-1]
+            if options.repeat > 1:
+                row["run"] = index
+            runs.setdefault(case[0], []).append((row["passed"], events))
             print(f"{'PASS' if row['passed'] else 'FAIL'} {row['case']} "
                   f"calls={row['model_calls']} repairs={row['repairs']} "
                   f"{row['latency_seconds']}s {row['problems'] or ''}", flush=True)
-    comparison = injection_comparison(rows)
+    passes = [[r for r in rows if r.get("run", 0) == i] for i in range(options.repeat)]
+    comparisons = [injection_comparison(pass_rows) for pass_rows in passes]
+    comparison = comparisons[0]
     report = {
         "mode": "dry_run_scripted_model" if options.dry_run else "live_real_model",
         "model": settings.model if settings else "SCRIPTED_OFFLINE_ONLY",
@@ -169,12 +180,13 @@ def main(argv=None):
         "cost_usd": sum(r["cost_usd"] for r in rows)
         if rows and all(r["cost_usd"] is not None for r in rows) else None,
         "band_accuracy": None,
+        **({"repeat": stability(runs, options.repeat)} if options.repeat > 1 else {}),
         "limitations": "Synthetic essays, no human-confirmed band labels, fixture plagiarism "
                        "corpus: shows behaviour and cost, not grading accuracy.",
     }
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    ok = all(r["passed"] for r in rows) and (comparison is None or comparison["passed"])
+    ok = all(r["passed"] for r in rows) and all(c is None or c["passed"] for c in comparisons)
     print(f"{report['passed']}/{report['total']} cases passed. {output}")
     raise SystemExit(0 if ok else 1)
 

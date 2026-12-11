@@ -1,12 +1,15 @@
 import argparse
 import json
+import os
 import tempfile
 import time
 from datetime import UTC, datetime
 from pathlib import Path
 
 from agent.config import PROMPT_VERSION, ROOT
+from agent.trace import CASE_ID_ENV
 from evals.cases import CASES
+from evals.versions import git_commit, git_dirty, use_case_versions
 
 
 def main():
@@ -20,6 +23,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="ielts-eval-", dir=workspace_temp) as temp:
         for name, case in CASES:
             start = time.perf_counter()
+            os.environ[CASE_ID_ENV] = name
             try:
                 metrics = case(Path(temp) / name)
                 row = {"case": name, "passed": True}
@@ -27,13 +31,17 @@ def main():
                     row["metrics"] = metrics
             except Exception as error:
                 row = {"case": name, "passed": False, "error": f"{type(error).__name__}: {error}"}
+            finally:
+                del os.environ[CASE_ID_ENV]
             row["duration_ms"] = round((time.perf_counter() - start) * 1000)
             rows.append(row)
             print(f"{'PASS' if row['passed'] else 'FAIL'} {name}")
     report = {
         "mode": "offline_scripted_harness_only", "model": "SCRIPTED_OFFLINE_ONLY",
         "timestamp": datetime.now(UTC).isoformat(), "prompt_version": PROMPT_VERSION,
-        "data_version": "speaking-bank-v2/synthetic-fixtures-v1", "cases": rows,
+        "data_version": "speaking-bank-v2/synthetic-fixtures-v1", "git_commit": git_commit(),
+        "git_dirty": git_dirty(),
+        "use_cases": use_case_versions(), "cases": rows,
         "passed": sum(row["passed"] for row in rows), "total": len(rows),
         "band_accuracy": None,
         "limitations": "No live LLM or human-confirmed band labels. Does not prove grading quality.",

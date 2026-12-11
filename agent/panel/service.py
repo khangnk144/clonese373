@@ -147,6 +147,7 @@ class PanelService:
         item = writing_get_item(item_id)
         essay = validate_essay(essay)
         trace = Trace(self.trace_dir, callback)
+        trace.defaults = {"data_version": writing_bank_version(item)}
         run = PanelRun(run_id=trace.run_id, item_id=item_id, bank_item=item, essay=essay,
                        bank_version=writing_bank_version(item), created_at=self.clock(),
                        from_attempt_id=from_attempt_id)
