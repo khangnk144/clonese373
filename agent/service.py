@@ -3,7 +3,7 @@ import time
 from uuid import uuid4
 
 from agent.adaptive import extract_points, question_plan
-from agent.bank import bank_version, session_item
+from agent.bank import bank_version, bank_via_mcp, session_item
 from agent.config import DISCLAIMER, TEXT_LIMITATION
 from agent.graph import SpeakingAgent
 from agent.models import Answer, Session, SpeakingAssessment
@@ -45,11 +45,18 @@ class SpeakingService:
     def start(self, item_id, mode="full", callback=None):
         if mode not in MODES:
             raise ValueError("Chế độ luyện tập không hợp lệ.")
-        item = bank_get_item(item_id)
+        mcp_events = []
+        if bank_via_mcp():  # the item comes from the ielts-bank server, under the host's controls
+            from agent.mcp_client import fetch_bank_item  # the MCP SDK loads only when used
+            item = fetch_bank_item(item_id, lambda name, **meta: mcp_events.append((name, meta)))
+        else:
+            item = bank_get_item(item_id)
         pool, topics = item.get("part3_question_pool"), item.get("part3_topics")
         if mode == "part3" and not (pool and topics):
             raise ValueError("Bộ đề này chưa có câu hỏi Part 3 để luyện riêng.")
         trace = self.trace(callback=callback)
+        for name, meta in mcp_events:
+            trace.emit(name, **meta)
         trace.emit("tool_completed", tool="bank_get_item", arguments={"item_id": item_id},
                    result={"source": item["source"], "license": item["license"],
                            "verification": item.get("verification", {}).get("status"),
