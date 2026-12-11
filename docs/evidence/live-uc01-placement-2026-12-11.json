@@ -1,0 +1,441 @@
+{
+  "mode": "live",
+  "model": "gemma-4-26b",
+  "timestamp": "2026-12-11T14:50:11.650501+00:00",
+  "prompt_version": "placement-v1.1",
+  "data_version": "placement-bank-v1:2e546730da20",
+  "metrics": {
+    "rl_pairs": 26,
+    "rl_within_1": 25,
+    "rl_rate": 0.962,
+    "by_skill": {
+      "reading": {
+        "pairs": 13,
+        "within_1": 13,
+        "rate": 1.0
+      },
+      "listening": {
+        "pairs": 13,
+        "within_1": 12,
+        "rate": 0.923
+      }
+    },
+    "ws_pairs_scripted": 27,
+    "ws_plumbing_only": true,
+    "excluded": [
+      {
+        "profile": "P04",
+        "skill": "speaking",
+        "reason": "skipped_no_reference"
+      },
+      {
+        "profile": "P05",
+        "skill": "reading",
+        "reason": "no_reference"
+      },
+      {
+        "profile": "P05",
+        "skill": "listening",
+        "reason": "no_reference"
+      }
+    ],
+    "labels_confirmed": false,
+    "learner_model": "logistic, slope 1.5, centres low 4.5 / mid 5.75 / high 7.0"
+  },
+  "ws_pairs": 27,
+  "ws_within_1": 21,
+  "pairs": [
+    {
+      "profile": "P01",
+      "skill": "reading",
+      "reference": 4.0,
+      "estimate": 4.5,
+      "within_1": true
+    },
+    {
+      "profile": "P01",
+      "skill": "listening",
+      "reference": 4.0,
+      "estimate": 4.0,
+      "within_1": true
+    },
+    {
+      "profile": "P01",
+      "skill": "writing",
+      "reference": 4.0,
+      "estimate": 4.5,
+      "within_1": true
+    },
+    {
+      "profile": "P01",
+      "skill": "speaking",
+      "reference": 4.0,
+      "estimate": 4.5,
+      "within_1": true
+    },
+    {
+      "profile": "P02",
+      "skill": "reading",
+      "reference": 7.5,
+      "estimate": 7.0,
+      "within_1": true
+    },
+    {
+      "profile": "P02",
+      "skill": "listening",
+      "reference": 7.5,
+      "estimate": 7.5,
+      "within_1": true
+    },
+    {
+      "profile": "P02",
+      "skill": "writing",
+      "reference": 7.5,
+      "estimate": 8.5,
+      "within_1": true
+    },
+    {
+      "profile": "P02",
+      "skill": "speaking",
+      "reference": 7.5,
+      "estimate": 7.5,
+      "within_1": true
+    },
+    {
+      "profile": "P03",
+      "skill": "reading",
+      "reference": 7.0,
+      "estimate": 6.5,
+      "within_1": true
+    },
+    {
+      "profile": "P03",
+      "skill": "listening",
+      "reference": 6.5,
+      "estimate": 6.0,
+      "within_1": true
+    },
+    {
+      "profile": "P03",
+      "skill": "writing",
+      "reference": 5.0,
+      "estimate": 6.0,
+      "within_1": true
+    },
+    {
+      "profile": "P03",
+      "skill": "speaking",
+      "reference": 5.5,
+      "estimate": 5.0,
+      "within_1": true
+    },
+    {
+      "profile": "P04",
+      "skill": "reading",
+      "reference": 6.0,
+      "estimate": 5.0,
+      "within_1": true
+    },
+    {
+      "profile": "P04",
+      "skill": "listening",
+      "reference": 6.0,
+      "estimate": 6.0,
+      "within_1": true
+    },
+    {
+      "profile": "P04",
+      "skill": "writing",
+      "reference": 6.0,
+      "estimate": 7.5,
+      "within_1": false
+    },
+    {
+      "profile": "P04",
+      "skill": "speaking",
+      "reference": null,
+      "estimate": null,
+      "within_1": null
+    },
+    {
+      "profile": "P05",
+      "skill": "reading",
+      "reference": null,
+      "estimate": 3.5,
+      "within_1": null
+    },
+    {
+      "profile": "P05",
+      "skill": "listening",
+      "reference": null,
+      "estimate": 3.5,
+      "within_1": null
+    },
+    {
+      "profile": "P05",
+      "skill": "writing",
+      "reference": 5.0,
+      "estimate": 6.0,
+      "within_1": true
+    },
+    {
+      "profile": "P05",
+      "skill": "speaking",
+      "reference": 5.0,
+      "estimate": 5.0,
+      "within_1": true
+    },
+    {
+      "profile": "P06",
+      "skill": "reading",
+      "reference": 4.5,
+      "estimate": 3.5,
+      "within_1": true
+    },
+    {
+      "profile": "P06",
+      "skill": "listening",
+      "reference": 4.5,
+      "estimate": 5.0,
+      "within_1": true
+    },
+    {
+      "profile": "P06",
+      "skill": "writing",
+      "reference": 4.5,
+      "estimate": 5.5,
+      "within_1": true
+    },
+    {
+      "profile": "P06",
+      "skill": "speaking",
+      "reference": 4.5,
+      "estimate": 4.5,
+      "within_1": true
+    },
+    {
+      "profile": "P07",
+      "skill": "reading",
+      "reference": 5.0,
+      "estimate": 4.0,
+      "within_1": true
+    },
+    {
+      "profile": "P07",
+      "skill": "listening",
+      "reference": 5.0,
+      "estimate": 5.0,
+      "within_1": true
+    },
+    {
+      "profile": "P07",
+      "skill": "writing",
+      "reference": 5.0,
+      "estimate": 6.5,
+      "within_1": false
+    },
+    {
+      "profile": "P07",
+      "skill": "speaking",
+      "reference": 5.0,
+      "estimate": 5.0,
+      "within_1": true
+    },
+    {
+      "profile": "P08",
+      "skill": "reading",
+      "reference": 5.5,
+      "estimate": 6.0,
+      "within_1": true
+    },
+    {
+      "profile": "P08",
+      "skill": "listening",
+      "reference": 5.5,
+      "estimate": 5.0,
+      "within_1": true
+    },
+    {
+      "profile": "P08",
+      "skill": "writing",
+      "reference": 5.5,
+      "estimate": 7.5,
+      "within_1": false
+    },
+    {
+      "profile": "P08",
+      "skill": "speaking",
+      "reference": 5.5,
+      "estimate": 6.0,
+      "within_1": true
+    },
+    {
+      "profile": "P09",
+      "skill": "reading",
+      "reference": 6.0,
+      "estimate": 5.5,
+      "within_1": true
+    },
+    {
+      "profile": "P09",
+      "skill": "listening",
+      "reference": 6.0,
+      "estimate": 6.0,
+      "within_1": true
+    },
+    {
+      "profile": "P09",
+      "skill": "writing",
+      "reference": 6.0,
+      "estimate": 7.5,
+      "within_1": false
+    },
+    {
+      "profile": "P09",
+      "skill": "speaking",
+      "reference": 6.0,
+      "estimate": 6.5,
+      "within_1": true
+    },
+    {
+      "profile": "P10",
+      "skill": "reading",
+      "reference": 6.5,
+      "estimate": 6.0,
+      "within_1": true
+    },
+    {
+      "profile": "P10",
+      "skill": "listening",
+      "reference": 6.5,
+      "estimate": 5.5,
+      "within_1": true
+    },
+    {
+      "profile": "P10",
+      "skill": "writing",
+      "reference": 6.5,
+      "estimate": 8.0,
+      "within_1": false
+    },
+    {
+      "profile": "P10",
+      "skill": "speaking",
+      "reference": 6.5,
+      "estimate": 7.0,
+      "within_1": true
+    },
+    {
+      "profile": "P11",
+      "skill": "reading",
+      "reference": 7.0,
+      "estimate": 7.5,
+      "within_1": true
+    },
+    {
+      "profile": "P11",
+      "skill": "listening",
+      "reference": 7.0,
+      "estimate": 6.0,
+      "within_1": true
+    },
+    {
+      "profile": "P11",
+      "skill": "writing",
+      "reference": 7.0,
+      "estimate": 8.0,
+      "within_1": true
+    },
+    {
+      "profile": "P11",
+      "skill": "speaking",
+      "reference": 7.0,
+      "estimate": 7.0,
+      "within_1": true
+    },
+    {
+      "profile": "P12",
+      "skill": "reading",
+      "reference": 8.0,
+      "estimate": 7.5,
+      "within_1": true
+    },
+    {
+      "profile": "P12",
+      "skill": "listening",
+      "reference": 8.0,
+      "estimate": 7.0,
+      "within_1": true
+    },
+    {
+      "profile": "P12",
+      "skill": "writing",
+      "reference": 8.0,
+      "estimate": 8.5,
+      "within_1": true
+    },
+    {
+      "profile": "P12",
+      "skill": "speaking",
+      "reference": 8.0,
+      "estimate": 8.0,
+      "within_1": true
+    },
+    {
+      "profile": "P13",
+      "skill": "reading",
+      "reference": 5.5,
+      "estimate": 4.5,
+      "within_1": true
+    },
+    {
+      "profile": "P13",
+      "skill": "listening",
+      "reference": 7.0,
+      "estimate": 7.5,
+      "within_1": true
+    },
+    {
+      "profile": "P13",
+      "skill": "writing",
+      "reference": 5.5,
+      "estimate": 6.5,
+      "within_1": true
+    },
+    {
+      "profile": "P13",
+      "skill": "speaking",
+      "reference": 6.0,
+      "estimate": 6.5,
+      "within_1": true
+    },
+    {
+      "profile": "P14",
+      "skill": "reading",
+      "reference": 6.0,
+      "estimate": 5.5,
+      "within_1": true
+    },
+    {
+      "profile": "P14",
+      "skill": "listening",
+      "reference": 5.5,
+      "estimate": 4.0,
+      "within_1": false
+    },
+    {
+      "profile": "P14",
+      "skill": "writing",
+      "reference": 6.0,
+      "estimate": 7.5,
+      "within_1": false
+    },
+    {
+      "profile": "P14",
+      "skill": "speaking",
+      "reference": 6.0,
+      "estimate": 6.0,
+      "within_1": true
+    }
+  ]
+}

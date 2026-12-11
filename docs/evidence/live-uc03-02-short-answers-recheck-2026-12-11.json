@@ -1,0 +1,154 @@
+{
+  "mode": "live_UIT_synthetic_harness",
+  "model": "gemma-4-26b",
+  "prompt_version": "speaking-v2.1",
+  "data_version": "speaking-bank-v2/synthetic-fixtures-v1",
+  "timestamp": "2026-12-11T14:51:50.197896+00:00",
+  "cases": [
+    {
+      "case": "02_short_answers",
+      "session_id": "f805141c532d4b218589a5f1a390da55",
+      "passed": false,
+      "error_type": "AgentError",
+      "run_ids": [
+        "2787b061c99b4234986c34a6193edbbe",
+        "b6d5a67bf53a4c98afae166683d3713f",
+        "e7c24c2a1c384b3e9a1540c710091934",
+        "7da23eca5d874a44bd15d783837a4a6e",
+        "3c77e020fee54ab79160953018ed1210",
+        "3c3bca26e7724a429d94767513341c08"
+      ],
+      "duration_seconds": 4.75,
+      "run": 0
+    },
+    {
+      "case": "02_short_answers",
+      "session_id": "1e87da760ba24a6cab2722eb0dc94d8a",
+      "passed": false,
+      "error_type": "AgentError",
+      "run_ids": [
+        "cb37df2a165c4e7fa69daf83d414eff3",
+        "d98023d124ad4f08827417c0493a047b",
+        "197e883e243c4ae59ed2ee79cf018354",
+        "eb62fdb0014f4621a6d15da00299bdbd",
+        "293d641581864e71ad5e1eca6f53ea9a",
+        "5eaaf3410acf407c90b8df1be751636b"
+      ],
+      "duration_seconds": 4.89,
+      "run": 1
+    },
+    {
+      "case": "02_short_answers",
+      "session_id": "cd895ea73d1842ff814c7241c5f72125",
+      "passed": true,
+      "grounded_followups": 4,
+      "valid_evidence": true,
+      "pronunciation": "not_assessed",
+      "run_ids": [
+        "33608d730dbf4d508ef8740c65d4a7d6",
+        "a3bb8f33dc0b49c7be680b85c68368a9",
+        "fe8ac5f75eaa4d9cb6addb2d4531fbf8",
+        "fcccb12c91f94aa094a49e820317aae8",
+        "80ad7ccf88984ea2bb7bb488cfb96886",
+        "7b92916ebeb74665968212ef79a0eb7f",
+        "218a0990818e47ac9394244ebc7eefb1",
+        "7cd6fece335440d785c845f9f31d1276",
+        "0ccfdade8938425c9aa5830b4e945c2b",
+        "04a4416f39ab447485a9fa90ae4f7835"
+      ],
+      "response_support": [
+        "short_answer",
+        "short_answer",
+        "short_answer",
+        "short_answer"
+      ],
+      "bank_version": "speaking-bank-v2:2993e2b42b85",
+      "duration_seconds": 21.21,
+      "run": 2
+    },
+    {
+      "case": "02_short_answers",
+      "session_id": "eb73265062cd4101bb1c94478d19a292",
+      "passed": false,
+      "error_type": "AgentError",
+      "run_ids": [
+        "797b1e26a5044dda99b80fa3c4115706",
+        "cf85abc5e87b48eaaf76dcc5f5031050",
+        "d3d8b16d15bd4f9b8e05bdb3578d3a86",
+        "3ef82b2313564a629fcd21b87a07cab9",
+        "45beab743174426098e311e2e915cd11",
+        "fa49315be5454aca9a5d063b77bcba2d"
+      ],
+      "duration_seconds": 4.28,
+      "run": 3
+    },
+    {
+      "case": "02_short_answers",
+      "session_id": "a0688ccdf9d94ff9971b27e1d7558bf6",
+      "passed": true,
+      "grounded_followups": 4,
+      "valid_evidence": true,
+      "pronunciation": "not_assessed",
+      "run_ids": [
+        "7f118d2d132b4bc0955a4376ad613c48",
+        "defe76b8735140c4b172d4fd367e5a8b",
+        "2032b86410384d5a98f711964431beae",
+        "0205626b20e14037ac01cb1baa074e4f",
+        "952486e6f4f3405c943598e22c624eb4",
+        "0baf0f669ac24661bb0897290fb6c2af",
+        "e2edb88fdf344df0a4dcede4d5faa42d",
+        "3e733c1f41da462995896b9afff45fc8",
+        "d040c5754fdc4d2ea1f9b785c0a92a49",
+        "746df6e5d53c4e7b84bec6fe74ab236b"
+      ],
+      "response_support": [
+        "short_answer",
+        "short_answer",
+        "short_answer",
+        "short_answer"
+      ],
+      "bank_version": "speaking-bank-v2:2993e2b42b85",
+      "duration_seconds": 20.51,
+      "run": 4
+    }
+  ],
+  "passed": 2,
+  "total": 5,
+  "model_calls": 49,
+  "prompt_tokens": 115903,
+  "completion_tokens": 2508,
+  "cost_usd": null,
+  "band_accuracy": null,
+  "repeat": {
+    "repeat": 5,
+    "cases": 1,
+    "passed_all_runs": 0,
+    "pass_all_runs_rate": 0.0,
+    "unstable_cases": [
+      {
+        "case": "02_short_answers",
+        "passed_runs": 2,
+        "first_difference": {
+          "index": 2,
+          "run_a": {
+            "run_id": "33608d730dbf4d508ef8740c65d4a7d6",
+            "seq": 2,
+            "event": "tool_completed",
+            "tool": "save_attempt"
+          },
+          "run_b": {
+            "run_id": "2787b061c99b4234986c34a6193edbbe",
+            "seq": 2,
+            "event": "tool_completed",
+            "tool": "save_attempt"
+          },
+          "differing_fields": [
+            "arguments"
+          ]
+        }
+      }
+    ],
+    "failed_every_run": []
+  },
+  "limitations": "Synthetic answers, no human-confirmed score labels; test prep clock accelerated. Exact anchors/near-duplicate checks do not prove semantic uniqueness or grading accuracy."
+}
