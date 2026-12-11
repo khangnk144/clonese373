@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "servers": {
+    "ielts-bank": {
+      "server_version": "1.0.0",
+      "tools": {
+        "search_items": "df3aa4351e71084684caa70d9121d44c750d44ca28152d1472be976c2f8e4784",
+        "get_item": "adf0d5607d608a153e0e2660530fc83e2d512700a47aee7cf7294859438cd816",
+        "get_answer_key": "15d02b859e5c3cec598a003ae86af41589c569ff9c0107f05af7337d955f116e",
+        "submit_item": "07deb0a26bcb92091548cfce318ece270d41abc4354cbfad9a2dad4b05ff74b9"
+      }
+    }
+  }
+}
