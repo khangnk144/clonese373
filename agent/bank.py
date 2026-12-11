@@ -9,11 +9,20 @@ from dotenv import load_dotenv
 
 from agent.config import ROOT
 
+ALLOWED_LICENSES = frozenset({"CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0"})
+ALLOWED_SOURCES = ("self_written", "open_license", "llm_generated_verified", "llm_generated")
+
 
 def drafts_enabled():
     load_dotenv(ROOT / ".env")
     # This project is a local prototype; the user explicitly enabled draft testing.
     return os.getenv("ALLOW_DRAFT_BANK", "1") == "1"
+
+
+def bank_via_mcp():
+    """UC-11: serve Speaking items through the ielts-bank MCP server. Off unless BANK_VIA_MCP=1."""
+    load_dotenv(ROOT / ".env")
+    return os.getenv("BANK_VIA_MCP", "0") == "1"
 
 
 def validate_bank(items, *, allow_drafts):
@@ -35,7 +44,7 @@ def validate_bank(items, *, allow_drafts):
         seen.add(item["item_id"])
         if item["skill"] != "speaking" or item["question_type"] != "mock_test_parts_1_3":
             raise ValueError("Expected a three-part Speaking item.")
-        if item["license"] not in {"CC-BY-4.0", "CC-BY-SA-4.0", "CC0-1.0"}:
+        if item["license"] not in ALLOWED_LICENSES:
             raise ValueError("Unsupported question bank license.")
         source = item["source"]
         verification = item.get("verification") or {}

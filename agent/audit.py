@@ -15,7 +15,7 @@ from agent.config import ROOT
 ACTIONS = (
     "login", "login_failed", "logout", "view_report", "view_attempt", "view_records",
     "review_approve", "review_adjust", "review_reject", "publish_report", "delete_data",
-    "access_denied", "register",
+    "access_denied", "register", "mcp_call",
 )
 
 
