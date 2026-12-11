@@ -146,7 +146,7 @@ Server `agent/mcp_bank/` (SDK `mcp`) phục vụ ngân hàng đề qua bốn too
 
 ## Ghi âm câu trả lời Speaking (tuỳ chọn)
 
-`POST /api/speech/transcribe` (`api/speech_routes.py`, chỉ học viên đã đăng nhập) nhận âm thanh thô, đọc vào bộ nhớ dưới giới hạn `ASR_MAX_AUDIO_BYTES`, chuyển tiếp một lần tới `{ASR_BASE_URL}/asr/v1/audio/transcriptions` (`agent/speech_transcribe.py`, cấu hình `AsrSettings` trong `agent/config.py`, model `whisper-1`) rồi bỏ; âm thanh và transcript không ghi đĩa, không vào log hay trace. Chỉ HTTPS tới `llm.uit.edu.vn` hoặc `llm.anlanh.space`. Kết quả chỉ là text điền vào ô trả lời (nút `web/src/components/voice-record-button.tsx`, có ở Speaking của UC-01, UC-03 và UC-09); từ đó đi cùng đường chấm như câu gõ tay nên Pronunciation vẫn là `not_assessed`.
+`POST /api/speech/transcribe` (`api/speech_routes.py`, chỉ học viên đã đăng nhập) nhận âm thanh thô, đọc vào bộ nhớ dưới giới hạn `ASR_MAX_AUDIO_BYTES`, chuyển tiếp một lần tới `{ASR_BASE_URL}/asr/v1/audio/transcriptions` (`agent/speech_transcribe.py`, cấu hình `AsrSettings` trong `agent/config.py`, model `whisper-1`) rồi bỏ; âm thanh và transcript không ghi đĩa, không vào log hay trace. Chỉ HTTPS tới các host trong danh sách cho phép (`ASR_ALLOWED_HOSTS` trong `agent/config.py`). Kết quả chỉ là text điền vào ô trả lời (nút `web/src/components/voice-record-button.tsx`, có ở Speaking của UC-01, UC-03 và UC-09); từ đó đi cùng đường chấm như câu gõ tay nên Pronunciation vẫn là `not_assessed`.
 
 ## Bảng vận hành (giáo viên)
 

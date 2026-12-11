@@ -28,7 +28,7 @@ Câu hỏi: mỗi Tool có quyền gì, phạm vi nào, có cần duyệt không
 | Thêm `list_class_learners`, `get_pending_reviews` (UC-10, giáo viên) | Đọc | Chỉ lớp mình phụ trách (`other_class` bị từ chối và ghi audit) | Không | Lộ dữ liệu trong lớp của giáo viên | `agent/reports/tools.py`, `agent/auth/policy.py` |
 | Duyệt / sửa / từ chối điểm, `publish_report` (UC-10) | Ghi | Chỉ giáo viên của lớp | Có: workflow dừng bằng `interrupt()` tới khi giáo viên duyệt | Báo cáo sai tới học viên, bị chặn khi còn điểm chờ duyệt | `agent/reports/workflow.py`, `agent/reports/review.py` |
 | Nộp phần thi (UC-01, UC-09) | Ghi, không hoàn tác | Phiên của chính người học | Có: cờ `confirmed` / `confirm_submit` | Nộp sớm một phần thi | `agent/placement/graph.py` (cổng `_gate`), `api/mock_routes.py` |
-| `POST /api/speech/transcribe` (Speaking, tùy chọn) | Mạng | Học viên đăng nhập; chỉ HTTPS tới `llm.uit.edu.vn` và `llm.anlanh.space`; audio chỉ nằm trong bộ nhớ một request | Không | Tốn lượt gọi ASR; giới hạn bởi `ASR_MAX_AUDIO_BYTES` | `agent/config.py` (`AsrSettings`), `api/speech_routes.py` |
+| `POST /api/speech/transcribe` (Speaking, tùy chọn) | Mạng | Học viên đăng nhập; chỉ HTTPS tới các host trong danh sách cho phép (`ASR_ALLOWED_HOSTS`); audio chỉ nằm trong bộ nhớ một request | Không | Tốn lượt gọi ASR; giới hạn bởi `ASR_MAX_AUDIO_BYTES` | `agent/config.py` (`AsrSettings`), `api/speech_routes.py` |
 
 Các UC chấm theo đáp án cố định (UC-01 Reading/Listening, UC-09) do code chấm, model không có tool nào ở đó.
 
