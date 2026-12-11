@@ -1,9 +1,8 @@
 # Đăng nhập, phân quyền và dữ liệu cá nhân
 
 Ứng dụng có hai vai trò: **học viên (`learner`)** và **giáo viên (`teacher`)**. Mọi route `/api/*` đều
-cần đăng nhập, trừ `GET /api/health`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/register` và tệp audio
-nghe (chỉ đọc, `GET /api/placement/audio/{tên}.mp3`). Toàn bộ tài khoản trong repo là **người hư cấu**
-(`simulated: true`), không có dữ liệu người thật.
+cần đăng nhập, trừ các route mở được liệt kê ở mục "Route mở và khách" bên dưới. Toàn bộ tài khoản demo trong repo là
+**người hư cấu** (`simulated: true`), không có dữ liệu người thật.
 
 ## Bảng quyền (theo bảng UC-10 của đề bài)
 
@@ -17,7 +16,11 @@ Cách code thực thi (không nhờ model):
 
 - Giáo viên gọi route luyện tập (Speaking, Writing, SRS, Kiểm tra đầu vào, Thi thử) nhận
   `403 "Tài khoản giáo viên không làm bài luyện tập."`. Các endpoint chỉ liệt kê đề
-  (`/api/bank`, `/api/writing/bank`) mở cho cả hai vai trò.
+  (`GET /api/bank`, `GET /api/writing/bank`, `GET /api/mock/papers`) mở cho mọi người, kể cả chưa đăng nhập.
+- Route chỉ dành cho giáo viên: `/api/teacher/*` và `/api/dashboard` (dashboard vận hành, xem `uc10-reports.md`).
+  Học viên gọi các route này, hoặc giáo viên gọi `/api/me/reports*` và `/api/me/assistant`, nhận
+  `403 "Chức năng này chỉ dành cho giáo viên."` / `"... học viên."` kèm một dòng audit `access_denied`
+  (`reason = role_forbidden`).
 - Mỗi bài làm (phiên Speaking, bài Writing, bài thi thử, bài kiểm tra đầu vào) được ghi chủ sở hữu khi
   tạo (`resource_owners`). Học viên đọc/sửa/thử lại/xóa/xuất/xem trace bài **không phải của mình** nhận
   `404` giống hệt bài không tồn tại (không lộ việc bài có tồn tại) và một dòng audit `access_denied`.
@@ -41,8 +44,28 @@ Cách code thực thi (không nhờ model):
 - Chống dò mật khẩu: 5 lần sai cho một tên đăng nhập trong 10 phút thì khóa 10 phút (kể cả nhập đúng mật
   khẩu), HTTP 429. Thông báo luôn chung chung ("Tên đăng nhập hoặc mật khẩu không đúng."), không cho biết
   tên đăng nhập có tồn tại hay không.
-- Giao diện: `AuthGate` gọi `/api/auth/me` khi mở trang; 401 thì hiện màn hình đăng nhập. Khi phiên hết hạn
-  giữa chừng, mọi request nhận 401 sẽ đưa người dùng về màn hình đăng nhập.
+- Giao diện: `AuthGate` gọi `/api/auth/me` khi mở trang; 401 thì hiện màn hình đăng nhập (hoặc, với `allowAnonymous`, cho dùng
+  như khách, xem "Route mở và khách"). Khi phiên hết hạn giữa chừng, request nhận 401 đưa người dùng về đăng nhập
+  (với `allowAnonymous` là hộp thoại đăng nhập với thông báo hết hạn).
+
+## Route mở và khách
+
+Khi `AUTH_REQUIRED=1`, `api/auth.py::is_open_path` cho phép không cần cookie `ielts_session`:
+
+- `GET /api/health`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/register`.
+- Chỉ-đọc, liệt kê đề để xem trước khi đăng nhập: `GET`/`HEAD` `/api/bank`, `/api/writing/bank`, `/api/mock/papers`.
+- Tệp audio nghe của kiểm tra đầu vào (`GET`/`HEAD` `/api/placement/audio/{tên}.mp3`, chỉ thư mục `data/bank/audio`).
+- Kiểm tra đầu vào của **khách**: `POST /api/placement/attempts` mở; server cấp cookie `ielts_placement_guest`
+  (`guest_<24 hex>`, 7 ngày, cùng thuộc tính `HttpOnly`/`SameSite=Strict`/`Secure` theo `COOKIE_SECURE` như cookie phiên) và dùng
+  nó làm `learner_id` của bài. Có cookie này, khách gọi được `GET /attempts/{id}`, `answer`, `cancel` và
+  `sections/{reading|listening|writing|speaking}/submit` (mẫu `PLACEMENT_GUEST_ATTEMPT_PATH`); `?learner_id=` khác cookie là 403.
+  `finalize`, `result`, `trace`, `DELETE` và `POST /api/speech/transcribe` vẫn cần đăng nhập. Lần `finalize`/`result` đầu tiên sau khi
+  đăng nhập (cùng trình duyệt) chuyển bài cho tài khoản (`PlacementStore.transfer_owner`, ghi chủ sở hữu `placement_attempt`) và xoá
+  cookie khách. Bài của khách chưa có dòng `resource_owners` cho tới lúc đó. Giáo viên đi qua các route này nhận 403. Chi tiết: `uc01-placement.md` mục 7.
+
+Mọi route khác (Speaking, Writing, hội đồng chấm, SRS, thi thử trừ `GET /papers`, báo cáo, dashboard, `/api/me/*`) trả 401 khi chưa đăng nhập.
+Ở giao diện `web-v2`, `<AuthGate allowAnonymous>` cho vào app khi chưa đăng nhập; thao tác cần tài khoản (ví dụ "Bắt đầu thi" ở thi thử)
+gọi `promptLogin` để mở hộp thoại đăng nhập/đăng ký. `AuthGate` mặc định (`allowAnonymous = false`) vẫn hiện màn hình đăng nhập.
 
 ## Đăng ký tài khoản
 
@@ -100,14 +123,14 @@ request là học viên cục bộ `local`, không kiểm tra chủ sở hữu, 
 ## Xóa dữ liệu và thời gian lưu
 
 - `DELETE /api/me/data` với body `{"confirm": true}` (chỉ học viên): xóa dữ liệu **của chính người gọi** ở mọi
-  kho: bản ghi điểm, mục tiêu tuần và hoạt động (progress), thẻ SRS, bài Writing, phiên Speaking, bài thi thử,
+  kho: bản ghi điểm, mục tiêu tuần và hoạt động (progress), báo cáo tiến bộ, thẻ SRS, bài Writing, phiên Speaking, bài thi thử,
   bài kiểm tra đầu vào, dòng chủ sở hữu, và các dòng audit liên quan tới họ (để lại một dòng `delete_data`
   làm dấu vết). Trả về số lượng theo từng kho. Thiếu `confirm: true` thì trả 400.
 - `GET /api/me/records`: các bản ghi điểm của chính mình, kèm `visible_band`, `band_source`, nhãn nguồn và
   câu cảnh báo ước lượng. Điểm đang chờ duyệt hoặc bị từ chối **không** hiện band.
 - Thời gian lưu: bản ghi progress (điểm, hoạt động) 365 ngày, tự xóa khi mở kho
-  (`RETENTION_DAYS` trong `agent/progress/store.py`). Các kho luyện tập hiện có (Speaking, Writing, Kiểm tra
-  đầu vào) giữ nguyên chính sách demo 7 ngày.
+  (`RETENTION_DAYS` trong `agent/progress/store.py`); báo cáo tuần cũng 365 ngày (`agent/reports/store.py`). Các kho luyện tập hiện có
+  (Speaking, Writing, Kiểm tra đầu vào, Thi thử) giữ nguyên chính sách demo 7 ngày.
 
 ## Audit log
 
@@ -115,6 +138,7 @@ request là học viên cục bộ `local`, không kiểm tra chủ sở hữu, 
 Mỗi dòng: thời điểm, người thực hiện + vai trò, hành động, học viên bị tác động, loại/ID tài nguyên, giá trị cũ
 và mới, kết quả (`allowed`/`denied`), lý do. Hành động: `register`, `login`, `login_failed`, `logout`, `view_report`,
 `view_attempt`, `view_records`, `review_approve`, `review_adjust`, `review_reject`, `publish_report`,
-`delete_data`, `access_denied`. Giá trị chỉ chứa band/trạng thái, **không bao giờ chứa văn bản bài làm**.
+`delete_data`, `access_denied`, `mcp_call` (UC-11: mỗi lần host gọi tool/resource của server `ielts-bank`, xem `uc11-mcp-bank.md`).
+Giá trị chỉ chứa band/trạng thái, **không bao giờ chứa văn bản bài làm**.
 Module nền tảng: `agent/auth/` (tài khoản, phiên, quyền), `agent/audit.py`, `agent/progress/` (sổ điểm và
 quy tắc "cần duyệt" trong `review_rules.py`).

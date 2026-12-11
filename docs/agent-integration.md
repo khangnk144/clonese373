@@ -26,6 +26,13 @@ official Speaking descriptors. The PDF and extracted text stay under ignored
 This PR is an integration draft until the Bank and Storage modules arrive.
 It deliberately does not publish their implementation or the question bank.
 
+*Current status (December 2026):* both modules are now in the repository as `agent/bank.py` and `agent/storage.py`, and the
+interface below is what they provide (`load_bank`, `bank_get_item`, `bank_version`, `session_item`; `Store.save_attempt`, `get`,
+`delete`). `agent/service.py` reads the Speaking item with `bank_get_item` by default. When `BANK_VIA_MCP=1` (default `0`, see
+[uc11-mcp-bank.md](uc11-mcp-bank.md)) `SpeakingService.start` fetches it through the `ielts-bank` MCP server instead
+(`agent/mcp_client.py::fetch_bank_item`, scope `agent`); the session still snapshots `bank_item` and `bank_version`, and a server
+that cannot be reached fails the start rather than falling back to the file.
+
 `agent.bank` must provide:
 
 - `load_bank()` returning a list of bank items.
@@ -55,8 +62,9 @@ transcript from the ordered answers.
 ## Application contract for issue #1
 
 Construct `SpeakingService(UITModel(Settings.load()))` after issue #3 is integrated.
-Use `start(item_id, callback=None)`, `answer(session_id, text, callback=None)`,
-`begin_part2(session_id)`, and `retry(session_id, callback=None)`.
+Use `start(item_id, mode="full", callback=None)`, `answer(session_id, text, callback=None)`,
+`begin_part2(session_id)`, and `retry(session_id, callback=None)`. (`mode` was added after this
+contract was written: `full`, `part1`, `part2` or `part3`, see [web-api.md](web-api.md) "Practice modes".)
 The returned `Session.part` is one of `part1`, `part2_prepare`, `part2`, `part3`,
 `assessment`, or `completed`. Reload with `service.store.get(session_id)`.
 
@@ -94,6 +102,11 @@ uv run python scripts/smoke_live.py
 The last command needs UIT connectivity, a configured key, descriptors, and the
 live smoke script supplied during integration. The application entry point and
 eval runner are owned by issues #1 and #4; this draft does not include them.
+
+*Current status (December 2026):* the application entry point (`api/server.py`, run with
+`uv run uvicorn api.server:create_app --factory`) and the eval runner (`uv run python -m evals.run --all`) are in the repository.
+`scripts/smoke_live.py` is not: it does not exist in the current tree, so the fourth command above cannot be run as written.
+The `ruff`, `pytest` and `evals.run` commands are valid.
 
 ## Local verification on 27 October 2026
 

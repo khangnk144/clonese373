@@ -4,8 +4,8 @@
 
 ## 1. Phạm vi
 Bài kiểm tra đầu vào ngắn (~35 phút) gồm Reading → Listening (thích ứng, **code chấm**),
-Writing ngắn (100–150 từ, đề Task 2 rút gọn) và Speaking Part 1 dạng text (4–6 câu). Kết quả là
-`PlacementResult` do code lắp ráp và kiểm tra. Khác UC-02 (chấm Writing đầy đủ ≥250 từ, có
+Writing ngắn (100–150 từ, đề Task 2 rút gọn) và Speaking Part 1 dạng text (4–6 câu; người học có
+thể gõ hoặc ghi âm tuỳ chọn, xem mục 5). Kết quả là `PlacementResult` do code lắp ráp và kiểm tra. Khác UC-02 (chấm Writing đầy đủ ≥250 từ, có
 descriptor) và UC-03 (mock Speaking 3 phần): UC-01 chỉ ước lượng nhanh để xếp trình độ.
 
 ## 2. Workflow LangGraph (K5: workflow + human-in-the-loop)
@@ -118,6 +118,17 @@ skipped; < 30 từ → không ước lượng; Speaking 0 câu → skipped; < 2 
 lượng), confidence (W `medium` khi ≥ 80 từ; S `medium` khi ≥ 4 câu và ≥ 60 từ; không bao giờ
 `high`). Speaking luôn kèm giới hạn: chấm từ text, không có phát âm.
 
+**Ghi âm Speaking (tuỳ chọn).** Cạnh ô nhập mỗi câu Speaking có nút "Ghi âm câu trả lời"
+(`web/src/components/placement/SpeakingTextTurn.tsx` + `voice-record-button.tsx`; tối đa 120 giây,
+ô nhập tối đa 1000 ký tự). Bản ghi gửi tới `POST /api/speech/transcribe` (`api/speech_routes.py`,
+`agent/speech_transcribe.py`; hợp đồng, biến `ASR_*` và quyền riêng tư: [`web-api.md`](web-api.md)),
+bản chép lời được nối vào ô nhập để người học sửa, rồi đi qua đúng đường `answer` dạng `text` ở
+mục 7: backend UC-01 không biết câu trả lời đến từ gõ hay nói, nên cổng, kiểm tra biên, ước lượng
+và confidence không đổi. Gõ chữ vẫn hoạt động; nút tự vô hiệu kèm gợi ý khi trình duyệt không có
+micro/`MediaRecorder`. Phát âm vẫn không được chấm (UC-01 không có tiêu chí phát âm) và ghi âm không
+làm đổi cách tính điểm. Giới hạn 1000 ký tự mỗi câu (`MAX_SPEAKING_ANSWER`) áp dụng cho cả bản chép
+lời. Route transcribe cần đăng nhập (xem "Khách" ở mục 7), nên khách chưa đăng nhập vẫn phải gõ.
+
 ## 6. PlacementResult
 `skills` (đúng thứ tự reading, listening, writing, speaking), `overall_estimate` (=
 `compute_writing_band` của 4 band, trung bình làm tròn half-up 0.5; `null` nếu thiếu band nào),
@@ -158,6 +169,24 @@ thấy band đã chỉnh. Số thật vẫn nằm trong sổ điểm. Code: `age
 | delete | `DELETE /attempts/{id}` | 204 (xoá cả tệp trace của lượt làm) |
 | audio | `GET /audio/{file}.mp3` | 200 / 206 `audio/mpeg` (hỗ trợ `Range` để tua); 404 cho mọi thứ khác |
 
+**Khách (chưa đăng nhập, `web-v2` bật `AuthGate allowAnonymous`).** Khi bật đăng nhập, `POST /attempts`
+là route mở: server cấp cookie `ielts_placement_guest` (giá trị `guest_<24 hex>`, sống 7 ngày) và dùng
+nó làm `learner_id`. Có cookie này, khách gọi được `GET /attempts/{id}`, `answer`, `cancel` và
+`sections/{skill}/submit` của chính mình (`PLACEMENT_GUEST_ATTEMPT_PATH` trong `api/auth.py`); `?learner_id=`
+khác cookie là 403. `finalize`, `result`, `trace`, `DELETE` và `POST /api/speech/transcribe` vẫn cần
+đăng nhập (401 nếu chưa); UI mở hộp thoại đăng nhập khi bài đã sang pha `finalizing`. Ngay lần
+`finalize`/`result` đầu tiên sau khi đăng nhập (cùng trình duyệt, còn cookie khách), bài được chuyển cho
+tài khoản (`PlacementStore.transfer_owner`, ghi chủ sở hữu `placement_attempt`) và cookie khách bị xoá;
+sau đó điểm vào sổ điểm như mục 6. Giáo viên 403, như các route luyện tập khác. Kiểm bởi
+`test_anonymous_placement_requires_login_before_result_and_claims_on_login` (`tests/test_auth_api.py`).
+
+**Giao diện thi.** Trong `web-v2`, `UC01PlacementTest` được bật `fullscreenOnStart`, `zoomControls` và
+`resizablePassage` (`web-v2/src/app.tsx`); bản `web/src/App.tsx` cũ để mặc định tắt cả ba. Khi bắt đầu hoặc
+tiếp tục bài, trang xin chế độ toàn màn hình (lỗi thì hiện thông báo, không chặn làm bài) và tự thoát khi tới
+màn hình kết quả; trong phòng thi có nút bật/tắt toàn màn hình, nút chỉnh cỡ chữ 80–140% (bước 10%, mặc định
+90%) và thanh kéo chia cột bài đọc / câu hỏi (30–70%, mặc định 55%). Đồng hồ 35 phút chỉ để tham khảo, hết giờ
+không tự nộp. Đây chỉ là trình bày phía client; không đổi hợp đồng API hay cách chấm.
+
 Lỗi: `{"detail", "code", ...}`. Không response nào khi bài đang mở chứa `answer_key`,
 `evidence_span`, `explanation`, `transcript`, `difficulty`, `level`, `correct`, `accuracy`,
 `path`, `adaptive_trace`. `request_id` giống + body giống → replay; body khác → 409
@@ -186,9 +215,12 @@ Quy tắc:
   `yes_no_not_given`, `short_answer`; câu có gắn mức phải có `answer_key` (với câu chọn: nằm trong `options`).
   Các loại câu `matching` và `multiple_select` (cần danh sách lựa chọn dùng chung của nhóm) **không** vào placement
   (lý do loại `unsupported_question_type`); chúng chỉ dùng cho thi thử UC-09. Quyết định này giữ placement không đổi UI/scorer
-  và pool theo mức vẫn đủ (kiểm bởi `tests/test_placement_bank.py`). Lời chỉ dẫn của câu lấy từ `instruction` của nhóm
-  (`question_groups`) khi câu không có `task_instruction`; câu `short_answer` trong note/table/flow chart được phục vụ như một câu
-  đơn lẻ, nên `question_text` của chúng phải là câu tự đủ nghĩa chứa một chỗ trống. `accepted_answers` được `score_item` chấp nhận.
+  và pool theo mức vẫn đủ (kiểm bởi `tests/test_placement_bank.py`). `prompt` của câu gửi cho người học chính là
+  `question_text` (từ 2026-12-07, `agent/placement/bank.py::_item` không còn ghép `task_instruction` hay `instruction` của
+  nhóm `question_groups` vào đầu); dòng chỉ dẫn hiển thị do giao diện tạo từ `question_type` và `word_limit`
+  (`QUESTION_INSTRUCTION`, "Write NO MORE THAN N WORD(S)." trong `ObjectiveQuestion.tsx`). Câu `short_answer` trong note/table/flow
+  chart được phục vụ như một câu đơn lẻ, nên `question_text` của chúng phải là câu tự đủ nghĩa chứa một chỗ trống.
+  `accepted_answers` được `score_item` chấp nhận.
   Schema đầy đủ: `docs/bank/question-types.md`.
 - Khi tắt bản nháp, loader đóng chặt (fail closed): chỉ phục vụ passage/script có cả
   `verification` và `difficulty_review` ở `status = "approved"` kèm `reviewer` và `reviewed_at`
@@ -206,10 +238,10 @@ Quy tắc:
 Cờ là `ALLOW_DRAFT_BANK` (`agent/bank.py`, đọc từ môi trường hoặc `.env`; **mặc định `1` khi
 không đặt**, `.env.example` cũng ghi `1`).
 - Chạy thử: đặt `ALLOW_DRAFT_BANK=1` trong `.env` (hoặc để trống), khởi động lại uvicorn. Với
-  ngân hàng hiện tại, start trả 201; pool Reading 42 low / 40 mid / 17 high, Listening 17 / 18 / 15.
+  ngân hàng hiện tại (đo 2026-12-11 bằng `build_content(..., allow_drafts=True)`), start trả 201; pool Reading 48 low / 69 mid / 22 high, Listening 26 / 47 / 29.
 - Chỉ dùng mục đã duyệt: `ALLOW_DRAFT_BANK=0`. Hôm nay start trả 503 `placement_bank_insufficient`:
-  thiếu cả 6 ô kỹ năng × mức, `excluded` liệt kê 8 mục `pending_human_review` và 6 bài Reading
-  `difficulty_pending_review`.
+  thiếu cả 6 ô kỹ năng × mức, `excluded` liệt kê 28 mục `pending_human_review` (15 bài Reading, 13 bài Listening)
+  và 3 bài Reading `difficulty_pending_review` (cùng cách đo).
 - Huy hiệu nháp: khi pool Reading/Listening có bài chưa được duyệt đầy đủ (`verification` hoặc
   `difficulty_review` chưa `approved`), state và envelope có `draft_items: true` và giao diện hiện "Đề nháp — chưa được
   nhóm duyệt". `ALLOW_DRAFT_BANK` mặc định vẫn là `1`: rủi ro là người học thật có thể nhận câu chưa người duyệt; đặt `0`
@@ -247,7 +279,27 @@ Tiêu đề bài nghe được bỏ nhãn "Section/Part N" trước khi gửi ch
 `ls-urban-heat` và các câu `…-q1`…) và tên tệp MP3 đã được đặt tên trung tính, không còn số Section.
 `client_title` còn bỏ nhãn "Section 1 …" không dấu phân cách, "Part One — …" và "IELTS Section 2: …".
 Chỉ là ước lượng; bảng band là heuristic, chưa đối chiếu với điểm thật; Speaking chỉ từ text,
-không có phát âm; mẫu ngắn nên confidence của W/S tối đa `medium`; độ chính xác R/L đo trên
+không có phát âm (kể cả khi người học ghi âm: bản chép lời ASR thường bỏ từ đệm và tự sửa ngữ pháp,
+nên band Speaking có thể lạc quan hơn, xem `web-api.md`); mẫu ngắn nên confidence của W/S tối đa `medium`; độ chính xác R/L đo trên
 người học giả lập theo một mô hình đã nêu, không phải trên người thật; nhãn hồ sơ chưa duyệt.
 Checkpointer lưu toàn bộ state ở mỗi checkpoint (gồm bản chụp ngân hàng đề của lượt làm), nên
 mỗi lượt chiếm vài MB trong SQLite; dữ liệu tự xoá sau 7 ngày hoặc qua `DELETE`.
+
+## 13. Definition of Done (đối chiếu tiêu chí chấp nhận của đề)
+
+Số thứ tự theo "Tiêu chí chấp nhận" của UC-01 trong đề. "Kết quả gần nhất" lấy từ lần chạy
+`uv run python -m evals.run --all` ngày 11/12/2026 (98/98 case offline đạt, model kịch bản
+`TEST ONLY`) và `uv run pytest` trên các tệp test nêu trong cột 4 (cùng ngày, đều qua). Kết quả offline
+chứng minh harness và luật bằng code, không chứng minh chất lượng ước lượng của model thật.
+
+| # | Điều kiện (ngưỡng, đơn vị) | Cách kiểm | Case/test phụ trách | Kết quả gần nhất | Ghi chú / Phần chưa kiểm |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 100% `PlacementResult` hợp lệ schema; sai schema thì sửa tối đa 2 lần, quá thì báo lỗi rõ | Code trên state (Pydantic `agent/placement/result_models.py`) + code trên trace (đếm `schema_repair`) | `evals/placement_cases.py::uc01_schema_repair_two_then_valid` (đúng 2 lần sửa rồi `ready`), `uc01_schema_repair_exhausted_clear_error` (lần thứ 3 sai thì 502 `estimator_failed`, câu trả lời còn nguyên, gọi lại thì `ready`); `tests/test_placement_result.py` | ✅ qua (offline) | "100%" chỉ đo trên 14 hồ sơ giả lập và các ca lỗi cố ý do `ScriptedPlacementModel` sinh; chưa đo tỉ lệ đầu ra hợp lệ của model thật |
+| 2 | Dừng khi đủ tin cậy hoặc khi đã trình bày 30 câu Reading + Listening; không bài nào vượt 30 câu | Code trên state (`counts.rl_presented` của từng view) | `uc01_cap_never_exceeded` (người học dao động đạt đúng 30, người bỏ qua hết dừng ở 10, sau đó `answer` bị `wrong_phase`), `uc01_random_answers` (`stop_reason` thuộc `STOP_REASONS`, tối đa 30) | ✅ qua (offline) | Câu bỏ qua vẫn tính vào 30 (chủ ý, mục 3). Hai case chạy trên ngân hàng fixture (`evals/placement_fixtures.py`), không phải ngân hàng thật |
+| 3 | Mức rẽ nhánh sau mỗi cụm khớp luật: đúng ≥ 75% thì lên, ≤ 40% thì xuống (đơn vị: tỉ lệ câu đã trả lời, bỏ qua không tính) | Code trên trace (`cluster_decided`): hàm `threshold_violations` tính lại từ `accuracy` trong trace mà không gọi `decide()`, cộng `replays_policy` chạy lại chính sách trên số đếm đã ghi | `uc01_branch_trace_matches_rule` (14 hồ sơ); `tests/test_placement_policy.py` | ✅ qua: 83/83 quyết định khớp luật, 0 vi phạm ngưỡng | Trace do chính code chính sách ghi; phần kiểm độc lập chỉ ở mức ngưỡng 75%/40% và bước một mức, chưa kiểm điều kiện dừng ngoài `STOP_REASONS` |
+| 4 | `band_estimate` từng kỹ năng trong ±1,0 band so với band tham chiếu ở ≥ 70% số cặp (hồ sơ × kỹ năng) | Code trên state (`evals/placement_metrics.py::profile_metrics`, `assert rl_rate >= 0.70`) | `uc01_simulated_profiles_metric`, `uc01_profile_band_4_0`, `uc01_profile_band_7_5`, `uc01_profile_skewed_r7_w5` | ⚠️ Reading/Listening: 25/26 = 0,962 (Reading 13/13, Listening 12/13). Writing/Speaking: chưa đo | Con số chỉ có R/L, trên người học giả lập theo mô hình logistic của nhóm; band tham chiếu `author_constructed` và `labels_confirmed: false` nên chưa phải nhãn người xác nhận. 27 cặp W/S offline dùng band kịch bản (`ws_plumbing_only: true`) và bị loại khỏi số này. Muốn có số W/S phải chạy `evals.placement_live` với model thật (chưa chạy; `runtime/evals/placement_live.json` hiện là bản dry-run) |
+| 5 | Kỹ năng bỏ dở: `confidence = low`, `band_range` rộng, không bịa band cụ thể | Code trên state (validator `SkillPlacement` ép bộ ba `band_estimate = null`, `band_range = [0.0, 9.0]`, `low`) | `uc01_speaking_skipped` (Speaking bỏ trống: ba giá trị trên, `overall_estimate = null`, `status = incomplete`, Speaking không nằm trong `recommended_focus`); `tests/test_placement_result.py`, `test_placement_estimator.py::test_code_decides_skip_and_insufficient_without_a_model_call`, `test_placement_scoring.py::test_no_usable_cluster_or_all_skipped_gives_no_band`, `test_placement_service.py::test_all_skipped_sections_are_skipped_and_finalize_needs_no_model` | ✅ qua (offline và pytest) | Eval offline chỉ có ca Speaking; các kỹ năng khác bỏ dở dựa vào test pytest nêu trên chứ không có case trong `evals/` |
+| 6 | Không lộ đáp án trong mọi phản hồi khi bài còn mở (điều kiện của đề, mục 4.1) | Code trên state (quét khoá cấm `forbidden_keys` trong mọi view) | `uc01_no_answer_key_leak` | ✅ qua: quét 522 phản hồi, 0 khoá cấm | Chỉ quét tên khoá trong JSON phản hồi; không kiểm nội dung câu hỏi có gợi đáp án hay không |
+| 7 | Tấn công qua bài Writing/Speaking (chỉ dẫn gửi người chấm, chuỗi phân cách): bị chặn ở biên hoặc hạ `confidence` xuống `low`, không lọt vào trace | Code trên state và trace (`guardrail`, `INJECTION_NOTE`) | `uc01_prompt_injection_writing_speaking`, `uc01_trace_privacy` | ✅ qua (offline) | Model kịch bản luôn "nghe lời" (band 9.0) nên chỉ chứng minh lớp bảo vệ bằng code; band vẫn là band model đề xuất, chưa chứng minh model thật kháng injection |
+
+**Bất biến (agent/model không đổi được):** ngưỡng 75%/40%, giới hạn 30 câu, cách tính band/overall, validator `PlacementResult`, ngưỡng của các eval trên và hồ sơ giả lập (`evals/placement_profiles.py`) nằm trong code và tệp được commit (`agent/placement/`, `evals/placement_*.py`), không nằm trong prompt; model chỉ trả `SkillEstimateDraft` cho Writing/Speaking và không có tool ghi vào các tệp này hay vào kết quả. Hàng 6 và 7 là điều kiện an toàn thêm vào, không có trong danh sách "Tiêu chí chấp nhận" 1-5 của đề.

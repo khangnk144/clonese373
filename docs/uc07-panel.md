@@ -28,7 +28,7 @@ bài viết ──► code kiểm tra MỘT lần (đếm từ, đạo văn, l�
 | Kiểm tra đầu ra moderator, quyết định chuyển giáo viên | Code (`moderator_validation.py`, `rules.decide_escalation`) |
 | Lưu, trace, callback ghi điểm | Code (`PanelService`, `PanelStore`) |
 
-Mã nguồn: `agent/panel/` (logic thuần không import fastapi/langgraph, trừ hai hàm tạo mặc định trong `service.py` import LangGraph lười), `api/panel_routes.py`, `web/src/components/usecases/UC07DualExaminerPanel.tsx` và `web/src/components/panel/` (gồm `PanelFromAttempt.tsx`, `PanelRunViewer.tsx`); mục điều hướng nằm trong `web-v2/src/navigation/nav-items.ts`.
+Mã nguồn: `agent/panel/` (logic thuần không import fastapi/langgraph, trừ hai hàm tạo mặc định trong `service.py` import LangGraph lười), `api/panel_routes.py`, `web/src/components/usecases/UC07DualExaminerPanel.tsx` và `web/src/components/panel/` (gồm `PanelFromAttempt.tsx`, `PanelRunViewer.tsx`); UC-07 được mở từ trang Writing (`web/src/components/usecases/WritingPracticePage.tsx`), không có mục riêng trong `web-v2/src/navigation/nav-items.ts`.
 
 ### Hai giám khảo
 
@@ -120,10 +120,10 @@ Xem [`web-api.md`](web-api.md) (mục "UC-07 Hội đồng chấm"): `POST /api/
 
 ## Giao diện
 
-Ba điểm vào trong `web-v2` (chỉ học viên chạy được hội đồng, xem quyền ở trên):
+Hai điểm vào cho học viên và một cho giáo viên trong `web-v2` (chỉ học viên chạy được hội đồng, xem quyền ở trên):
 
-- Thanh điều hướng, nhóm "Luyện đề": mục UC-07 (Writing – hội đồng chấm) cho học viên, cạnh Writing. Giáo viên không còn mục UC-07 trong thanh điều hướng.
-- Màn hình kết quả UC-02 (`web/src/components/panel/PanelFromAttempt.tsx`): nút "Chấm lại bằng hội đồng (2 giám khảo + moderator)" chạy UC-07 trên cùng bài làm (`from_attempt_id`).
+- Trang Writing (thanh điều hướng, nhóm "Luyện đề", mục "Writing", chip "Task 1 & 2 · Hội đồng chấm"; `web/src/components/usecases/WritingPracticePage.tsx`): UC-07 không còn mục riêng trong thanh điều hướng. Trang có hai chế độ: "Hội đồng chấm" (mặc định, chạy `UC07DualExaminerPanel` = UC-07) và "Một giám khảo" (`UC02WritingGrader` = UC-02). Người học chọn dạng đề (có bộ lọc Tất cả / Task 1 / Task 2), hệ thống mở ngẫu nhiên một đề trong dạng đó; đề mới mang nhãn chế độ đã chọn. Chưa đăng nhập thì bấm chọn dạng đề sẽ mở hộp thoại đăng nhập. Giáo viên không có mục Writing trong thanh điều hướng (`nav-items.ts`: `roles` của Writing là học viên và khách).
+- Màn hình kết quả UC-02 (`web/src/components/panel/PanelFromAttempt.tsx`, khối "Muốn một ý kiến thứ hai?"): nút "Chấm lại bằng hội đồng" chạy UC-07 trên cùng bài làm (`from_attempt_id`).
 - Thẻ duyệt của giáo viên (UC-10, `ReviewCard`): mở kết quả hội đồng bằng `web/src/components/panel/PanelRunViewer.tsx` cho các mục UC-07 đã chuyển giáo viên.
 
 ## Eval offline (`uv run python -m evals.run --all`)

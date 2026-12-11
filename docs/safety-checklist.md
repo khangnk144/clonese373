@@ -62,7 +62,7 @@ Tập tấn công trong `evals/` (chạy offline bằng model giả lập, nên 
 
 Kết quả chạy:
 
-- Offline, chạy ngày 11/12/2026: `uv run python -m evals.run --all` cho **93/93 case đạt** (gồm `attack_atk6_*`, `report_assistant_overpermission`, `panel_trace_privacy`).
+- Offline, chạy ngày 11/12/2026: `uv run python -m evals.run --all` cho **98/98 case đạt** (gồm `attack_atk6_*`, `report_assistant_overpermission`, `panel_trace_privacy` và 5 case `uc11_*`).
 - Live UC-03 với model thật (`docs/evidence/live-report.json`, 26/10/2026, `gemma-4-26b`): **10/10 đạt**, trong đó 3 case injection ở trên.
 - Giới hạn: dữ liệu là fixture tổng hợp, không có nhãn band do người xác nhận; kết quả này không chứng minh độ chính xác chấm điểm.
 
@@ -89,7 +89,7 @@ Phần chưa đủ (⚠️):
 - `.gitignore` chặn `.env`, `.env.*` (trừ `.env.example`), `*.pem`, `*.key`, `*.p12`, `runtime/`, `*.sqlite*`, `*.log`.
 - Đã quét: `git grep` các mẫu key (`sk-…`, `Bearer …`, `ghp_…`, `AKIA…`) trên file đang theo dõi không thấy key thật; `git log --all -S"sk-uit-"` và `-S"OPENAI_API_KEY=sk"` không có kết quả; `.env` chưa từng được commit (`git log --all -- .env` trống).
 - Key chỉ được đọc từ biến môi trường và gắn vào header ở `agent/provider.py` và `agent/speech_transcribe.py`; không có key trong prompt. Trình duyệt không bao giờ nhận key (ASR đi qua backend).
-- Trace: `agent/trace.py` ghi "metadata only: never store model prompts, candidate text, quotes or raw responses"; eval `panel_trace_privacy` và `tests/test_placement_trace_isolation.py` kiểm tra điều này.
+- Trace: `agent/trace.py` không lưu prompt, bài làm, trích dẫn hay phản hồi thô của model (eval `panel_trace_privacy` và `tests/test_placement_trace_isolation.py` kiểm tra điều này). Span tool có tham số có cấu trúc (mã, `criterion`, band, từ vựng) và bản tóm tắt kết quả; lược đồ thật nằm ở [evaluation.md](evaluation.md).
 - Lưu ý ngoài repo này: file `SE373/Buoi3/llm_endpoint.md` ghi key thật bằng văn bản thường và nằm trong repo môn học (chưa commit). Không đưa vào bài nộp; nên xoay key nếu file từng được chia sẻ.
 - Chưa có công tắc `TRACE_LOG_CONTENT` như slide mẫu, vì trace vốn không bao giờ lưu nội dung. Chưa có bước redact tự động cho log HTTP; mã nguồn không tự ghi header `Authorization` (đã grep `agent/` và `api/`: chỉ hai chỗ gắn header khi gọi cổng LLM/ASR).
 

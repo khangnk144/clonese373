@@ -80,13 +80,17 @@ Cùng giao thức JSON `tool_call` / `final` như các agent khác: tối đa 5 
 
 Mọi từ chối ghi audit `access_denied` (lý do là mã, **không** ghi nội dung câu hỏi). Giới hạn đã biết: một câu chỉ nhắc tên riêng một mình (ví dụ "điểm Nam", không kèm "em/bạn") không nhận diện được ở bước 1; khi đó bước 2 vẫn chặn vì model không có cách lấy ID học viên ngoài phạm vi.
 
+Hai chỉnh sửa gần đây (cả hai trong `agent/reports/`, không đổi quyền):
+- **Tên gọi có dấu trùng từ thông dụng.** Tên riêng có dấu như "Tiên" chỉ được coi là nhắc tới học viên khi viết hoa, đứng sau "của", hoặc đi kèm danh xưng ("em", "bạn", "cô"...). Trước đây "ưu tiên" viết thường bị nhận nhầm là học viên Tiên nên câu hỏi bình thường bị từ chối (`resolver.py`, test trong `tests/test_reports_tools_assistant.py`).
+- **Model được báo biết ai đang hỏi.** Prompt hệ thống thêm một dòng theo vai trò (`CALLER_HINT` trong `assistant.py`): học viên hỏi về dữ liệu của chính mình thì model gọi tool và để trống `learner_id` (không hỏi lại ID), nên gọi `get_learner_summary` trước khi trả lời câu hỏi về điểm/tiến bộ; giáo viên thì dùng `list_class_learners` để tìm học viên trong lớp. Quyền vẫn do code ép như ba lớp ở trên; dòng này chỉ giúp model gọi tool đúng thay vì hỏi lại ID. Ở giao diện, hộp trợ lý hiển thị câu trả lời dạng đoạn văn, danh sách gạch đầu dòng và chữ đậm thay vì markdown thô (`web/src/components/reports/AnswerText.tsx`).
+
 ## Validator (`validator.py`, tiêu chí 1 và 2)
 
 `validate_report` tính lại từ CSDL: mọi điểm timeline (band, số bản ghi, số chờ duyệt, nguồn), từng điểm trong tuần (so với bản ghi gốc), số điểm chờ/bị từ chối, điểm yếu, kế hoạch, tổng quan, mã băm số liệu. Đồng thời kiểm: mọi band hiển thị có nhãn nguồn khớp nguồn thật; bản ghi chờ/bị từ chối không có band; báo cáo gửi học viên không chứa `ai_band`/`teacher_band`. Trả `ValidationResult` (`mismatches`, `numbers_checked`, `bands_shown`, `bands_labelled`). Đề xuất của model qua kiểm tra "grounding": số hoặc mã điểm yếu không có trong dữ liệu thì bị loại; sửa tối đa 2 lần rồi dùng mẫu cố định (trace ghi nguồn `model` hay `template` và lý do).
 
 ## Nhật ký (audit) và lưu trữ
 
-Mọi lần xem báo cáo/điểm (`view_report`, `view_records`), duyệt/sửa/từ chối (`review_approve/adjust/reject` kèm giá trị cũ và mới), xuất bản (`publish_report`), và mọi lần bị từ chối (`access_denied`) đều vào `runtime/audit.sqlite3` (thời điểm, người thực hiện, hành động, giá trị cũ/mới). Ghi chú tự do của giáo viên nằm trong bản ghi điểm, không nằm trong audit. Giáo viên xem được nhật ký của học viên trong lớp mình và hành động của chính mình (`GET /api/teacher/audit`). Báo cáo và bản ghi điểm lưu 365 ngày (tự xoá khi mở kho); `DELETE /api/me/data` xoá cả báo cáo của người gọi.
+Mọi lần xem báo cáo/điểm (`view_report`, `view_records`), duyệt/sửa/từ chối (`review_approve/adjust/reject` kèm giá trị cũ và mới), xuất bản (`publish_report`), và mọi lần bị từ chối (`access_denied`) đều vào `runtime/audit.sqlite3` (thời điểm, người thực hiện, hành động, giá trị cũ/mới). Danh sách hành động hợp lệ nằm ở `agent/audit.py::ACTIONS`: `login`, `login_failed`, `logout`, `register`, `view_report`, `view_attempt`, `view_records`, `review_approve`, `review_adjust`, `review_reject`, `publish_report`, `delete_data`, `access_denied` và `mcp_call`. `mcp_call` do UC-11 ghi mỗi lần host gọi một tool/resource của server `ielts-bank` (công cụ hoặc tài nguyên trong `resource_id`, kết quả `allowed`/`denied` kèm mã lý do; xem [`uc11-mcp-bank.md`](uc11-mcp-bank.md)); UC-10 không dùng hành động này. Ghi chú tự do của giáo viên nằm trong bản ghi điểm, không nằm trong audit. Giáo viên xem được nhật ký của học viên trong lớp mình và hành động của chính mình (`GET /api/teacher/audit`). Báo cáo và bản ghi điểm lưu 365 ngày (tự xoá khi mở kho); `DELETE /api/me/data` xoá cả báo cáo của người gọi.
 
 ## Xem bài làm gốc của điểm chờ duyệt
 
@@ -98,6 +102,20 @@ Mọi lần xem báo cáo/điểm (`view_report`, `view_records`), duyệt/sửa
 - **Giáo viên**: chọn lớp; danh sách học viên có huy hiệu số điểm chờ; hàng đợi duyệt (band AI, lý do, band lần trước, tiêu chí) với **Duyệt / Sửa điểm (chọn band 0–9, bước 0,5, bắt buộc ghi chú) / Từ chối (bắt buộc lý do)** và hộp xác nhận; báo cáo tuần (biểu đồ SVG từng kỹ năng, chip nguồn điểm, điểm yếu, thanh kế hoạch, đề xuất, trạng thái) với nút **Xuất bản cho học viên** bị khoá khi còn điểm chờ; bảng nhật ký; hộp hỏi trợ lý.
 - **Học viên ("Tiến bộ của tôi")**: báo cáo đã xuất bản, điểm của mình từ `/api/me/records` (điểm chờ duyệt không có số), trợ lý, và "Xoá dữ liệu của tôi" yêu cầu gõ cụm xác nhận.
 - Mọi màn hình có band đều hiện câu: "Điểm ước lượng do AI chấm, chỉ dùng để luyện tập, không thay thế điểm thi chính thức".
+
+## Dashboard vận hành (`GET /api/dashboard`)
+
+Trang chỉ dành cho giáo viên (học viên nhận 403 kèm audit `access_denied`), mục "Vận hành" trong `web-v2` (`OpsDashboard`). Chỉ đọc: `agent/observability.py::build_dashboard` tính lúc gọi từ ba nguồn đã có sẵn là các tệp trace JSONL (`runtime/traces/`, kể cả thư mục con), `runtime/audit.sqlite3` và sổ điểm; không ghi gì và không chứa văn bản bài làm. Số liệu là của **toàn hệ thống** (mọi lớp, mọi người dùng), không giới hạn lớp của giáo viên đang xem. Năm chỉ số:
+
+| Chỉ số (khoá JSON) | Cách tính |
+|---|---|
+| Lượt chạy và tỉ lệ thành công (`runs`) | Một "lượt chạy" là một trace có gọi model (hoặc một panel UC-07: trace của hai giám khảo và moderator được gộp vào lượt của panel). `success_rate` = thành công / (thành công + lỗi), `null` khi chưa có lượt nào kết thúc; lượt chưa có kết quả là `unfinished` |
+| Token mỗi lượt (`tokens`) | Tổng, trung bình, 5 lượt tốn nhất (`top_runs`); `cost_usd` là `null` khi chưa cấu hình giá model, không bao giờ hiện 0 |
+| Độ trễ (`latency`) | p50 và p95 theo thứ hạng gần nhất (luôn là một giá trị đã đo); panel dùng thời gian chờ thực (`wall_ms`) chứ không cộng thời gian hai giám khảo |
+| Lỗi tool hay gặp (`tool_errors`) | 5 cặp (tool, loại lỗi) nhiều nhất từ sự kiện `tool_failed`/`tool_error`; bỏ `DuplicateCardError` và `PermissionDenied` vì đó là luật đang chặn đúng, không phải tool hỏng |
+| Bị chặn và chờ duyệt (`control`) | `guardrail` (sự kiện `publish_refused` hoặc `guardrail` có `blocked: true`), `access_denied` (số dòng audit có `outcome = denied`), `reviews` (số bản ghi điểm `pending` và đã xử lý: `approved`/`adjusted`/`rejected`) |
+
+Kiểm bởi `tests/test_ops_dashboard.py` (trace và audit dựng sẵn trong test).
 
 ## Eval (`evals/report_cases.py`)
 

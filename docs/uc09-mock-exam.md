@@ -13,6 +13,7 @@ Mọi band hiển thị đều kèm nhãn: "Điểm ước lượng do AI chấm
 | `web/src/components/mock-questions/*` | hiển thị nhóm câu (matching, choose-N, completion theo bố cục) |
 | `agent/mock_exam.py` | `ExamStore` (SQLite `runtime/mock.sqlite3`), `Checkpoint`, `public_view`, companion `chat`, tóm tắt và `validate_summary`, trace, retention |
 | `agent/mock_grading.py` | `grade_pending` (chấm Writing/Speaking nền), mã lý do, vòng recovery |
+| `agent/mock_writing.py` | chấm từng task Writing bằng pipeline UC-02 (`MockWritingGrader`), tính band phần bằng code |
 | `agent/progress/hooks.py` | ghi sổ điểm (`ProgressStore`) và che điểm đang chờ giáo viên duyệt |
 | `api/mock_routes.py` | route mỏng; vòng recovery chạy trong lifespan của `create_app` |
 | `web/src/components/usecases/UC09LongMockTest.tsx` | giao diện |
@@ -23,12 +24,12 @@ quyết định quyền, ghi DB và kiểm tra tóm tắt.
 ## 2. Sơ đồ
 ```mermaid
 stateDiagram-v2
-    [*] --> reading: POST /papers/{n}
-    reading --> listening: PUT confirm_submit (code chấm)
-    listening --> writing: PUT confirm_submit (code chấm)
+    [*] --> listening: POST /papers/{n}
+    listening --> reading: PUT confirm_submit (code chấm)
+    reading --> writing: PUT confirm_submit (code chấm)
     writing --> speaking: PUT confirm_submit (xếp hàng chấm)
     speaking --> done: PUT confirm_submit (xếp hàng chấm)
-    reading --> reading: PUT checkpoint / pause / resume
+    listening --> listening: PUT checkpoint / pause / resume
     done --> done: retry / recovery chấm lại phần pending
 ```
 ```mermaid
@@ -67,6 +68,13 @@ ra khỏi server), `draft_items`, `order`, `skill` (`reading|listening|writing|s
   lấy từ branch `datav1` của nhóm, chuyển sang nhóm câu và kiểm lại đáp án (thêm 1 câu mỗi đề cho đủ 40), Listening 4 script mỗi đề (đề 2 dùng lại
   `ls-metro-project`, còn lại viết mới; chi tiết `docs/bank/changes-2026-12.md`). Các mục mới vẫn `pending_human_review`.
 
+### 3.2. Thứ tự phần thi và xem đề trước khi đăng nhập
+- Đề mới đi theo thứ tự **Listening (40 phút) → Reading (60) → Writing (60) → Speaking (15)** (`SKILLS`, `MINUTES` trong `agent/mock_exam.py`); danh sách đề và màn hình kết quả trong giao diện cũng theo thứ tự này. Thứ tự được lưu trong đề (`order`) lúc tạo, nên đề đã tạo trước thay đổi (Reading đứng đầu) vẫn đi hết theo thứ tự đã lưu của nó; đề cũ không có `order` dùng `LEGACY_ORDER`.
+- `GET /api/mock/papers` là route mở: người chưa đăng nhập vẫn xem được ba đề. Bấm "Bắt đầu thi" khi chưa đăng nhập thì giao diện hiện hộp thoại đăng nhập/đăng ký (`promptLogin`); `POST /api/mock/papers/{n}` và mọi route còn lại vẫn cần tài khoản học viên (`api/auth.py::is_open_path`, `tests/test_auth_api.py`).
+
+### 3.3. Ghi âm câu trả lời Speaking (tùy chọn)
+Ở phần Speaking, dưới ô nhập của từng câu có nút "Ghi âm câu trả lời" (`VoiceRecordButton` trong `UC09LongMockTest.tsx`, tối đa 120 giây mỗi lần ghi). Âm thanh được gửi tới `POST /api/speech/transcribe` ([`web-api.md`](web-api.md)); bản chép lời được **nối vào ô nhập** để người học sửa, rồi lưu như mọi câu trả lời gõ (checkpoint `PUT`, giới hạn 6000 ký tự trong ô). Gõ chữ vẫn là đường chính và không bị thay thế. Phía UC-09 không phân biệt chữ gõ hay chữ chép lời: chấm điểm, trace và lưu trữ không đổi, âm thanh không được lưu, và Pronunciation vẫn không được chấm.
+
 ## 4. Checkpoint, khoá phần đã nộp, tạm dừng
 `PUT /api/mock/{key}` nhận `Checkpoint`: `revision`, **`skill`** (bắt buộc), `cursor`, `answers`, `marks`,
 `audio_progress`, `confirm_submit`, `timer_action`.
@@ -83,9 +91,11 @@ ra khỏi server), `draft_items`, `order`, `skill` (`reading|listening|writing|s
 - Nộp Reading/Listening: code chấm ngay bằng `agent/mock_scoring.py::score_section` (câu ngắn qua `score_item` kèm `accepted_answers`, so
   nhãn cho matching, chấm theo tập hợp cho choose-N, so nguyên văn cho câu chọn).
 - Nộp Writing/Speaking: thêm vào `pending`, `BackgroundTasks` gọi `grade_pending`. Mỗi kỹ năng được "thuê" (lease)
-  600 s để hai worker không chấm trùng. Mỗi lần chấm thử tối đa 2 lần, nghỉ 1 s, 2 s giữa các lần (`BACKOFF_SECONDS`).
-  Câu trả lời trống (< 3 ký tự) tính 0, không gọi model. Model sai định dạng được sửa tối đa 2 lần trong
-  `ask_band` (xác nhận `quote` nguyên văn).
+  600 s để hai worker không chấm trùng (gia hạn trước mỗi task Writing). Mỗi lần chấm thử tối đa 2 lần (`ATTEMPTS`), nghỉ
+  `BACKOFF_SECONDS` = 1 s giữa hai lần. Câu trả lời trống (< 3 ký tự) tính 0, không gọi model. Writing chấm từng task bằng
+  pipeline UC-02 (`agent/mock_writing.py`: kiểm tra bằng code, descriptors, `compute_band`, validator dẫn chứng; không tạo bài
+  trong kho Writing nên không hiện ở lịch sử UC-02). Speaking chỉ gọi model một lần lấy band (model sai định dạng được sửa tối đa
+  2 lần trong `ask_band`, xác nhận `quote` nguyên văn).
 - Chấm lỗi: kỹ năng vẫn `pending`, `pending_reasons[skill]` là `timeout` | `model_not_configured` | `model_error`
   (UI hiện câu tiếng Việt tương ứng, không lộ chi tiết lỗi). Học viên không bị chặn: phần tiếp theo vẫn mở.
 - `POST /{key}/retry` chấm lại ngay; vòng recovery trong `create_app` quét `pending_sessions()` mỗi 60 s
@@ -134,8 +144,10 @@ Học viên = chủ đề thi (`AuthStore.owner_of("mock_exam", id)`; chế đ�
 
 ## 10. Đề nháp (P0-5)
 `ALLOW_DRAFT_BANK` mặc định vẫn là `1` (chưa đổi). Khi đề dùng mục có `verification.status != "approved"`, view có
-`draft_items: true` và UI hiện huy hiệu "Đề nháp — chưa được nhóm duyệt". Rủi ro: các bài Reading 08–10 và 4 script
-Listening hiện là `llm_generated` / `pending_human_review`; chỉ khi nhóm duyệt xong và đặt `ALLOW_DRAFT_BANK=0` thì
+`draft_items: true` và UI hiện huy hiệu "Đề nháp — chưa được nhóm duyệt". Rủi ro: mọi bài Reading (`rd-green-roofs-11` đến
+`rd-typhoon-forecasting-19`) và mọi script Listening trong manifest của ba đề hiện là `llm_generated` / `pending_human_review`
+(Writing Task 1 của đề 2 và 3 là `wt1-marlow-bay-waterfront-change`, `wt1-cassava-starch-production`, cũng chưa duyệt);
+chỉ khi nhóm duyệt xong và đặt `ALLOW_DRAFT_BANK=0` thì
 mới chắc chắn chỉ phục vụ mục đã duyệt (hiện UC-09 sẽ không khởi động được ở chế độ đó). Chọn đề chưa ưu tiên mục đã duyệt.
 
 ## 11. API
@@ -152,9 +164,11 @@ mới chắc chắn chỉ phục vụ mục đã duyệt (hiện UC-09 sẽ khô
 | DELETE | `/api/mock/{key}` | 204; xoá đề + trace |
 
 View: `id, number, skill, remaining, paused, cursor, revision, pending, pending_reasons, summary, compaction_count,
-messages, audio_progress, scores, score_status?, overall, disclaimer, draft_items, run_id, questions, answers, marks`.
-`questions` chỉ có trường hiển thị (không `answer_key`, `accepted_answers`, `evidence_span`, giải thích); `question_groups` là bố cục nhóm câu của phần đang mở (rỗng với đề cũ). `scores` chỉ có khi `skill == "done"`.
-Mọi route yêu cầu đăng nhập học viên; đề của người khác trả 404 và được audit.
+messages, audio_progress, scores, task_scores, score_status?, overall, disclaimer, draft_items, run_id, questions, answers, marks`.
+`questions` chỉ có trường hiển thị (không `answer_key`, `accepted_answers`, `evidence_span`, giải thích); `question_groups` là bố cục nhóm câu của phần đang mở (rỗng với đề cũ). `scores` và `task_scores` (Writing theo từng task) chỉ có khi `skill == "done"`.
+Mọi route yêu cầu đăng nhập học viên, trừ `GET /api/mock/papers` (mở, xem mục 3.2); đề của người khác trả 404 và được audit.
+
+**Đáp án qua MCP (UC-11).** `get_answer_key` của server `ielts-bank` ([`uc11-mcp-bank.md`](uc11-mcp-bank.md)) chỉ hiểu attempt UC-09: `agent/mcp_bank/attempts.py::MockAttempts` đọc **chỉ-đọc** (SQLite `mode=ro`) chủ sở hữu từ `resource_owners` (loại `mock_exam`) trong `runtime/auth.sqlite3` và trạng thái từ bảng `exams` trong `runtime/mock.sqlite3`. Đáp án chỉ được trả khi attempt thuộc đúng người học của kết nối MCP, mục đề nằm trong đề của attempt và phần thi của kỹ năng đó **đã nộp** (có trong `scores`); ngược lại bị từ chối (ví dụ không có chủ sở hữu ghi nhận khi chạy `AUTH_REQUIRED=0`). Adapter không ghi, không xoá và không kéo dài hạn lưu của đề.
 
 ## 12. Kiểm thử
 - Chạy được không cần FastAPI: `tests/test_mock_core.py` (khoá phần đã nộp, trace, retention, companion, tóm tắt,
@@ -168,5 +182,5 @@ Mọi route yêu cầu đăng nhập học viên; đề của người khác tr�
 ## 13. Giới hạn
 - Chưa có model thật nên chưa đo độ chính xác Writing/Speaking; Speaking chấm từ văn bản, không có phát âm.
 - Chưa có LLM viết tóm tắt hội thoại. Companion chỉ dựa trên luật.
-- Đề nháp vẫn bật mặc định (xem mục 10); 6 bài Reading CC BY-SA cần thêm URL/ghi nguồn trong `source` (việc của dữ liệu).
+- Đề nháp vẫn bật mặc định (xem mục 10). Nguồn và giấy phép của các mục: [`data_sources.md`](data_sources.md).
 - Recovery chạy theo từng tiến trình: dùng một worker uvicorn.

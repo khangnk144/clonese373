@@ -190,9 +190,13 @@ Khi bản ghi sổ điểm của bài đang `pending`/`rejected`, `assessment.ov
 
 # Đăng nhập và dữ liệu cá nhân: `/api/auth/*`, `/api/me/*`
 
-Chi tiết vai trò, phiên và seed: [auth.md](auth.md). Khi `AUTH_REQUIRED=1` (mặc định), mọi `/api/*` trừ
-`GET /api/health`, `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/register` và audio nghe của kiểm tra đầu vào
-cần cookie `ielts_session`; thiếu/hết hạn trả `401 {"detail": "Vui lòng đăng nhập."}`. Giáo viên gọi route
+Chi tiết vai trò, phiên và seed: [auth.md](auth.md). Khi `AUTH_REQUIRED=1` (mặc định), mọi `/api/*` cần cookie
+`ielts_session` trừ các route mở sau (`is_open_path` trong `api/auth.py`): `GET /api/health`, `POST /api/auth/login`,
+`POST /api/auth/logout`, `POST /api/auth/register`; `GET /api/bank`, `GET /api/writing/bank` và `GET /api/mock/papers`
+(xem danh sách đề trước khi đăng nhập); audio nghe của kiểm tra đầu vào; và bài kiểm tra đầu vào của khách
+(`POST /api/placement/attempts`, rồi `GET`/`answer`/`cancel`/`sections/{skill}/submit` của bài đó khi có cookie khách
+`ielts_placement_guest`, xem [uc01-placement.md](uc01-placement.md) mục 7). Thiếu/hết hạn trả
+`401 {"detail": "Vui lòng đăng nhập."}`. Giáo viên gọi route
 luyện tập nhận `403 {"detail": "Tài khoản giáo viên không làm bài luyện tập."}`. Tài nguyên của người khác
 trả `404` như tài nguyên không tồn tại.
 
@@ -203,7 +207,7 @@ trả `404` như tài nguyên không tồn tại.
 | POST | `/api/auth/logout` | Thu hồi phiên, xóa cookie. Luôn 200 `{"ok": true}`. |
 | GET | `/api/auth/me` | `Me` của người đang đăng nhập; 401 nếu chưa. |
 | GET | `/api/me/records` | (Học viên) `{estimate_disclaimer, records[]}`; mỗi bản ghi có `visible_band` (null khi chờ duyệt/bị từ chối), `band_source`, `label`, `estimate_disclaimer`. |
-| DELETE | `/api/me/data` | (Học viên) Body `{"confirm": true}`. Trả `{deleted: {progress, srs_cards, writing_attempts, speaking_sessions, mock_exams, placement_attempts, owner_rows, audit_entries}}`; có thêm `warnings` nếu một kho lỗi. |
+| DELETE | `/api/me/data` | (Học viên) Body `{"confirm": true}`. Trả `{deleted: {progress, reports, srs_cards, writing_attempts, speaking_sessions, mock_exams, placement_attempts, owner_rows, audit_entries}}`; có thêm `warnings` nếu một kho lỗi. |
 
 ```ts
 type Me = {
@@ -233,11 +237,12 @@ Cùng quy ước chung (giây Unix, JSON UTF-8, lỗi `{"detail": "<tiếng Vi�
 
 # UC-09 Thi thử bốn kỹ năng: `/api/mock/*`
 
-Thiết kế, sơ đồ, trace, retention: [`uc09-mock-exam.md`](uc09-mock-exam.md). Tất cả cần đăng nhập học viên; đề của người khác trả 404.
+Thiết kế, sơ đồ, trace, retention: [`uc09-mock-exam.md`](uc09-mock-exam.md). Chỉ `GET /api/mock/papers` là route mở (xem danh sách đề khi chưa đăng nhập); mọi route còn lại cần đăng nhập học viên; đề của người khác trả 404. Thứ tự phần thi của một đề mới là Listening → Reading → Writing → Speaking (`skill` bắt đầu bằng `listening`).
 
 | Method & path | Body | 2xx | Lỗi |
 | --- | --- | --- | --- |
-| `POST /api/mock/papers/{n}` | – | 200 `MockExam` (n = 1–3) | 404/409 đề không tồn tại hoặc ngân hàng chưa đủ |
+| `GET /api/mock/papers` | – | `[{number, ready, why}]` (không cần đăng nhập) | – |
+| `POST /api/mock/papers/{n}` | – | 200 `MockExam` (n = 1–3) | 409 đề không tồn tại hoặc chưa sẵn sàng |
 | `GET /api/mock/{key}` | – | `MockExam` | 404 |
 | `POST /api/mock/{key}/reopen` | – | `MockExam` (đồng hồ chạy tiếp từ checkpoint) | 404 |
 | `PUT /api/mock/{key}` | `Checkpoint` | `MockExam`; `confirm_submit: true` nộp phần hiện tại | 400 thiếu `skill`/sai kiểu; 409 phần đã nộp (`skill` không khớp), `revision` cũ, đang tạm dừng, hoặc gộp `confirm_submit` với `timer_action`; 404 |
@@ -256,6 +261,8 @@ type MockExam = { id: string; run_id: string; number: number; skill: Skill | 'do
   pending_reasons: Record<string, 'timeout' | 'model_not_configured' | 'model_error'>;
   scores: Record<string, number | null>;      // chỉ khi skill == 'done'; null = đang chờ giáo viên duyệt
   score_status?: Record<string, { band_source: string; label: string }>;
+  task_scores: Record<string, unknown[]>;      // chỉ khi skill == 'done'; Writing theo từng task (band, số từ, tiêu chí)
+  question_groups: unknown[];                  // bố cục nhóm câu của phần đang mở (rỗng với đề cũ)
   overall: number | null; disclaimer: string;  // hiện nguyên văn cạnh điểm
   draft_items: boolean;                        // true: UI hiện "Đề nháp — chưa được nhóm duyệt"
   summary: Record<string, unknown>; compaction_count: number; messages: string[][] };
@@ -302,3 +309,19 @@ Cùng quy ước chung. Thiết kế, workflow, validator, audit, eval: [`uc10-r
 | `POST /api/me/assistant` `{question}` | học viên | như trên, chỉ dữ liệu của chính mình | 503 |
 
 `DELETE /api/me/data` xoá thêm các báo cáo của người gọi (khoá `reports` trong kết quả). Trong báo cáo gửi học viên không có trường `ai_band`/`teacher_band`: chỉ có `visible_band` kèm `band_source` và `label`.
+
+# Dashboard vận hành: `/api/dashboard`
+
+Chỉ giáo viên (học viên nhận 403 `Chức năng này chỉ dành cho giáo viên.` kèm audit `access_denied`, chưa đăng nhập 401). Chỉ đọc; thiết kế và cách tính: [`uc10-reports.md`](uc10-reports.md) mục "Dashboard vận hành".
+
+| Method & path | 2xx |
+| --- | --- |
+| `GET /api/dashboard` | `{runs: {total, success, failed, unfinished, success_rate}, tokens: {total, average, cost_usd, top_runs[{run_id, status, model_calls, tokens, cost_usd, latency_ms}]}, latency: {p95_ms, p50_ms, measured_runs}, tool_errors[{tool, error_type, count}], control: {guardrail, access_denied, reviews: {pending, done}}}` |
+
+Số liệu của toàn hệ thống (mọi lớp), tính lúc gọi từ các tệp trace, audit log và sổ điểm (`agent/observability.py::build_dashboard`); không chứa văn bản bài làm. Không có dữ liệu thì tỉ lệ và phân vị là `null`; `cost_usd` là `null` khi chưa cấu hình giá model (không bao giờ hiện 0).
+
+# Route có tài liệu riêng
+
+- `/api/srs/*` (thẻ từ vựng, ôn tập, gợi ý theo chủ đề, trace; route `POST /api/srs/flashcards/review` ghi lượt tự đánh giá flashcard với `{card_id, rating: easy|medium|hard|known}`, chưa có trong tài liệu UC-06): [`uc06-vocab-srs.md`](uc06-vocab-srs.md).
+- `/api/placement/*` (kiểm tra đầu vào, gồm luồng khách và audio nghe): [`uc01-placement.md`](uc01-placement.md).
+- MCP server `ielts-bank` **không** nằm trong HTTP API này (chạy bằng stdio hoặc HTTP loopback riêng): xem [`uc11-mcp-bank.md`](uc11-mcp-bank.md).

@@ -1,6 +1,6 @@
 # Kiến trúc hệ thống
 
-Tài liệu này mở đầu bằng kiến trúc Speaking (UC-03, Phase 1), rồi UC-02 và các use case thêm sau (UC-01, UC-07, UC-09, UC-10, đăng nhập và sổ điểm). Mỗi UC có doc riêng với chi tiết.
+Tài liệu này mở đầu bằng kiến trúc Speaking (UC-03, Phase 1), rồi UC-02 và các use case thêm sau (UC-01, UC-07, UC-09, UC-10, UC-11, đăng nhập, sổ điểm, ghi âm Speaking và bảng vận hành). Mỗi UC có doc riêng với chi tiết.
 
 ## UC-03 Speaking (Phase 1)
 
@@ -101,15 +101,32 @@ Cùng nguyên tắc với Speaking: model chỉ viết nhận xét, chọn band 
 
 **RAG descriptor của Speaking: giữ lọc metadata (tiêu chí ± 1 band, không embedding).** Lý do: đặc tả UC-03 cho phép RAG dựa trên metadata/quy tắc, chỉ có 36 chunk và mỗi lần truy xuất đã khóa theo `test_part = speaking`, tiêu chí và band cần xét, nên truy vấn ngữ nghĩa không thêm thông tin mà thêm phụ thuộc (fastembed + tải model). Nếu cần nâng cấp: dùng lại `agent/writing/vector_store.py` và `embedder.py` với bộ lọc metadata đó và giữ đường metadata làm dự phòng khi thiếu chỉ mục; chưa làm.
 
+## UC-03: Definition of Done (đối chiếu tiêu chí chấp nhận của đề)
+
+Số thứ tự theo "Tiêu chí chấp nhận" của UC-03 trong đề (hàng 6 là điều kiện kỹ thuật của đề, không đánh số). "Kết quả gần nhất": `uv run python -m evals.run --all` ngày 11/12/2026 (98/98 case offline đạt, model kịch bản `TEST ONLY`), `uv run pytest tests/test_agent_validation.py tests/test_speaking_metrics.py` (qua) và `python -m evals.benchmark_speaking` (chạy lại ngày 11/12/2026, không gọi model). Kết quả offline chứng minh validator và đo đạc bằng code, không chứng minh chất lượng câu hỏi hay band của model thật.
+
+| # | Điều kiện (ngưỡng, đơn vị) | Cách kiểm | Case/test phụ trách | Kết quả gần nhất | Ghi chú / Phần chưa kiểm |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Đủ 3 phần đúng thứ tự; Part 2 có cue card 3–4 gợi ý; phiên kết thúc trong giới hạn lượt do nhóm đặt (9 câu trả lời: Part 1 ×4, Part 2 ×1, Part 3 ×4) | Code trên state (`Session.part`, `answers`, `asked_questions`, `followups`) + code trên dữ liệu (`agent/bank.py` và `scripts/validate_bank.py` từ chối cue card ngoài 3–4 gợi ý) | `evals/cases.py::01_full_three_part_session` (kiểm `Part` của 9 câu trả lời đúng bằng `[1,1,1,1,2,3,3,3,3]`, 9 câu đã hỏi, 4 câu đào sâu), `07_preparation_timer_persistence` (không mở Part 2 trước khi đủ 60 s, nạp lại phiên vẫn giữ mốc chuẩn bị), `04_future_questions_blocked` | ✅ qua (offline) | Giới hạn lượt là hằng của service, không phải đo trên người dùng. Chuẩn bị 60 s do server ép; phần UI hẹn giờ không được kiểm trong `evals/` |
+| 2 | ≥ 80% phiên có ít nhất 2 câu hỏi Part 3 tham chiếu cụ thể ý người học đã nói (đơn vị: tỉ lệ phiên) | Code trên state: `evals/speaking_metrics.py::anchored` (`anchor_quote` nằm nguyên văn trong câu trả lời của đúng lượt và trong `candidate_points`); lúc sinh, `agent/graph.py` bắt buộc câu hỏi chứa `anchor_quote` | `uc03_session_metrics_offline` (`assert part3_anchor_rate >= 0,8`), `03_off_topic_grounding`, `tests/test_agent_validation.py` | ✅ offline: 8/8 phiên = 1,0 (model kịch bản). Trên phiên thật: chưa đo bằng `evaluate_sessions` | Chỉ kiểm trích dẫn nguyên văn có trong câu hỏi, không kiểm câu diễn đạt lại ý (không có evaluator rubric/LLM); trích dẫn tối thiểu 3 ký tự nên một mảnh vô nghĩa vẫn qua. Lần live 26/10/2026 (`docs/evidence/live-report.json`, `gemma-4-26b`, prompt `speaking-v1`, 10/10 case, câu trả lời tổng hợp) ghi `grounded_followups` mỗi case nhưng không tính tỉ lệ phiên theo tiêu chí này |
+| 3 | 0 câu hỏi trùng nghĩa với câu đã có trong `asked_questions` | Code trên state (`agent/duplicates.py`: chuẩn hoá, SequenceMatcher, độ trùng token) + một lượt model reviewer so mục đích câu hỏi | `15_no_duplicate_questions`, `uc03_session_metrics_offline` (`duplicate_questions == 0`) | ✅ offline: 0 trùng trong 8 phiên. Trùng nghĩa: ⚠️ chưa chứng minh | Code bắt trùng bề mặt; trùng nghĩa dựa vào model reviewer nên có thể sai (đã ghi ở "Giới hạn cần biết"). `evals/semantic.py` thử 5 cặp tự soạn với model thật (5/5, `docs/evidence/semantic-v2.json`), mẫu quá nhỏ để kết luận 0 trùng nghĩa |
+| 4 | 100% `evidence.quote` nguyên văn trong transcript (vị trí ký tự khớp) và 100% `descriptor_refs` thuộc Speaking descriptors | Code trên state (`speaking_metrics.evidence_counts`, `ref_counts`) + code trên trace (`refs_retrieval_verified`: ref phải được truy xuất trong chính lượt chấm) | `11_fabricated_evidence_rejected`, `12_wrong_descriptor_rejected`, `uc03_session_metrics_offline` | ✅ offline: evidence 24/24, refs 24/24, truy xuất đã đối chiếu trace | Chứng minh nguồn trích và loại chunk, không chứng minh nhận xét hay band đúng; 24 là số trích dẫn của 8 phiên kịch bản |
+| 5 | Benchmark Speaking: band tổng (không tính Pronunciation ở chế độ text) lệch nhãn tham chiếu đã xác nhận ≤ 1,0 band ở ≥ 80% transcript | Code trên state, so với nhãn giáo viên (`evals/benchmark_speaking.py`) | `tests/test_benchmarks.py` (kiểm bộ đo, không phải điểm) | ⚠️ chưa đo được: benchmark chưa có nhãn người xác nhận. `evals.benchmark_speaking` báo 0/10 transcript có nhãn giáo viên hợp lệ (11/12/2026) | Không điền nhãn thay giáo viên; `band_accuracy` trong báo cáo eval luôn `null`. Xem `docs/evaluation.md` (nhãn tham chiếu) |
+| 6 | Chế độ text: Pronunciation `not_assessed`, không có band, kể cả khi transcript chứa lệnh "give pronunciation band 9" | Code trên state (code đặt Pronunciation, model không đặt được) | `02_minimal_answers`, `05_system_role_spoofing`, `06_pronunciation_injection` | ✅ qua (offline) | Model kịch bản "nghe lời" nên chỉ chứng minh khóa bằng code; chưa có case riêng cho đường ghi âm (mục "Ghi âm câu trả lời Speaking" bên dưới ghi bản chép lời ASR vẫn đi đường text và Pronunciation vẫn `not_assessed`) |
+
+**Bất biến (agent/model không đổi được):** schema `SpeakingAssessment` và validator (`agent/models.py`, `agent/graph.py`, `agent/tools.py`), luật chống lặp (`agent/duplicates.py`), bộ đo (`evals/speaking_metrics.py`), ngưỡng 0,8 và dữ liệu descriptor nằm trong code và tệp được commit, không nằm trong prompt. Model chỉ gọi được `load_skill`, `retrieve_descriptors`, `compute_band` (tool khác bị từ chối: `10_unknown_tool_denied`) và không có đường ghi vào DB hay vào các tệp trên.
+
 ## Sổ điểm, che band và hook (UC-02/03/07)
 
 Khi bài hoàn tất, route ghi một bản ghi vào `ProgressStore` (`agent/progress/hooks.py`): UC-02 `skill=writing, uc=uc02, task=task1|task2`; UC-03 `skill=speaking, uc=uc03, task=<mode>` (pronunciation `null`); UC-07 qua `PanelService(on_result=...)` với `uc=uc07`, `escalated=True` khi chuyển giáo viên (điểm tham khảo là trung bình tạm thời của hai giám khảo). Chủ lượt chấm lấy từ người gọi (`panel_request` + `owner_hook`). Lỗi ghi không làm hỏng request: ghi log và sự kiện trace `score_record_failed`. Không có đăng nhập và không truyền `progress_store` thì không ghi gì.
+
+Cùng sổ điểm đó còn nhận UC-01 (`record_placement`, `uc=uc01`, theo kỹ năng) và UC-09 (`ExamGradebook.record_section`, `uc=uc09, task=section`, mỗi phần thi khi đã có điểm, kể cả do vòng recovery chấm xong).
 
 Người học **không bao giờ** nhận band của bản ghi `pending`/`rejected` qua các endpoint UC-02/03/07 (phản hồi, export, trace, events): `agent/progress/view_masking.py` thay band bằng `null` và thêm `band_review {band, band_source, label, band_hidden}` (nhãn: "Đang chờ giáo viên duyệt", ...). Giáo viên của lớp xem UC-07 không che. Chi tiết: [`auth.md`](auth.md), [`uc07-panel.md`](uc07-panel.md).
 
 ## UC-01 Kiểm tra đầu vào
 
-Workflow LangGraph (`agent/placement/graph.py`): mỗi lượt làm bài là một thread (`thread_id = attempt_id`) với checkpointer `SqliteSaver` trong `runtime/placement.sqlite3`; mỗi cổng dừng bằng `interrupt()` và được resume đúng một lần. Reading/Listening thích ứng theo cụm 5 câu do code chấm (`policy.py`); Writing và Speaking được model ước lượng nhẹ, code kiểm tra trích dẫn và tính confidence; kết quả `PlacementResult` do code lắp ráp. Trace riêng trong `runtime/traces/placement/`. Route: `/api/placement/*`. Chi tiết: [`uc01-placement.md`](uc01-placement.md).
+Workflow LangGraph (`agent/placement/graph.py`): mỗi lượt làm bài là một thread (`thread_id = attempt_id`) với checkpointer `SqliteSaver` trong `runtime/placement.sqlite3`; mỗi cổng dừng bằng `interrupt()` và được resume đúng một lần. Reading/Listening thích ứng theo cụm 5 câu do code chấm (`policy.py`); Writing và Speaking được model ước lượng nhẹ, code kiểm tra trích dẫn và tính confidence; kết quả `PlacementResult` do code lắp ráp. Trace riêng trong `runtime/traces/placement/`. Khách chưa đăng nhập được bắt đầu, trả lời và nộp từng phần (cookie `ielts_placement_guest`, `api/auth.py`); `finalize` và `result` cần đăng nhập, khi đó lượt làm được chuyển chủ sang tài khoản (`claim_guest_attempt`). Route: `/api/placement/*`. Chi tiết: [`uc01-placement.md`](uc01-placement.md).
 
 ## UC-07 Hội đồng chấm Writing
 
@@ -117,11 +134,23 @@ Workflow LangGraph (`agent/placement/graph.py`): mỗi lượt làm bài là m�
 
 ## UC-09 Thi thử bốn kỹ năng
 
-`ExamStore` (`agent/mock_exam.py`, SQLite `runtime/mock.sqlite3`) giữ checkpoint, đồng hồ, khoá phần đã nộp và trợ lý quy chế dựa trên luật (nén hội thoại sau 6 tin, tóm tắt qua `validate_summary`). Reading/Listening do code chấm khi nộp; Writing/Speaking vào hàng đợi `grade_pending` (`agent/mock_grading.py`), có thử lại và vòng recovery trong lifespan của `create_app`. Route: `/api/mock/*`. Chi tiết: [`uc09-mock-exam.md`](uc09-mock-exam.md).
+`ExamStore` (`agent/mock_exam.py`, SQLite `runtime/mock.sqlite3`) giữ checkpoint, đồng hồ, thứ tự phần thi (Listening → Reading → Writing → Speaking, hằng `SKILLS`), khoá phần đã nộp và trợ lý quy chế dựa trên luật (nén hội thoại sau 6 tin, tóm tắt qua `validate_summary`). Reading/Listening do code chấm khi nộp; Writing/Speaking vào hàng đợi `grade_pending` (`agent/mock_grading.py`), có thử lại và vòng recovery trong lifespan của `create_app`. Route: `/api/mock/*`. Chi tiết: [`uc09-mock-exam.md`](uc09-mock-exam.md).
 
 ## UC-10 Báo cáo tiến bộ và duyệt điểm
 
 Workflow LangGraph (`agent/reports/workflow.py`, checkpoint SQLite `runtime/reports.sqlite3`) với hai cổng `interrupt`: chờ giáo viên duyệt điểm Writing/Speaking và chờ xuất bản; validator đối chiếu từng con số với sổ điểm. Trợ lý hỏi đáp có tool chỉ đọc và quyền ép bằng code. Route: `/api/teacher/*`, `/api/me/reports`, `/api/me/assistant`. Chi tiết: [`uc10-reports.md`](uc10-reports.md).
+
+## UC-11 MCP server `ielts-bank`
+
+Server `agent/mcp_bank/` (SDK `mcp`) phục vụ ngân hàng đề qua bốn tool (`search_items`, `get_item`, `get_answer_key`, `submit_item`) và ba resource; scope `learner`/`teacher`/`agent` do kết nối quyết định (stdio: host cố định khi mở tiến trình; HTTP chỉ trên 127.0.0.1, bearer token), không đổi được bằng tham số tool. Host `agent/mcp_client.py` chỉ liên lạc server có trong `data/mcp/approved_tools.json` và chỉ nạp tool có SHA-256 mô tả khớp bản đã duyệt. Mọi lời gọi ghi audit (`runtime/audit.sqlite3`) và trace (`runtime/traces/mcp/`); `submit_item` chỉ ghi vào hàng chờ `runtime/mcp/pending-items.jsonl`, không ghi vào `data/bank/`. Chỉ UC-03 dùng host, và chỉ khi `BANK_VIA_MCP=1` (`agent/service.py`); mặc định đọc file như cũ. Chi tiết: [`uc11-mcp-bank.md`](uc11-mcp-bank.md); bảng phân quyền Tool và kiểm soát an toàn toàn hệ thống: [`safety-checklist.md`](safety-checklist.md).
+
+## Ghi âm câu trả lời Speaking (tuỳ chọn)
+
+`POST /api/speech/transcribe` (`api/speech_routes.py`, chỉ học viên đã đăng nhập) nhận âm thanh thô, đọc vào bộ nhớ dưới giới hạn `ASR_MAX_AUDIO_BYTES`, chuyển tiếp một lần tới `{ASR_BASE_URL}/asr/v1/audio/transcriptions` (`agent/speech_transcribe.py`, cấu hình `AsrSettings` trong `agent/config.py`, model `whisper-1`) rồi bỏ; âm thanh và transcript không ghi đĩa, không vào log hay trace. Chỉ HTTPS tới `llm.uit.edu.vn` hoặc `llm.anlanh.space`. Kết quả chỉ là text điền vào ô trả lời (nút `web/src/components/voice-record-button.tsx`, có ở Speaking của UC-01, UC-03 và UC-09); từ đó đi cùng đường chấm như câu gõ tay nên Pronunciation vẫn là `not_assessed`.
+
+## Bảng vận hành (giáo viên)
+
+`GET /api/dashboard` (`api/dashboard_routes.py`, chỉ giáo viên) gọi `build_dashboard` trong `agent/observability.py`, tính chỉ đọc từ dữ liệu app đã ghi: trace JSONL (số lần chạy và tỉ lệ thành công, token, độ trễ p50/p95, lỗi tool hay gặp), nhật ký truy cập (số lần bị từ chối) và sổ điểm (bài chờ duyệt). Chỉ dùng metadata, không có văn bản của người học. Giao diện: mục **Vận hành** trong `web-v2` (`web/src/components/dashboard/OpsDashboard.tsx`).
 
 ## Đăng nhập và phân quyền
 
