@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { UserRound } from 'lucide-react';
 import type { PlacementItem, PlacementState } from '../../types/placement';
+import { VoiceRecordButton } from '../voice-record-button';
 
 interface Props {
   /** null once every question was answered or skipped and only the submit is left. */
@@ -67,7 +68,10 @@ export const SpeakingTextTurn: React.FC<Props> = ({ item, step, value, disabled,
         aria-label="Câu trả lời Speaking (dạng văn bản)"
         onChange={(e) => onChange(e.target.value)}
       />
-      <p className="uc01-hint">Phần này trả lời bằng văn bản, không cần micro. Nhấn Enter để xuống dòng.</p>
+      <VoiceRecordButton key={item.item_id} value={value} onChange={onChange} maxChars={MAX_CHARS} disabled={disabled} />
+      <p className="uc01-hint">
+        Bạn có thể gõ hoặc ghi âm câu trả lời (micro là tùy chọn, phát âm không được chấm). Nhấn Enter để xuống dòng.
+      </p>
     </div>
   );
 };

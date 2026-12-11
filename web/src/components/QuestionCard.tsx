@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Volume2, VolumeX, Eye, EyeOff, PenTool, Send } from 'lucide-react';
 import { TTSService } from '../services/ttsService';
 import { countWords } from '../services/sessionDownloads';
+import { VoiceRecordButton } from './voice-record-button';
 
 export const MAX_ANSWER_CHARS = 6000;
 
@@ -165,6 +166,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           }
           className="w-full p-3.5 bg-white border border-[#F3E3E3] focus:border-[#C73C78] disabled:opacity-60 rounded-xl text-sm text-[#45303F] placeholder:text-[#75606F]/70 focus:outline-none focus:ring-2 focus:ring-[#C73C78]/30 leading-relaxed transition-colors"
         />
+        <VoiceRecordButton key={question} value={draft} onChange={onDraftChange} maxChars={MAX_ANSWER_CHARS} disabled={disabled} />
       </div>
 
       <div className="flex items-center justify-between gap-3">

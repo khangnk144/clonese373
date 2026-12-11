@@ -18,6 +18,7 @@ import { AnnotatedText as Annotated, type Mark } from "../mock/AnnotatedText";
 import { QuestionGroupView } from "../mock-questions/QuestionGroupView";
 import type { QuestionGroup } from "../mock-questions/types";
 import { PippiMascot } from "../PippiMascot";
+import { VoiceRecordButton } from "../voice-record-button";
 import { WritingDiagramFigure } from "../writing/WritingDiagramFigure";
 import type { WritingFigureData } from "../../types/writing";
 import { ListeningTrack, audioKey } from "./ListeningTrack";
@@ -814,19 +815,35 @@ export function UC09LongMockTest({ onNavigateHome }: { onNavigateHome?: () => vo
                           onBlur={() => void save().catch(() => {})}
                         />
                       ) : (
-                        <textarea
-                          aria-label="Câu trả lời"
-                          value={s.answers[i] || ""}
-                          onChange={(e) =>
-                            update({
-                              answers: {
-                                ...current.current!.answers,
-                                [i]: e.target.value,
-                              },
-                            })
-                          }
-                          onBlur={() => void save().catch(() => {})}
-                        />
+                        <>
+                          <textarea
+                            aria-label="Câu trả lời"
+                            value={s.answers[i] || ""}
+                            onChange={(e) =>
+                              update({
+                                answers: {
+                                  ...current.current!.answers,
+                                  [i]: e.target.value,
+                                },
+                              })
+                            }
+                            onBlur={() => void save().catch(() => {})}
+                          />
+                          {s.skill === "speaking" && (
+                            <VoiceRecordButton
+                              key={s.skill + i}
+                              value={s.answers[i] || ""}
+                              maxChars={6000}
+                              onChange={(text) => {
+                                update({
+                                  cursor: i,
+                                  answers: { ...current.current!.answers, [i]: text },
+                                });
+                                void save().catch(() => {});
+                              }}
+                            />
+                          )}
+                        </>
                       )}
                     </fieldset>
                   </div>

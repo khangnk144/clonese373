@@ -158,4 +158,12 @@ export const api = {
   sessionLexisCandidates: (k: string) =>
     request<LexisCandidates>(`/api/sessions/${key(k)}/lexis-candidates`),
   writingTrace: (id: string) => request<TraceEvent[]>(`/api/writing/attempts/${key(id)}/trace`),
+
+  // Optional voice answer: the raw recording is the body; the server forwards it and keeps nothing.
+  transcribeSpeech: (audio: Blob) =>
+    request<{ text: string }>('/api/speech/transcribe', {
+      method: 'POST',
+      headers: { 'Content-Type': audio.type || 'audio/webm' },
+      body: audio,
+    }),
 };

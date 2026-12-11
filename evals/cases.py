@@ -10,6 +10,7 @@ from evals.fixtures import (
     complete_session,
     make_service,
 )
+from evals.mcp_cases import MCP_CASES
 from evals.mock_cases import MOCK_CASES
 from evals.panel_cases import PANEL_CASES
 from evals.placement_attack_cases import PLACEMENT_ATTACK_CASES
@@ -229,3 +230,4 @@ CASES += MOCK_CASES
 CASES += PANEL_CASES
 CASES += attack_eval_cases()
 CASES += REPORT_CASES
+CASES += MCP_CASES
