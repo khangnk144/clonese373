@@ -1,6 +1,6 @@
 # So sánh hồi quy offline: 7856845 và nhánh hiện tại (11/12/2026)
 
-Đây là bản so sánh thật đầu tiên cho cả tập `evals.run --all` (đề mục 6.3), do `python -m evals.compare` sinh ra. Phần "Kết quả" bên dưới là đầu ra nguyên văn của công cụ; phần này giải thích bối cảnh.
+Đây là bản so sánh thật đầu tiên cho cả tập `evals.run --all`, do `python -m evals.compare` sinh ra. Phần "Kết quả" bên dưới là đầu ra nguyên văn của công cụ; phần này giải thích bối cảnh.
 
 ## Hai lần chạy
 

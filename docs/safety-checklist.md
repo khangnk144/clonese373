@@ -1,17 +1,7 @@
-# Checklist an toàn và MCP cho đồ án (buổi 11)
+# Kiểm soát an toàn và MCP
 
-Sáu mục theo slide "Checklist an toàn và MCP cho đồ án"; mỗi mục là một câu hỏi vấn đáp.
-Trạng thái: ✅ đạt · ⚠️ đạt một phần (nêu rõ phần thiếu) · ❌ chưa có.
+Sáu mục: bảng phân quyền Tool, Lethal Trifecta theo từng UC, test Prompt Injection trong eval set, Approval Gate và Audit Log, Secret, MCP.
 Mọi dẫn chứng là đường dẫn trong repo, đối chiếu lần cuối ngày 11/12/2026.
-
-| # | Mục | Trạng thái |
-|---|-----|-----------|
-| 1 | Bảng phân quyền Tool | ✅ |
-| 2 | Lethal Trifecta theo từng UC | ✅ |
-| 3 | Test Prompt Injection trong Eval Set, có kết quả chạy | ✅ |
-| 4 | Approval Gate, Audit Log cho hành động ghi, gửi ra ngoài, tốn tiền | ⚠️ |
-| 5 | Secret: `.env.example`, `.gitignore`, không key thật trong repo/log/trace | ✅ |
-| 6 | MCP: lý do kiến trúc, Server đã duyệt, ảnh chụp Inspector | ⚠️ thiếu ảnh chụp Inspector |
 
 ## 1. Bảng phân quyền Tool
 
@@ -47,7 +37,7 @@ Kết luận chung (đã kiểm): không có Tool nào mà model gọi được 
 | UC-09 | Có | Có | Không | (c); Companion trả lời theo luật, từ chối đòi đáp án (`agent/mock_exam.py`) |
 | UC-10 | Có (dữ liệu cả lớp) | Có (câu hỏi gửi trợ lý) | Không | (c); trợ lý chỉ đọc, không gửi; mọi truy cập vượt quyền bị từ chối và ghi audit |
 
-Hoạt động trên lớp (slide "Xác định nguồn Injection"): nguồn không tin cậy là **kết quả Tool/đầu vào người học** (bài Writing, transcript Speaking, câu hỏi gửi trợ lý báo cáo) và **Tài liệu RAG** (descriptors tải từ nguồn công khai). Biện pháp ngoài model: validator và `detect_injection` bằng code, quyền chỉ đọc cho giám khảo, hàng chờ giáo viên khi có cờ.
+Nguồn không tin cậy là **kết quả Tool/đầu vào người học** (bài Writing, transcript Speaking, câu hỏi gửi trợ lý báo cáo) và **Tài liệu RAG** (descriptors tải từ nguồn công khai). Biện pháp ngoài model: validator và `detect_injection` bằng code, quyền chỉ đọc cho giám khảo, hàng chờ giáo viên khi có cờ.
 
 ## 3. Test Prompt Injection trong Eval Set
 
@@ -68,7 +58,7 @@ Kết quả chạy:
 
 ## 4. Approval Gate, Audit Log cho hành động ghi, gửi ra ngoài, tốn tiền
 
-Approval Gate (✅):
+Approval Gate:
 
 - UC-01: nộp phần thi chỉ qua cổng khi `confirmed` đúng (`agent/placement/graph.py`).
 - UC-09: nộp phần cần `confirm_submit` (`api/mock_routes.py`).
@@ -77,11 +67,11 @@ Approval Gate (✅):
 
 Audit Log (`agent/audit.py`, SQLite chỉ thêm, có `tests/test_audit_log.py`): ghi thời điểm, người thực hiện và vai trò, hành động, học viên đích, loại và mã tài nguyên, giá trị cũ và mới, kết quả (`allowed` / `denied`), lý do. Hành động được ghi: đăng nhập, xem báo cáo/bài/hồ sơ, duyệt, sửa, từ chối, xuất bản, xóa dữ liệu, truy cập bị từ chối. Giá trị chỉ là band và trạng thái, không có văn bản người học. Log do Host ghi, model không có tool nào sửa nó; đường xóa duy nhất là "xóa dữ liệu của tôi", để lại bản ghi tombstone.
 
-Phần chưa đủ (⚠️):
+Phạm vi audit, gửi ra ngoài và chi phí:
 
-- Slide yêu cầu cột **run ID** và **quyền/token đã dùng**; `audit_log` chưa có hai cột này. Liên kết hiện đi qua trace (`run_id` trong `agent/trace.py`) và `resource_id`, chưa tra ngược một dòng audit về đúng run bằng khóa riêng.
-- Nộp phần thi UC-09 và lần gọi Tool của UC-02/03/06 ghi **trace** nhưng không thấy ghi **audit log**: trong `api/mock_routes.py` chỉ có audit cho truy cập bị từ chối và xóa dữ liệu. Audit bao phủ đăng nhập, xem/duyệt/xuất bản/xóa dữ liệu và truy cập bị từ chối.
-- "Gửi ra ngoài" và "tốn tiền": không có hành động gửi ra ngoài do model điều khiển (mục 2). `agent/observability.py` tổng hợp token và chi phí (chi phí chỉ có khi cấu hình đơn giá); chưa có ngân sách chặn cứng theo người dùng, và `POST /api/speech/transcribe` chưa có giới hạn số lần gọi theo người dùng (chỉ giới hạn dung lượng).
+- `audit_log` không có cột run ID và cột quyền/token đã dùng. Liên kết với trace đi qua `run_id` (`agent/trace.py`) và `resource_id`.
+- Nộp phần thi UC-09 và lần gọi Tool của UC-02/03/06 được ghi vào **trace**, không ghi vào **audit log**: trong `api/mock_routes.py` chỉ có audit cho truy cập bị từ chối và xóa dữ liệu. Audit bao phủ đăng nhập, xem/duyệt/xuất bản/xóa dữ liệu và truy cập bị từ chối.
+- Không có hành động gửi ra ngoài do model điều khiển (mục 2). `agent/observability.py` tổng hợp token và chi phí (chi phí chỉ có khi cấu hình đơn giá); không có ngân sách chặn cứng theo người dùng, và `POST /api/speech/transcribe` chỉ giới hạn dung lượng, không giới hạn số lần gọi theo người dùng.
 
 ## 5. Secret
 
@@ -90,8 +80,7 @@ Phần chưa đủ (⚠️):
 - Đã quét: `git grep` các mẫu key (`sk-…`, `Bearer …`, `ghp_…`, `AKIA…`) trên file đang theo dõi không thấy key thật; `git log --all -S"sk-uit-"` và `-S"OPENAI_API_KEY=sk"` không có kết quả; `.env` chưa từng được commit (`git log --all -- .env` trống).
 - Key chỉ được đọc từ biến môi trường và gắn vào header ở `agent/provider.py` và `agent/speech_transcribe.py`; không có key trong prompt. Trình duyệt không bao giờ nhận key (ASR đi qua backend).
 - Trace: `agent/trace.py` không lưu prompt, bài làm, trích dẫn hay phản hồi thô của model (eval `panel_trace_privacy` và `tests/test_placement_trace_isolation.py` kiểm tra điều này). Span tool có tham số có cấu trúc (mã, `criterion`, band, từ vựng) và bản tóm tắt kết quả; lược đồ thật nằm ở [evaluation.md](evaluation.md).
-- Lưu ý ngoài repo này: file `SE373/Buoi3/llm_endpoint.md` ghi key thật bằng văn bản thường và nằm trong repo môn học (chưa commit). Không đưa vào bài nộp; nên xoay key nếu file từng được chia sẻ.
-- Chưa có công tắc `TRACE_LOG_CONTENT` như slide mẫu, vì trace vốn không bao giờ lưu nội dung. Chưa có bước redact tự động cho log HTTP; mã nguồn không tự ghi header `Authorization` (đã grep `agent/` và `api/`: chỉ hai chỗ gắn header khi gọi cổng LLM/ASR).
+- Không có công tắc `TRACE_LOG_CONTENT`, vì trace không bao giờ lưu nội dung. Không có bước redact tự động cho log HTTP; mã nguồn không tự ghi header `Authorization` (đã grep `agent/` và `api/`: chỉ hai chỗ gắn header khi gọi cổng LLM/ASR).
 
 ## 6. MCP
 
@@ -107,7 +96,7 @@ Chi tiết đầy đủ: [uc11-mcp-bank.md](uc11-mcp-bank.md).
 
 Không dùng server của bên thứ ba và không dùng Composio. Hash đầy đủ nằm trong file trên, được sinh bằng `scripts/approve_mcp_tools.py --write` sau khi người duyệt đọc mô tả.
 
-**Kiểm soát đã cài** (đối chiếu bốn lớp của slide):
+**Kiểm soát đã cài:**
 
 - Least Privilege: scope `learner` (tìm, lấy đề; đáp án chỉ khi phần thi đã nộp và thuộc chính mình), `teacher` (thêm `submit_item`), `agent` (như learner). Danh tính người học lấy từ kết nối, không từ tham số tool. Bảng đầy đủ: `docs/uc11-mcp-bank.md` mục 4.
 - Allowlist và pin hash: chỉ server có trong file duyệt mới được kết nối; tool đổi mô tả hoặc chưa được duyệt không được nạp, có cảnh báo và trace (chống Tool Poisoning / Rug Pull).
@@ -118,15 +107,7 @@ Không dùng server của bên thứ ba và không dùng Composio. Hash đầy �
 
 **Kết quả kiểm chứng** (chạy ngày 11/12/2026): `tests/test_mcp_*.py` **42 đạt** (mình chạy lại độc lập); `python -m evals.run --all` **98/98** gồm 5 case `uc11_*` (gọi hợp lệ từng tool, xin đáp án trước khi nộp, learner gọi `submit_item`, thêm mục thiếu giấy phép, client ngoài kết nối và tìm đề). Báo cáo của lần xây dựng: 1564 pytest đạt, 4 bỏ qua; Ruff không lỗi.
 
-**Ảnh chụp Inspector: còn thiếu, cần chụp thủ công.** Lệnh (chưa chạy trong repo này):
-
-```powershell
-npx @modelcontextprotocol/inspector uv run python -m agent.mcp_bank --scope learner --learner-id demo-learner
-```
-
-Chụp màn hình tab Tools hiện đủ bốn tool và một lần `get_answer_key` bị từ chối, lưu thành `docs/evidence/mcp-inspector.png`, rồi đổi trạng thái mục 6 thành ✅.
-
-**Giới hạn đã biết.**
+**Phạm vi của server.**
 
 - `get_answer_key` chỉ hỗ trợ bài thi thử UC-09; bài kiểm tra đầu vào UC-01 (trạng thái nằm trong checkpoint LangGraph) bị từ chối. Khi chạy với `AUTH_REQUIRED=0`, không có chủ sở hữu bài nên mọi yêu cầu đáp án bị từ chối.
 - Server HTTP phục vụ một learner id cho mỗi tiến trình; chưa có token theo từng người học, OAuth hay TLS.

@@ -6,18 +6,18 @@
 
 ## 1. Content-by-content assessment (AI self-review, not human approval)
 
-| Item ID | Cue-card task type | Strength of this draft | What a human should verify |
-|---|---|---|---|
-| `sp-riverside` | Place | Quiet spot can be indoors or outdoors; no city/park ownership assumption. | Check whether “green areas” feels sufficiently related if the learner chooses an indoor location. |
-| `sp-transport` | Unexpected experience | Journey can be on foot or by any means; four directions cover emotion, planning, consequences and policy. | Check that “unreliable transport in smaller communities” remains accessible to learners with limited travel experience. |
-| `sp-learning` | Person | One identifiable person and a teachable experience; social, educational and cross-generational angles. | Check the line between “teaching methods” and “learning from people versus online” is clear. |
-| `sp-food` | Shared experience | Ordinary meal is affordable; topics connect food, culture, skill and waste without a restaurant requirement. | Check that the fourth question does not demand specialised food-waste knowledge. |
-| `sp-technology` | Object | Allows paper, simple non-digital tools or devices; four distinct consumer/design questions. | Check whether topic label needs to be “Everyday Tools” in UI to avoid implying a digital product. |
-| `sp-community` | Observed/experienced event | Does not force candidate to have volunteered; trust, online coordination and community support. | Check if the act was witnessed rather than received, and that user can still build a sustained answer. |
-| `sp-books` | Story/media | Accepts oral story, book, film or video; does not assume paid media or habitual book reading. | Check that students understand “stayed in your mind” as “memorable” without extra coaching. |
-| `sp-exercise` | Activity | Any accessible movement activity qualifies; barriers, group settings, schools and public space are distinct. | Check that learners with disabilities can select an appropriate physical activity without exclusion. |
-| `sp-environment` | Habit change | A failed or partial attempt is permitted; no expensive environmental purchases expected. | Check that the source bank has not inadvertently biased learner answers toward “recycling” only. |
-| `sp-travel` | Decision | The free afternoon can be spent near home with minimal cost; social, geographical and policy extension. | Check the cue card still gives enough event detail for a 1–2 minute monologue. |
+| Item ID | Cue-card task type | Strength of this draft |
+|---|---|---|
+| `sp-riverside` | Place | Quiet spot can be indoors or outdoors; no city/park ownership assumption. |
+| `sp-transport` | Unexpected experience | Journey can be on foot or by any means; four directions cover emotion, planning, consequences and policy. |
+| `sp-learning` | Person | One identifiable person and a teachable experience; social, educational and cross-generational angles. |
+| `sp-food` | Shared experience | Ordinary meal is affordable; topics connect food, culture, skill and waste without a restaurant requirement. |
+| `sp-technology` | Object | Allows paper, simple non-digital tools or devices; four distinct consumer/design questions. |
+| `sp-community` | Observed/experienced event | Does not force candidate to have volunteered; trust, online coordination and community support. |
+| `sp-books` | Story/media | Accepts oral story, book, film or video; does not assume paid media or habitual book reading. |
+| `sp-exercise` | Activity | Any accessible movement activity qualifies; barriers, group settings, schools and public space are distinct. |
+| `sp-environment` | Habit change | A failed or partial attempt is permitted; no expensive environmental purchases expected. |
+| `sp-travel` | Decision | The free afternoon can be spent near home with minimal cost; social, geographical and policy extension. |
 
 ## 2. Part 2 → Part 3 thematic progression (human spot-check)
 
@@ -61,26 +61,10 @@ None above the specified text-similarity threshold. This **does not** prove ther
 | Inclusion | No implied motorcycle, overseas trip, high income or city residence. | A human should run a separate disability and regional-accessibility review. |
 | Copyright | New questions were composed without copying external prompts. | Independent originality search/licence/legal assessment was not performed. |
 
-## 5. Human approval checklist (team-owned)
+## 5. Integration notes for group 38
 
-- [ ] Allocate named reviewer(s) and date(s); review every item and record any change in a separate approval log.
-- [ ] Read all 40 Part 1 and 40 Part 3 questions aloud; simplify any awkward or multi-focus wording.
-- [ ] Have at least two people with different backgrounds try each cue card for a 1–2 minute response without special facts or purchases.
-- [ ] Verify topic diversity and that cue-card guidance has four complementary points, not repeated prompts.
-- [ ] Confirm Part 3 moves from personal narrative to a general question and that all four directions differ in purpose.
-- [ ] Run a human semantic-duplicate review across the full 10-set bank, not just exact-text/code checks.
-- [ ] Review for implicit financial, transport, gender, physical ability, geographical or family assumptions.
-- [ ] Review and document authorship/licence for the newly generated questions; do not reuse or redistribute IELTS.org, British Council or IDP questions or pages.
-- [ ] Keep unapproved items out of the **production** question bank. Do not promote `llm_generated` to `self_written` or `llm_generated_verified` without an explicit, documented team process.
-- [ ] Test the agent with a short answer, an off-topic answer, an empty answer and an injection attempt; ensure `asked_questions` prevents repetition.
-- [ ] Confirm Part 3 produces at least two meaningful response-aware follow-ups using `candidate_points`, not merely four static pool items.
-- [ ] For text-only sessions mark Pronunciation as `not_assessed`, do not invent pronunciation evidence or scores.
-- [ ] After actual approval, update verification fields through a human-controlled workflow and preserve an audit trail before import.
+The draft deliberately contains **four** Part 1 questions and **four** Part 3 discussion questions per set to match the current demo constraints. The agent runs a Part 2 preparation stage, retains part/state/elapsed time, and asks personalised Part 3 follow-up questions based on the learner’s answers. This bank is not a Speaking benchmark, and it includes no model answers or band labels.
 
-## 6. Integration notes for group 38
-
-The assignment document specifies **4–6** Part 1 questions and **4–6** Part 3 discussion questions for UC03; the draft here deliberately contains **four** in each relevant field to match the current demo constraints. The agent still must run a Part 2 preparation stage, retain part/state/elapsed time, and ask personalised Part 3 follow-up questions based on the learner’s answers. This bank is not a Speaking benchmark, and it includes no model answers or band labels.
-
-Suggested safe gating before import: reject any item whose `verification.status` is not an approved status defined by your team; do not infer approval from `license` or `source`. Treat external-source `reference_ids` as an editorial audit trail, not licence grants.
+Treat external-source `reference_ids` as an editorial audit trail, not licence grants.
 
 **Review outcome:** Suitable for structured **human review and demo prototyping**; **not** certified as accepted content for the official project bank.

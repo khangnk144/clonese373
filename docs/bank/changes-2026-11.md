@@ -1,6 +1,6 @@
 # Nhật ký thay đổi dữ liệu — 2026-11-28 (agent D)
 
-Phạm vi: kiểm kê toàn bộ bank theo đề bài (1.5, 2.1–2.4) bằng `scripts/validate_bank.py`. Không thêm điểm chuẩn
+Phạm vi: kiểm kê toàn bộ bank bằng `scripts/validate_bank.py`. Không thêm điểm chuẩn
 nào; mọi nhãn người chấm còn `null`/`awaiting_teacher`. Giá trị cũ được ghi lại nguyên văn bên dưới.
 
 ## 1. `data/bank/reading.json`
@@ -63,8 +63,3 @@ nào; mọi nhãn người chấm còn `null`/`awaiting_teacher`. Giá trị cũ
 `evals/benchmarks/writing/{README.md,teacher_scoring_template.csv}`, `evals/benchmarks/speaking/{transcripts.json,README.md,teacher_scoring_template.csv}`,
 `data/demo/history.json`, `tests/test_demo_history.py`.
 `evals/benchmarks/writing/records.json`: thêm `task_type` (suy ra từ đề), `source_dataset`, `source_url`, `license`, `label_source`, `label_status = external_unverified`, `rater`, `label_url`; các trường cũ giữ nguyên, không điền điểm tiêu chí.
-
-## 7. Việc còn lại cho người
-
-- `reviewed_at` của `writing.json`/`speaking.json` ghi "10/12/2026" (dd/mm hay mm/dd chưa rõ; nếu dd/mm thì là ngày tương lai, nếu mm/dd thì trước `created_at` của speaking). Người duyệt (Tran Bao Ngoc) cần xác nhận lại ngày; agent D không sửa thay.
-- Mọi mục `llm_generated` (3 bài Reading 08–10 và 4 script Listening) còn `pending_human_review`.

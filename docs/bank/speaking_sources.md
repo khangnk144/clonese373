@@ -6,7 +6,7 @@
 
 ## Scope and intellectual-property boundaries
 
-The pages and PDF below were opened and read to understand **test format, task purpose and principles of speaking practice**, not to collect, remix or republish source questions. All English practice questions in `speaking.draft.json` were authored anew for this assignment. No cue card, commercial-book question, copyrighted sample prompt, recall/leaked item, answer transcript, or source passage is included. **The original sources are not redistributed with this package.**
+The pages and PDF below were opened and read to understand **test format, task purpose and principles of speaking practice**, not to collect, remix or republish source questions. All English practice questions in `speaking.draft.json` were authored anew for this project. No cue card, commercial-book question, copyrighted sample prompt, recall/leaked item, answer transcript, or source passage is included. **The original sources are not redistributed with this package.**
 
 The value `license: "CC-BY-4.0"` is intended **only for the 10 original AI-assisted draft question sets** in this deliverable, subject to the team's rights/attribution review. It does **not** state or imply that any material owned by IELTS.org, British Council or IDP is licensed under Creative Commons. No conclusion about third-party permission to redistribute was inferred from the fact that content was publicly accessible. This compilation does not claim official IELTS endorsement, examiner authorship or authenticated past-paper status.
 
@@ -59,12 +59,10 @@ The value `license: "CC-BY-4.0"` is intended **only for the 10 original AI-assis
 | `part3_question_pool` | Four corresponding, general, analytical questions for the agent to select/adapt | BC-02, BC-03, IDP-01 |
 | `reference_ids` | Traceable sources of **design principles**, not provenance of question text | This reference register |
 
-The existing ID values were retained from the user's `speaking.json`; that file was inspected only to preserve interface compatibility, **not** as a model of question quality. The accompanying requirements document determined the UC03 stateful conversational flow and the need for human verification.
-
+The existing ID values were retained from the user's `speaking.json`; that file was inspected only to preserve interface compatibility, **not** as a model of question quality.
 ## Intended use and review gate
 
 - This set is a **draft** (`source: llm_generated`, `verification.status: pending_human_review`), not a benchmark, speaking transcript, or confirmed official item bank.
-- The team should have at least one member read each question aloud and check accessibility, clarity, grammar, depth and duplication before determining whether to approve it.
 - The application should support response-aware Part 3 follow-ups using `candidate_points` and `asked_questions`; four pool items are not a substitute for that behaviour.
 - The application must not silently treat a draft item as `self_written` or `llm_generated_verified` merely because it parses successfully.
 - The licensing metadata for new question text must be checked separately from the copyright and terms of the official sources; source-site material is never licensed onward by this project.

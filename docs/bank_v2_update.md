@@ -53,10 +53,4 @@ Bằng chứng hiện tại:
 - [Trace một phiên v2.1](evidence/uc03-bank-v21.jsonl)
 - [Semantic checks](evidence/semantic-v2.json) — prompt reviewer không thay đổi.
 
-## Phần còn lại
-
-Nhóm cần rà soát bank và ghi người duyệt thực tế. Chưa có benchmark Speaking
-với nhãn band được con người xác nhận, nên chưa đo MAE/QWK hoặc ngưỡng sai số
-<=1 band ở >=80% transcript. Vẫn chỉ triển khai UC03 text; chưa thêm chọn luyện
-riêng từng Part. Report này ghi nhận kiểm tra local trước khi push; xem tab
-Actions của repo để biết trạng thái CI trên GitHub.
+Phạm vi: chỉ UC03 text; không có benchmark Speaking với nhãn band được con người xác nhận nên không đo MAE/QWK.

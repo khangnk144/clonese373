@@ -4,7 +4,7 @@
 cần đăng nhập, trừ các route mở được liệt kê ở mục "Route mở và khách" bên dưới. Toàn bộ tài khoản demo trong repo là
 **người hư cấu** (`simulated: true`), không có dữ liệu người thật.
 
-## Bảng quyền (theo bảng UC-10 của đề bài)
+## Bảng quyền
 
 | Vai trò | Được phép | Không được phép |
 |---|---|---|

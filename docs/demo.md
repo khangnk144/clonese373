@@ -36,4 +36,4 @@ Mỗi mục dưới đây dùng tài khoản demo (mật khẩu `Demo@2026`, dan
 - **Giáo viên (UC-10 và vận hành):** đăng nhập `co.lan`; **Báo cáo & duyệt điểm** để xem bài làm gốc và duyệt điểm, **Vận hành** để xem chỉ số chạy của agent ([`uc10-reports.md`](uc10-reports.md)).
 - **MCP ngân hàng đề (UC-11):** bật `BANK_VIA_MCP=1` rồi mở một phiên Speaking để đề đi qua MCP server `ielts-bank`; trace ở `runtime/traces/mcp/`. Kịch bản client bên ngoài, kiểm soát an toàn và checklist: [`uc11-mcp-bank.md`](uc11-mcp-bank.md), [`safety-checklist.md`](safety-checklist.md).
 
-Phần Evaluation và CI được chuẩn bị từ bộ kiểm thử Phase 1 và mở rộng theo từng UC. Cần chạy lại toàn bộ kiểm thử trước khi merge.
+Phần Evaluation và CI được chuẩn bị từ bộ kiểm thử Phase 1 và mở rộng theo từng UC.

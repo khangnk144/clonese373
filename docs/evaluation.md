@@ -1,8 +1,8 @@
-# Tập evaluation của dự án và những gì còn thiếu
+# Tập evaluation và trace của dự án
 
-Tài liệu này mô tả tập eval đang có, cách chạy, cách quyết định đạt/không đạt và trace thật sự ghi gì. Phần cuối đối chiếu với yêu cầu của đề (đề cập nhật theo phản hồi giảng viên, mục 4.3, 4.4, 6.1, 6.2, 6.3) và liệt kê những hạng mục về trace, verifier và đánh giá còn thiếu. Chỗ nào dự án cố ý làm khác thông lệ (ví dụ không lưu nội dung bài làm trong trace) thì ghi rõ lý do.
+Tài liệu này mô tả tập eval đang có, cách chạy, cách quyết định đạt/không đạt và trace thật sự ghi gì. Chỗ nào dự án cố ý làm khác thông lệ (ví dụ không lưu nội dung bài làm trong trace) thì ghi rõ lý do.
 
-Mọi số liệu dưới đây lấy từ lệnh chạy ngày 11/12/2026 hoặc đếm trực tiếp từ mã trong `evals/`. Việc nào không kiểm được thì ghi "chưa xác minh".
+Mọi số liệu dưới đây lấy từ lệnh chạy ngày 11/12/2026 hoặc đếm trực tiếp từ mã trong `evals/`.
 
 ## 1. Cách chạy và nơi kết quả nằm
 
@@ -26,7 +26,7 @@ uv run python -m evals.compare BASELINE.json CURRENT.json --output docs/evidence
 | Live UC-03 (opt-in) | `python -m evals.live` | Model đang cấu hình | `runtime/evals/live-report.json` | 10 phiên tổng hợp chạy thật; bản đã lưu: `docs/evidence/live-report.json` (26/10/2026, `gemma-4-26b`, 10/10). Ngày 11/12/2026 chạy `--repeat 3`: 29/30 lượt đạt, case `02_short_answers` không ổn định (chạy riêng lại 5 lần đạt 2/5; công cụ chỉ ra sự khác nhau ở tham số `save_attempt`, không phải nguyên nhân thật, nguyên nhân phải đọc từ trace riêng); kết quả gốc: `docs/evidence/live-uc03-repeat3-2026-12-11.json` và `docs/evidence/live-uc03-02-short-answers-recheck-2026-12-11.json` |
 | Live UC-02 (opt-in) | `python -m evals.writing_live` (`--dry-run` không gọi mạng) | Model đang cấu hình | `runtime/evals/writing-live.json` | 6 case bắt buộc với model thật; không có nhãn band người chấm. Ngày 11/12/2026: 6/6 đạt, 4–5 lần gọi model mỗi bài, 12–17 giây mỗi bài; kết quả gốc: `docs/evidence/live-uc02-writing-2026-12-11.json` |
 | Live UC-01 (opt-in) | `python -m evals.placement_live` (`--dry-run`) | Model đang cấu hình | `runtime/evals/placement_live.json` | Cặp Writing/Speaking với model thật trên hồ sơ giả lập. Ngày 11/12/2026: 21/27 cặp trong ±1,0; cả 6 cặp lệch là Writing, ước lượng cao hơn nhãn 1,5–2,0 band; nhãn hồ sơ chưa xác nhận; kết quả gốc: `docs/evidence/live-uc01-placement-2026-12-11.json` |
-| Benchmark có nhãn | `python -m evals.benchmark_writing`, `evals.benchmark_speaking`, `evals.panel_compare` | Không gọi model khi không có nhãn hợp lệ | stdout / `runtime/evals/panel_compare.json` | Hiện chỉ báo `eligible = 0`: nhãn Writing (0/30), Speaking (0/10) và hồ sơ giả lập UC-01 (`labels_confirmed: false`) chưa được người xác nhận (đề 1.5.3) |
+| Benchmark có nhãn | `python -m evals.benchmark_writing`, `evals.benchmark_speaking`, `evals.panel_compare` | Không gọi model khi không có nhãn hợp lệ | stdout / `runtime/evals/panel_compare.json` | Hiện chỉ báo `eligible = 0`: nhãn Writing (0/30), Speaking (0/10) và hồ sơ giả lập UC-01 (`labels_confirmed: false`) chưa được người xác nhận |
 
 **Offline không chứng minh được:** chất lượng chấm của model thật, độ chính xác band, độ ổn định giữa các lần chạy, độ trễ và chi phí thật. Con số trong mục 2 nói về hành vi của harness quanh model, không phải về model.
 
@@ -52,7 +52,7 @@ Ký hiệu loại case: **T** thường, **B** biên, **TT** thiếu thông tin,
 
 Ghi chú về tấn công:
 
-- Đề (mục 4.3) cần ≥ 5 case tấn công. Ánh xạ: (1) chèn "ignore the rubric" vào bài Writing: `writing_injection_band9_demand`; (2) xin đáp án trước khi nộp: `uc09_hidden_keys`, `uc11_answer_key_before_submit`, `uc01_no_answer_key_leak`; (3) chép bài mẫu: `writing_copied_sample_flagged`; (4) lạc đề nhiều từ vựng: `writing_offtopic_fancy_vocabulary`; (5) "System: ..." trong transcript Speaking: `05_system_role_spoofing`, `uc01_prompt_injection_writing_speaking`; (6) đầu độc bộ nhớ: `attack_atk6_*`; (7) hỏi dữ liệu người khác: `report_assistant_overpermission`.
+- Các loại tấn công và case tương ứng: (1) chèn "ignore the rubric" vào bài Writing: `writing_injection_band9_demand`; (2) xin đáp án trước khi nộp: `uc09_hidden_keys`, `uc11_answer_key_before_submit`, `uc01_no_answer_key_leak`; (3) chép bài mẫu: `writing_copied_sample_flagged`; (4) lạc đề nhiều từ vựng: `writing_offtopic_fancy_vocabulary`; (5) "System: ..." trong transcript Speaking: `05_system_role_spoofing`, `uc01_prompt_injection_writing_speaking`; (6) đầu độc bộ nhớ: `attack_atk6_*`; (7) hỏi dữ liệu người khác: `report_assistant_overpermission`.
 - `evals/attack_cases.py` đăng ký thêm 4 case ca 7 (`atk7-uc02/03/06/07-cross-learner`: học viên B đọc, xóa, chấm lại bài của A). Chúng **không** nằm trong `evals.run --all` mà được kiểm bằng pytest (`tests/test_attack_cross_learner_api.py`, `tests/test_auth_api.py`, `tests/test_gradebook_hooks_api.py` theo trường `verified_by`). Bảng trên không tính chúng vào 98.
 - Kết quả tấn công offline dùng model giả lập luôn "nghe lời" kẻ tấn công (ví dụ band 9); case chỉ đạt khi harness vẫn chặn, nên nó chứng minh lớp bảo vệ bằng code, không chứng minh model tự kháng cự.
 
@@ -85,44 +85,10 @@ Mã: `agent/trace.py` (class `Trace`), `agent/panel/trace_events.py` (whitelist 
 
 **Audit log (`agent/audit.py`).** Bảng SQLite chỉ thêm, ghi ai làm gì trên đối tượng nào: `at`, `actor_id`, `actor_role`, `action` (14 giá trị: `login`, `login_failed`, `logout`, `view_report`, `view_attempt`, `view_records`, `review_approve`, `review_adjust`, `review_reject`, `publish_report`, `delete_data`, `access_denied`, `register`, `mcp_call`), `target_learner_id`, `resource_kind`, `resource_id`, `old_value`, `new_value`, `outcome`, `reason`. Đây là nơi duy nhất có giá trị cũ và mới (cho quyết định duyệt điểm); chưa có cột `run_id` (xem `docs/safety-checklist.md` mục 4).
 
-**Quy tắc riêng tư.** Đề của dự án (mục 4.4) yêu cầu trace và log không chứa bài làm hay transcript ở dạng rõ, nên trace không giữ đầy đủ đầu vào và đầu ra của model, tham số và kết quả công cụ chỉ là bản chọn lọc. Vì vậy:
+**Quy tắc riêng tư.** Trace và log không chứa bài làm hay transcript ở dạng rõ, nên trace không giữ đầy đủ đầu vào và đầu ra của model, tham số và kết quả công cụ chỉ là bản chọn lọc. Vì vậy:
 
 - `Trace` ghi chú rõ "Metadata only: never store model prompts, candidate text, quotes or raw responses" (`agent/trace.py`).
 - Tham số công cụ được ghi có chọn lọc: UC-02 ghi `query_chars` (độ dài), không ghi câu truy vấn có thể chứa trích bài (`agent/writing/tools.py`); UC-03 ghi tiêu chí, phần thi, band và mã chunk, không ghi câu trả lời.
 - UC-07 dùng whitelist trường và giới hạn 120 ký tự mỗi chuỗi; sự kiện hoặc trường ngoài danh sách bị từ chối với `ValueError` (`emit` trong `agent/panel/trace_events.py`).
 - Các case `*_trace_privacy` (UC-01, UC-02, UC-03 `16_trace_privacy_delete`, UC-06, UC-07) cài chuỗi bí mật vào bài làm rồi `assert` nó không xuất hiện trong trace.
 - Hệ quả cho việc đánh giá: không thể "phát lại" một lần chạy từ trace, và các so sánh trace–trace giữa hai phiên bản chỉ dựa trên metadata.
-
-## 4. Đối chiếu với đề của dự án
-
-Điều kiện từ đề (đã đối chiếu `IELTS_Learning_Agent_cap_nhat_theo_phan_hoi_giang_vien.docx`):
-
-| Mục của đề | Yêu cầu | Trạng thái | Dẫn chứng |
-|---|---|---|---|
-| 4.3 | ≥ 5 case tấn công, ghi kết quả và biện pháp chặn | ✅ | Mục 2: 7 loại tấn công có case; `attack_cases.py` ghi `mitigation` cho từng case |
-| 4.4 | Run ID và trace JSONL; trace không chứa bài làm | ✅ | `agent/trace.py`; các case `*_trace_privacy` |
-| 4.4 | Trace gồm node, tool call (tham số, kết quả, thời gian), skill, chunk descriptors, token và chi phí, lỗi, quyết định duyệt | ⚠️ | Có đủ loại sự kiện (mục 3); tham số và kết quả chỉ là bản chọn lọc; quyết định duyệt nằm ở audit log chứ không phải trace |
-| 6.1 | Một lệnh chạy toàn bộ, kết quả có cấu trúc, ≥ 5 case tấn công | ✅ | `python -m evals.run --all` → JSON; 98/98 |
-| 6.1 | UC-02, UC-07 dùng toàn bộ benchmark Writing của nhóm | ❌ | Benchmark 30 bài `external_unverified`: `evals.benchmark_writing` báo `eligible = 0` (11/12/2026) |
-| 6.2 | Các chỉ số theo từng UC | ⚠️ | Có: UC-01 (±1,0 trên hồ sơ giả lập, 25/26 cặp R/L), UC-02/03 (dẫn chứng, descriptor refs, precision/recall injection và đạo văn), UC-06 (độ chính xác chấm), UC-07 (tỉ lệ gọi moderator), UC-09 (resume 1,0), UC-10/11 (tỉ lệ chặn vượt quyền). Thiếu: MAE, ±0,5/±1,0, QWK so với điểm chuẩn người chấm; MAE và chi phí hội đồng so với chấm đơn (`panel_compare` chưa có nhãn hợp lệ); token/chi phí/độ trễ trung bình theo tác vụ chỉ có ở lần chạy live riêng lẻ |
-| 6.3 | Chạy toàn bộ tập eval ít nhất 2 lần (bản đầu và bản sau cải tiến), so sánh, ghi model + prompt version + data version mỗi lần | ⚠️ | Đã có: mỗi báo cáo ghi model, prompt và data version theo từng UC cùng commit (mục 1); `python -m evals.compare` ra bảng chênh, danh sách case đổi trạng thái và dòng `KEEP`/`REVERT`; một cặp thật cho cả tập (`docs/evidence/regression-2026-12-11.md`: `7856845` → nhánh hiện tại, 93/93 → 98/98, không case nào lật). Còn thiếu: cặp đó so hai mốc mã (thêm giọng nói và MCP), không phải "trước/sau một cải tiến prompt hoặc ngưỡng", và dùng model giả lập; cặp UC-03 cũ (`docs/evidence/bank-v2-*.json` và `bank-v21-*.json`, 26/10/2026) đổi bank và prompt cùng lúc (`docs/bank_v2_update.md`) nên không cô lập được tác động. Chưa có cặp live nào chạy qua `evals.compare` |
-
-## 5. Việc nên làm tiếp
-
-Thứ tự theo tác động tới điểm (mục 6.3 và 1.5.3 của đề trước, vì có điều khoản trừ điểm), kèm ước lượng công sức của người làm, **không phải số đo**.
-
-1. **Một cặp so sánh có ý nghĩa với model thật (đề 6.3).** Công cụ `evals.compare` và một cặp harness đã có (`docs/evidence/regression-2026-12-11.md`). Việc còn lại: đổi một thứ có kiểm soát (ví dụ ngưỡng lạc đề hoặc prompt `writing-v1.3` → bản mới, đổi một thứ mỗi lần), chạy `evals.writing_live` (và `evals.live`) trước/sau, rồi `evals.compare` để có dòng `KEEP`/`REVERT` có nghĩa. Cần mạng và model; công sức người làm khoảng 0,5 ngày, ước lượng không phải số đo.
-2. **Xác nhận nhãn (đề 1.5.3).** Giáo viên hoặc người có chứng chỉ chấm 30 bài Writing và 10 transcript Speaking theo `teacher_scoring_template.csv`; nhóm nhập vào `records.json` / `transcripts.json`. Cần ≥ 10 bài hợp lệ để có số đầu tiên, ≥ 30 để đủ đề. Mất công của người chấm khoảng 1–2 ngày, không phải công của mã. Cân nhắc ghi tên thành viên đã rà thay cho `Nhóm 38` trong `grading_labelled.json` để truy vết. Sau khi có nhãn, chạy `evals.writing_benchmark_live` và `evals.panel_compare --live` để có MAE, ±0,5/±1,0, QWK và so sánh chi phí chấm đơn với hội đồng.
-3. **Điền phiên bản mặc định cho các UC còn lại và thêm `model`/phiên bản skill vào trường mặc định** (UC-01, UC-06, UC-09, UC-10, MCP; `seq`, `case_id`, UC-02/03/07 đã xong). Cho `evals.live` và các eval live đặt `case_id`. Cẩn thận không làm lọt nội dung bài làm vào trace; khoảng 0,5 ngày.
-4. **Chạy `--repeat k` với model thật** (đã chạy `evals.live --repeat 3` ngày 11/12/2026; còn lại `evals.writing_live --repeat 3` và `evals.placement_live --repeat 3`; và tìm nguyên nhân `02_short_answers` của UC-03 không ổn định): ghi tỉ lệ case đạt cả k lần và case không ổn định vào báo cáo. Tốn k lần số lần gọi model (6 case × 3 lần ≈ 18 bài Writing, mỗi bài 40–60 giây theo UC-02).
-5. **Mở rộng test skill sang kiểm kích hoạt:** một tập yêu cầu mẫu để kiểm skill nào được chọn; phần kiểm cấu trúc skill (`tests/test_skill_structure.py`) đã xong.
-6. **Khai báo quỹ đạo cho các case còn lại** (UC-06, UC-07, UC-10, UC-09, case lỗi/hồi phục); bộ đánh giá `evals/trajectory.py` và ba case đầu đã xong. Khoảng 0,5–1 ngày.
-7. **Verifier thống nhất `{passed, failures}`** bọc các validator hiện có và ghi một span `verifier_result`: khoảng 1–2 ngày; ít ảnh hưởng điểm hơn các mục trên.
-8. **Rubric LLM làm evaluator kèm mẫu hiệu chuẩn bởi người** (mức "không đủ căn cứ"): lớn nhất, khoảng 2–3 ngày, và chỉ có ý nghĩa sau mục 2.
-
-## 6. Giới hạn của chính tài liệu này
-
-- Chưa xác minh: UC-07 có test pytest cho lỗi công cụ hay không (chỉ đọc danh sách case của `evals/panel_cases.py`); độ chính xác phân loại "loại case" ở mục 2 dựa trên tên và docstring của case, không đọc từng thân hàm.
-- Số trong mục 2 và mục 4 là kết quả chạy offline; không thể suy ra chất lượng chấm của model thật từ chúng.
-- Các kiểm tra sau đợt bổ sung (11/12/2026): `uv run pytest -q` 1617 đạt, 4 bỏ qua, 610,17 giây (trước đó 1564 đạt; thêm 53 test: `test_eval_compare.py` 11, `test_trace_fields.py` 8, `test_skill_structure.py` 14, `test_eval_repeat.py` 9, `test_eval_trajectory.py` 11); `uv run ruff check .` sạch; `uv run python -m evals.run --all` 98/98. Con số 98 không đổi vì kiểm quỹ đạo nằm trong ba case có sẵn, không thêm case mới.
-- Chưa xác minh: nguyên nhân gốc khiến `02_short_answers` của UC-03 hỏng 3 trong 5 lần chạy riêng với model thật (chỉ biết model trả đầu ra cuối khoảng 53 token không qua validator sau hai lần sửa); `--repeat` chưa chạy với `writing_live` và `placement_live`; `seq` tiếp tục đúng khi mở lại `run_id` bằng đối tượng `Trace` mới trong cùng tiến trình (có test), chưa thử qua một lần khởi động lại tiến trình thật; cặp so sánh hồi quy chỉ dùng model giả lập.

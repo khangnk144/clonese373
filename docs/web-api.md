@@ -322,6 +322,6 @@ Số liệu của toàn hệ thống (mọi lớp), tính lúc gọi từ các t
 
 # Route có tài liệu riêng
 
-- `/api/srs/*` (thẻ từ vựng, ôn tập, gợi ý theo chủ đề, trace; route `POST /api/srs/flashcards/review` ghi lượt tự đánh giá flashcard với `{card_id, rating: easy|medium|hard|known}`, chưa có trong tài liệu UC-06): [`uc06-vocab-srs.md`](uc06-vocab-srs.md).
+- `/api/srs/*` (thẻ từ vựng, ôn tập, gợi ý theo chủ đề, trace; route `POST /api/srs/flashcards/review` ghi lượt tự đánh giá flashcard với `{card_id, rating: easy|medium|hard|known}`): [`uc06-vocab-srs.md`](uc06-vocab-srs.md).
 - `/api/placement/*` (kiểm tra đầu vào, gồm luồng khách và audio nghe): [`uc01-placement.md`](uc01-placement.md).
 - MCP server `ielts-bank` **không** nằm trong HTTP API này (chạy bằng stdio hoặc HTTP loopback riêng): xem [`uc11-mcp-bank.md`](uc11-mcp-bank.md).

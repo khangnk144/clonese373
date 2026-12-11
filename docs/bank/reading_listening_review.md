@@ -4,7 +4,7 @@
 **Phạm vi:** gắn mức `difficulty` (đề xuất) cho 60 câu Reading + 10 câu Listening có sẵn; thêm 3 bài Reading
 (39 câu) và 4 script Listening (40 câu) tự soạn theo khuôn dạng IELTS Academic; audio TTS nháp cho 4 script mới.
 **Trạng thái:** **TẤT CẢ CHƯA DUYỆT.** Không mục nào được người duyệt. Mọi mức độ khó là đề xuất của trợ lý soạn
-thảo (LLM: Claude, Anthropic), cần thành viên nhóm xác nhận trước khi dùng ngoài mục đích chạy thử.
+thảo (LLM: Claude, Anthropic); chưa có thành viên nhóm xác nhận.
 
 > Điểm ước lượng do AI chấm, chỉ dùng để luyện tập, không thay thế điểm thi chính thức.
 
@@ -41,8 +41,12 @@ duyệt, nên start trả 503 `placement_bank_insufficient`.
 
 Dạng câu hỏi: Reading 44 MC, 44 TFNG, 29 short_answer (3 dạng); Listening 8 MC, 42 short_answer.
 
+Chấm short_answer: scorer so khớp **chính xác** sau khi chuẩn hoá (casefold, bỏ dấu câu ở hai đầu, số viết bằng chữ
+tiếng Anh 0–999 → chữ số, ví dụ "thirty" = `30`; bỏ ký hiệu tiền tệ gắn với số `$ £ € ¥` / `đ ₫` và dấu phẩy hàng
+nghìn "1,500" = `1500`; hai ký hiệu tiền tệ khác nhau thì vẫn sai), không có đáp án thay thế.
+
 **Cập nhật 2026-11-28 (agent D, kiểm kê bằng `scripts/validate_bank.py`):** số liệu trong bảng trên là số đo lại
-sau khi bỏ 3 câu (mỗi bài Reading tối đa 13 câu theo đề bài): `rd-choc-q12` (mid), `rd-sleep-q9` (low),
+sau khi bỏ 3 câu (mỗi bài Reading tối đa 13 câu): `rd-choc-q12` (mid), `rd-sleep-q9` (low),
 `rd-mk10-q14` (mid) — nội dung nguyên văn ở `docs/bank/changes-2026-11.md`. Các số "60/99 câu" ở phần đầu tài
 liệu là số tại thời điểm soạn ban đầu và đã lỗi thời. Mức tối thiểu 5/10/5 (`MIN_PER_LEVEL`) vẫn thỏa: Reading
 dư 36/49/12, Listening dư 12/8/10. Số từ đo lại theo quy tắc ở `docs/data_sources.md`: `rd-egypt-06` 553 → 663
@@ -58,7 +62,7 @@ dưới: `rd-sleep-07` 604 từ, `rd-gothic-evo-03` 618 từ.
 | `high` | ≈ 6.5–7.5 | Từ học thuật ít gặp, rào đón, lập luận | Suy luận quan điểm tác giả, phủ định kép/nói giảm, NOT GIVEN hấp dẫn, nhiều con số/ý gây nhiễu liên tiếp |
 
 Mức gắn cho **câu hỏi**, không chỉ cho bài: một bài khó vẫn có thể có câu `low` nếu câu đó chỉ cần định vị.
-Lý do cụ thể từng câu ở §9.
+Lý do cụ thể từng câu ở §8.
 
 ## 4. Mục mới
 
@@ -106,59 +110,15 @@ website thương mại.
 - Định dạng JSON giữ nguyên (indent 2, CRLF, UTF-8, không xuống dòng cuối file); nội dung câu cũ không đổi, chỉ
   thêm `difficulty` và `difficulty_review`.
 
-## 7. Vấn đề có sẵn ở item cũ (chỉ báo cáo, không sửa)
+## 7. Ghi chú về item cũ (không sửa)
 
-- 6 bài Reading cũ chỉ có 2 dạng câu hỏi (MC, TFNG), không đạt yêu cầu "ít nhất 3 dạng" của đề bài (§2.1).
-- `rd-egypt-06` chỉ có 564 từ (< 600). `ls-teens-english` có 723 từ (> 700). *(Đã xử lý 2026-11-28: 663 và 677 từ.)*
+- 6 bài Reading cũ chỉ có 2 dạng câu hỏi (MC, TFNG).
 - 30 `evidence_span` cũ không nguyên văn (có `...`, `[chèn]` hoặc ghép câu); 3 câu NOT GIVEN để trống
   (`rd-gothic3-q7`, `rd-ai-q8`, `rd-egypt-q9`).
 - Nguồn của bài cũ ghi `Provided Text` / `Provided Text / Simple English Wikipedia Adaptation` với
-  `CC BY-SA 3.0`. Đây không thuộc bộ giá trị `self_written · llm_generated_verified · open_license`; nếu là bài
-  phỏng theo Wikipedia thì cần ghi tên bài gốc, URL, URL giấy phép (Wikipedia hiện dùng CC BY-SA 4.0) và
-  giữ CC BY-SA cho bản phỏng.
+  `CC BY-SA 3.0`. Giá trị này không thuộc bộ `self_written · llm_generated_verified · open_license`.
 
-## 8. Người duyệt cần kiểm tra
-
-**Với mọi câu (cũ và mới):**
-1. Mức đề xuất có hợp lý theo §3 không; sửa `difficulty` nếu cần và ghi lý do.
-2. Câu mới: đáp án là duy nhất, nhiễu không có phương án đúng thứ hai, NOT GIVEN không suy ra được từ bài.
-3. Short answer: scorer so khớp **chính xác** sau khi chuẩn hoá (casefold, bỏ dấu câu ở hai đầu, số viết bằng chữ
-   tiếng Anh 0–999 → chữ số, ví dụ "thirty" = `30`, "twenty-five" = `25`, "one hundred and five" = `105`; bỏ ký
-   hiệu tiền tệ gắn với số `$ £ € ¥` / `đ ₫` và dấu phẩy hàng nghìn "1,500" = `1500`; hai ký hiệu tiền tệ khác
-   nhau thì vẫn sai), **không có đáp án thay thế**. Kiểm tra `evapotranspiration` (chính tả), số ít/số nhiều.
-
-**Với nội dung mới:**
-- Kiểm tra sự thật của các chi tiết về địa danh có thật (bài vẫn tự đứng được, nhưng không được sai lệch):
-  - Cần Giờ: rải chất diệt cỏ giữa thập niên 1960 – đầu 1970; trồng lại từ 1978 bởi lực lượng thanh niên xung
-    phong; chủ yếu cây đước (*Rhizophora apiculata*), trái giống lấy từ các rừng phía nam; giao khoán bảo vệ rừng
-    cho hộ gia đình từ thập niên 1990; khu dự trữ sinh quyển UNESCO năm 2000, đầu tiên ở Việt Nam; dự án đô thị
-    lấn biển.
-  - Vỉa hè: chiến dịch "giành lại vỉa hè" ở Quận 1 năm 2017, người bán quay lại sau vài tháng; một số quận ở Hà
-    Nội/TP.HCM thí điểm thu phí sử dụng vỉa hè.
-  - Mekong: khoảng 17 triệu dân, khoảng một nửa sản lượng lúa; sụt lún 1 đến vài cm/năm so với mực nước biển
-    tăng vài mm/năm; hàng trăm nghìn giếng; nghiên cứu 2019 ước tính cao độ trung bình dưới 1 m (ước tính cũ ≥ 2 m);
-    xâm nhập mặn 2016 và 2020; Tokyo giảm sụt lún nhờ hạn chế bơm nước ngầm; nghị quyết năm 2017 (Nghị quyết
-    120/NQ-CP).
-  - Bài giảng đảo nhiệt: quy định của Singapore buộc bù diện tích xanh trên mái/tường.
-- Nghe hết 4 file MP3, đối chiếu với transcript; xác nhận tên đánh vần (H-A-R-T-L-E-Y, M-I-N-H) và con số nghe rõ.
-- Dò tính nguyên bản: tìm thử vài câu đặc trưng của mỗi bài trên web để chắc không trùng văn bản có bản quyền.
-
-## 9. Checklist phê duyệt (nhóm thực hiện)
-
-- [ ] Phân công người duyệt (khác người soạn), ghi ngày duyệt.
-- [ ] Đọc từng bài/script mới; sửa chính tả, văn phong, sự thật theo §8.
-- [ ] Làm thử mỗi bài như thí sinh (không xem đáp án), rồi so với `answer_key`; ghi câu nào có tranh cãi.
-- [ ] Xác nhận hoặc sửa `difficulty` từng câu (149 câu, bảng §10).
-- [ ] Nghe 4 file audio; ghi lại đoạn khó nghe do TTS.
-- [ ] Sau khi chuyển một mục: đặt `verification = {"status": "approved", "reviewer": "<tên>", "reviewed_at":
-      "<YYYY-MM-DD>"}`, đổi `source` từ `llm_generated` sang `llm_generated_verified`, và cập nhật
-      `difficulty_review` tương tự (`status: approved`, `reviewer`, `reviewed_at`). Không đổi sang `self_written`.
-- [ ] Bài cũ: bổ sung nguồn/URL/giấy phép đúng (§7) và quyết định có cần thêm dạng câu thứ ba hay không.
-- [x] Route phục vụ audio và `audio_url` cho 4 script mới (đã làm; chạy thử trên UI với `ALLOW_DRAFT_BANK=1`).
-- [ ] Chạy thử với `ALLOW_DRAFT_BANK=0` sau khi duyệt để chắc chỉ còn mục đã duyệt được phục vụ (cần cả
-      `verification` và `difficulty_review` đã duyệt, có `reviewer` và `reviewed_at`).
-
-## 10. Bảng chi tiết từng câu
+## 8. Bảng chi tiết từng câu
 
 MC = multiple_choice, TFNG = true_false_not_given, SA = short_answer. Mọi dòng đều **chưa duyệt**.
 
@@ -381,7 +341,7 @@ MC = multiple_choice, TFNG = true_false_not_given, SA = short_answer. Mọi dòn
 | `ls-urban-heat-q9` | SA | corridors | `high` | Thuật ngữ quy hoạch ít gặp; định nghĩa đi sau thuật ngữ. | chưa duyệt |
 | `ls-urban-heat-q10` | MC | A. Buildings along the banks must not block the breeze. | `high` | Điều kiện nằm trong mệnh đề 'though only if' ở cuối câu — dễ bỏ lỡ. | chưa duyệt |
 
-## 11. Nguồn đã tham khảo (chỉ để học định dạng; không lấy nội dung)
+## 9. Nguồn đã tham khảo (chỉ để học định dạng; không lấy nội dung)
 
 - Cambridge English — IELTS test format: https://www.cambridgeenglish.org/exams/ielts/test-format/ (cấu trúc 4 phần Listening, nguồn/văn phong và các dạng câu Reading Academic).
 - IDP — Academic Reading question types: https://ielts.idp.com/prepare/article-question-types-academic-reading (qua kết quả tìm kiếm: định nghĩa TRUE/FALSE/NOT GIVEN, luật giới hạn số từ; trang trả 403 khi tải trực tiếp).

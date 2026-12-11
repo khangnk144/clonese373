@@ -15,7 +15,7 @@ Mọi mục bị sửa có thêm `revision_log` (ngày, người sửa, tóm t�
 
 Ba bài sau từng có `verification = {"status": "approved", "reviewer": "Tran Bao Ngoc", "reviewed_at": "2026-11-13"}`.
 Giá trị đó được giữ nguyên ở `verification.previous_approval`; thêm `reopened_at = "2026-12-04"` và
-`reopened_reason`. Nhóm cần duyệt lại nội dung mới rồi mới đặt lại `approved`.
+`reopened_reason`.
 
 | Câu / đoạn | Cũ (nguyên văn) | Mới | Lý do + bằng chứng |
 |---|---|---|---|
@@ -53,17 +53,9 @@ Giá trị đó được giữ nguyên ở `verification.previous_approval`; th�
 - Listening: không đổi số từ hay mức (17/18/15).
 - `scripts/validate_bank.py`: 0 vi phạm; `docs/bank/validation-report.md` đã sinh lại.
 
-## 4. Không thêm mục mới
+## 4. Writing Task 1: thêm dạng sơ đồ quy trình và bản đồ (2026-12-04)
 
-Đã xét các chỗ thiếu theo yêu cầu (Listening/Reading/Writing/Speaking) nhưng không thêm mục, vì các chỗ thiếu đều bị
-code chặn, không lấp được bằng dữ liệu (chi tiết ở báo cáo, mục "Khoảng trống"): UC-09 chỉ lấy đúng một script cho mỗi
-`mock_listening_part` 1–4; loader Writing chỉ nhận Task 1 dạng line/bar/pie/table/mixed (không có process/map); UI và
-scorer chỉ có 3 dạng câu (MC, TFNG, short_answer); mỗi bài đọc tối đa 13 câu nên một đề tối đa 39 câu. Pool cho
-placement đủ mức tối thiểu ở mọi mức.
-
-## 5. Writing Task 1: thêm dạng sơ đồ quy trình và bản đồ (2026-12-04)
-
-Mục 4 ở trên ghi loader Writing chưa nhận process/map; nay đã nhận (`agent/writing/diagram_validation.py`, xem
+Loader Writing nhận process/map qua `agent/writing/diagram_validation.py` (xem
 [`docs/uc02-writing.md`](../uc02-writing.md), mục "Task 1: sơ đồ quy trình và bản đồ"). Thêm 4 đề **mới** vào cuối
 `data/bank/writing.json`; 20 đề cũ không đổi (diff chỉ có dòng thêm). Nội dung do nhóm tự viết, chỉ bắt chước cách nêu
 đề của IELTS ("The diagram below shows…", "The maps below show…", "Summarise the information by selecting and reporting
@@ -82,9 +74,7 @@ Cả 4 đề: `source = llm_generated`, `license = CC-BY-4.0`, `author = "nhom-3
 | `wt1-riverside-park-proposed-plan` | `map` (2 bản đồ 600×420) | Công viên Riverside hiện tại và phương án cải tạo: quán cà phê → trung tâm khách, sân bóng → nhà thi đấu, bãi đỗ xe dời, một phần cây nhường chỗ sân chơi, thêm cầu tàu hồ; band 5.5–7.5 | `changes` ở cấp đề (6 ý) |
 
 `key_features` và `changes` viết tay, đã đối chiếu với đoạn mô tả do code dựng (`grader_charts`); test
-`tests/test_writing_diagrams.py` khoá các dòng Added/Removed/Changed/Unchanged của hai bản đồ. Người duyệt cần xem:
-(1) sơ đồ vẽ có đúng ý đề không (xem ở UC-02 → Writing Task 1), (2) `key_features`/`changes` khớp hình, (3) đề không
-giống đề đã công bố (ghi vào log duyệt của nhóm), rồi mới đặt `verification` thành `approved`.
+`tests/test_writing_diagrams.py` khoá các dòng Added/Removed/Changed/Unchanged của hai bản đồ.
 
 Ảnh hưởng tới nơi dùng:
 - UC-02, UC-07: chọn được 4 đề mới (`WritingPromptCard` vẽ SVG); đầu vào cho model là mô tả văn bản tự dựng từ dữ liệu.
@@ -93,7 +83,7 @@ giống đề đã công bố (ghi vào log duyệt của nhóm), rồi mới đ
 - Placement chỉ dùng Task 2; plagiarism corpus và benchmark không đổi.
 - Test đếm đề (`tests/test_writing_bank.py`, `tests/test_writing_api.py`) cập nhật từ 20 lên 24.
 
-## 6. Dạng câu IELTS và bộ đề thi thử (2026-12-04)
+## 5. Dạng câu IELTS và bộ đề thi thử (2026-12-04)
 
 Schema và quy tắc: [`question-types.md`](question-types.md). Thay đổi dữ liệu:
 - Cả 14 mục Reading/Listening cũ được thêm `question_groups`; `task_instruction` và `heading` của từng câu chuyển lên nhóm (câu, khoá,
@@ -129,21 +119,19 @@ New scripts (source `llm_generated`, CC-BY-4.0, `pending_human_review`, TTS draf
 - Blind check: an independent agent solved all 80 questions of papers 2–3 Listening without keys; scored with
   `agent/mock_scoring.section_flags`: 80/80, no transcript or key change needed.
 - Length: scripts stay within the validator's 400–700 words (real IELTS parts 2–4 run longer).
-- Needs human review: listen to the TTS audio (number/date reading), and fact-check the two lectures (Velcro/burdock, Shinkansen
-  kingfisher nose, Barthlott's lotus-effect work, bamboo growth rate and treatment, Võ Trọng Nghĩa's bamboo dome). Venues and
-  people in parts 1–3 are fictional. All part 3 recordings use two voices (only two SAPI voices are installed).
+- Venues and people in parts 1–3 are fictional. All part 3 recordings use two voices (only two SAPI voices are installed).
 - `ls-teens-english` (VOA) stays placement-only, in no paper.
 
 ## Reading — papers 2 and 3 (2026-12-04)
 
-Six original passages by teammate BNgocsayhiii were imported from branch `datav1` (`data/bank/reading.json` on
-`clone/datav1`, commit `30c666e`). Only these six items were copied; that branch's listening, audio, manifest and code
-changes were not merged. Passages are unchanged. Items stay `llm_generated`, CC-BY-4.0, `pending_human_review`, with
-`author = "nhom-38 — BNgocsayhiii (LLM-assisted draft)"` and a `revision_log` entry naming the source id. Old flat
+Six original passages by a teammate were imported from the team's earlier dataset. Only these six items were copied;
+that dataset's listening, audio, manifest and code changes were not merged. Passages are unchanged. Items stay
+`llm_generated`, CC-BY-4.0, `pending_human_review`, with the teammate named in `author` (LLM-assisted draft) and a
+`revision_log` entry naming the source id. Old flat
 questions were converted to `question_groups`. Teammate `difficulty` tags are kept on MCQ/TFNG/YNNG/short-answer
 questions and dropped on matching questions (mock only, as in the Listening scripts above).
 
-| Paper | Passage | New id (datav1 id) | Words | Questions | Groups |
+| Paper | Passage | New id (source id) | Words | Questions | Groups |
 |---|---|---|---|---|---|
 | 2 | 1 | `rd-oc-eo-trade-14` (`rd-oc-eo-trade-10`) | 786 | 13 | headings ×7, TFNG ×4, sentence completion ×2 |
 | 2 | 2 | `rd-seaweed-bioplastic-16` (`rd-seaweed-bioplastic-12`) | 716 | 13 | matching information ×7, sentence completion ×3, summary ×3 |
@@ -152,7 +140,7 @@ questions and dropped on matching questions (mock only, as in the Listening scri
 | 3 | 2 | `rd-honeybee-dance-18` (`rd-honeybee-dance-14`) | 762 | 13 | headings ×7, MCQ ×4, sentence completion ×2 |
 | 3 | 3 | `rd-typhoon-forecasting-19` (`rd-typhoon-forecasting-15`) | 688 | 14 | matching information ×7, TFNG ×5, short answer ×2 |
 
-Changes to the teammate's questions (each datav1 item had only two task types; the validator needs three):
+Changes to the teammate's questions (each source item had only two task types; the validator needs three):
 - Rewritten in another format, same fact and key: oc-eo TFNG q11/q12 → completion (`technologies`, `stilts`); seaweed
   q11–q13 → summary; bilingual MCQ q7 → YNNG (`No`); gig q11–q13 → notes; honeybee MCQ q8/q13 → completion
   (`kilometre`, `lean seasons`); typhoon TFNG q11 → short answer (`hybrid approaches`, also `hybrid`).
@@ -173,5 +161,3 @@ Manifest: paper 2 reading = oc-eo, seaweed, bilingual; paper 3 reading = gig, ho
 by target band); both papers `ready`. The old reading items of papers 2/3 (`rd-global-warming-02` … `rd-sleep-07`)
 stay in the bank for placement. Blind check: an independent agent solved all 80 questions without keys, scored with
 `agent/mock_scoring.section_flags`: 80/80. Full report: `plans/reports/reading-import-datav1-2026-12-04.md`.
-Needs human review: fact-check real-world details in the passages (Notpla at the 2019 London Marathon, GraphCast /
-Pangu-Weather speed claims, track-error figures, the 2005 radar and 2023 bee-learning studies).

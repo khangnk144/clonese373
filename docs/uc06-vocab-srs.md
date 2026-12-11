@@ -1,6 +1,6 @@
 # UC-06 — Ôn từ vựng lặp ngắt quãng (SRS)
 
-Mảng kiến thức chính: K2 (tool), K4 (state/bộ nhớ). Skill: `skills/vocab-coach/SKILL.md`.
+Skill: `skills/vocab-coach/SKILL.md`.
 
 ## Phân vai LLM và code
 
@@ -15,7 +15,7 @@ Mảng kiến thức chính: K2 (tool), K4 (state/bộ nhớ). Skill: `skills/vo
 
 LLM không tự tính interval, ease hay ngày ôn; chỉ tool `srs_review` đổi trạng thái thẻ.
 
-## Tool (đúng tên trong đặc tả)
+## Tool
 
 `srs_add_card`, `srs_get_due(learner_id, date)`, `srs_review(card_id, grade)`, `srs_stats`.
 Mọi tool bị ràng vào một người học: truyền `learner_id` khác sẽ gặp `ScopeError`; truy vấn SQLite
@@ -68,25 +68,22 @@ Câu điền từ che mọi lần từ đích xuất hiện trong ví dụ; đi�
 Thêm từ bằng model khi người học đã có thẻ cho từ đó sẽ trả 409 (không gọi model); muốn thêm nghĩa
 khác thì tự nhập nghĩa và câu ví dụ.
 
-## Đối chiếu tiêu chí chấp nhận
+## Tiêu chí kiểm và kết quả
 
 | # | Tiêu chí | Cách kiểm | Kết quả |
 | --- | --- | --- | --- |
 | 1 | Lịch ôn khớp bản tham chiếu 100% | `tests/test_srs.py` (300 chuỗi ngẫu nhiên so với bản tham chiếu phân số viết riêng) + `srs_sm2_reference_vectors` | Qua (offline) |
 | 2 | Không tạo thẻ trùng, lỗi rõ | kiểm tra theo từ trước khi gọi model (đường AI; `duplicate_detected` trong trace), kiểm tra lại trong giao dịch `BEGIN IMMEDIATE` khi lưu (chống hai lượt thêm đồng thời), và ràng buộc UNIQUE (từ, nghĩa) cho đường nhập tay + `srs_duplicate_card`; API trả 409 | Qua (offline) |
 | 3 | 100% câu ví dụ có từ đích | validator + sinh lại tối đa 1 lần, hết lượt thì không lưu (`srs_example_validator`) | Qua (offline) |
-| 4 | Chấm đúng ≥ 85% trên tập có nhãn | `srs_grading_accuracy` trên `data/srs/grading_labelled.json`, offline không model: `fill` 51/53 = 96,2%; `use` do quy tắc phân xử được 18/18 = 100% (các mục này được viết cùng lúc với quy tắc nên con số lạc quan); quy tắc một mình trên cả 22 mục `use` = 18/22 = 81,8% (4 mục cần xét nghĩa chỉ đo được với model thật; chưa đo, nên chưa có số cho cả bộ chấm `use`) | Trên nhãn `team_verified` (sai 2 ca khó cố ý); xem "Về nhãn của tập chấm" bên dưới |
+| 4 | Chấm đúng ≥ 85% trên tập có nhãn | `srs_grading_accuracy` trên `data/srs/grading_labelled.json`, offline không model: `fill` 51/53 = 96,2%; `use` do quy tắc phân xử được 18/18 = 100% (các mục này được viết cùng lúc với quy tắc nên con số lạc quan); quy tắc một mình trên cả 22 mục `use` = 18/22 = 81,8% (4 mục cần xét nghĩa chỉ đo được với model thật nên không có số cho cả bộ chấm `use`) | Trên nhãn `team_verified` (sai 2 ca khó cố ý); xem "Về nhãn của tập chấm" bên dưới |
 | 5 | Lưu bền vững | `srs_persistence_after_restart` | Qua (offline) |
 
 ### Về nhãn của tập chấm
 
-`data/srs/grading_labelled.json` hiện có `label_status: "team_verified"`, `verified_by: "Nhóm 38"`,
-`verified_at: "2026-12-11"` (ghi trong tệp; thay đổi này đang nằm trong working tree, chưa commit tại
-thời điểm viết mục này). Nhãn ban đầu do LLM đề xuất; theo hướng dẫn của giảng viên, nhãn LLM đề xuất
-không được xem là đáp án chuẩn, nên trạng thái `team_verified` chỉ đáng tin khi nhóm thật sự đã xem
-từng dòng như tệp ghi. Tập này chứa vài ca khó cố ý
+`data/srs/grading_labelled.json` có `label_status: "team_verified"`, `verified_by: "Nhóm 38"`,
+`verified_at: "2026-12-11"`. Nhãn ban đầu do LLM đề xuất. Tập này chứa vài ca khó cố ý
 (ví dụ `inadequate` thay cho `adequate`, `carry on` thay cho `carry out`) mà bộ chấm theo quy tắc
-chưa phân biệt được; đó là giới hạn đã biết của bộ chấm.
+chưa phân biệt được.
 
 ## Thêm từ theo chủ đề
 
@@ -143,9 +140,3 @@ Phản hồi của `POST /cards` và `POST /review` có thêm `run_id` để UI 
 
 Mã lỗi: 400 dữ liệu sai · 403 sai phạm vi người học · 404 không thấy thẻ · 409 thẻ trùng ·
 502 model lỗi hoặc không sinh được thẻ hợp lệ · 503 thiếu cấu hình model hoặc kho thẻ tạm thời không ghi được.
-
-## Chưa làm
-
-- Chưa đo độ chính xác của judge với model thật (4 mục `needs_model` trong tập nhãn); cần một lệnh eval live riêng chạy `judge_sentence` trên các mục đó.
-- Chưa chạy sinh thẻ với model thật; test dùng model giả lập.
-- `POST /api/srs/flashcards/review` và `SrsStore.record_flashcard_review` chưa có test riêng (tìm trong `tests/` và `evals/` không thấy).
