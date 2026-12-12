@@ -3,8 +3,9 @@
 **Ngày soạn nháp:** 2026-11-25
 **Phạm vi:** gắn mức `difficulty` (đề xuất) cho 60 câu Reading + 10 câu Listening có sẵn; thêm 3 bài Reading
 (39 câu) và 4 script Listening (40 câu) tự soạn theo khuôn dạng IELTS Academic; audio TTS nháp cho 4 script mới.
-**Trạng thái:** **TẤT CẢ CHƯA DUYỆT.** Không mục nào được người duyệt. Mọi mức độ khó là đề xuất của trợ lý soạn
-thảo (LLM: Claude, Anthropic); chưa có thành viên nhóm xác nhận.
+**Trạng thái:** **Nhóm 38 đã duyệt ngày 2026-12-12** (nội dung và mức độ khó của mọi passage/script). Mức độ khó do trợ
+lý soạn thảo (LLM: Claude, Anthropic) đề xuất. Các mục dưới đây là hồ sơ lúc soạn nháp (2026-11-25), nên chữ "chưa
+duyệt" trong đó chỉ trạng thái khi ấy.
 
 > Điểm ước lượng do AI chấm, chỉ dùng để luyện tập, không thay thế điểm thi chính thức.
 

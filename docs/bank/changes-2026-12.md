@@ -11,6 +11,10 @@ chỉ bắt chước định dạng đề IELTS; không chép đề/bài/transcr
 
 Mọi mục bị sửa có thêm `revision_log` (ngày, người sửa, tóm tắt, trỏ về file này). `question_id` giữ nguyên.
 
+**Cập nhật 2026-12-12:** Nhóm 38 đã duyệt mọi mục Reading, Listening và Writing đang chờ (31 bài R/L, 4 đề Writing;
+mục LLM soạn đổi `source` thành `llm_generated_verified`). Các trạng thái ghi bên dưới là trạng thái tại thời điểm
+2026-12-04. Lịch sử mở lại duyệt (`previous_approval`, `reopened_reason`) vẫn giữ trong dữ liệu.
+
 ## 1. Mục đã duyệt bị mở lại duyệt (`verification` → `pending_human_review`)
 
 Ba bài sau từng có `verification = {"status": "approved", "reviewer": "Tran Bao Ngoc", "reviewed_at": "2026-11-13"}`.

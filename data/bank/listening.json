@@ -137,17 +137,17 @@
       }
     ],
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-11-25",
       "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "source_url": "https://learningenglish.voanews.com/a/study-looks-at-how-15-year-olds-learn-english/7514595.html",
     "attribution": "VOA Learning English, \"Study Looks at How 15-year-olds Learn English\", Dan Novak, 12 March 2024. Text and audio of VOA Learning English are public domain per https://learningenglish.voanews.com/p/6861.html (photos excluded). Transcript shortened by one paragraph (46 words) by nhom-38; the audio is the unabridged VOA recording.",
@@ -244,7 +244,7 @@
       4.0,
       5.5
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-11-25",
@@ -365,17 +365,17 @@
       }
     ],
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-11-25",
       "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "mock_listening_part": 1,
     "revision_log": [
@@ -439,7 +439,7 @@
       4.5,
       6.0
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-11-25",
@@ -560,17 +560,17 @@
       }
     ],
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-11-25",
       "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "mock_listening_part": 2,
     "question_groups": [
@@ -627,7 +627,7 @@
       5.5,
       7.0
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-11-25",
@@ -764,17 +764,17 @@
       }
     ],
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-11-25",
       "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "mock_listening_part": 3,
     "question_groups": [
@@ -832,7 +832,7 @@
       6.0,
       7.5
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-11-25",
@@ -953,17 +953,17 @@
       }
     ],
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-11-25",
       "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "mock_listening_part": 4,
     "revision_log": [
@@ -1026,7 +1026,7 @@
       5.5,
       7.0
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-12-04",
@@ -1035,17 +1035,17 @@
     "audio_file": "data/bank/audio/ls-campus-bikes.mp3",
     "audio_note": "TTS draft audio generated offline with Windows SAPI 5 voices (Microsoft David Desktop / Microsoft Zira Desktop), 22.05 kHz mono, encoded to MP3 40 kbps with lameenc. Served read-only by the API at audio_url (/api/placement/audio/, mp3 only); draft TTS for trial runs, not a human recording.",
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-12-04",
       "guide": "docs/uc01-placement.md §9",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "mock_listening_part": 3,
     "questions": [
@@ -1275,7 +1275,7 @@
       4.0,
       5.5
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-12-04",
@@ -1284,17 +1284,17 @@
     "audio_file": "data/bank/audio/ls-language-course.mp3",
     "audio_note": "TTS draft audio generated offline with Windows SAPI 5 voices (Microsoft David Desktop / Microsoft Zira Desktop), 22.05 kHz mono, encoded to MP3 40 kbps with lameenc. Served read-only by the API at audio_url (/api/placement/audio/, mp3 only); draft TTS for trial runs, not a human recording.",
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-12-04",
       "guide": "docs/uc01-placement.md §9",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "mock_listening_part": 1,
     "questions": [
@@ -1460,7 +1460,7 @@
       5.0,
       6.5
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-12-04",
@@ -1469,17 +1469,17 @@
     "audio_file": "data/bank/audio/ls-library-reopening.mp3",
     "audio_note": "TTS draft audio generated offline with Windows SAPI 5 voices (Microsoft David Desktop / Microsoft Zira Desktop), 22.05 kHz mono, encoded to MP3 40 kbps with lameenc. Served read-only by the API at audio_url (/api/placement/audio/, mp3 only); draft TTS for trial runs, not a human recording.",
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-12-04",
       "guide": "docs/uc01-placement.md §9",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "mock_listening_part": 2,
     "questions": [
@@ -1680,7 +1680,7 @@
       6.0,
       7.5
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-12-04",
@@ -1689,17 +1689,17 @@
     "audio_file": "data/bank/audio/ls-lotus-biomimicry.mp3",
     "audio_note": "TTS draft audio generated offline with Windows SAPI 5 voices (Microsoft David Desktop / Microsoft Zira Desktop), 22.05 kHz mono, encoded to MP3 40 kbps with lameenc. Served read-only by the API at audio_url (/api/placement/audio/, mp3 only); draft TTS for trial runs, not a human recording.",
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-12-04",
       "guide": "docs/uc01-placement.md §9",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "mock_listening_part": 4,
     "questions": [
@@ -1851,7 +1851,7 @@
       4.0,
       5.5
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-12-04",
@@ -1860,17 +1860,17 @@
     "audio_file": "data/bank/audio/ls-sports-centre.mp3",
     "audio_note": "TTS draft audio generated offline with Windows SAPI 5 voices (Microsoft David Desktop / Microsoft Zira Desktop), 22.05 kHz mono, encoded to MP3 40 kbps with lameenc. Served read-only by the API at audio_url (/api/placement/audio/, mp3 only); draft TTS for trial runs, not a human recording.",
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-12-04",
       "guide": "docs/uc01-placement.md §9",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "mock_listening_part": 1,
     "questions": [
@@ -2057,7 +2057,7 @@
       4.5,
       6.0
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-12-04",
@@ -2066,17 +2066,17 @@
     "audio_file": "data/bank/audio/ls-farm-stay.mp3",
     "audio_note": "TTS draft audio generated offline with Windows SAPI 5 voices (Microsoft David Desktop / Microsoft Zira Desktop), 22.05 kHz mono, encoded to MP3 40 kbps with lameenc. Served read-only by the API at audio_url (/api/placement/audio/, mp3 only); draft TTS for trial runs, not a human recording.",
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-12-04",
       "guide": "docs/uc01-placement.md §9",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "mock_listening_part": 2,
     "questions": [
@@ -2260,7 +2260,7 @@
       5.5,
       7.0
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-12-04",
@@ -2269,17 +2269,17 @@
     "audio_file": "data/bank/audio/ls-canteen-waste.mp3",
     "audio_note": "TTS draft audio generated offline with Windows SAPI 5 voices (Microsoft David Desktop / Microsoft Zira Desktop), 22.05 kHz mono, encoded to MP3 40 kbps with lameenc. Served read-only by the API at audio_url (/api/placement/audio/, mp3 only); draft TTS for trial runs, not a human recording.",
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-12-04",
       "guide": "docs/uc01-placement.md §9",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "mock_listening_part": 3,
     "questions": [
@@ -2464,7 +2464,7 @@
       6.0,
       7.5
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-12-04",
@@ -2473,17 +2473,17 @@
     "audio_file": "data/bank/audio/ls-bamboo-building.mp3",
     "audio_note": "TTS draft audio generated offline with Windows SAPI 5 voices (Microsoft David Desktop / Microsoft Zira Desktop), 22.05 kHz mono, encoded to MP3 40 kbps with lameenc. Served read-only by the API at audio_url (/api/placement/audio/, mp3 only); draft TTS for trial runs, not a human recording.",
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-12-04",
       "guide": "docs/uc01-placement.md §9",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "mock_listening_part": 4,
     "questions": [

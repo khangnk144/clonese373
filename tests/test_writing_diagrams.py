@@ -1,6 +1,7 @@
 """Task 1 process diagrams and maps: bank validation, grader text, other consumers."""
 
 import copy
+import json
 
 import pytest
 
@@ -30,18 +31,22 @@ def edited(bank, item_id):
     return copy.deepcopy(bank[item_id])
 
 
-def test_sample_items_are_drafts_with_all_four_variants(bank):
+def test_sample_items_are_approved_with_all_four_variants(bank):
     for item_id in PROCESS_IDS + MAP_IDS:
         item = bank[item_id]
-        assert item["source"] == "llm_generated"
-        assert item["verification"] == {"status": "pending_human_review", "reviewer": None, "reviewed_at": None}
+        assert item["source"] == "llm_generated_verified"
+        assert item["verification"]["status"] == "approved" and item["verification"]["reviewer"]
     assert [bank[i]["charts"][0]["cycle"] for i in PROCESS_IDS] == [True, False]
     assert [len(bank[i]["charts"]) for i in MAP_IDS] == [2, 2]
 
 
-def test_disabled_drafts_serve_only_the_approved_items():
-    items = load_writing_bank(allow_drafts=False)
-    assert len(items) == 20 and all(i["source"] == "llm_generated_verified" for i in items)
+def test_disabled_drafts_serve_only_the_approved_items(bank, tmp_path):
+    pending = copy.deepcopy(bank[MAP_IDS[0]])
+    pending["source"] = "llm_generated"
+    pending["verification"] = {"status": "pending_human_review", "reviewer": None, "reviewed_at": None}
+    path = tmp_path / "writing.json"
+    path.write_text(json.dumps([pending, bank[MAP_IDS[1]]]), encoding="utf-8")
+    assert [i["item_id"] for i in load_writing_bank(path, allow_drafts=False)] == [MAP_IDS[1]]
 
 
 @pytest.mark.parametrize("mutate, message", [

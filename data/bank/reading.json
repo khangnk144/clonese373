@@ -191,12 +191,12 @@
       }
     ],
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-11-25",
       "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
       "status": "approved",
@@ -424,17 +424,17 @@
       }
     ],
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-11-25",
       "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null,
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12",
       "previous_approval": {
         "status": "approved",
         "reviewer": "Tran Bao Ngoc",
@@ -686,17 +686,17 @@
       }
     ],
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-11-25",
       "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null,
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12",
       "previous_approval": {
         "status": "approved",
         "reviewer": "Tran Bao Ngoc",
@@ -1000,12 +1000,12 @@
       }
     ],
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-11-25",
       "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
       "status": "approved",
@@ -1224,17 +1224,17 @@
       }
     ],
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-11-25",
       "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null,
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12",
       "previous_approval": {
         "status": "approved",
         "reviewer": "Tran Bao Ngoc",
@@ -1528,12 +1528,12 @@
       }
     ],
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-11-25",
       "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
       "status": "approved",
@@ -1596,7 +1596,7 @@
       5.0,
       6.5
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-11-25",
@@ -1730,17 +1730,17 @@
       }
     ],
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-11-25",
       "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "revision_log": [
       {
@@ -1922,7 +1922,7 @@
       6.0,
       7.5
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-11-25",
@@ -2072,17 +2072,17 @@
       }
     ],
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-11-25",
       "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "revision_log": [
       {
@@ -2223,7 +2223,7 @@
       6.0,
       7.5
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-11-25",
@@ -2368,17 +2368,17 @@
       }
     ],
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-11-25",
       "guide": "docs/uc01-placement.md §9; per-question rationale in docs/bank/reading_listening_review.md",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "revision_log": [
       {
@@ -2493,23 +2493,23 @@
       5.0,
       7.0
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-12-04",
     "passage": "THE GREEN ROOF REVIVAL\n\nA\nLook down from the upper floor of almost any large city and the view is much the same: a landscape of grey, flat rooftops, most of them empty. Planners have long regarded these surfaces as wasted space. In the past two decades, however, a growing number of cities have begun to treat them as a resource, covering them with soil and plants. The idea is hardly new. Turf-covered houses were common in Scandinavia for centuries, where the layer of earth helped to keep out the cold. What is new is the scale, and the range of problems that modern green roofs are expected to solve.\n\nB\nThe first benefit to attract attention was cooling. A dark roof in summer can become far hotter than the air around it, and that heat passes into the rooms below. Vegetation changes this in two ways: the leaves shade the surface, and water evaporating from the plants and soil carries heat away. Measurements taken on a number of buildings suggest that the roof surface may be cooler by many degrees than a bare one, and that the top-floor rooms need less air conditioning as a result. Engineers add a caution, however: the effect is largest on hot, dry days and smallest in damp, cloudy weather, which is exactly when cooling is least needed.\n\nC\nA second benefit concerns rainwater. In a paved city, rain cannot soak into the ground, so it runs into drains all at once, and a heavy storm can overwhelm them. A green roof acts like a sponge. The soil and plant roots hold part of the water, release some of it slowly, and return the rest to the air. Studies of roofs with a soil layer of about ten centimetres report that they can hold back around half of the rain in a typical shower. During very long storms, though, the soil fills up and the roof stops helping.\n\nD\nRoof gardens also offer something that is harder to measure: a home for wildlife. Beetles, bees and spiders colonise even small roofs, and birds that nest on the ground, such as plovers, have been recorded raising chicks on roofs in some European cities. Ecologists point out that these roofs are isolated from one another, so animals can reach them only if they can fly. Where roofs are linked by hedges, parks or tree-lined streets, the variety of species is noticeably greater.\n\nE\nNot everyone is convinced. The most common objection is cost. Installing a green roof typically costs two to three times as much as laying an ordinary one, because the structure must be strong enough to carry soil that is heavy when wet, and because a waterproof membrane must protect the building from roots. Supporters reply that a green roof protects the membrane from sunlight and temperature swings, and so lasts roughly twice as long as a conventional covering; over forty years, they argue, the extra cost is recovered. Critics say that few building owners hold a property long enough to see that return.\n\nF\nBecause of the cost, many city governments have decided not to wait for the market. Some offer a grant for every square metre planted. Others reduce the annual charge that owners pay for draining rainwater from their land if they can show that their roofs keep water out of the sewers. A third approach is simply to require a green roof on every new large building. Research into these schemes is still limited, but early evidence indicates that grants have encouraged owners to plant earlier than they otherwise would, while compulsory rules have produced the largest area of roof garden in the shortest time.\n\nG\nWhatever the policy, the long-term success of a green roof depends on maintenance. Plants die, drains clog with leaves, and weeds arrive uninvited. A neglected roof can quickly lose the advantages its designers promised. Some cities now train specialist gardeners to inspect the roofs every year. Whether the green roof turns out to be a lasting feature of the city skyline, or a passing fashion, will depend largely on whether such care can be paid for once the novelty has faded.",
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-12-04",
       "guide": "docs/uc01-placement.md §9",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "questions": [
       {
@@ -2795,23 +2795,23 @@
       5.0,
       7.0
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-12-04",
     "passage": "LEARNING TO FIND THE WAY\n\nA\nMost adults cross a city, or even a foreign country, with little conscious effort. They read a sign, recall a corner, glance at a map and move on. Yet no one is born with this ability. A toddler can lose a parent in a shop within seconds, and a seven-year-old may still be unable to walk home by a street that is not the usual one. Over the past thirty years, psychologists have asked a simple question: how does a child's sense of direction develop? Three research programmes have shaped the answer, and each emphasises a different ingredient.\n\nB\nThe first, led by Dr Alina Voss, followed children aged four to seven as they walked a path through a school garden. Voss noticed that the youngest children relied almost entirely on striking objects they could see, such as a red gate or a painted stone. When the path was altered so that the gate stood in a different place, they became confused and headed the wrong way. Older children coped better. In a second experiment she asked a group of five-year-olds to say aloud the names of the objects they passed. This group made noticeably fewer wrong turns than children who walked in silence, which led Voss to conclude that putting landmarks into words helps to fix them in memory.\n\nC\nProfessor Kenji Mori approached the problem from a different direction. His team asked children to learn a route through a large building and then to walk it again, first in the same order and then in reverse. Most children aged six could repeat the route correctly, but few could reverse it before the age of nine. Mori compared early route knowledge to a chain in which each place triggers the memory of the next; run the chain backwards and it breaks. In a follow-up study, a group who spent a week practising routes in the opposite direction made far fewer errors than a group who had not, suggesting that the skill can be taught.\n\nD\nThe third programme, directed by Dr Rosa Delgado, concerned maps and movement. Children were shown a plan of a playground and then asked to point towards a hidden object while standing in a different spot. Those who had previously been encouraged to use their hands while describing a route to a friend pointed far more accurately than those who had simply talked. Delgado argues that gesture turns an abstract idea about space into a physical action, and so makes it easier to remember. She found no difference between the results of boys and girls, a point on which earlier studies had disagreed.\n\nE\nThe three researchers agree that experience matters more than age alone. They disagree about what happens later. Voss believes that adults continue to depend on landmarks, even when they think they are using an inner map. Mori suggests that by about the age of eleven many children can form a picture of an entire area, which allows them to plan a shortcut they have never taken. Delgado doubts that there is a single path of development; in her view, the way children learn depends largely on the way they are taught.\n\nF\nAll of this has practical consequences for schools. Teachers can give children regular practice in finding their own way, for example by letting small groups lead a walk around the school grounds. Asking pupils to draw a map of a familiar place, and then to compare it with a real one, helps them link what they see with what they imagine. Children should also be encouraged to use gestures as well as words when they explain a route. Some researchers fear that the growing use of satellite navigation devices, which tell travellers each turn in advance, may be reducing the amount of practice that young people get, although the evidence for this is so far slight.",
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-12-04",
       "guide": "docs/uc01-placement.md §9",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "questions": [
       {
@@ -3077,23 +3077,23 @@
       5.0,
       7.0
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-12-04",
     "passage": "FROM COCOON TO CLOTH\n\nA\nSilk is one of the oldest manufactured materials in the world. Archaeologists have found fragments of silk fabric in Chinese tombs that are several thousand years old, and traditional accounts credit a ruler's wife with first unwinding a cocoon after one fell into her tea. Whatever the truth of the story, Chinese producers guarded the method for centuries, and anyone who tried to carry silkworms out of the country risked severe punishment. The secret only reached the rest of Asia and Europe gradually, along trade routes that came to be known collectively as the Silk Road. Today silk makes up only a small share of the world's textiles, far less than cotton or synthetic fibres, but it remains valued for its softness, its shine and its strength.\n\nB\nThe creature responsible is the larva of a small moth, usually known as the silkworm. It hatches from an egg about the size of a pinhead and feeds on one food only: the leaves of the mulberry tree. For roughly four weeks the larva eats almost without pause, and during that time its weight increases thousands of times. Farmers therefore devote much of their work to growing enough mulberry leaves, which must be picked fresh and fed to the worms several times a day. When the larva has grown to the length of a finger, it stops eating and prepares to make its cocoon.\n\nC\nSpinning begins when the larva fixes itself to a small frame or twig and releases liquid from two glands in its head. The liquid hardens in the air into a single thread. By moving its head in a figure of eight, the worm wraps the thread around its body, layer upon layer, until it is completely enclosed. This work continues for about three days, and the finished cocoon may contain a thread of more than six hundred metres in length. Inside, the larva changes into a moth. If it were allowed to complete the change and break out, it would cut the thread into many short pieces.\n\nD\nFor this reason the cocoons are collected before the moths emerge. The cocoons are first heated with steam, which kills the pupa inside. They are then soaked in hot water to soften the natural gum that holds the thread together. Workers brush the surface of the cocoons to find the loose end of the thread, and the threads from several cocoons are twisted together to form a single yarn. The yarn is dried, wound onto reels and sent to be woven or dyed. Each stage requires patience, and a skilled worker can tell the quality of the silk by touch alone.\n\nE\nNot all silk is the same. The smooth, even, white thread produced by silkworms fed on mulberry leaves accounts for most of the world's supply and is known as mulberry silk. Wild silk, by contrast, comes from larvae that feed on oak and other leaves in the open air. Its thread is coarser and darker, and, because the moths are often allowed to leave their cocoons, it is usually broken into shorter lengths. A third kind, called spun silk, is made from broken cocoons and other waste. Its short fibres are spun together rather like cotton, producing a cloth that is cheaper and duller than the other two types.\n\nF\nSilk makers today face several difficulties. Dyeing silk can release harmful chemicals into rivers, and some producers have started to recycle their waste water. Competition from cheaper synthetic fabrics has reduced demand for ordinary silk, so many producers now concentrate on high-quality cloth for fashion and furnishings. Even so, silk farming remains an important source of income for rural families in several countries, because it needs little land and the work can be done at home.",
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — LLM-assisted draft",
       "proposed_at": "2026-12-04",
       "guide": "docs/uc01-placement.md §9",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "questions": [
       {
@@ -3341,23 +3341,23 @@
       5.5,
       7.0
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
     "created_at": "2026-12-04",
     "passage": "THE FORGOTTEN PORT OF ÓC EO\n\nA\nBeneath the flat, emerald rice paddies of An Giang province in southern Vietnam lies the imprint of one of early Southeast Asia's most cosmopolitan urban centres. Known to archaeologists as Óc Eo, the site flourished between the first and seventh centuries CE as a major port of the Funan polity, a loose confederation of riverine and coastal settlements recorded in Chinese diplomatic chronicles. For centuries, however, the city's timber buildings rotted away in the humid delta climate, leaving little visible above ground save for scattered brick mounds and low earthen embankments. It was only in the 1940s, when aerial photography revealed a vast geometric grid of silted-up canals and a rectangular moated enclosure, that scholars realized they were looking at a planned metropolis rather than an isolated village.\n\nB\nExcavations initiated by the French archaeologist Louis Malleret in 1944, and expanded by Vietnamese and international teams since the late twentieth century, have uncovered a startlingly diverse assemblage of artefacts. Alongside locally fired earthenware and tin amulets, diggers recovered Roman gold medallions bearing the likenesses of emperors Antoninus Pius and Marcus Aurelius, Persian glass beads, Indian seals inscribed in Brahmi script, and bronze mirrors from Han-dynasty China. Such finds demonstrate that Óc Eo was not a peripheral outpost; it functioned as a vital entrepôt linking the Indian Ocean world with the South China Sea long before the rise of later regional powers such as Angkor or Srivijaya.\n\nC\nGeography and hydraulic engineering together explain why this low-lying wetland became a commercial magnet. Positioned near the southern tip of the Indochinese peninsula, the delta lay directly along the seasonal monsoon routes used by merchant vessels sailing between India and China. Because ancient ships relied on predictable wind reversals, sailors often had to wait for months before continuing their journeys, creating a steady demand for safe harbours, fresh water, and repair facilities. To make the marshy terrain habitable and navigable, Óc Eo's inhabitants dug an intricate network of straight canals stretching dozens of kilometres. These waterways simultaneously drained excess floodwater for wet-rice agriculture and connected the inland urban core to the Gulf of Thailand, allowing cargo boats to reach workshops and warehouses deep inside the delta.\n\nD\nBeyond transshipping foreign luxury goods, Óc Eo was a sophisticated manufacturing hub in its own right. Archaeological trenches have revealed specialised artisan quarters containing crucibles, stone moulds, slag heaps, and unfinished gemstones. Local craftspeople imported raw glass ingots and semi-precious stones such as carnelian and agate, transforming them into finely drilled beads and signet rings for export. Goldsmiths produced delicate repoussé plaques and filigree jewellery that combined Indian religious motifs with distinctly local stylistic flourishes. This evidence challenges an older colonial-era assumption that early Southeast Asian societies were merely passive recipients of Indian or Chinese civilization; instead, Óc Eo's workshops actively adapted foreign technologies to suit regional tastes and markets.\n\nE\nLife in the port was shaped by constant water, and its architecture reflected that reality. While religious sanctuaries—dedicated predominantly to Hindu deities such as Vishnu and Shiva, as well as to the Buddha—were constructed on solid brick foundations atop natural granite outcrops like Mount Ba Thê, ordinary dwellings were built on wooden stilts over the canals and floodplains. Excavated house posts of ironwood and palm-leaf roofing fragments suggest an amphibious cityscape not unlike the floating and stilt-house communities still found in parts of the Mekong Delta today. Such elevated structures protected residents from seasonal inundation and allowed waste to be washed away by tidal currents.\n\nF\nBy the late sixth and seventh centuries, however, Óc Eo's fortunes began to wane. Historians point to a convergence of economic and environmental pressures rather than a single catastrophic invasion. Shifts in maritime trade routes played a decisive role: as navigators mastered direct open-sea voyages through the Strait of Malacca, ships no longer needed to hug the coast of the Gulf of Thailand or unload cargo across the Malay Peninsula. At the same time, political power in the region was consolidating inland around the Chenla kingdoms of modern-day Cambodia, drawing tribute and labour away from the coastal delta. Sedimentation may also have gradually choked the port's artificial canals, raising the cost of maintaining navigable channels.\n\nG\nToday, Óc Eo is the focus of renewed conservation efforts and an ongoing nomination for UNESCO World Heritage status. Modern geophysical surveys, including ground-penetrating radar and satellite imagery, continue to map buried brick temples and ancient waterways without disturbing the surrounding farmland. Yet preservation remains a delicate balancing act. Intensive agriculture, canal dredging, and illicit looting have damaged several peripheral mounds over the past decades. Protecting what remains requires not only legal safeguards and museum displays, but also the active involvement of local farming communities whose ancestors have lived above this submerged crossroads for generations.",
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
       "proposed_at": "2026-12-04",
       "guide": "docs/uc01-placement.md §9",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "questions": [
       {
@@ -3583,23 +3583,23 @@
       5.5,
       7.0
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
     "created_at": "2026-12-04",
     "passage": "PACKAGING FROM THE SEA\n\nA\nEvery year, the world produces more than 400 million tonnes of petroleum-based plastic, nearly forty percent of which is used for single-use packaging that is discarded within minutes of being opened. Because conventional polymers resist microbial breakdown, they persist in landfills and oceans for centuries, fragmenting into microplastics that enter marine food webs. In the search for genuinely biodegradable substitutes, bioplastics derived from terrestrial crops such as corn starch and sugarcane have attracted early investment. Yet these first-generation bioplastics carry their own environmental trade-offs: they compete with food production for arable land, demand substantial freshwater and chemical fertilisers, and frequently require high-temperature industrial composting facilities to break down.\n\nB\nAgainst this backdrop, marine macroalgae—commonly known as seaweed—have emerged as a compelling alternative feedstock. Seaweed grows rapidly in coastal waters without requiring a single drop of freshwater, synthetic fertiliser, or agricultural land. Some brown kelp species can lengthen by up to half a metre per day under favourable conditions. Even more attractively, seaweed cultivation can deliver positive ecological side effects: as the algae grow, they absorb dissolved carbon dioxide and excess nitrogen and phosphorus runoff from coastal farms, helping to curb harmful algal blooms and local ocean acidification.\n\nC\nThe secret to seaweed's usefulness in materials science lies in its cell walls, which are rich in long-chain polysaccharides such as alginate (extracted from brown seaweed), agar, and carrageenan (both obtained from red seaweed). When purified and mixed with water and natural plasticisers like glycerol, these biopolymers form flexible, transparent films that closely resemble conventional plastic wrap. Unlike polylactic acid (PLA) made from corn, untreated seaweed films can decompose naturally in ordinary home compost bins or soil within four to six weeks, leaving behind no toxic residues. In fact, because the base polymers are food-grade, some prototypes are completely edible, allowing instant-noodle seasoning sachets or single-serve sauce pouches to dissolve directly into hot water.\n\nD\nOver the past decade, several startups have moved seaweed packaging from laboratory benches into commercial trials. In London, a company called Notpla gained international attention after supplying tens of thousands of seaweed-lined water bubbles to runners during the 2019 London Marathon, replacing traditional plastic cups. The firm has since pivoted toward seaweed-based coatings for takeaway food boxes, which normally rely on thin layers of petroleum plastic to resist grease and moisture. In Indonesia—one of the world's largest seaweed producers—entrepreneurs have developed seaweed-based wrappers for local snacks and soap bars, aiming to curb plastic waste entering the archipelago's rivers while creating higher-value markets for coastal farming families.\n\nE\nDespite these promising milestones, seaweed bioplastics face formidable technical hurdles before they can replace conventional packaging on a global scale. Their greatest weakness is sensitivity to moisture. Because alginate and agar are naturally hydrophilic—meaning they attract water—pure seaweed films tend to swell, soften, or lose mechanical strength in humid environments or when holding liquid products for extended periods. They also generally exhibit lower tensile strength and poorer oxygen-barrier performance than polyethylene or polypropylene, which limits their suitability for perishable foods that require a shelf life of several months.\n\nF\nMaterials scientists are actively experimenting with ways to overcome these limitations without sacrificing biodegradability. One strategy involves blending seaweed polysaccharides with other natural polymers, such as cellulose fibres or chitosan derived from crustacean shells, to reinforce the film's structure. Another approach uses thin coatings of plant-derived waxes—like carnauba or beeswax—to create a water-repellent surface. However, every additional processing step adds complexity and expense. At present, seaweed-based packaging typically costs two to five times more to manufacture than conventional petroleum plastic, a price gap that makes mass-market supermarkets reluctant to switch without regulatory pressure.\n\nG\nScaling up raw material supply presents a further challenge. Although global seaweed aquaculture already harvests over 35 million tonnes annually, the vast majority is destined for human food, cosmetics, and animal feed, and is concentrated in a handful of Asian nations such as China, Indonesia, and the Philippines. Expanding offshore farms to supply a global packaging industry will require careful marine spatial planning to avoid disrupting seagrass meadows, coral reefs, or shipping lanes. Nonetheless, as governments tighten bans on single-use plastics and consumers grow increasingly wary of persistent waste, seaweed bioplastics are poised to carve out a significant niche—not as a silver bullet for every packaging need, but as a practical, regenerative solution for short-lived wrappers, coatings, and sachets.",
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
       "proposed_at": "2026-12-04",
       "guide": "docs/uc01-placement.md §9",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "questions": [
       {
@@ -3817,23 +3817,23 @@
       6.0,
       7.5
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
     "created_at": "2026-12-04",
     "passage": "HOW TWO LANGUAGES RESHAPE THE MIND\n\nA\nFor much of the twentieth century, educators and psychologists in Western countries viewed childhood bilingualism with suspicion. Early studies, many of which failed to control for socioeconomic status or educational access, claimed that exposing young children to two languages caused \"mental confusion\" and delayed academic progress. Parents from immigrant families were routinely advised to abandon their heritage language at home so that their children could master the dominant school language without interference. Over the past four decades, however, advances in neuroimaging and developmental psychology have thoroughly overturned this deficit model, revealing that managing two linguistic systems is not a burden on the brain but a complex form of mental exercise.\n\nB\nOne of the most striking discoveries of modern neurolinguistics is that in a bilingual brain, both languages remain continuously active, even when only one is being spoken. Functional magnetic resonance imaging (fMRI) and eye-tracking experiments show that when a fluent Spanish-English speaker hears the English word \"candle\", neural networks associated with the phonologically similar Spanish word \"candado\" (padlock) briefly light up as well. Rather than possessing a simple mental switch that turns one language completely off, bilinguals rely on an ongoing process of selection and inhibition. Every time they construct a sentence, their brain must promote the target vocabulary and grammar while suppressing competitors from the non-target language.\n\nC\nThis constant mental juggling recruits a set of domain-general cognitive abilities known collectively as executive function, centred primarily in the dorsolateral prefrontal cortex and the anterior cingulate cortex. Executive function governs tasks such as sustaining attention, switching between rules, updating working memory, and ignoring distracting information. Because bilinguals practise these control mechanisms thousands of times a day, researchers led by Ellen Bialystok proposed the \"bilingual advantage\" hypothesis: the idea that lifelong language management strengthens executive control even in non-linguistic tasks, such as sorting shapes by changing criteria or filtering out irrelevant visual cues.\n\nD\nIn recent years, however, the bilingual advantage hypothesis has become one of the most vigorously debated topics in cognitive science. Several large-scale replication studies and meta-analyses have found little or no consistent difference between bilinguals and monolinguals on standard laboratory tests of executive function, particularly among healthy young adults who are already operating at peak cognitive efficiency. Critics argue that earlier positive findings may have been inflated by publication bias—the tendency of academic journals to publish studies showing statistically significant effects while leaving null results in the file drawer. In response, proponents contend that bilingualism is not a simple binary trait; its neural effects depend heavily on how intensely and frequently a person switches between languages in daily life.\n\nE\nWhere the evidence appears far more consistent is at the two ends of the human lifespan: early infancy and older adulthood. Infants raised in bilingual households display heightened perceptual flexibility, remaining sensitive to subtle phonetic contrasts across languages for longer than monolingual peers and paying closer attention to speakers' mouths to extract visual speech cues. At the other extreme, epidemiological studies from Canada, India, and Europe have repeatedly observed that lifelong bilinguals tend to be diagnosed with symptoms of dementia—including Alzheimer's disease—roughly four to five years later than monolinguals with comparable levels of education and health. Crucially, brain scans indicate that bilingualism does not prevent the physical pathology of dementia from accumulating; rather, it builds \"cognitive reserve\", enabling the brain to compensate for damaged neural pathways for a longer period.\n\nF\nPhysically, acquiring and maintaining a second language leaves measurable structural traces in the brain, a phenomenon known as neuroplasticity. Longitudinal MRI studies of adults undergoing intensive language training—such as military interpreters—have documented increases in grey-matter density within the hippocampus and parts of the cerebral cortex involved in language processing. In addition, lifelong bilinguals often exhibit greater integrity in white-matter tracts, the insulated nerve fibres that connect distant brain regions and speed up information transfer. Notably, while early childhood acquisition produces the most native-like phonological processing, measurable structural adaptation occurs even when a second language is learned in adulthood.\n\nG\nTaken together, contemporary research paints a nuanced picture of the bilingual mind. Speaking two languages does not automatically make someone smarter, nor does it guarantee superior performance on every laboratory puzzle. In fact, bilinguals sometimes retrieve individual words slightly more slowly than monolinguals in naming tasks, simply because they divide their usage across a larger total lexicon. Yet the broader takeaway is unmistakable: the human brain is remarkably adaptable, and the daily effort of navigating two linguistic worlds enriches neural connectivity, fosters social perspective-taking, and may help protect cognitive vitality well into old age.",
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
       "proposed_at": "2026-12-04",
       "guide": "docs/uc01-placement.md §9",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "questions": [
       {
@@ -4076,23 +4076,23 @@
       5.5,
       7.0
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
     "created_at": "2026-12-04",
     "passage": "WORK BY ALGORITHM: THE RISE OF THE PLATFORM ECONOMY\n\nA\nOver the past fifteen years, smartphone applications have transformed how millions of people find short-term work, from delivering hot meals and driving passengers to transcribing audio files and designing websites. Often termed the \"gig economy\" or \"platform economy\", this labour model relies on digital intermediaries that match independent workers with customers on demand. Proponents praise platforms for lowering barriers to entry, allowing students, parents, and rural freelancers to earn income on flexible schedules without committing to traditional nine-to-five contracts. In many developing cities, ride-hailing and delivery apps have also formalized previously fragmented street-level services by introducing transparent pricing and digital payment records.\n\nB\nAt the core of most labour platforms lies a system known as algorithmic management. Rather than relying on human supervisors to assign shifts, monitor productivity, and evaluate performance, platforms delegate these managerial functions to automated software. Using real-time GPS data, customer ratings, and predictive demand models, algorithms decide which courier receives a delivery order, how much a trip pays through dynamic surge pricing, and whether a driver's account is temporarily suspended for declining too many requests. Because software can coordinate hundreds of thousands of dispersed workers simultaneously at negligible marginal cost, platform firms are able to scale rapidly across borders.\n\nC\nYet the promise of autonomy that attracts many workers to platform labour often proves more complicated in practice. While couriers and drivers are technically free to log in and out whenever they choose, algorithms frequently deploy subtle behavioural nudges—borrowed from video-game design—to keep them working during peak hours or bad weather. Badges, streak bonuses, and countdown timers encourage workers to accept consecutive jobs, while opaque rating systems create constant anxiety. A handful of low customer scores, sometimes caused by restaurant delays or heavy traffic beyond the worker's control, can push a driver below a minimum threshold and trigger automated \"deactivation\", the digital equivalent of dismissal without a human hearing.\n\nD\nCentral to the legal and economic debate surrounding the gig economy is the question of worker classification. Most platforms classify their drivers and couriers as independent contractors rather than employees. This distinction carries profound financial consequences: independent contractors are typically excluded from minimum-wage guarantees, paid sick leave, employer-funded health insurance, and pension contributions, and they must bear the full cost of fuel, vehicle maintenance, and smartphones themselves. Platform executives argue that reclassifying workers as employees would destroy the schedule flexibility that workers value and force companies to raise consumer prices sharply.\n\nE\nEconomists and labour sociologists, however, note that the workforce is far from homogeneous. Survey data from Europe, North America, and Southeast Asia reveal a sharp divide between supplemental earners—who use platforms for a few hours a week to top up household income—and full-time platform workers who depend on apps for their primary livelihood. For the latter group, working fifty or sixty hours a week just to cover living expenses and vehicle depreciation leaves little genuine flexibility. Moreover, because full-time couriers rarely have access to formal training or promotion ladders, extended reliance on gig work can trap younger workers in low-skill occupations with stagnant lifetime earnings.\n\nF\nGovernments and courts have responded to these tensions with a patchwork of regulatory experiments. In 2021, the United Kingdom Supreme Court ruled that Uber drivers were \"workers\"—an intermediate legal category entitling them to the national minimum wage and paid holidays while preserving some scheduling autonomy. Spain passed its \"Riders' Law\", establishing a presumption of employment for food-delivery couriers and requiring companies to disclose how their algorithms affect working conditions. Meanwhile, several Asian jurisdictions have focused on portable social-protection schemes, allowing gig workers and platforms to co-contribute to accident insurance and retirement funds regardless of formal employment status.\n\nG\nLooking ahead, the platform model is unlikely to disappear; its convenience for urban consumers and its capacity to absorb surplus labour during economic downturns ensure its persistence. The central challenge for policymakers is therefore not how to ban digital platforms, but how to update twentieth-century labour laws for an era of algorithmic coordination. Ensuring algorithmic transparency, guaranteeing a fair floor for earnings after expenses, and decoupling basic social security from single-employer contracts could allow society to retain the genuine flexibility of platform work without shifting all economic risk onto the shoulders of individual workers.",
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
       "proposed_at": "2026-12-04",
       "guide": "docs/uc01-placement.md §9",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "questions": [
       {
@@ -4325,23 +4325,23 @@
       6.0,
       7.5
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
     "created_at": "2026-12-04",
     "passage": "THE LANGUAGE OF THE HIVE\n\nA\nFor centuries, beekeepers noticed that whenever a lone scout bee discovered a rich patch of blooming flowers, dozens of her nestmates would soon arrive at the exact same spot. Yet how an insect with a brain the size of a sesame seed could share spatial coordinates remained a mystery until the mid-twentieth century. Working in Austria and Germany, ethologist Karl von Frisch spent decades observing glass-walled hives and marking individual bees with tiny dots of paint. In 1945, he published a landmark discovery that would later earn him the Nobel Prize: honeybees communicate the distance, direction, and quality of distant food sources through a choreographed movement known as the waggle dance.\n\nB\nPerformed on the vertical surface of the honeycomb in pitch darkness, the waggle dance consists of a figure-eight pattern. The dancer walks forward in a straight line while rapidly vibrating her abdomen from side to side—the \"waggle run\"—before looping alternately to the left and right to return to her starting point. Von Frisch decoded two remarkable pieces of geometry embedded in this motion. First, the duration of the waggle run indicates distance: roughly one second of waggling corresponds to one kilometre of flight. Second, the angle of the waggle run relative to straight up represents the direction of the food relative to the sun's current position. If a bee waggles thirty degrees to the right of vertical, recruits know to fly thirty degrees to the right of the sun.\n\nC\nTranslating a horizontal flight path into a vertical gravity-based map is an extraordinary cognitive feat, made even more impressive by the fact that the sun moves across the sky at roughly fifteen degrees per hour. Bees that dance continuously inside a dark hive for several minutes—or even hours, as happens when scouts advertise a new nesting cavity—automatically adjust the angle of their waggle runs to compensate for the sun's movement, guided by an internal circadian clock. Even on overcast days, honeybees can still orient themselves by detecting patterns of polarized ultraviolet light scattered across small patches of blue sky, allowing the dance to remain accurate without a direct view of the sun.\n\nD\nFor decades after von Frisch's breakthrough, a lively scientific controversy persisted over how much recruits actually relied on the dance's symbolic information. Some sceptics argued that follower bees simply picked up floral scents clinging to the dancer's body and then searched downwind until they smelled the flowers. The debate was decisively settled in 2005, when researchers fitted honeybees with miniature harmonic radar transponders weighing just a few milligrams. Radar tracks revealed that recruits who watched a dance flew directly toward the advertised coordinates—even when displaced by wind—before switching to odour cues only when they were close to the target.\n\nE\nEqually fascinating is how bees measure the distance they report. Early hypotheses suggested that foragers gauged distance by calculating how much energy they expended during flight. However, ingenious tunnel experiments led by Mandyam Srinivasan demonstrated that bees actually rely on \"optic flow\"—the speed at which visual scenery passes across their compound eyes. When bees were trained to fly through a short, narrow tunnel painted with dense black-and-white stripes, the rapid visual motion tricked them into perceiving a much longer journey. Upon returning to the hive, they performed long waggle runs that would normally indicate a food source hundreds of metres away, even though the feeder sat only six metres from the entrance.\n\nF\nRecent research has revealed that the waggle dance is not purely innate; young bees must also learn to refine it through social observation. In a 2023 study, scientists raised colonies composed entirely of young bees that had no opportunity to watch experienced older dancers. Although these novices still spontaneously produced waggle dances upon finding food, their dances contained significantly larger errors in both direction and distance than those of normal colonies. Over time, the bees improved their directional accuracy through trial and error, but their distance encoding remained permanently less precise, suggesting that cultural transmission plays a vital role in maintaining the hive's communication system.\n\nG\nBeyond its intrinsic biological wonder, the waggle dance has become a practical tool for modern ecology. Because researchers can film hives and decode hundreds of dances per day, honeybees effectively act as living environmental sensors. By mapping where colonies are foraging across a landscape, conservationists can identify which wildflower habitats are most valuable during lean seasons, assess the effectiveness of agricultural pollinator strips, and detect how urban expansion or pesticide exposure alters bee behaviour. In decoding the hive's ancient choreography, humans have gained a unique window into the health of the ecosystems we share.",
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
       "proposed_at": "2026-12-04",
       "guide": "docs/uc01-placement.md §9",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "questions": [
       {
@@ -4578,23 +4578,23 @@
       6.0,
       7.5
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
     "created_at": "2026-12-04",
     "passage": "READING THE STORM: TYPHOON FORECASTING IN SOUTHEAST ASIA\n\nA\nEach year, the western North Pacific Ocean generates more tropical cyclones—known locally as typhoons—than any other ocean basin on Earth. For coastal nations across Southeast Asia, particularly the Philippines and Vietnam, these towering spiral systems are both an annual hydrological lifeline and a recurring existential threat. While monsoon-linked storms replenish reservoirs for rice cultivation, severe typhoons unleash destructive winds, coastal storm surges, and torrential rainfall capable of triggering deadly landslides hundreds of kilometres inland. Improving the accuracy of typhoon forecasts by even a few hours can mean the difference between an orderly evacuation and a humanitarian catastrophe.\n\nB\nOver the past three decades, meteorologists have achieved remarkable progress in predicting where a typhoon will travel. In the 1990s, a three-day track forecast was routinely off by more than 300 kilometres; today, average three-day errors have shrunk to roughly 100 kilometres. This leap forward has been driven by a combination of dense geostationary satellite networks—such as Japan's Himawari satellites, which capture high-resolution infrared and visible imagery every ten minutes—and supercomputer-powered numerical weather prediction (NWP) models. By dividing the atmosphere into a three-dimensional grid and solving fluid-dynamics equations at each point, NWP models simulate how large-scale steering winds will guide a storm across the sea.\n\nC\nPredicting a storm's intensity, however, has proven far more stubborn than predicting its path. Whereas track is governed largely by broad atmospheric currents spanning thousands of kilometres, intensity depends on chaotic, small-scale processes inside the storm's eyewall and on the temperature of the upper ocean beneath it. A particularly dangerous phenomenon known as rapid intensification—defined as an increase in maximum sustained winds of at least 55 kilometres per hour within 24 hours—can transform a moderate tropical storm into a super typhoon overnight. Because climate warming has raised sea-surface temperatures across the South China Sea and Philippine Sea, observational studies indicate that rapid intensification events near densely populated coastlines are becoming more frequent.\n\nD\nRecently, artificial intelligence has begun to reshape operational meteorology. Deep-learning weather models trained on forty years of global reanalysis data—such as Google DeepMind's GraphCast and Huawei's Pangu-Weather—can generate ten-day global forecasts in under a minute on a single desktop-class processor, rather than requiring hours on a massive supercomputer. In blind evaluations during recent typhoon seasons, several AI models matched or outperformed traditional physics-based models in forecasting storm tracks. Yet atmospheric scientists caution that pure AI systems still struggle with unprecedented extreme events and subtle eyewall dynamics, making hybrid approaches that combine physical laws with machine learning the most promising path forward.\n\nE\nAccurate meteorological charts, however, save no lives unless warnings reach vulnerable communities in time and prompt decisive action. This \"last-mile\" challenge is acute in archipelagic and rural coastal regions, where fishermen may be at sea without mobile reception and elderly residents may be reluctant to abandon livestock or homes. In Vietnam's central provinces, disaster-management agencies pair automated SMS alerts and smartphone apps with low-tech community loudspeakers, village hazard maps, and pre-positioned rescue boats. Similarly, the Philippines has adopted \"impact-based forecasting\", shifting bulletins from abstract wind-speed numbers to concrete descriptions of what the storm will actually do—such as tearing roofs off wooden houses or flooding specific river valleys.\n\nF\nOne persistent obstacle in risk communication is the \"cry wolf\" effect, or warning fatigue. When a forecast cone shifts slightly at the last minute and a town spared by a storm experiences only light rain after a mandatory evacuation, residents may grow sceptical of future alerts. Sociologists who study disaster response emphasize that transparency about uncertainty—explaining probabilities clearly rather than presenting a single deterministic track line—builds greater long-term public trust. Equally important is investing in community-led drills during the dry season so that evacuation routes and shelter locations become second nature before a crisis hits.\n\nG\nUltimately, forecasting technology is only one pillar of climate resilience. Even with five days of flawless warning, low-lying deltas and rapidly expanding coastal cities remain exposed to compound hazards when heavy typhoon rain coincides with astronomical high tides. Pairing cutting-edge satellite and AI forecasts with nature-based defences—such as restoring coastal mangrove belts that absorb wave energy—and stricter urban drainage standards offers Southeast Asia its strongest shield against an increasingly volatile atmosphere.",
     "difficulty_review": {
-      "status": "pending_human_review",
+      "status": "approved",
       "proposed_by": "nhom-38 — BNgocsayhiii (LLM-assisted draft)",
       "proposed_at": "2026-12-04",
       "guide": "docs/uc01-placement.md §9",
-      "reviewer": null,
-      "reviewed_at": null
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     },
     "questions": [
       {

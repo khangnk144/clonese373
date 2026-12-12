@@ -66,7 +66,7 @@ ra khỏi server), `draft_items`, `order`, `skill` (`reading|listening|writing|s
   mô tả chữ qua `grader_charts` (không gửi hình học thô), `changes`/`key_features` không bao giờ ra client.
 - Hiện có: cả 3 đề `ready` (validator báo đủ). Đề 1: 3 bài Reading mẫu có đủ các dạng, Listening 4 script. Đề 2 và 3: Reading là 6 bài
   lấy từ bộ dữ liệu sẵn có của nhóm, chuyển sang nhóm câu và kiểm lại đáp án (thêm 1 câu mỗi đề cho đủ 40), Listening 4 script mỗi đề (đề 2 dùng lại
-  `ls-metro-project`, còn lại viết mới; chi tiết `docs/bank/changes-2026-12.md`). Các mục mới vẫn `pending_human_review`.
+  `ls-metro-project`, còn lại viết mới; chi tiết `docs/bank/changes-2026-12.md`). Các mục mới đã được Nhóm 38 duyệt ngày 2026-12-12.
 
 ### 3.2. Thứ tự phần thi và xem đề trước khi đăng nhập
 - Đề mới đi theo thứ tự **Listening (40 phút) → Reading (60) → Writing (60) → Speaking (15)** (`SKILLS`, `MINUTES` trong `agent/mock_exam.py`); danh sách đề và màn hình kết quả trong giao diện cũng theo thứ tự này. Thứ tự được lưu trong đề (`order`) lúc tạo, nên đề đã tạo trước thay đổi (Reading đứng đầu) vẫn đi hết theo thứ tự đã lưu của nó; đề cũ không có `order` dùng `LEGACY_ORDER`.
@@ -143,11 +143,9 @@ Học viên = chủ đề thi (`AuthStore.owner_of("mock_exam", id)`; chế đ�
 
 ## 10. Đề nháp
 `ALLOW_DRAFT_BANK` mặc định vẫn là `1` (chưa đổi). Khi đề dùng mục có `verification.status != "approved"`, view có
-`draft_items: true` và UI hiện huy hiệu "Đề nháp — chưa được nhóm duyệt". Rủi ro: mọi bài Reading (`rd-green-roofs-11` đến
-`rd-typhoon-forecasting-19`) và mọi script Listening trong manifest của ba đề hiện là `llm_generated` / `pending_human_review`
-(Writing Task 1 của đề 2 và 3 là `wt1-marlow-bay-waterfront-change`, `wt1-cassava-starch-production`, cũng chưa duyệt);
-chỉ khi nhóm duyệt xong và đặt `ALLOW_DRAFT_BANK=0` thì
-mới chắc chắn chỉ phục vụ mục đã duyệt (hiện UC-09 sẽ không khởi động được ở chế độ đó). Chọn đề chưa ưu tiên mục đã duyệt.
+`draft_items: true` và UI hiện huy hiệu "Đề nháp — chưa được nhóm duyệt". Từ 2026-12-12 mọi mục trong manifest của ba đề
+đã được Nhóm 38 duyệt nên huy hiệu không hiện. Đặt `ALLOW_DRAFT_BANK=0` để chỉ phục vụ mục đã duyệt khi ngân hàng có mục
+mới chưa duyệt. Chọn đề chưa ưu tiên mục đã duyệt.
 
 ## 11. API
 | Method | Path | Ghi chú |

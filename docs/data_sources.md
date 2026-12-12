@@ -40,9 +40,9 @@ tiêu chí được chấm. Retrieval là metadata/rule-based, không giả nh�
 20 đề đầu do nhóm soạn nháp với ChatGPT trong `DoAn/writing_bank_draft`, import nguyên văn; chúng (biểu đồ/bảng và Task 2)
 đã được thành viên nhóm duyệt: `source=llm_generated_verified`,
 `verification.status=approved`, người duyệt và thời điểm duyệt ghi trong
-`verification`. 4 đề còn lại là Task 1 sơ đồ quy trình (`process_diagram` ×2) và bản đồ (`map` ×2), thêm 2026-12-04 và vẫn là
-bản nháp: `source = llm_generated`, `license = CC-BY-4.0`, `verification.status = pending_human_review`, chưa có người duyệt
-(chi tiết [changes-2026-12.md](bank/changes-2026-12.md) mục 4).
+`verification`. 4 đề còn lại là Task 1 sơ đồ quy trình (`process_diagram` ×2) và bản đồ (`map` ×2), thêm 2026-12-04, được
+Nhóm 38 duyệt ngày 2026-12-12 (`source = llm_generated_verified`, `license = CC-BY-4.0`;
+chi tiết [changes-2026-12.md](bank/changes-2026-12.md) mục 4).
 
 Phần câu hỏi mới dự kiến CC BY 4.0, không áp dụng cho tài liệu tham khảo. Số liệu
 biểu đồ Task 1 do nhóm tự dựng để luyện tập, không phải thống kê thật
@@ -115,9 +115,8 @@ bài khớp chủ đề; `Ancient Egypt` khớp các chi tiết kiểm được 
 Sleep (bài đọc: trẻ sơ sinh tới 17 giờ, thanh thiếu niên 9–11 giờ, melatonin/ánh sáng xanh; tóm tắt nêu số khác);
 Artificial intelligence (Kaplan và Haenlein, ba loại AI); Chocolate/Gothic (chi tiết như Montezuma, nhiều chi tiết về
 theobromine). Lưu ý: việc không thấy một chi tiết trong bản tóm tắt chưa chứng minh bài gốc không có chi tiết đó. Vì vậy `attribution` nêu rõ "some sentences are not in the source article". Ba bài mới
-`rd-can-gio-mangrove-08`, `rd-pavement-economy-09`, `rd-mekong-subsidence-10` do LLM soạn (`source = llm_generated`,
-CC-BY-4.0, `pending_human_review`); giữ nguyên trạng thái nháp.
-Chín bài thêm 2026-12-04 cũng là nháp (`llm_generated`, CC-BY-4.0, `pending_human_review`): `rd-green-roofs-11`, `rd-wayfinding-12`,
+`rd-can-gio-mangrove-08`, `rd-pavement-economy-09`, `rd-mekong-subsidence-10` do LLM soạn (CC-BY-4.0).
+Chín bài thêm 2026-12-04 cũng do LLM hỗ trợ soạn (CC-BY-4.0): `rd-green-roofs-11`, `rd-wayfinding-12`,
 `rd-silk-13` do nhóm soạn với LLM (nhân vật/nghiên cứu trong `rd-wayfinding-12` là bịa, ghi ở `data_note`), và `rd-oc-eo-trade-14`,
 `rd-bilingual-brain-15`, `rd-seaweed-bioplastic-16`, `rd-gig-economy-17`, `rd-honeybee-dance-18`, `rd-typhoon-forecasting-19` là sáu bài
 của một thành viên nhóm (LLM-assisted draft, tên ghi ở trường `author`) nhập từ bộ dữ liệu sẵn có của nhóm; chi tiết ở
@@ -128,7 +127,9 @@ mỗi bài ≥ 3 dạng nhóm câu. Thay đổi chi tiết ở
 [bank/changes-2026-11.md](bank/changes-2026-11.md) và [bank/changes-2026-12.md](bank/changes-2026-12.md).
 **Cập nhật 2026-12-04:** `rd-gothic-evo-03`, `rd-chocolate-04`, `rd-egypt-06` bị mở lại duyệt
 (`verification.status = pending_human_review`, lần duyệt cũ giữ ở `verification.previous_approval`) vì đã sửa đáp án
-có hai cách hiểu / lỗi sự thật; chỉ còn `rd-global-warming-02`, `rd-ai-evo-05`, `rd-sleep-07` mang `approved`.
+có hai cách hiểu / lỗi sự thật; lúc đó chỉ còn `rd-global-warming-02`, `rd-ai-evo-05`, `rd-sleep-07` mang `approved`.
+**Cập nhật 2026-12-12:** Nhóm 38 duyệt cả 18 bài (nội dung và mức độ khó); 12 bài do LLM soạn nay ghi
+`source = llm_generated_verified`.
 
 ## Đề Listening
 
@@ -144,11 +145,11 @@ chỉ chọn bài ghi "wrote this story for VOA Learning English", tránh bài "
 Transcript là thân bài trên trang VOA, bỏ ảnh/quiz/từ vựng/dòng ghi công. Đã **cắt một đoạn trích lời giáo viên
 Phần Lan (46 từ)** để từ 723 xuống 677 từ (≤ 700); không `evidence_span` nào ảnh hưởng, nhưng audio VOA gốc vẫn dài
 hơn transcript (`audio_note`). Nhóm chưa đối chiếu từng chữ với giọng đọc. Câu hỏi (4 MC, 6 điền ngắn) do LLM soạn,
-`evidence_span` nguyên văn (kiểm tự động), chưa người duyệt; `verification.status = pending_human_review`.
+`evidence_span` nguyên văn (kiểm tự động); Nhóm 38 duyệt ngày 2026-12-12.
 12 đề còn lại (`ls-cooking-class`, `ls-river-volunteers`, `ls-metro-project`, `ls-urban-heat`, `ls-campus-bikes`,
 `ls-language-course`, `ls-library-reopening`, `ls-lotus-biomimicry`, `ls-sports-centre`, `ls-farm-stay`, `ls-canteen-waste`,
-`ls-bamboo-building`) do trợ lý LLM tự viết, `source = llm_generated`, CC-BY-4.0, audio TTS nháp trong `data/bank/audio/`
-(12 tệp mp3, tạo bằng `scripts/generate_listening_audio.py`), `pending_human_review` (chi tiết: [bank/changes-2026-12.md](bank/changes-2026-12.md)). Ngoài `ls-teens-english` (chỉ dùng cho kiểm tra đầu vào), 12 đề này
+`ls-bamboo-building`) do trợ lý LLM tự viết, `source = llm_generated_verified` (Nhóm 38 duyệt ngày 2026-12-12), CC-BY-4.0,
+audio TTS trong `data/bank/audio/` (12 tệp mp3, tạo bằng `scripts/generate_listening_audio.py`; chi tiết: [bank/changes-2026-12.md](bank/changes-2026-12.md)). Ngoài `ls-teens-english` (chỉ dùng cho kiểm tra đầu vào), 12 đề này
 là toàn bộ Listening của ba đề thi thử UC-09.
 
 ## Benchmark và dữ liệu eval

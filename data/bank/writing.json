@@ -1254,7 +1254,7 @@
       4.5,
       6.5
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-12-04",
@@ -1354,9 +1354,9 @@
       "IELTS-W02"
     ],
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     }
   },
   {
@@ -1369,7 +1369,7 @@
       5.0,
       7.0
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-12-04",
@@ -1517,9 +1517,9 @@
       "IELTS-W02"
     ],
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     }
   },
   {
@@ -1532,7 +1532,7 @@
       5.0,
       7.0
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-12-04",
@@ -1834,9 +1834,9 @@
       "IELTS-W02"
     ],
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     }
   },
   {
@@ -1849,7 +1849,7 @@
       5.5,
       7.5
     ],
-    "source": "llm_generated",
+    "source": "llm_generated_verified",
     "license": "CC-BY-4.0",
     "author": "nhom-38 — LLM-assisted draft",
     "created_at": "2026-12-04",
@@ -2188,9 +2188,9 @@
       "IELTS-W02"
     ],
     "verification": {
-      "status": "pending_human_review",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "Nhóm 38",
+      "reviewed_at": "2026-12-12"
     }
   }
 ]

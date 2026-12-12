@@ -2,6 +2,8 @@
 
 **Review date:** 2026-11-10 (Asia/Saigon).
 
+**Update 2026-12-12:** Nhóm 38 approved all 24 items in `data/bank/writing.json`. The text below records the earlier self-check, before that approval.
+
 This is a ChatGPT-assisted self-check of newly authored practice drafts. It is not human review, examiner authorship, official status or endorsement. Every item remains `pending_human_review`, with `reviewer` and `reviewed_at` set to `null`.
 
 The official sources recorded as IELTS-W01, IELTS-W02 and IELTS-W03 in writing_sources.md were consulted. Following the user's request, public IELTS sample prompts were read to compare wording and presentation. They supplied no question scenarios, arguments, chart data or answers for this bank; the content develops the team's existing self-authored themes. No commercial material, past/recent/leaked question list or external dataset was used. No specific inspected prompt was identified as a close content match. This is not an exhaustive originality search. CC-BY-4.0 applies to the new drafts, not to any reference.

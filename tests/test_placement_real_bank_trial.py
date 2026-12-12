@@ -1,8 +1,7 @@
-"""Unreviewed difficulty tags are drafts, and a trial run over the real bank works with drafts on.
+"""Unreviewed difficulty tags are drafts, and a trial run over the real bank works.
 
-With drafts on (ALLOW_DRAFT_BANK=1) the real bank starts and every same-origin Listening audio URL
-served during the attempt resolves through the audio route; with drafts off it refuses to start
-with a report that names why each passage/script was left out."""
+The real bank is fully approved, so it starts with drafts off and carries no draft flag; during a
+full attempt every same-origin Listening audio URL resolves through the audio route."""
 
 import re
 
@@ -76,17 +75,14 @@ def real_service(tmp_path, allow_drafts):
                             allow_drafts=allow_drafts)
 
 
-def test_real_bank_with_drafts_off_refuses_with_a_clear_report(tmp_path, monkeypatch):
+def test_real_bank_with_drafts_off_starts_without_the_draft_flag(tmp_path, monkeypatch):
     monkeypatch.setenv("ALLOW_DRAFT_BANK", "0")
     service = real_service(tmp_path, None)  # the env setting decides
     client, _ = build(tmp_path, service=service)
     try:
         response = client.post(BASE, json={"request_id": rid()})
-        body = response.json()
-        assert (response.status_code, body["code"]) == (503, "placement_bank_insufficient")
-        reasons = {e["reason"] for e in body["excluded"]}
-        assert reasons == {"pending_human_review", "difficulty_pending_review"}
-        assert {m["skill"] for m in body["missing"] if m["difficulty"]} == {"reading", "listening"}
+        assert response.status_code == 201, response.text
+        assert response.json()["draft_items"] is False
     finally:
         service.store.close()
 

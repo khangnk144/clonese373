@@ -95,6 +95,10 @@ def test_draft_status_blocks_a_complete_paper_and_drafts_off_blocks_unapproved_i
     (bank / "mock_papers.json").write_text(json.dumps(data))
     with pytest.raises(PaperNotReady, match="đang soạn"):
         build_paper(2, bank)
+    items = json.loads((bank / "reading.json").read_text(encoding="utf8"))
+    used = next(i for i in items if i["item_id"] == data["papers"][0]["reading"][0])
+    used["verification"] = {"status": "pending_human_review", "reviewer": None, "reviewed_at": None}
+    (bank / "reading.json").write_text(json.dumps(items), encoding="utf8")
     monkeypatch.setenv("ALLOW_DRAFT_BANK", "0")
     with pytest.raises(PaperNotReady, match="đề nháp"):
         build_paper(1, bank)

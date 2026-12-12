@@ -4,8 +4,8 @@
 
 ## 1. Phạm vi
 Bài kiểm tra đầu vào ngắn (~35 phút) gồm Reading → Listening (thích ứng, **code chấm**),
-Writing ngắn (100–150 từ, đề Task 2 rút gọn) và Speaking Part 1 dạng text (4–6 câu; người học có
-thể gõ hoặc ghi âm tuỳ chọn, xem mục 5). Kết quả là `PlacementResult` do code lắp ráp và kiểm tra. Khác UC-02 (chấm Writing đầy đủ ≥250 từ, có
+Writing một bài Task 2 (ít nhất 250 từ) và Speaking Part 1 dạng text (4–6 câu; người học có
+thể gõ hoặc ghi âm tuỳ chọn, xem mục 5). Kết quả là `PlacementResult` do code lắp ráp và kiểm tra. Khác UC-02 (chấm Writing đầy đủ, có
 descriptor) và UC-03 (mock Speaking 3 phần): UC-01 chỉ ước lượng nhanh để xếp trình độ.
 
 ## 2. Workflow LangGraph (workflow + human-in-the-loop)
@@ -101,7 +101,7 @@ giữ nguyên). Nếu cả câu trả lời và đáp án đều có ký hiệu 
 sai. Không có đáp án thay thế nào khác.
 
 ## 5. Writing/Speaking: ước lượng nhẹ bằng LLM
-Một lần gọi cho mỗi kỹ năng (`PLACEMENT_PROMPT_VERSION = "placement-v1.1"`). LLM chỉ được trả
+Một lần gọi cho mỗi kỹ năng (`PLACEMENT_PROMPT_VERSION = "placement-v1.2"`). LLM chỉ được trả
 `SkillEstimateDraft {band: 0–9 bước 0.5, evidence: 10–300 ký tự tiếng Việt, quote: 3–160 ký tự}`
 (`extra="forbid"`), và code kiểm tra `quote` xuất hiện nguyên văn trong bài của người học. Sai →
 trace `schema_repair` và gửi lời nhắc sửa (không chứa bài làm); tối đa 2 lần sửa, quá thì lỗi
@@ -204,8 +204,8 @@ loại hành động, xác nhận), `node_completed` (từng node), `cluster_dec
 `attempt_cancelled`. Không bao giờ ghi bài làm, câu trả lời, trích dẫn hay prompt.
 
 ## 9. Gắn độ khó cho ngân hàng đề
-`data/bank/reading.json` và `listening.json` đã có mức `difficulty` **đề xuất, chưa duyệt**
-(`difficulty_review.status = pending_human_review`; hồ sơ duyệt: `docs/bank/reading_listening_review.md`).
+`data/bank/reading.json` và `listening.json` có mức `difficulty` đã được Nhóm 38 duyệt ngày 2026-12-12
+(`difficulty_review.status = approved`; hồ sơ duyệt: `docs/bank/reading_listening_review.md`).
 Quy tắc:
 - Thêm `"difficulty": "low" | "mid" | "high"` cho từng câu hỏi, hoặc cho cả passage/script (câu
   hỏi ghi đè passage). Giá trị khác → 503 `placement_bank_invalid` (không âm thầm bỏ qua).
@@ -239,13 +239,12 @@ Cờ là `ALLOW_DRAFT_BANK` (`agent/bank.py`, đọc từ môi trường hoặc 
 không đặt**, `.env.example` cũng ghi `1`).
 - Chạy thử: đặt `ALLOW_DRAFT_BANK=1` trong `.env` (hoặc để trống), khởi động lại uvicorn. Với
   ngân hàng hiện tại (đo 2026-12-11 bằng `build_content(..., allow_drafts=True)`), start trả 201; pool Reading 48 low / 69 mid / 22 high, Listening 26 / 47 / 29.
-- Chỉ dùng mục đã duyệt: `ALLOW_DRAFT_BANK=0`. Hôm nay start trả 503 `placement_bank_insufficient`:
-  thiếu cả 6 ô kỹ năng × mức, `excluded` liệt kê 28 mục `pending_human_review` (15 bài Reading, 13 bài Listening)
-  và 3 bài Reading `difficulty_pending_review` (cùng cách đo).
+- Chỉ dùng mục đã duyệt: `ALLOW_DRAFT_BANK=0`. Từ 2026-12-12 mọi bài Reading/Listening đã được duyệt nên
+  start vẫn chạy ở chế độ này.
 - Huy hiệu nháp: khi pool Reading/Listening có bài chưa được duyệt đầy đủ (`verification` hoặc
   `difficulty_review` chưa `approved`), state và envelope có `draft_items: true` và giao diện hiện "Đề nháp — chưa được
-  nhóm duyệt". `ALLOW_DRAFT_BANK` mặc định vẫn là `1`: rủi ro là người học thật có thể nhận câu chưa người duyệt; đặt `0`
-  khi đã duyệt xong ngân hàng (hôm nay start sẽ trả 503).
+  nhóm duyệt". Ngân hàng hiện tại không còn mục nháp nên huy hiệu không hiện. `ALLOW_DRAFT_BANK` mặc định vẫn là `1`:
+  mục mới thêm mà chưa duyệt vẫn được phục vụ; đặt `0` nếu chỉ muốn phục vụ mục đã duyệt.
 - Cờ được kiểm tra ở mỗi lần start (khi `PlacementService` không đặt `allow_drafts`), nhưng sửa
   `.env` thì phải khởi động lại uvicorn vì `load_dotenv` không ghi đè biến đã nạp. Bài đang làm giữ
   nguyên bản chụp ngân hàng đề lúc bắt đầu.
