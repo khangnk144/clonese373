@@ -304,6 +304,18 @@ def test_anonymous_placement_requires_login_before_result_and_claims_on_login(en
     assert env.auth.owner_of("placement_attempt", attempt_id) == "l-minhanh"
 
 
+def test_guest_asking_for_someone_elses_attempt_gets_404_not_500(env):
+    owner = env.client()
+    attempt_id = owner.post("/api/placement/attempts",
+                            json={"request_id": "req-anon-owner"}).json()["attempt_id"]
+    other = env.client()
+    assert other.post("/api/placement/attempts",
+                      json={"request_id": "req-anon-other"}).status_code == 201
+    response = other.get(f"/api/placement/attempts/{attempt_id}")
+    assert response.status_code == 404
+    assert response.json()["code"] == "attempt_not_found"
+
+
 def test_delete_my_data_removes_only_the_callers_data(env):
     mine, other = env.client("minhanh"), env.client("quocbao")
     ids = {"speaking": create_speaking(mine), "writing": create_writing(mine),

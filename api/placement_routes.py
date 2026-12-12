@@ -66,7 +66,7 @@ def build_router(service_factory):
 
     def note_denied(request, principal, attempt_id):
         """Audit a 404 that was really "someone else's attempt" (auth on only)."""
-        if not auth_on(request):
+        if not auth_on(request) or principal is None:  # a guest has no account to audit
             return
         try:
             row = service_factory().store.get(attempt_id)
