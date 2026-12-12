@@ -55,7 +55,7 @@ def test_full_attempt_over_http_never_leaks_keys_and_finalizes(api):
     assert listening["current_item"]["stimulus"]["text"] is None
     assert listening["current_item"]["stimulus"]["audio_url"].startswith("https://")
     writing = next(s for s in states if s["phase"] == "writing")
-    assert writing["current_item"]["min_words"] == 100 and writing["awaiting_submit"] is True
+    assert writing["current_item"]["min_words"] == 250 and writing["awaiting_submit"] is True
     assert states[-2]["awaiting_submit"] is True and states[-2]["current_item"] is None
     assert states[-1]["phase"] == "finalizing"
     assert client.get(f"{BASE}/{aid}/result").json()["status"] == "processing"

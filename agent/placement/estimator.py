@@ -18,7 +18,7 @@ from agent.writing.checks import count_words
 from agent.writing.injection import detect_injection
 from agent.writing.repair_hints import describe_validation_error
 
-PLACEMENT_PROMPT_VERSION = "placement-v1.1"
+PLACEMENT_PROMPT_VERSION = "placement-v1.2"
 START = "<<<LEARNER_RESPONSE_START>>>"
 END = "<<<LEARNER_RESPONSE_END>>>"
 MIN_WRITING_WORDS = 30
@@ -114,7 +114,7 @@ def estimate_writing(model, trace, prompt: str, writing: dict | None) -> dict:
                                         "bài quá ngắn để ước lượng band."), "step": "skipped"}
     flagged = _flagged(trace, "writing", writing["text"])
     draft = ask_band(model, trace, "writing", {
-        "skill": "writing", "task": "Short IELTS Writing Task 2 response (target 100-150 words)",
+        "skill": "writing", "task": "IELTS Writing Task 2 response (at least 250 words)",
         "prompt": prompt, "word_count": words}, writing["text"])
     confidence = "medium" if words >= 80 and not flagged else "low"
     evidence = f'{words} từ (đếm bằng code). {draft.evidence} Trích: "{draft.quote}"'

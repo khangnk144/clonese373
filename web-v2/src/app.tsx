@@ -117,6 +117,7 @@ const AppShell: React.FC = () => {
     if (busy) return;
     if (screen === 'exam' && draftDirty && !window.confirm('Câu trả lời chưa gửi sẽ mất. Bạn vẫn muốn về trang chủ?'))
       return;
+    rememberActive(userId, null); // left on purpose: do not reopen it on the next login/reload
     activeIdRef.current = null;
     setDraftDirty(false);
     setScreen('home');
@@ -142,6 +143,8 @@ const AppShell: React.FC = () => {
     }
     setShowAccount(false);
     setCurrentUsecase(usecase);
+    // Reopen after a reload only while the exam room is the page being looked at.
+    rememberActive(userId, usecase === 'uc03-speaking' && screen === 'exam' && session ? session.session_id : null);
   };
 
   const handleOpenAccount = () => {

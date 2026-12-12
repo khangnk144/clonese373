@@ -29,7 +29,7 @@ export const SpeakingTextTurn: React.FC<Props> = ({ item, step, value, disabled,
         <h2 ref={heading} tabIndex={-1} className="uc01-instruction">
           Bạn đã đi qua tất cả câu hỏi Speaking
         </h2>
-        <p className="uc01-hint">Nộp phần Speaking để hệ thống ước lượng band từ các câu trả lời bằng văn bản của bạn.</p>
+        <p className="uc01-hint">Nộp phần Speaking để hệ thống ước lượng band từ các câu trả lời của bạn.</p>
       </div>
     );
   }

@@ -140,8 +140,8 @@ export const PlacementRoom: React.FC<{
             Đã trả lời {state.counts.answered} câu, bỏ qua {state.counts.skipped} câu cho đến nay. Câu chưa làm của phần này được tính là
             bỏ qua; nếu chưa trả lời câu nào, phần này sẽ không có band ước lượng.
           </p>
-          {phase === 'writing' && (words < 100 || words > 150) && (
-            <p className="uc01-dialog-warn">Bài viết hiện có {words} từ, ngoài khoảng gợi ý 100–150 từ. Bạn vẫn có thể nộp.</p>
+          {phase === 'writing' && words < 250 && (
+            <p className="uc01-dialog-warn">Bài viết hiện có {words} từ, ít hơn 250 từ gợi ý. Bạn vẫn có thể nộp.</p>
           )}
           <p className="uc01-dialog-warn">Phần đã nộp không thể mở lại.</p>
         </>

@@ -23,6 +23,7 @@ import { WritingDiagramFigure } from "../writing/WritingDiagramFigure";
 import type { WritingFigureData } from "../../types/writing";
 import { ListeningTrack, audioKey } from "./ListeningTrack";
 import { MockWritingTaskResults, type MockWritingTask } from "./MockWritingTaskResults";
+import { countWords } from "../placement/placementLabels";
 import "./mock-exam.css";
 import { useAuth } from "../auth/AuthGate";
 
@@ -829,6 +830,7 @@ export function UC09LongMockTest({ onNavigateHome }: { onNavigateHome?: () => vo
                             }
                             onBlur={() => void save().catch(() => {})}
                           />
+                          {s.skill === "writing" && <p>{countWords(s.answers[i] || "")} từ</p>}
                           {s.skill === "speaking" && (
                             <VoiceRecordButton
                               key={s.skill + i}

@@ -14,7 +14,7 @@ const DESCRIPTIONS: Partial<Record<UsecaseId, string>> = {
   'uc01-placement': 'Ước lượng band 4 kỹ năng trong khoảng 30–40 phút.',
   'uc09-longtest': 'Đề đầy đủ 4 kỹ năng, 175 phút như thi trên máy.',
   'uc02-writing': 'Luyện Task 1 & 2 hoặc chọn chế độ hội đồng chấm.',
-  'uc03-speaking': 'Part 1–3 với giám khảo Pippi, trả lời bằng văn bản.',
+  'uc03-speaking': 'Part 1–3 với giám khảo Pippi, gõ hoặc ghi âm câu trả lời.',
   'uc06-srs': 'Flashcard và bài ôn theo lịch lặp lại ngắt quãng.',
 };
 

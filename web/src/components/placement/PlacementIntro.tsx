@@ -24,8 +24,8 @@ const BENEFITS = [
 const SKILLS = [
   { icon: BookOpen, name: 'Reading', text: 'Câu hỏi theo từng cụm 5 câu, độ khó đổi theo kết quả. Reading và Listening tổng cộng tối đa 30 câu.' },
   { icon: Headphones, name: 'Listening', text: 'Nghe audio và trả lời theo cụm, độ khó thay đổi theo kết quả. Cần tai nghe hoặc loa.' },
-  { icon: PenLine, name: 'Writing', text: 'Một bài viết ngắn dạng Task 2, 100–150 từ.' },
-  { icon: Mic, name: 'Speaking', text: 'Part 1, 4–6 câu hỏi, trả lời bằng văn bản (không cần micro).' },
+  { icon: PenLine, name: 'Writing', text: 'Một bài viết dạng Task 2, ít nhất 250 từ.' },
+  { icon: Mic, name: 'Speaking', text: 'Part 1, 4–6 câu hỏi. Bạn gõ câu trả lời hoặc ghi âm, không bắt buộc dùng micro.' },
 ];
 
 export const PlacementIntro: React.FC<Props> = ({
@@ -142,7 +142,7 @@ export const PlacementIntro: React.FC<Props> = ({
           <h2 id="uc01-note-title">Trước khi bắt đầu</h2>
           <ul>
             <li>Cần tai nghe hoặc loa; bạn có thể nghe lại và tua audio.</li>
-            <li>Speaking trả lời bằng cách gõ văn bản, không cần micro.</li>
+            <li>Speaking: gõ câu trả lời hoặc ghi âm (micro không bắt buộc).</li>
             <li>
               Bài chỉ là ước lượng phục vụ luyện tập, không phải bài thi chính thức; đồng hồ 35 phút chỉ để tham khảo, bài không tự nộp
               khi hết giờ.

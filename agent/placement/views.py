@@ -6,7 +6,7 @@ from agent.placement.bank import CHOICE_TYPES
 from agent.placement.policy import CLUSTER_SIZE, RL_CAP, SKILL_MAX
 from agent.placement.state import SUGGESTED_DURATION_SECONDS, PlacementState, pool_item
 
-WRITING_MIN_WORDS, WRITING_MAX_WORDS = 100, 150
+WRITING_MIN_WORDS = 250  # IELTS Task 2 minimum; there is no upper target
 # An IELTS "Section/Part N" label tells the learner how hard a recording is meant to be.
 _NUMBER = r"(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)"
 _SECTION_LABEL = re.compile(
@@ -51,7 +51,7 @@ def client_item(state: PlacementState) -> dict | None:
         writing = content["writing"]
         view = _blank_item(writing["item_id"], "writing", "writing_short_task2", 1,
                            writing["prompt"])
-        return {**view, "min_words": WRITING_MIN_WORDS, "max_words": WRITING_MAX_WORDS}
+        return {**view, "min_words": WRITING_MIN_WORDS}
     if phase == "speaking" and current:
         index = state["speaking_index"]
         return _blank_item(current, "speaking", "speaking_part1", index + 1,
